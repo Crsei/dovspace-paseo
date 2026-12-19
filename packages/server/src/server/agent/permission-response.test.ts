@@ -70,6 +70,39 @@ async function* emptyAgentStream(): AsyncGenerator<AgentStreamEvent> {}
 describe("respondToAgentPermission", () => {
   const logger = createTestLogger();
 
+  test("a recycled permission ID cannot approve changed tool inputs or another turn", async () => {
+    const manager = new FakePermissionAgentManager();
+    const request = {
+      id: "r",
+      name: "edit",
+      kind: "tool" as const,
+      provider: "codex" as const,
+      input: { path: "first" },
+    };
+    const live = new Map([[request.id, request]]);
+    const agentManager = Object.assign(manager, {
+      getAgent: () => ({ activeTurnId: "B", pendingPermissions: live }),
+    });
+    const send = (activeTurnId: string, path: string) =>
+      respondToAgentPermission({
+        agentManager: agentManager as unknown as Parameters<
+          typeof respondToAgentPermission
+        >[0]["agentManager"],
+        agentId: "agent",
+        requestId: request.id,
+        response: { behavior: "allow" },
+        logger,
+        reviewed: { activeTurnId, request: { ...request, input: { path } } },
+      });
+    await expect(send("A", "first")).rejects.toThrow("agent_permission_changed");
+    await expect(send("B", "different")).rejects.toThrow("agent_permission_changed");
+    expect(manager.permissionResponses).toEqual([]);
+    await send("B", "first");
+    expect(manager.permissionResponses).toEqual([
+      { agentId: "agent", requestId: "r", response: { behavior: "allow" } },
+    ]);
+  });
+
   test("starts a follow-up run returned by the provider permission response", async () => {
     const agentManager = new FakePermissionAgentManager();
     agentManager.permissionResult = { followUpPrompt: "implement the approved plan" };

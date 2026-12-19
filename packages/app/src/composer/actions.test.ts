@@ -707,6 +707,44 @@ describe("dispatchComposerAgentMessage", () => {
   });
 });
 
+it("sends a queued project prompt with its captured context and its user attachments", async () => {
+  const queue = createFakeQueue();
+  const client = createFakeSendClient();
+  const submission = createFakeStream();
+  const review = reviewWorkspaceAttachment("Keep this review");
+  const contextAttachment = {
+    type: "text",
+    mimeType: "text/plain",
+    title: "Project draft",
+    text: "Scope at send time",
+  } as const;
+  const { queued } = queueComposerMessage({
+    agentId: "project-agent",
+    text: "Plan the timeline",
+    attachments: [review],
+    contextAttachment,
+    queue,
+  });
+  await sendQueuedComposerMessageNow({
+    agentId: "project-agent",
+    messageId: queued!.id,
+    queue,
+    submitMessage: (input) =>
+      dispatchComposerAgentMessage({
+        ...input,
+        client,
+        agentId: "project-agent",
+        submission,
+        encodeImages: async () => [],
+      }),
+  });
+  expect(client.calls[0]).toMatchObject({
+    agentId: "project-agent",
+    text: "Plan the timeline",
+    options: { attachments: [review.attachment, contextAttachment] },
+  });
+});
+
 describe("queueComposerMessage", () => {
   it("queues a trimmed message under the agent id and returns the new entry", () => {
     const queue = createFakeQueue();

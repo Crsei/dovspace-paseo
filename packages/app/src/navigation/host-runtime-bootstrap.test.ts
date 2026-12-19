@@ -183,6 +183,7 @@ describe("resolveStartupRoute", () => {
     route: { kind: "host" as const, serverId: "server-saved" },
     startupBlocker: { kind: "none" as const },
     hostRegistryStatus: "ready" as const,
+    hasGivenUpWaitingForHost: false,
     hosts: [],
   };
 
@@ -357,13 +358,22 @@ describe("resolveStartupRoute", () => {
     ).toEqual({ kind: "redirect", href: "/open-project" });
   });
 
-  it("shows welcome from a host route only after the registry proves no hosts exist", () => {
+  it("keeps a first-visit deep link when local discovery follows an empty registry", () => {
+    expect(resolveStartupRoute(baseHostInput)).toEqual({ kind: "render" });
     expect(
       resolveStartupRoute({
         ...baseHostInput,
-        route: { kind: "host", serverId: "server-removed" },
+        hosts: [{ serverId: "server-saved" }],
+        hasGivenUpWaitingForHost: true,
       }),
-    ).toEqual({ kind: "redirect", href: "/welcome" });
+    ).toEqual({ kind: "render" });
+  });
+
+  it("shows welcome if no host was discovered before the startup deadline", () => {
+    expect(resolveStartupRoute({ ...baseHostInput, hasGivenUpWaitingForHost: true })).toEqual({
+      kind: "redirect",
+      href: "/welcome",
+    });
   });
 });
 

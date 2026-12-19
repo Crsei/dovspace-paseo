@@ -782,6 +782,22 @@ describe("saveAppSettings", () => {
     });
   });
 
+  it("retains the system palettes independently of a manual theme override", async () => {
+    const deps = makeDeps();
+    const queryClient = new QueryClient();
+    await saveAppSettings({
+      queryClient,
+      updates: { theme: "auto", autoDarkTheme: "midnight", autoLightTheme: "custom/theme/day" },
+      deps,
+    });
+    await saveAppSettings({ queryClient, updates: { theme: "dark" }, deps });
+    expect(await loadAppSettingsFromStorage(deps)).toMatchObject({
+      theme: "dark",
+      autoDarkTheme: "midnight",
+      autoLightTheme: "custom/theme/day",
+    });
+  });
+
   it("persists a selected plugin theme", async () => {
     const deps = makeDeps();
     const queryClient = new QueryClient();

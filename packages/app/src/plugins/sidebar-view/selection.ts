@@ -1,4 +1,6 @@
 import { useCallback } from "react";
+import { isWeb } from "@/constants/platform";
+import { resolveSidebarView, type SidebarViewEntry, type SidebarViewResolution } from "./catalog";
 import { useFetchQuery } from "@/data/query";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -10,16 +12,28 @@ export interface SidebarViewStorage {
   getItem(key: string): Promise<string | null>;
   setItem(key: string, value: string): Promise<void>;
 }
-export type SidebarViewSelectionState =
+type SidebarViewSelectionState =
   | { status: "loading" }
   | { status: "error"; error: Error }
-  | { status: "ready"; selection: string };
+  | ({ status: "ready" } & SidebarViewResolution);
 
-export function useSidebarViewSelection(storage: SidebarViewStorage = AsyncStorage) {
+export interface SidebarViewSelection {
+  state: SidebarViewSelectionState;
+  reload(): void;
+  setSelection(id: string): void;
+  pending: boolean;
+  error: Error | null;
+}
+
+export function useSidebarViewSelection(
+  views: readonly Pick<SidebarViewEntry, "id">[],
+  storage: SidebarViewStorage = AsyncStorage,
+): SidebarViewSelection {
   const client = useQueryClient();
   const query = useFetchQuery({
     queryKey,
-    queryFn: async () => (await storage.getItem(key)) ?? "default",
+    // Only cache the preference. The catalog can arrive after storage or change on reconnect.
+    queryFn: () => storage.getItem(key),
     dataShape: "value",
     immutableWhen: () => true,
   });
@@ -31,8 +45,13 @@ export function useSidebarViewSelection(storage: SidebarViewStorage = AsyncStora
   });
   let state: SidebarViewSelectionState;
   if (query.isPending) state = { status: "loading" };
-  else if (query.isError) state = { status: "error", error: query.error };
-  else state = { status: "ready", selection: query.data };
+  else {
+    const resolved = resolveSidebarView({ saved: query.data ?? null, views, web: isWeb });
+    state =
+      query.isError && !resolved.workbenchAvailable
+        ? { status: "error", error: query.error }
+        : { status: "ready", ...resolved };
+  }
   const { refetch } = query;
   const reload = useCallback(() => {
     void refetch();

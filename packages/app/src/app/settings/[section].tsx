@@ -1,5 +1,6 @@
 import { Redirect, useLocalSearchParams } from "expo-router";
 import { useMemo } from "react";
+import { isWeb } from "@/constants/platform";
 import { useHostRuntimeBootstrapState } from "@/app/_layout";
 import { HostRouteBootstrapBoundary } from "@/components/host-route-bootstrap-boundary";
 import { useLocalDaemonServerIdState } from "@/hooks/use-is-local-daemon";
@@ -9,6 +10,7 @@ import { StartupSplashScreen } from "@/screens/startup-splash-screen";
 import {
   buildSettingsHostSectionRoute,
   buildSettingsRoute,
+  isPmSettingsSection,
   isSettingsSectionSlug,
   type SettingsSectionSlug,
 } from "@/utils/host-routes";
@@ -37,7 +39,9 @@ function SettingsDaemonRedirect() {
 export default function SettingsSectionRoute() {
   const params = useLocalSearchParams<{ section?: string }>();
   const rawSection = typeof params.section === "string" ? params.section : "";
-  const section: SettingsSectionSlug = isSettingsSectionSlug(rawSection) ? rawSection : "general";
+  const supported =
+    isSettingsSectionSlug(rawSection) && (isWeb || !isPmSettingsSection(rawSection));
+  const section: SettingsSectionSlug = supported ? rawSection : "general";
   const view = useMemo(() => ({ kind: "section" as const, section }), [section]);
 
   // COMPAT(settingsDaemonRedirect): added 2026-07-08, remove after 2027-01-08.

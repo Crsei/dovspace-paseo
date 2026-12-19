@@ -1,8 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { createServer } from "node:http";
+import { once } from "node:events";
+import { describe, expect, it, vi } from "vitest";
 import { pmConnection } from "../shared/contracts.js";
+import { failedChecks, healthLabel } from "../client/health.js";
 import {
   pageLinks,
   readConnection,
+  readProjects,
+  readStatus,
   resolveTarget,
   type PmServerConnection,
   type PmSettingsHandle,
@@ -28,6 +33,88 @@ function connection(
     transport: new PmTransport({ baseUrl: "http://pm.test" }),
   };
 }
+
+describe("PM health", () => {
+  it("distinguishes degraded PM and Agent outages from readiness, access and refresh errors", async () => {
+    const checks = {
+      database: true,
+      storage: false,
+      worker: true,
+      core: false,
+      quarantinedEvents: 0,
+    };
+    let agentStatus = 200;
+    let liveStatus = 200;
+    const server = createServer((req, res) => {
+      if (req.headers.authorization || req.headers.cookie) return res.writeHead(403).end();
+      switch (req.url) {
+        case "/health/live":
+          return res.writeHead(liveStatus).end(JSON.stringify({ status: "alive" }));
+        case "/health/ready":
+          return res
+            .writeHead(checks.storage ? 200 : 503)
+            .end(JSON.stringify({ status: checks.storage ? "ready" : "not_ready", checks }));
+        case "/agent/api/access":
+          return res.writeHead(agentStatus).end(JSON.stringify({ authorized: false }));
+        default:
+          return res.writeHead(404).end();
+      }
+    });
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening");
+    try {
+      const address = server.address();
+      if (!address || typeof address === "string") throw new Error("Expected TCP listener");
+      const baseUrl = `http://127.0.0.1:${address.port}`;
+      const conn = {
+        ...connection(),
+        baseUrl,
+        token: "test-session",
+        transport: new PmTransport({ baseUrl, token: "test-session" }),
+      };
+      const degraded = await readStatus(conn);
+      expect(healthLabel(degraded, false, null)).toBe("degraded");
+      expect(failedChecks(degraded)).toEqual(["checkStorage", "checkCore"]);
+      checks.storage = checks.core = true;
+      const ready = await readStatus(conn);
+      expect(healthLabel(ready, false, null)).toBe("ready");
+      expect(healthLabel(ready, false, "RPC failed")).toBe("unavailable");
+      expect(healthLabel(ready, true, null)).toBe("loading");
+      checks.quarantinedEvents = 1;
+      expect(failedChecks(await readStatus(conn))).toEqual(["checkEvents"]);
+      checks.quarantinedEvents = 0;
+      agentStatus = 502;
+      const noAgent = await readStatus(conn);
+      expect(healthLabel(noAgent, false, null)).toBe("degraded");
+      expect(failedChecks(noAgent)).toEqual(["checkAgent"]);
+      liveStatus = 502;
+      checks.storage = false;
+      expect(healthLabel(await readStatus(conn), false, null)).toBe("unavailable");
+    } finally {
+      server.close();
+    }
+  });
+});
+
+it("lists projects from PM entity data and reports whether another page exists", async () => {
+  const conn = { ...connection(), token: "test-session" };
+  vi.spyOn(conn.transport, "json").mockResolvedValue({
+    items: [
+      { id: "a", data: { title: "Active", status: "planning", archivedAt: null } },
+      { id: "b", data: { title: "Archived", archivedAt: "2026-01-01T00:00:00Z" } },
+      { id: "c", data: { title: "Legacy archive", archived: true } },
+    ],
+    nextCursor: "next-page",
+  });
+  await expect(readProjects(conn, "workspace")).resolves.toEqual({
+    items: [
+      { id: "a", title: "Active", status: "planning", archived: false },
+      { id: "b", title: "Archived", status: null, archived: true },
+      { id: "c", title: "Legacy archive", status: null, archived: true },
+    ],
+    truncated: true,
+  });
+});
 
 describe("PM page links", () => {
   it("builds every page link that has its parameters", () => {

@@ -8,7 +8,10 @@ import {
   createWorkspaceBaseBranchService,
   type WorkspaceBaseBranchService,
 } from "./session/workspace-base-branch/service.js";
-import type { WorkspaceBaseBranchSetRequest } from "@getpaseo/protocol/messages";
+import type {
+  AgentPermissionResponseMessage,
+  WorkspaceBaseBranchSetRequest,
+} from "@getpaseo/protocol/messages";
 
 import { searchTimeline } from "./agent/chat-search/index.js";
 import type { BrowserToolsBroker } from "./browser-tools/broker.js";
@@ -3332,7 +3335,12 @@ export class Session {
       case "cancel_agent_request":
         return this.handleCancelAgentRequest(msg.agentId, msg.requestId);
       case "agent_permission_response":
-        return this.handleAgentPermissionResponse(msg.agentId, msg.requestId, msg.response);
+        return this.handleAgentPermissionResponse(
+          msg.agentId,
+          msg.requestId,
+          msg.response,
+          msg.reviewed,
+        );
       case "clear_agent_attention":
         return this.handleClearAgentAttention(msg.agentId, msg.requestId);
       default:
@@ -5724,6 +5732,7 @@ export class Session {
     agentId: string,
     requestId: string,
     response: AgentPermissionResponse,
+    reviewed?: AgentPermissionResponseMessage["reviewed"],
   ): Promise<void> {
     try {
       await respondToAgentPermission({
@@ -5731,6 +5740,7 @@ export class Session {
         agentId,
         requestId,
         response,
+        reviewed,
         logger: this.sessionLogger,
       });
       // COMPAT(ownedSubscriptions): added in v0.8.0, remove after 2027-03-09.
@@ -9185,6 +9195,14 @@ export class Session {
         queued = acceptAdmission;
       });
       const requested = msg.activeTurnBehavior;
+      if (
+        msg.expectedActiveTurnId !== undefined &&
+        (msg.sourceAgentId || msg.sessionMode || (requested && requested !== "interrupt"))
+      ) {
+        throw new Error(
+          "A turn-conditioned message must be a direct human prompt without a mode change.",
+        );
+      }
       if (!msg.sourceAgentId && requested === "queue")
         throw new Error('activeTurnBehavior "queue" needs an agent sender');
       let deliveryStatus: "queued" | undefined;
@@ -9222,6 +9240,7 @@ export class Session {
           prompt,
           messageId: msg.messageId,
           activeTurnBehavior: requested === "steer" ? "steer" : "interrupt",
+          expectedActiveTurnId: msg.expectedActiveTurnId,
           sessionMode: msg.sessionMode,
           clearPendingPermissions: true,
           beforeDispatch,
@@ -9245,6 +9264,7 @@ export class Session {
               sourceAgentId: msg.sourceAgentId,
               sourceAgentServerId: msg.sourceAgentServerId,
               sessionMode: msg.sessionMode,
+              expectedActiveTurnId: msg.expectedActiveTurnId,
               activeTurnBehavior:
                 msg.activeTurnBehavior ?? (msg.sourceAgentId ? "steer" : "interrupt"),
             },

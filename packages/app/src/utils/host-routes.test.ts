@@ -14,6 +14,7 @@ import {
   decodeWorkspaceIdFromPathSegment,
   encodeFilePathForPathSegment,
   encodeWorkspaceIdForPathSegment,
+  isPmSettingsSection,
   isSettingsSectionSlug,
   normalizeHostSectionSlug,
   normalizeProjectSettingsRouteId,
@@ -263,6 +264,14 @@ describe("host settings section slugs", () => {
 });
 
 describe("settings section slugs", () => {
+  it("keeps PM preferences and services separate from the device and host sections", () => {
+    expect(isSettingsSectionSlug("pm-display")).toBe(true);
+    expect(isPmSettingsSection("pm-notifications")).toBe(true);
+    expect(isPmSettingsSection("notifications")).toBe(false);
+    expect(isPmSettingsSection("pm-connection")).toBe(false);
+    expect(isSettingsSectionSlug("pm-account/security")).toBe(false);
+  });
+
   it("includes desktop notification settings", () => {
     expect(isSettingsSectionSlug("notifications")).toBe(true);
   });

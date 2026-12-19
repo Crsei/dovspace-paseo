@@ -61,10 +61,13 @@ export default function contribute(client: PluginClientContext) {
 }
 ```
 
-Registration adds an option under **Settings > Sidebar > Sidebar view**. The user selects it;
-installing the plugin leaves the current view selected. Header navigation, plugin header items,
-the callout and footer stay visible. A missing or disabled view falls back to Default view.
-A view that throws shows a placeholder with **Use default view**.
+Registration adds an option under **Settings > Sidebar > Sidebar view**. Installing the plugin
+does not select it. If your view supplies its own navigation, pass `hideBuiltinHeaderItems: true`
+to `addSidebarView` to hide **New workspace**, **History**, **Search** and **Schedules** while
+your view is active. Other plugins' header items, the callout and the footer are unaffected.
+
+Switching away restores the user's header visibility and order. A missing or disabled view
+shows the default sidebar. A view that throws restores the header and shows **Use default view**.
 
 The view renders once across connected hosts. `active.workspace` and `active.agent` are refs or
 `null`. Use `navigation.openWorkspace`, `openAgent`, `openTerminal` or `openProject` with a ref;

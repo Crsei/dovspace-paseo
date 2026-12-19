@@ -108,6 +108,7 @@ interface ResolveStartupRouteBaseInput {
   startupBlocker: StartupBlocker;
   hostRegistryStatus: StartupRegistryStatus;
   hosts: readonly { serverId: string }[];
+  hasGivenUpWaitingForHost: boolean;
 }
 
 export interface ResolveIndexStartupRouteInput extends ResolveStartupRouteBaseInput {
@@ -116,7 +117,6 @@ export interface ResolveIndexStartupRouteInput extends ResolveStartupRouteBaseIn
   workspaceSelection: ActiveWorkspaceSelection | null;
   workspaceSelectionStatus: WorkspaceSelectionStatus;
   isWorkspaceSelectionLoaded: boolean;
-  hasGivenUpWaitingForHost: boolean;
   /** Setup may still open over the empty home; see `useIsSetupDecisionPending`. */
   isWaitingForSetup: boolean;
 }
@@ -227,12 +227,15 @@ function resolveReadyHostStartupRoute(input: ResolveHostStartupRouteInput): Star
     return { kind: "render" };
   }
 
-  const fallbackServerId = input.hosts[0]?.serverId ?? null;
-  if (fallbackServerId) {
+  if (input.hosts.length > 0) {
     return { kind: "redirect", href: buildOpenProjectRoute() };
   }
 
-  return { kind: "redirect", href: WELCOME_ROUTE };
+  // On first visit the saved registry is empty before local host discovery runs.
+  // Keep the matched leaf and its params until the same deadline as root startup.
+  return input.hasGivenUpWaitingForHost
+    ? { kind: "redirect", href: WELCOME_ROUTE }
+    : { kind: "render" };
 }
 
 function isHostStartupRouteInput(

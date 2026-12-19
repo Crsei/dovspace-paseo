@@ -8,12 +8,23 @@ import {
   type PluginWorkspaceSnapshot,
 } from "@getpaseo/plugin";
 import { type PluginCommandCenterItemContribution } from "@getpaseo/plugin/client";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import type { InstalledPlugin } from "../types";
 import { buildPluginCommandCenterContributions } from "./contributions";
 
 import { entityRefs } from "../client-state/refs";
+
+// Exercise command invocation without starting the native router, composer or icon renderer.
+vi.mock("../client-state/api", () => ({
+  getPluginClientApi: (installation: InstalledPlugin) => ({ paseo: installation.paseo }),
+}));
+vi.mock("../composer-items/source", () => ({ pluginComposersSource: vi.fn() }));
+vi.mock("../icons", () => ({ pluginIconComponent: vi.fn() }));
+vi.mock("@/command-center/icon", () => ({ getCommandCenterIcon: vi.fn() }));
+vi.mock("../registry", () => ({ pluginRegistry: {} }));
+vi.mock("@/panels/panel-manifest", () => ({ panelSupportsHost: vi.fn() }));
+
 const workspace: PluginWorkspaceSnapshot = {
   ref: entityRefs.workspace("host-1", "workspace-1"),
   hostId: "host-1",
@@ -77,7 +88,13 @@ const inspect = defineRpc({
 
 type AgentCommandItem = Extract<PluginCommandCenterItemContribution, { context: "agent" }>;
 
-function plugin(onAgentSelect: AgentCommandItem["onSelect"]): InstalledPlugin {
+function plugin(
+  onAgentSelect: AgentCommandItem["onSelect"],
+  onGlobalSelect: Extract<
+    PluginCommandCenterItemContribution,
+    { context: "global" }
+  >["onSelect"] = () => {},
+): InstalledPlugin {
   return {
     id: "review",
     serverId: "host-1",
@@ -126,7 +143,7 @@ function plugin(onAgentSelect: AgentCommandItem["onSelect"]): InstalledPlugin {
         title: "Global review",
         icon: "Scan",
         context: "global",
-        onSelect: () => {},
+        onSelect: onGlobalSelect,
       },
       {
         id: "workspace",
@@ -175,8 +192,14 @@ function stateSource() {
 }
 
 describe("plugin Command Center contributions", () => {
-  it("shows only contributions whose synchronous context exists", () => {
-    const installed = plugin(() => undefined);
+  it("shows only available commands and passes the current workspace to global actions", async () => {
+    const received: (string | null | undefined)[] = [];
+    const installed = plugin(
+      () => {},
+      ({ workspaceId }) => {
+        received.push(workspaceId);
+      },
+    );
     const common = {
       plugins: [installed],
       state: stateSource(),
@@ -211,6 +234,15 @@ describe("plugin Command Center contributions", () => {
         agentId: agent.id,
       }).map((item) => item.id),
     ).toEqual(["review:global", "review:workspace", "review:agent"]);
+    for (const workspaceId of [null, workspace.id]) {
+      const actions = buildPluginCommandCenterContributions({
+        ...common,
+        workspaceId,
+        agentId: null,
+      });
+      await actions.find((item) => item.id === "review:global")?.run();
+    }
+    expect(received).toEqual([null, workspace.id]);
   });
 
   it("supplies the direct API, typed RPC, snapshots, and narrow navigation", async () => {

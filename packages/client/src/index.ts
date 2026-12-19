@@ -69,6 +69,9 @@ import type {
   WaitForFinishResult,
 } from "./daemon-client.js";
 
+/** An older SDK drops unknown send options before they reach the daemon. */
+export const supportsGuardedAgentSend = true;
+
 /**
  * Coding turns routinely run for minutes, so the handle waits far longer than
  * the transport's own conservative default.

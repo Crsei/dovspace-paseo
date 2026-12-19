@@ -232,6 +232,37 @@ describe("SSE", () => {
     expect(received).toEqual(["1", "2"]);
     expect(test.requests.length).toBeGreaterThanOrEqual(2);
   });
+
+  it("advances the initial after query only once a checkpoint has been received", async () => {
+    const test = await testServer((request, response) => {
+      response.writeHead(200, { "content-type": "text/event-stream" });
+      if (test.requests.length === 1) {
+        response.end(": keepalive\n\n");
+        return;
+      }
+      const { searchParams } = new URL(request.url, test.baseUrl);
+      const after = searchParams.get("after") ?? request.headers["last-event-id"];
+      response.end(`id: ${Number(after) + 1}\ndata: change\n\n`);
+    });
+    const transport = new PmTransport({ baseUrl: test.baseUrl });
+    const query = Object.freeze({ after: 10, projectId: "p" });
+    const received = [];
+    for await (const event of transport.sse("/events", {
+      query,
+      lastEventId: "4",
+      headers: Object.freeze({ "Last-Event-ID": "4" }),
+      initialDelayMs: 1,
+    })) {
+      received.push(event.id);
+      if (received.length === 2) break;
+    }
+    expect(received).toEqual(["11", "12"]);
+    expect(test.requests.map(({ headers }) => headers["last-event-id"])).toEqual(["4", "4", "11"]);
+    expect(new URL(test.requests[0]!.url, test.baseUrl).searchParams.get("after")).toBe("10");
+    for (const { url } of test.requests) {
+      expect(new URL(url, test.baseUrl).searchParams.get("projectId")).toBe("p");
+    }
+  });
 });
 
 describe("parseSse", () => {

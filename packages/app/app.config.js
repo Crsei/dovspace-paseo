@@ -193,6 +193,10 @@ export default {
       autolinkingModuleResolution: true,
     },
     extra: {
+      pmDevOrigin:
+        appVariant === "development" && process.env.PASEO_PM_DEV_ORIGIN
+          ? new URL(process.env.PASEO_PM_DEV_ORIGIN).origin
+          : undefined,
       fdroidBuild: isFdroidBuild,
       profileBuild: isProfileBuild,
       watchdogBuild: isWatchdogBuild,

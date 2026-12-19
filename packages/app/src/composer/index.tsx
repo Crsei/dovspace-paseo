@@ -82,7 +82,12 @@ import {
   type ComposerKeyPressEvent,
   type MessageInputRef,
 } from "./input/input";
-import type { ImageAttachment, MessagePayload, TextReplacement } from "./types";
+import type {
+  ComposerContextAttachment,
+  ImageAttachment,
+  MessagePayload,
+  TextReplacement,
+} from "./types";
 import { ICON_SIZE, type Theme } from "@/styles/theme";
 import type { DraftCommandTarget } from "@/agent-commands";
 import { encodeImages } from "@/utils/encode-images";
@@ -955,7 +960,11 @@ interface ComposerProps {
   serverId: string;
   workspaceId?: string | null;
   isPaneFocused: boolean;
+  /** A modal floats above the workspace panels, including the compact sidebar. */
+  outsideWorkspacePanels?: boolean;
   onSubmitMessage?: (payload: MessagePayload) => Promise<void>;
+  /** Snapshotted alongside the user's attachments at send (including enqueue), never in the editor. */
+  getContextAttachment?: () => ComposerContextAttachment;
   onClientSlashCommand?: (command: ClientSlashCommand) => Promise<void>;
   /** When true, the submit button is enabled even without text or images (e.g. external attachment selected). */
   hasExternalContent?: boolean;
@@ -1253,7 +1262,11 @@ function isMobilePanelCoveringHost(target: MobilePanelView, host: PaneHost | nul
   return target !== (host === "explorer" ? "file-explorer" : "agent");
 }
 
-export function Composer({ isPaneFocused, ...props }: ComposerProps) {
+export function Composer({
+  isPaneFocused,
+  outsideWorkspacePanels = false,
+  ...props
+}: ComposerProps) {
   // A compact overlay panel (agent list, explorer) covers the pane without taking its
   // focus. The composer gives up input from the moment the user asks for the panel,
   // not when its motion settles, so the exit action and autocomplete never race it.
@@ -1262,11 +1275,13 @@ export function Composer({ isPaneFocused, ...props }: ComposerProps) {
   const isCompact = useIsCompactFormFactor();
   const paneHost = usePaneHost();
   const mobilePanelTarget = usePanelStore((state) => state.mobilePanel.target);
-  const coveredByOverlayPanel = isCompact && isMobilePanelCoveringHost(mobilePanelTarget, paneHost);
+  const followsWorkspacePanels = isCompact && !outsideWorkspacePanels;
+  const coveredByOverlayPanel =
+    followsWorkspacePanels && isMobilePanelCoveringHost(mobilePanelTarget, paneHost);
   // Search from the sidebar uses the center pane as its context.
   const commandCenterPanel = mobilePanelTarget === "agent-list" ? "agent" : mobilePanelTarget;
   const coveredForCommandCenter =
-    isCompact && isMobilePanelCoveringHost(commandCenterPanel, paneHost);
+    followsWorkspacePanels && isMobilePanelCoveringHost(commandCenterPanel, paneHost);
   return (
     <ComposerKeyboardScopeProvider
       isPaneFocused={isPaneFocused}
@@ -1282,7 +1297,7 @@ export function Composer({ isPaneFocused, ...props }: ComposerProps) {
   );
 }
 
-type ComposerContentProps = Omit<ComposerProps, "isPaneFocused">;
+type ComposerContentProps = Omit<ComposerProps, "isPaneFocused" | "outsideWorkspacePanels">;
 
 const ComposerContent = memo(ComposerContentImpl);
 
@@ -1292,6 +1307,7 @@ function ComposerContentImpl({
   serverId,
   workspaceId,
   onSubmitMessage,
+  getContextAttachment,
   onClientSlashCommand,
   hasExternalContent = false,
   allowEmptySubmit = false,
@@ -1623,6 +1639,7 @@ function ComposerContentImpl({
         text: string,
         attachments: ComposerAttachment[],
         activeTurnBehavior: "interrupt" | "steer",
+        contextAttachment?: ComposerContextAttachment,
       ) => Promise<void>)
     | null
   >(null);
@@ -1676,10 +1693,19 @@ function ComposerContentImpl({
   }, [focusInput, onFocusInput]);
 
   const submitMessage = useCallback(
-    async (text: string, submitAttachments: ComposerAttachment[]) => {
+    async (
+      text: string,
+      submitAttachments: ComposerAttachment[],
+      contextAttachment = getContextAttachment?.(),
+    ) => {
       onMessageSent?.();
       if (onSubmitMessageRef.current) {
-        await onSubmitMessageRef.current({ text, attachments: submitAttachments, cwd });
+        await onSubmitMessageRef.current({
+          text,
+          attachments: submitAttachments,
+          cwd,
+          contextAttachment,
+        });
         return;
       }
       if (!sendAgentMessageRef.current) {
@@ -1690,9 +1716,10 @@ function ComposerContentImpl({
         text,
         submitAttachments,
         appSettings.sendBehavior === "steer" ? "steer" : "interrupt",
+        contextAttachment,
       );
     },
-    [appSettings.sendBehavior, cwd, onMessageSent, t],
+    [appSettings.sendBehavior, cwd, getContextAttachment, onMessageSent, t],
   );
 
   useEffect(() => {
@@ -1705,6 +1732,7 @@ function ComposerContentImpl({
       text: string,
       sendAttachments: ComposerAttachment[],
       activeTurnBehavior: "interrupt" | "steer",
+      contextAttachment?: ComposerContextAttachment,
     ) => {
       if (!client) {
         throw new Error(t("workspace.terminal.hostDisconnected"));
@@ -1714,6 +1742,7 @@ function ComposerContentImpl({
         agentId: targetAgentId,
         text,
         attachments: sendAttachments,
+        contextAttachment,
         attachmentSubmitFormat: resolveComposerAttachmentSubmitFormat({
           supportsForgeAttachments: supportsForgeSearch,
         }),
@@ -1773,6 +1802,7 @@ function ComposerContentImpl({
         agentId,
         text: queuedMessage,
         attachments: queuedAttachments,
+        contextAttachment: getContextAttachment?.(),
         queue: queueWriter,
       });
       if (!result.queued) return;
@@ -1787,6 +1817,7 @@ function ComposerContentImpl({
       clearSentAttachments,
       queueWriter,
       resetSuppression,
+      getContextAttachment,
       setSelectedAttachments,
       replaceUserInput,
     ],
@@ -2093,8 +2124,8 @@ function ComposerContentImpl({
         agentId,
         messageId: id,
         queue: queueWriter,
-        submitMessage: ({ text, attachments: queuedAttachments }) =>
-          submitMessage(text, queuedAttachments),
+        submitMessage: ({ text, attachments: queuedAttachments, contextAttachment }) =>
+          submitMessage(text, queuedAttachments, contextAttachment),
         failedToSendMessage: t("composer.errors.failedToSend"),
       });
       if (result.status === "failed") {
@@ -2120,7 +2151,11 @@ function ComposerContentImpl({
         commands: pluginClientSlashCommands,
       });
       if (pluginSlashCommand && runPluginClientSlashCommand(pluginSlashCommand)) return;
-      queueMessage(payload.text, outgoingAttachments);
+      try {
+        queueMessage(payload.text, outgoingAttachments);
+      } catch (error) {
+        setSendError(error instanceof Error ? error.message : t("composer.errors.failedToSend"));
+      }
     },
     [
       attachments,
@@ -2129,6 +2164,7 @@ function ComposerContentImpl({
       queueMessage,
       runClientSlashCommand,
       runPluginClientSlashCommand,
+      t,
     ],
   );
 

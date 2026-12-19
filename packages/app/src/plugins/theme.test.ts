@@ -3,6 +3,7 @@ import { QueryClient } from "@tanstack/react-query";
 import type { PluginThemeContribution } from "@getpaseo/plugin";
 import { describe, expect, it } from "vitest";
 import { darkTheme, lightTheme } from "@/styles/theme";
+import { themeForScheme } from "@/appearance/system-themes";
 import { contrastRatio } from "@/utils/color";
 import {
   buildPluginTheme,
@@ -105,6 +106,15 @@ describe("toPluginTheme", () => {
 });
 
 describe("plugin theme palettes", () => {
+  it("never applies a missing or wrong-scheme theme when following the system", () => {
+    const options = collectPluginThemes([installed("host-a", [MOCHA])], new Set(["host-a"]));
+    const palette = options[0];
+    expect(themeForScheme("dark", palette.id, options)).toBe(palette);
+    expect(themeForScheme("light", palette.id, options)).toBe("light");
+    expect(themeForScheme("dark", palette.id, [])).toBe("dark");
+    expect(themeForScheme("dark", "midnight", options)).toBe("midnight");
+    expect(themeForScheme("light", "midnight", options)).toBe("light");
+  });
   it("expands a contributed palette onto the semantic and terminal tokens", () => {
     const option = collectPluginThemes([installed("host-a", [MOCHA])], new Set(["host-a"]))[0];
     const theme = option.theme;

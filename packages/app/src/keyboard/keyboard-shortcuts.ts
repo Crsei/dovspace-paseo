@@ -179,6 +179,7 @@ export const SHORTCUT_HELP_ROW_ORDER: Record<ShortcutSectionId, readonly string[
     "workspace-tab-target-changes",
     "workspace-tab-target-files",
     "workspace-tab-close-current",
+    "workbench-page-reopen",
     "workspace-tab-jump-index",
     "workspace-tab-prev",
     "workspace-tab-next",
@@ -218,6 +219,7 @@ const SHORTCUT_HELP_LABEL_KEYS: Record<string, string> = {
   "workspace-tab-target-changes": "workspace.tabs.actions.changes",
   "workspace-tab-target-files": "workspace.tabs.actions.files",
   "workspace-tab-close-current": "settings.shortcuts.help.closeCurrentTab",
+  "workbench-page-reopen": "sidebar.view.reopenPage",
   "workspace-jump-index": "settings.shortcuts.help.jumpToWorkspace",
   "workspace-tab-jump-index": "settings.shortcuts.help.jumpToTab",
   "workspace-prev": "settings.shortcuts.help.previousWorkspace",
@@ -560,6 +562,29 @@ const SHORTCUT_BINDINGS: readonly ShortcutBinding[] = [
       section: "tabs-panes",
       label: "Close current tab",
     },
+  },
+
+  // Browsers normally reserve Mod+W. Keep the advertised Alt+Shift+W binding,
+  // also accepting Mod+W in web shells that deliver it to the document.
+  {
+    id: "workbench-close-web-mac",
+    action: "workbench.page.close",
+    combo: "Cmd+W",
+    when: { desktopBindings: false, mac: true, commandCenter: false },
+  },
+  {
+    id: "workbench-close-web-other",
+    action: "workbench.page.close",
+    combo: "Ctrl+W",
+    when: { desktopBindings: false, mac: false, terminal: false, commandCenter: false },
+  },
+  {
+    id: "workbench-reopen-page",
+    action: "workbench.page.reopen",
+    combo: "Alt+Shift+R",
+    repeat: false,
+    when: { commandCenter: false, terminal: false },
+    help: { id: "workbench-page-reopen", section: "tabs-panes", label: "Reopen closed page" },
   },
 
   // --- Workspace index jump ---

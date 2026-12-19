@@ -10,6 +10,7 @@ import { handoffCreatedAgentMessageSubmission } from "@/composer/submission/writ
 import { useSessionStore } from "@/stores/session-store";
 import { createUserMessage, type UserMessageImageAttachment } from "@/types/stream";
 import type { AgentAttachment } from "@getpaseo/protocol/messages";
+import type { ComposerContextAttachment } from "@/composer/types";
 
 interface CreateAttempt {
   clientMessageId: string;
@@ -76,6 +77,7 @@ interface CreateRequestResult<TCreateResult> {
 interface SubmitContext {
   text: string;
   attachments: ComposerAttachment[];
+  contextAttachment?: ComposerContextAttachment;
   cwd: string;
 }
 
@@ -228,7 +230,7 @@ export function useDraftAgentCreateFlow<TDraftAgent, TCreateResult>({
   );
 
   const handleCreateFromInput = useCallback(
-    async ({ text, attachments, cwd }: SubmitContext) => {
+    async ({ text, attachments, contextAttachment, cwd }: SubmitContext) => {
       const existing = useCreateFlowStore.getState().pendingByDraftId[draftId];
       if (
         isSubmitting ||
@@ -273,6 +275,7 @@ export function useDraftAgentCreateFlow<TDraftAgent, TCreateResult>({
         throw error;
       }
 
+      if (contextAttachment) wirePayload.attachments.push(contextAttachment);
       const attempt: CreateAttempt = {
         clientMessageId: `${draftId}:initial-message`,
         text: trimmedPrompt,
@@ -283,16 +286,11 @@ export function useDraftAgentCreateFlow<TDraftAgent, TCreateResult>({
 
       startCreateAttempt(attempt);
       setPendingCreateAttempt({
+        ...attempt,
         draftId,
         serverId: pendingServerId,
         agentId: null,
-        clientMessageId: attempt.clientMessageId,
-        text: attempt.text,
         timestamp: attempt.timestamp.getTime(),
-        ...(attempt.images && attempt.images.length > 0 ? { images: attempt.images } : {}),
-        ...(attempt.attachments && attempt.attachments.length > 0
-          ? { attachments: attempt.attachments }
-          : {}),
       });
 
       onCreateStart?.();

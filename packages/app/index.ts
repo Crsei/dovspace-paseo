@@ -11,6 +11,8 @@ import "expo-router/build/fast-refresh";
 import { renderRootComponent } from "expo-router/build/renderRootComponent";
 import { startWatchdog } from "./src/watchdog";
 import { RootApp } from "./src/root-app";
+import { publishPmGateway } from "./src/features/pm-container/gateway";
 
+publishPmGateway();
 startWatchdog();
 renderRootComponent(RootApp);

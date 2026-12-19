@@ -19,6 +19,7 @@ const customWebPlatform = (process.env.PASEO_WEB_PLATFORM ?? "")
   .toLowerCase();
 
 const config = getDefaultConfig(projectRoot);
+config.resolver.assetExts.push("woff2");
 config.cacheVersion = isWatchdogBuild ? "watchdog" : "standard";
 const defaultResolveRequest = config.resolver.resolveRequest ?? resolve;
 
@@ -166,8 +167,9 @@ function createPmDevProxy(targetValue) {
 }
 
 {
-  const pmDevTarget = process.env.PASEO_PM_DEV_ORIGIN ?? "http://127.0.0.1:3225";
-  const pmDevProxy = createPmDevProxy(pmDevTarget);
+  const pmDevProxy = createPmDevProxy(
+    process.env.PASEO_PM_DEV_ORIGIN ?? require("./pm-dev-origin.cjs"),
+  );
   const previousEnhanceMiddleware = config.server?.enhanceMiddleware;
   config.server = config.server ?? {};
   config.server.enhanceMiddleware = (metroMiddleware, server) => {

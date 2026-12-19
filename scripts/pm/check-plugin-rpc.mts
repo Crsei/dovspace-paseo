@@ -2,6 +2,7 @@
 // End-to-end check: connect to a running Paseo daemon, call the built-in PM
 // plugin RPCs, and verify the daemon reaches the live PM service.
 import { DaemonClient } from "../../packages/client/src/daemon-client.js";
+import baseline from "../../docs/pm-integration-baseline.json" with { type: "json" };
 
 const url = process.env.PASEO_RPC_URL ?? "ws://127.0.0.1:6791/ws";
 const client = new DaemonClient({
@@ -14,6 +15,7 @@ try {
   const status = (await client.invokePluginRpc("dovspace-pm", "pm.status", { probe: true })) as {
     live?: { ok?: boolean };
     ready?: { ok?: boolean };
+    agent?: { ok?: boolean };
     contract?: { operationCount?: number; commit?: string };
     baseUrl?: string;
   };
@@ -36,6 +38,7 @@ try {
         baseUrl: status.baseUrl,
         live: status.live?.ok,
         ready: status.ready?.ok,
+        agent: status.agent?.ok,
         contract: status.contract,
         session,
         workspaceCount: workspaces.items?.length ?? 0,
@@ -47,7 +50,9 @@ try {
     ),
   );
   if (!status.live?.ok) throw new Error("PM live probe failed");
-  if (status.contract?.operationCount !== 187)
+  if (!status.ready?.ok) throw new Error("PM readiness probe failed");
+  if (!status.agent?.ok) throw new Error("PM Agent API probe failed");
+  if (status.contract?.operationCount !== baseline.operationCount)
     throw new Error("Unexpected PM contract operation count");
   if (session.actor?.email === undefined) throw new Error("PM session was not accepted");
   if ((workspaces.items?.length ?? 0) < 1) throw new Error("PM workspaces were not returned");

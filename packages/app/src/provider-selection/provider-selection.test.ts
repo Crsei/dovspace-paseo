@@ -336,6 +336,7 @@ describe("combined model selector data", () => {
 
     expect(
       resolveSelectedModelLabel({
+        t: i18n.t,
         providers,
         selectedProvider: "codex",
         selectedModel: "gpt-5.4",
@@ -344,6 +345,7 @@ describe("combined model selector data", () => {
     ).toBe("GPT-5.4");
     expect(
       resolveSelectedModelLabel({
+        t: i18n.t,
         providers,
         selectedProvider: "codewhale",
         selectedModel: "",
@@ -352,9 +354,17 @@ describe("combined model selector data", () => {
     ).toBe("Default");
   });
 
+  it("uses the project composer's language without changing the host selection", () => {
+    const project = i18n.cloneInstance({ lng: "zh-CN", initAsync: false });
+    const selection = { providers: [], selectedProvider: "", selectedModel: "", isLoading: false };
+    expect(resolveSelectedModelLabel({ ...selection, t: project.t })).toBe("选择模型");
+    expect(resolveSelectedModelLabel({ ...selection, t: i18n.t })).toBe("Select model");
+  });
+
   it("distinguishes a loading selection from a resolved empty selection", () => {
     expect(
       resolveSelectedModelLabel({
+        t: i18n.t,
         providers: [],
         selectedProvider: "",
         selectedModel: "",
@@ -363,6 +373,7 @@ describe("combined model selector data", () => {
     ).toBe("Loading...");
     expect(
       resolveSelectedModelLabel({
+        t: i18n.t,
         providers: [],
         selectedProvider: "",
         selectedModel: "",
@@ -385,6 +396,7 @@ describe("combined model selector data", () => {
 
     expect(
       resolveSelectedModelLabel({
+        t: i18n.t,
         providers,
         selectedProvider: "codex",
         selectedModel: "gpt-5.3",
@@ -409,6 +421,7 @@ describe("combined model selector data", () => {
 
     expect(
       resolveSelectedModelLabel({
+        t: i18n.t,
         providers,
         selectedProvider: "opencode",
         selectedModel: "",

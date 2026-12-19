@@ -28,9 +28,9 @@ Before adding a new component, read `components/ui/`. The primitive usually exis
 
 ## 3. Hierarchy
 
-Hierarchy is conveyed through color and size, not weight. Interface text is one weight; page titles are the exception. A row's primary line versus its secondary line is `foreground` versus `foregroundMuted`; size separates chrome from content. Compact metadata and hints use `fontSize.sm`.
+Use color and size to separate information levels. A row's primary line versus its secondary line is `foreground` versus `foregroundMuted`; size separates chrome from content. Compact metadata and hints use `fontSize.sm`.
 
-The authored interface ramp uses a 14px base. New native installs default to 15px; web and desktop default to 14px. The Appearance **Interface size** setting is the rendered `fontSize.base` value and scales the rest of the UI ramp proportionally. Primary readable content has its own `fontSize.content`, 14px at 24px line height. It owns message bodies, composer input, Markdown, and PR prose. Controls, navigation, metadata, tool chrome, code, diffs, editors, and terminals stay on their interface or code tokens. The UI uses the platform system font stack; Paseo bundles no font. **Code size** remains independent.
+The authored interface ramp uses a 14px base. New native installs default to 15px; web and desktop default to 14px. The Appearance **Interface size** setting is the rendered `fontSize.base` value and scales the rest of the UI ramp proportionally. Primary readable content has its own `fontSize.content`, 14px at 24px line height. It owns message bodies, composer input, Markdown, and PR prose. Controls, navigation, metadata, tool chrome, code, diffs, editors, and terminals stay on their interface or code tokens. Web and desktop default to self-hosted Inter and Noto Sans SC; native keeps the platform system stack. **Interface font** overrides the default, and **Code font** and **Code size** remain independent.
 
 Weight is set by role:
 
@@ -40,7 +40,7 @@ Weight is set by role:
 
 `<ScreenTitle>` is app chrome: 14/500 (`packages/app/src/components/headers/screen-title.tsx`). The New workspace hero is the only larger product title; it uses `fontSize["2xl"]` (`packages/app/src/screens/new-workspace-screen.tsx`).
 
-The rule, condensed: interface text is `500`, page titles are `600`, and long-form prose is `400`. Hierarchy comes from size and color, not from a weight drop.
+Web and desktop primary navigation uses the interface base size, with weight `450` by default and `550` on the selected row. Other interface text is `500`, page titles are `600`, and long-form prose is `400`.
 
 Foreground is for the thing being acted on: row titles, section headings, the selected sidebar item. `foregroundMuted` is for context: hints, descriptions, secondary metadata, idle sidebar items, placeholders, status text. The composer's empty placeholder is quieter; it uses `foregroundExtraMuted`.
 

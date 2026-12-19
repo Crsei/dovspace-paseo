@@ -29,6 +29,24 @@ describe("send_agent_message_request active-turn behavior", () => {
       }).activeTurnBehavior,
     ).toBeUndefined();
   });
+  it("distinguishes legacy sends, idle-only sends, and replacements scoped to a turn", () => {
+    const message = {
+      type: "send_agent_message_request",
+      requestId: "req",
+      agentId: "worker",
+      text: "Continue",
+    };
+    expect(SendAgentMessageRequestSchema.parse(message)).not.toHaveProperty("expectedActiveTurnId");
+    for (const guard of [null, "reviewed-turn"]) {
+      expect(
+        SendAgentMessageRequestSchema.parse({ ...message, expectedActiveTurnId: guard })
+          .expectedActiveTurnId,
+      ).toBe(guard);
+    }
+    expect(
+      SendAgentMessageRequestSchema.safeParse({ ...message, expectedActiveTurnId: "" }).success,
+    ).toBe(false);
+  });
 });
 
 describe("agent sender active-turn behaviors", () => {

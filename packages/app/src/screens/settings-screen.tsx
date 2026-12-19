@@ -1,6 +1,8 @@
 import { useSettingsContentPresented } from "@/navigation/settings-presentation";
 import { registerRouteLeaveGuard } from "@/navigation/route-leave-guard";
 import { AppearanceText as Text } from "@/appearance/text";
+import { useContributedThemes } from "@/appearance/provider";
+import { PLUGIN_THEME_PREFERENCE } from "@/styles/theme";
 import { useHardwareKeyboardPresent } from "@/keyboard";
 import { useAddHost } from "@/hosts/add-host";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -17,6 +19,17 @@ import {
   ArrowLeft,
   Settings,
   Palette,
+  UserRound,
+  UsersRound,
+  Database,
+  CreditCard,
+  SlidersHorizontal,
+  CircleCheck,
+  FolderKanban,
+  GitPullRequest,
+  KeyRound,
+  Workflow,
+  Users,
   Server,
   Network,
   Bot,
@@ -44,11 +57,19 @@ import {
   Layers,
 } from "lucide-react-native";
 import { DropdownTrigger } from "@/components/ui/dropdown-trigger";
+import { SearchField } from "@/components/ui/search-field";
 import { ComboboxTrigger } from "@/components/ui/combobox-trigger";
 import { SidebarHeaderRow } from "@/components/sidebar/sidebar-header-row";
+import { PluginSidebarItem } from "@/plugins/sidebar-items";
+import { useSidebarNavItems } from "@/sidebar-nav/use-sidebar-nav-items";
 import { HostPicker as SharedHostPicker } from "@/components/hosts/host-picker";
 import { HostStatusDot } from "@/components/host-status-dot";
-import { SettingsSection } from "@/components/settings/headings/settings-section";
+import {
+  SettingsCard,
+  SettingsDetailRow,
+  SettingsRow,
+  SettingsSection,
+} from "@/components/settings";
 import { AppearanceSection } from "@/screens/settings/appearance/appearance-section";
 import { OpenLocationSection } from "@/screens/settings/open-location/open-location-section";
 import { TerminalSection } from "@/screens/settings/terminal/terminal-section";
@@ -56,6 +77,7 @@ import { ChatSection } from "@/screens/settings/chat/chat-section";
 import { SidebarNavSection } from "@/screens/settings/sidebar/sidebar-nav-section";
 import { SendingSection } from "@/screens/settings/general/sending-section";
 import {
+  DEFAULT_THEME_PREFERENCE,
   useAppSettings,
   useSettings,
   type AppSettings,
@@ -72,6 +94,10 @@ import { TitlebarDragRegion } from "@/components/desktop/titlebar-drag-region";
 import { WindowChromeRegion, WindowChromeSafeArea } from "@/utils/desktop-window";
 import { confirmDialog } from "@/utils/confirm-dialog";
 import { BackHeader } from "@/components/headers/back-header";
+import { MenuHeader } from "@/components/headers/menu-header";
+import { PmContainer } from "@/features/pm-container";
+import { useInstalledPlugin } from "@/plugins/registry";
+import { buildPluginSettingsRoute } from "@/plugins/settings/routes";
 import { PageLayout } from "@/components/page-layout";
 import { KeyboardShortcutsSection } from "@/screens/settings/keyboard-shortcuts-section";
 import { EditorSection } from "@/screens/settings/editor-section";
@@ -136,6 +162,8 @@ import {
 import {
   buildSettingsHostSectionRoute,
   buildSettingsSectionRoute,
+  isPmSettingsSection,
+  type PmSettingsSection,
   type HostSectionSlug,
   type SettingsSectionSlug,
 } from "@/utils/host-routes";
@@ -163,7 +191,7 @@ interface SidebarSectionItem {
   Content?: ComponentType;
 }
 
-const SIDEBAR_SECTION_ITEMS: SidebarSectionItem[] = [
+const SHARED_ITEMS: SidebarSectionItem[] = [
   { id: "general", labelKey: "settings.sections.general", icon: Settings },
   {
     id: "appearance",
@@ -171,6 +199,9 @@ const SIDEBAR_SECTION_ITEMS: SidebarSectionItem[] = [
     icon: Palette,
     Content: AppearanceSection,
   },
+];
+
+const AGENT_ITEMS: SidebarSectionItem[] = [
   {
     id: "sidebar",
     labelKey: "settings.sections.sidebar",
@@ -206,6 +237,9 @@ const SIDEBAR_SECTION_ITEMS: SidebarSectionItem[] = [
     hardwareKeyboardOnly: true,
     Content: KeyboardShortcutsSection,
   },
+];
+
+const APP_ITEMS: SidebarSectionItem[] = [
   {
     id: "integrations",
     labelKey: "settings.sections.integrations",
@@ -230,6 +264,96 @@ const SIDEBAR_SECTION_ITEMS: SidebarSectionItem[] = [
   { id: "diagnostics", labelKey: "settings.sections.diagnostics", icon: Stethoscope },
   { id: "about", labelKey: "settings.sections.about", icon: Info },
 ];
+
+const PM_ICONS: Record<PmSettingsSection, SidebarSectionItem["icon"]> = {
+  "pm-display": SlidersHorizontal,
+  "pm-account": UserRound,
+  "pm-workspace": UsersRound,
+  "pm-notifications": Bell,
+  "pm-integrations": Blocks,
+  "pm-billing": CreditCard,
+  "pm-data": Database,
+  "pm-agent": Bot,
+  "pm-issues": CircleCheck,
+  "pm-projects": FolderKanban,
+  "pm-code": GitPullRequest,
+  "pm-features": Workflow,
+  "pm-admin": Shield,
+  "pm-developer": KeyRound,
+  "pm-team": Users,
+};
+
+function pmItems(...sections: PmSettingsSection[]): SidebarSectionItem[] {
+  return sections.map((id) => ({
+    id,
+    labelKey: `settings.pm.${id}`,
+    icon: PM_ICONS[id],
+    webOnly: true,
+  }));
+}
+
+// Include the editors inside a group, not only the text of the sidebar button.
+const SEARCH_TERMS: Partial<Record<SettingsSectionSlug, string>> = {
+  general: "语言 language locale 发送 send",
+  appearance:
+    "外观 主题 字体 字号 强调色 浅色 深色 配色 appearance font theme accent color light dark",
+  "pm-display":
+    "时间 日期 动效 密度 首页 启动页 上次访问 拼写 快捷键 布局 指针 下划线 提及 图表 自动分配 输入 发送 周起始 桌面 音效 外观 偏好 preferences date time motion density spellcheck shortcuts layouts home assign diagram markdown audio",
+  "pm-account":
+    "密码 会话 安全 头像 邮箱 用户名 个人资料 时区 通行密钥 双因素 已关联账号 离开工作区 profile email username password session security avatar passkeys two-factor accounts",
+  "pm-code":
+    "代码 评审 拉取请求 分支 合并 外部工具 编码工具 code reviews pr git merge branch tools cursor claude codex",
+  "pm-agent": "个性化 个人指引 模型 技能 编程 skills guidance model code mcp",
+  "pm-notifications":
+    "邮件 推送 提及 收件箱 优先级 桌面 手机 email mobile push inbox priority slack",
+  "pm-issues": "任务标签 任务模板 服务级别 时限 issue labels templates sla",
+  "pm-projects": "项目模板 项目状态 项目更新 项目标签 project templates status updates labels",
+  "pm-features":
+    "自动化 战略计划 文档模板 客户请求 发布 摘要 需求 表情 automations initiatives documents customers releases pulse asks emoji",
+  "pm-integrations": "邮件 即时通讯 集成目录 github webhook smtp im slack",
+  "pm-workspace": "团队 成员 邀请 权限 teams members invite permissions",
+  "pm-admin": "安全 域名 邀请 访问策略 security domains policy saml scim",
+  "pm-developer": "应用 连接器 授权 api oauth mcp connectors applications webhook",
+  "pm-billing": "用量 限额 发票 usage limits credits invoices",
+  "pm-data":
+    "导入 导出 数据 工作流 迁移 本地存储 诊断 import export csv migrations diagnostics storage",
+  "pm-team":
+    "分流 周期 估算 团队规则 层级 归档 重复任务 工作流 triage cycles estimates rules hierarchy recurring workflow",
+};
+
+const SEARCH_KEYWORDS = new Set(Object.values(SEARCH_TERMS).join(" ").split(" "));
+
+const SECTION_GROUPS = isWeb
+  ? [
+      { labelKey: "settings.groups.shared", items: SHARED_ITEMS },
+      {
+        labelKey: "settings.groups.personal",
+        items: pmItems("pm-display", "pm-account", "pm-notifications", "pm-code"),
+      },
+      { labelKey: "settings.groups.planning", items: pmItems("pm-issues", "pm-projects") },
+      {
+        labelKey: "settings.groups.tools",
+        items: pmItems("pm-agent", "pm-features", "pm-integrations"),
+      },
+      {
+        labelKey: "settings.groups.admin",
+        items: pmItems(
+          "pm-workspace",
+          "pm-admin",
+          "pm-developer",
+          "pm-billing",
+          "pm-data",
+          "pm-team",
+        ),
+      },
+      { labelKey: "settings.groups.agent", items: AGENT_ITEMS },
+      { labelKey: "settings.groups.app", items: APP_ITEMS },
+    ]
+  : [{ labelKey: "settings.groups.app", items: [...SHARED_ITEMS, ...AGENT_ITEMS, ...APP_ITEMS] }];
+
+const SECTION_BY_ID = Object.fromEntries(
+  SECTION_GROUPS.flatMap(({ items }) => items.map((item) => [item.id, item] as const)),
+);
 
 function isSectionAvailable(
   item: SidebarSectionItem,
@@ -336,6 +460,7 @@ function getActiveLocale(language: string | undefined): SupportedLocale {
 interface GeneralSectionProps {
   settings: AppSettings;
   handleLanguageChange: (language: AppLanguage) => void;
+  onSelectSection: (section: SettingsSectionSlug) => void;
 }
 
 interface LanguageMenuItemProps {
@@ -362,8 +487,12 @@ function LanguageMenuItem({ value, activeLocale, selected, onChange }: LanguageM
   );
 }
 
-function GeneralSection({ settings, handleLanguageChange }: GeneralSectionProps) {
+function GeneralSection({ settings, handleLanguageChange, onSelectSection }: GeneralSectionProps) {
   const { t, i18n } = useTranslation();
+  const { selected } = useContributedThemes();
+  const theme =
+    settings.theme === PLUGIN_THEME_PREFERENCE ? DEFAULT_THEME_PREFERENCE : settings.theme;
+  const openAppearance = useCallback(() => onSelectSection("appearance"), [onSelectSection]);
   const activeLocale = getActiveLocale(i18n.language);
   const selectedLanguageOption = LANGUAGE_OPTIONS.find(
     (option) => option.value === settings.language,
@@ -376,13 +505,12 @@ function GeneralSection({ settings, handleLanguageChange }: GeneralSectionProps)
       )
     : settings.language;
   return (
-    <SettingsSection title={t("settings.general.title")}>
-      <View style={settingsStyles.card}>
-        <View style={settingsStyles.row}>
-          <View style={settingsStyles.rowContent}>
-            <Text style={settingsStyles.rowTitle}>{t("settings.general.language.label")}</Text>
-            <Text style={settingsStyles.rowHint}>{t("settings.general.language.description")}</Text>
-          </View>
+    <SettingsSection title={t(isWeb ? "settings.groups.shared" : "settings.general.title")}>
+      <SettingsCard>
+        <SettingsRow
+          label={t("settings.general.language.label")}
+          hint={t(isWeb ? "settings.pm.language" : "settings.general.language.description")}
+        >
           <DropdownMenu>
             <DropdownTrigger accessibilityRole="button" accessibilityLabel={selectedLanguageLabel}>
               {selectedLanguageLabel}
@@ -399,26 +527,53 @@ function GeneralSection({ settings, handleLanguageChange }: GeneralSectionProps)
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-        </View>
-        {isNative ? null : <ShowSetupAgainRow />}
-      </View>
+        </SettingsRow>
+        {isWeb && (
+          <SettingsDetailRow
+            label={t("settings.sections.appearance")}
+            summary={selected?.name ?? t(`settings.appearance.theme.options.${theme}`)}
+            onPress={openAppearance}
+          />
+        )}
+      </SettingsCard>
+      {isWeb && <WorkbenchAccount />}
     </SettingsSection>
   );
 }
 
-function ShowSetupAgainRow() {
+function WorkbenchAccount() {
+  const { account } = useSidebarNavItems("header");
+  const anchor = useRef<View | null>(null);
+  if (!account) return null;
+  return (
+    <SettingsCard>
+      <View ref={anchor} testID="workbench-account">
+        <PluginSidebarItem group={account} section="header" fallbackAnchorRef={anchor} />
+      </View>
+    </SettingsCard>
+  );
+}
+
+function SetupSection() {
   const { t } = useTranslation();
   const openOnboarding = useOpenOnboarding();
   return (
-    <View style={[settingsStyles.row, settingsStyles.rowBorder]}>
-      <View style={settingsStyles.rowContent}>
-        <Text style={settingsStyles.rowTitle}>{t("settings.general.setup.label")}</Text>
-        <Text style={settingsStyles.rowHint}>{t("settings.general.setup.description")}</Text>
-      </View>
-      <Button variant="secondary" onPress={openOnboarding ?? undefined} disabled={!openOnboarding}>
-        {t("settings.general.setup.action")}
-      </Button>
-    </View>
+    <SettingsSection title={t("settings.groups.app")}>
+      <SettingsCard>
+        <SettingsRow
+          label={t("settings.general.setup.label")}
+          hint={t("settings.general.setup.description")}
+        >
+          <Button
+            variant="secondary"
+            onPress={openOnboarding ?? undefined}
+            disabled={!openOnboarding}
+          >
+            {t("settings.general.setup.action")}
+          </Button>
+        </SettingsRow>
+      </SettingsCard>
+    </SettingsSection>
   );
 }
 
@@ -767,24 +922,26 @@ function useSortedHosts(hosts: HostProfile[], localServerId: string | null): Hos
   return useMemo(() => orderHostsLocalFirst(hosts, localServerId), [hosts, localServerId]);
 }
 
-interface SidebarSectionButtonProps {
-  itemId: SettingsSectionSlug;
+interface SidebarSectionButtonProps<Id extends string> {
+  itemId: Id;
   label: string;
-  icon: ComponentType<{ size: number; color: string; strokeWidth?: number }>;
+  icon: SidebarSectionItem["icon"];
   isSelected: boolean;
-  onSelect: (section: SettingsSectionSlug) => void;
+  onSelect: (section: Id) => void;
+  testID?: string;
 }
 
 // Lighter than lucide's default 2px stroke so the nav reads quieter than the content.
 const SIDEBAR_ICON_STROKE_WIDTH = 1.5;
 
-function SidebarSectionButton({
+function SidebarSectionButton<Id extends string>({
   itemId,
   label,
   icon: IconComponent,
   isSelected,
   onSelect,
-}: SidebarSectionButtonProps) {
+  testID,
+}: SidebarSectionButtonProps<Id>) {
   const { theme, rt } = useUnistyles();
   const handlePress = useCallback(() => {
     onSelect(itemId);
@@ -799,6 +956,7 @@ function SidebarSectionButton({
       accessibilityRole="button"
       accessibilityState={accessibilityState}
       onPress={handlePress}
+      testID={testID}
       style={isSelected ? selectedSidebarItemStyle : sidebarItemStyle}
     >
       <IconComponent
@@ -813,47 +971,9 @@ function SidebarSectionButton({
   );
 }
 
-interface SidebarHostSectionButtonProps {
-  itemId: HostSectionSlug;
-  label: string;
-  icon: ComponentType<{ size: number; color: string; strokeWidth?: number }>;
-  isSelected: boolean;
-  onSelect: (section: HostSectionSlug) => void;
-}
-
-function SidebarHostSectionButton({
-  itemId,
-  label,
-  icon: IconComponent,
-  isSelected,
-  onSelect,
-}: SidebarHostSectionButtonProps) {
-  const { theme, rt } = useUnistyles();
-  const handlePress = useCallback(() => {
-    onSelect(itemId);
-  }, [onSelect, itemId]);
-  const accessibilityState = useMemo(() => ({ selected: isSelected }), [isSelected]);
-  const labelStyle = useMemo(
-    () => [sidebarStyles.label, isSelected && { color: theme.colors.foreground }],
-    [isSelected, theme.colors.foreground],
-  );
+function isPmConnection(view: SettingsView) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={accessibilityState}
-      onPress={handlePress}
-      testID={`settings-host-section-${itemId}`}
-      style={isSelected ? selectedSidebarItemStyle : sidebarItemStyle}
-    >
-      <IconComponent
-        size={densityIconSize(rt, "md")}
-        color={isSelected ? theme.colors.foreground : theme.colors.foregroundMuted}
-        strokeWidth={SIDEBAR_ICON_STROKE_WIDTH}
-      />
-      <Text style={labelStyle} numberOfLines={1}>
-        {label}
-      </Text>
-    </Pressable>
+    view.kind === "plugin" && view.pluginId === "dovspace-pm" && view.screenId === "connection"
   );
 }
 
@@ -954,6 +1074,7 @@ interface SettingsSidebarProps {
   view: SettingsView;
   onSelectSection: (section: SettingsSectionSlug) => void;
   onSelectHostSection: (section: HostSectionSlug) => void;
+  onOpenPmConnection: () => void;
   onSelectHost: (serverId: string) => void;
   onAddHost: () => void;
   onBackToWorkspace: () => void;
@@ -961,10 +1082,48 @@ interface SettingsSidebarProps {
   layout: "desktop" | "mobile";
 }
 
+function filterSettings(
+  t: TFunction,
+  search: string,
+  isDesktopApp: boolean,
+  hardwareKeyboardPresent: boolean,
+  hasHosts: boolean,
+  pmConnection: boolean | undefined,
+) {
+  // A complete keyword (SLA, IM, PR) is more useful than prefix hits such as Slack.
+  const exactKeyword = SEARCH_KEYWORDS.has(search) ? ` ${search} ` : null;
+  const matches = (group: string, label: string, keywords = "") =>
+    !search ||
+    `${group} ${label}`.toLowerCase().includes(search) ||
+    (exactKeyword ? ` ${keywords} `.includes(exactKeyword) : keywords.includes(search));
+  const groups = SECTION_GROUPS.map(({ labelKey, items }) => ({
+    labelKey,
+    items: items.filter(
+      (item) =>
+        isSectionAvailable(item, isDesktopApp, hardwareKeyboardPresent) &&
+        matches(t(labelKey), t(item.labelKey), SEARCH_TERMS[item.id]),
+    ),
+  })).filter((group) => group.items.length);
+  const hostLabel = t("settings.groups.host");
+  const hostItems = HOST_SECTION_ITEMS.filter((item) => matches(hostLabel, t(item.labelKey)));
+  const showPmConnection = pmConnection && matches(hostLabel, t("settings.pm.connection"));
+  const showHost = hasHosts && (hostItems.length > 0 || showPmConnection);
+  return {
+    groups,
+    hostLabel,
+    hostItems,
+    showPmConnection,
+    showHost,
+    empty: !groups.length && !showHost && !!search,
+    showAdd: !hasHosts && !search,
+  };
+}
+
 function SettingsSidebar({
   view,
   onSelectSection,
   onSelectHostSection,
+  onOpenPmConnection,
   onSelectHost,
   onAddHost,
   onBackToWorkspace,
@@ -980,9 +1139,9 @@ function SettingsSidebar({
   const enableBuiltInDaemonOption = useEnableBuiltInDaemonOption();
   const isDesktopApp = isElectronRuntime();
   const hardwareKeyboardPresent = useHardwareKeyboardPresent();
-  const items = SIDEBAR_SECTION_ITEMS.filter((item) =>
-    isSectionAvailable(item, isDesktopApp, hardwareKeyboardPresent),
-  );
+  const pmPlugin = useInstalledPlugin(activeHostServerId ?? "", "dovspace-pm");
+  const pmConnection = pmPlugin?.settingsScreens.some((screen) => screen.id === "connection");
+  const onPmConnection = isPmConnection(view);
   const insets = useSafeAreaInsets();
   const isDesktop = layout === "desktop";
   const sidebarScroll = useSettingsSidebarScroll(isDesktop);
@@ -999,24 +1158,48 @@ function SettingsSidebar({
   if (view.kind === "host") selectedHostSection = view.section;
   if (view.kind === "project") selectedHostSection = "projects";
   if (view.kind === "provider") selectedHostSection = "providers";
-  if (view.kind === "plugin" || view.kind === "pluginListing") selectedHostSection = "plugins";
+  if ((view.kind === "plugin" && !onPmConnection) || view.kind === "pluginListing")
+    selectedHostSection = "plugins";
 
+  const [query, setQuery] = useState("");
+  const search = query.trim().toLowerCase();
+  const { groups, hostLabel, hostItems, showPmConnection, showHost, empty, showAdd } =
+    filterSettings(t, search, isDesktopApp, hardwareKeyboardPresent, hasHosts, pmConnection);
+  const searchField = isWeb && (
+    <View style={sidebarStyles.search}>
+      <SearchField
+        fullWidth
+        value={query}
+        onChangeText={setQuery}
+        placeholder={t("settings.pm.search")}
+        clearAccessibilityLabel={t("settings.pm.clear")}
+        testID="settings-search"
+      />
+    </View>
+  );
   const sidebarBody = (
     <>
-      <SidebarGroup label={t("settings.groups.app")}>
-        {items.map((item) => (
-          <SidebarSectionButton
-            key={item.id}
-            itemId={item.id}
-            label={t(item.labelKey)}
-            icon={item.icon}
-            isSelected={selectedSectionId === item.id}
-            onSelect={onSelectSection}
-          />
-        ))}
-      </SidebarGroup>
-      {hasHosts ? (
-        <SidebarGroup label={t("settings.groups.host")}>
+      {groups.map(({ labelKey, items }) => (
+        <SidebarGroup key={labelKey} label={t(labelKey)}>
+          {items.map((item) => (
+            <SidebarSectionButton
+              key={item.id}
+              itemId={item.id}
+              label={t(item.labelKey)}
+              icon={item.icon}
+              isSelected={selectedSectionId === item.id}
+              onSelect={onSelectSection}
+            />
+          ))}
+        </SidebarGroup>
+      ))}
+      {empty && (
+        <Text accessibilityLiveRegion="polite" style={sidebarStyles.groupLabel}>
+          {t("settings.pm.noResults")}
+        </Text>
+      )}
+      {showHost && (
+        <SidebarGroup label={hostLabel}>
           <HostPicker
             activeServerId={activeHostServerId}
             sortedHosts={sortedHosts}
@@ -1024,9 +1207,10 @@ function SettingsSidebar({
             onAddHost={onAddHost}
             enableBuiltInDaemonOption={enableBuiltInDaemonOption}
           />
-          {HOST_SECTION_ITEMS.map((item) => (
-            <SidebarHostSectionButton
+          {hostItems.map((item) => (
+            <SidebarSectionButton
               key={item.id}
+              testID={`settings-host-section-${item.id}`}
               itemId={item.id}
               label={t(item.labelKey)}
               icon={item.icon}
@@ -1034,8 +1218,18 @@ function SettingsSidebar({
               onSelect={onSelectHostSection}
             />
           ))}
+          {showPmConnection && (
+            <SidebarSectionButton
+              itemId="pm-connection"
+              icon={Network}
+              label={t("settings.pm.connection")}
+              isSelected={onPmConnection}
+              onSelect={onOpenPmConnection}
+            />
+          )}
         </SidebarGroup>
-      ) : (
+      )}
+      {showAdd && (
         <SidebarGroup>
           <Pressable
             accessibilityRole="button"
@@ -1095,7 +1289,9 @@ function SettingsSidebar({
               testID="settings-back-to-workspace"
             />
           </View>
+          {searchField}
           <ScrollView
+            key={search ? "filtered" : "all"}
             style={sidebarStyles.scrollBody}
             showsVerticalScrollIndicator={false}
             testID="settings-sidebar-scroll-body"
@@ -1105,7 +1301,10 @@ function SettingsSidebar({
           </ScrollView>
         </View>
       ) : (
-        sidebarBody
+        <>
+          {searchField}
+          {sidebarBody}
+        </>
       )}
     </View>
   );
@@ -1208,37 +1407,53 @@ function SettingsDetailPane({
   onRegisterBeforeLeave: (guard: SettingsBeforeLeaveGuard | null) => void;
   content: React.ReactNode;
 }) {
-  const isStandaloneAgentProfilesView = view.kind === "host" && view.section === "agent-profiles";
-  const pageTitle =
-    !isCompactLayout && (view.kind === "project" || view.kind === "provider")
-      ? undefined
-      : detailTitle;
-
+  let page: ReactNode;
+  if (isWeb && view.kind === "section" && isPmSettingsSection(view.section)) {
+    // PM editors provide their own titles and scroll containers.
+    page = (
+      <>
+        {isCompactLayout ? (
+          <BackHeader title={detailTitle} onBack={onBack} />
+        ) : (
+          <MenuHeader borderless />
+        )}
+        <PmContainer key={view.section} />
+      </>
+    );
+  } else if (view.kind === "host" && view.section === "agent-profiles") {
+    page = (
+      <HostAgentProfilesPage
+        serverId={view.serverId}
+        onBack={isCompactLayout ? onBack : undefined}
+        onRegisterBeforeLeave={onRegisterBeforeLeave}
+      />
+    );
+  } else {
+    // A project or provider page draws its own title on desktop, naming the list it came from.
+    const pageTitle =
+      !isCompactLayout && (view.kind === "project" || view.kind === "provider")
+        ? undefined
+        : detailTitle;
+    page = (
+      <PageLayout
+        title={pageTitle}
+        onBack={isCompactLayout ? onBack : undefined}
+        actions={detailActions}
+        width={detailWidth}
+        titleTestID={isCompactLayout ? undefined : "settings-detail-header-title"}
+        testID={isCompactLayout ? undefined : "settings-detail-scroll-body"}
+      >
+        {content}
+      </PageLayout>
+    );
+  }
   return (
     <WindowChromeRegion corners={isCompactLayout ? "both" : "top-right"}>
       <View
         style={isCompactLayout ? desktopStyles.compactContentPane : desktopStyles.contentPane}
         testID={isCompactLayout ? undefined : "settings-detail-pane"}
       >
-        {isStandaloneAgentProfilesView ? (
-          <HostAgentProfilesPage
-            serverId={view.serverId}
-            onBack={isCompactLayout ? onBack : undefined}
-            onRegisterBeforeLeave={onRegisterBeforeLeave}
-          />
-        ) : (
-          <PageLayout
-            // A project or provider page draws its own title on desktop, naming the list it came from.
-            title={pageTitle}
-            onBack={isCompactLayout ? onBack : undefined}
-            actions={detailActions}
-            width={detailWidth}
-            titleTestID={isCompactLayout ? undefined : "settings-detail-header-title"}
-            testID={isCompactLayout ? undefined : "settings-detail-scroll-body"}
-          >
-            {content}
-          </PageLayout>
-        )}
+        {page}
       </View>
     </WindowChromeRegion>
   );
@@ -1354,6 +1569,12 @@ export default function SettingsScreen({ view }: SettingsScreenProps) {
     [isCompactLayout, router],
   );
 
+  const handleOpenPmConnection = useCallback(() => {
+    if (!activeHostServerId || isPmConnection(view)) return;
+    const target = buildPluginSettingsRoute(activeHostServerId, "dovspace-pm", "connection");
+    guardNavigation(() => navigateRoute(target));
+  }, [activeHostServerId, guardNavigation, navigateRoute, view]);
+
   const handleSelectSection = useCallback(
     (section: SettingsSectionSlug) => {
       if (view.kind === "section" && view.section === section) {
@@ -1374,6 +1595,10 @@ export default function SettingsScreen({ view }: SettingsScreenProps) {
       }
       const applySelection = () => {
         selectSettingsHost(serverId);
+        if (isPmConnection(view)) {
+          navigateRoute(buildSettingsHostSectionRoute(serverId, "plugins"));
+          return;
+        }
         if (view.kind === "project" || view.kind === "provider") {
           // The detail belongs to the old host; open the same list on the new one.
           navigateRoute(
@@ -1448,7 +1673,7 @@ export default function SettingsScreen({ view }: SettingsScreenProps) {
       return item ? t(item.labelKey) : undefined;
     }
     if (view.kind === "section") {
-      const item = SIDEBAR_SECTION_ITEMS.find((s) => s.id === view.section);
+      const item = SECTION_BY_ID[view.section];
       return item ? t(item.labelKey) : undefined;
     }
     if (view.kind === "project") {
@@ -1499,15 +1724,20 @@ export default function SettingsScreen({ view }: SettingsScreenProps) {
       );
     }
     if (view.kind === "section") {
-      const item = SIDEBAR_SECTION_ITEMS.find((candidate) => candidate.id === view.section);
+      const item = SECTION_BY_ID[view.section];
       if (!item || !isSectionAvailable(item, isDesktopApp, hardwareKeyboardPresent)) return null;
       switch (view.section) {
         case "general":
           return (
             <>
-              <GeneralSection settings={settings} handleLanguageChange={handleLanguageChange} />
+              <GeneralSection
+                settings={settings}
+                handleLanguageChange={handleLanguageChange}
+                onSelectSection={handleSelectSection}
+              />
               <SendingSection />
               {isDesktopApp ? <OpenLocationSection /> : null}
+              {isNative ? null : <SetupSection />}
             </>
           );
         case "diagnostics":
@@ -1552,6 +1782,7 @@ export default function SettingsScreen({ view }: SettingsScreenProps) {
             view={view}
             onSelectSection={handleSelectSection}
             onSelectHostSection={handleSelectHostSection}
+            onOpenPmConnection={handleOpenPmConnection}
             onSelectHost={handleSelectHost}
             onAddHost={handleAddHost}
             onBackToWorkspace={handleBackToWorkspace}
@@ -1575,6 +1806,7 @@ export default function SettingsScreen({ view }: SettingsScreenProps) {
               view={view}
               onSelectSection={handleSelectSection}
               onSelectHostSection={handleSelectHostSection}
+              onOpenPmConnection={handleOpenPmConnection}
               onSelectHost={handleSelectHost}
               onAddHost={handleAddHost}
               onBackToWorkspace={handleBackToWorkspace}
@@ -1680,6 +1912,11 @@ const sidebarStyles = StyleSheet.create((theme) => ({
   },
   sidebarDragArea: {
     position: "relative",
+  },
+  search: {
+    paddingHorizontal: theme.spacing[3],
+    paddingTop: theme.spacing[3],
+    paddingBottom: theme.spacing[1],
   },
   mobileContainer: {
     paddingVertical: theme.spacing[2],

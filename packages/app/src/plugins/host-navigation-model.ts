@@ -1,7 +1,7 @@
 import type { PluginSurfaceProps } from "@getpaseo/plugin/client";
 import type { NavigateToWorkspaceInput } from "@/stores/navigation-active-workspace-store";
 import { parseServerIdFromPathname } from "@/utils/host-routes";
-import { isHttpUrl } from "@/utils/http-url";
+import { parseHttpUrl } from "@/utils/http-url";
 
 interface HostNavigationOwner {
   browserAvailable: boolean;
@@ -36,7 +36,7 @@ export function createPluginHostNavigation(
     },
     openBrowser: owner.browserAvailable
       ? ({ url, workspaceId, serverId: targetServerId }) => {
-          if (!isHttpUrl(url)) throw new Error("Only absolute HTTP(S) URLs are supported.");
+          if (!parseHttpUrl(url)) throw new Error("Only absolute HTTP(S) URLs are supported.");
           if (!workspaceId.trim()) throw new Error("workspaceId is required.");
           const destinationServerId = targetServerId ?? serverId;
           const destinationWorkspaceId = owner.resolveWorkspace({

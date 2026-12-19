@@ -489,6 +489,31 @@ export function resolveKnownHostRoute(input: {
   return { kind: "redirect", href: "/welcome" };
 }
 
+// PM owns the editors and their workspace URLs. Only the settings groups cross the frame boundary.
+export const PM_SETTINGS_SECTIONS = [
+  "pm-display",
+  "pm-account",
+  "pm-notifications",
+  "pm-code",
+  "pm-agent",
+  "pm-issues",
+  "pm-projects",
+  "pm-features",
+  "pm-integrations",
+  "pm-workspace",
+  "pm-admin",
+  "pm-developer",
+  "pm-billing",
+  "pm-data",
+  "pm-team",
+] as const;
+
+export type PmSettingsSection = (typeof PM_SETTINGS_SECTIONS)[number];
+
+export function isPmSettingsSection(value: string): value is PmSettingsSection {
+  return (PM_SETTINGS_SECTIONS as readonly string[]).includes(value);
+}
+
 export const SETTINGS_SECTION_SLUGS = [
   "general",
   "appearance",
@@ -504,6 +529,7 @@ export const SETTINGS_SECTION_SLUGS = [
   "permissions",
   "diagnostics",
   "about",
+  ...PM_SETTINGS_SECTIONS,
 ] as const;
 
 export type SettingsSectionSlug = (typeof SETTINGS_SECTION_SLUGS)[number];

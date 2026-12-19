@@ -130,6 +130,17 @@ describe("a plugin's composers by reference", () => {
     expect(source.resolve({ agentId: "agent-2" })).toEqual([]);
   });
 
+  it("matches the focused dock composer to the same chat across registry snapshots, but not reinstallation", () => {
+    const installed = plugin();
+    const runtime = pluginComposersSource(installed);
+    const dock = pluginComposersSource({ ...installed });
+    publishFocusedAgent({ serverId, agentId: "agent-1" });
+    const [focused] = dock.resolve({ focused: true });
+    expect(focused?.context).toBe("agent");
+    expect(runtime.resolve({ agentId: "agent-1" })[0]).toBe(focused);
+    expect(pluginComposersSource(plugin()).resolve({ focused: true })[0]).not.toBe(focused);
+  });
+
   it("follows the agent the Command Center hands out, and is empty when there is none", () => {
     const source = pluginComposersSource(plugin());
     let notified = 0;

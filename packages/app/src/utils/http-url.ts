@@ -1,9 +1,9 @@
 /** Shared allowlist for links passed to an OS opener or a workspace browser. */
-export function isHttpUrl(url: string): boolean {
+export function parseHttpUrl(url: string): URL | null {
   try {
-    const protocol = new URL(url).protocol;
-    return protocol === "http:" || protocol === "https:";
+    const parsed = new URL(url);
+    return parsed.protocol === "http:" || parsed.protocol === "https:" ? parsed : null;
   } catch {
-    return false;
+    return null;
   }
 }

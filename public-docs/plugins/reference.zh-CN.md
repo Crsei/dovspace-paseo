@@ -1779,6 +1779,7 @@ client.addCommandCenterItem({
 | `paseo`                   | 全部           | 所选主机现有的 `PaseoApi`。                                                                     |
 | `rpc(contract, input)`    | 全部           | 对此安装的 daemon 端插件处理函数的带类型调用。                                                  |
 | `openScreen(input)`       | 全部           | 打开此插件注册的某个界面：`{ screenId, params? }`。                                             |
+| `workspaceId`             | 全局           | 所选主机上当前缓存的活动工作区 ID；不在工作区时为 `null`。旧版应用可能不提供此字段。            |
 | `workspace`               | 工作区和 Agent | 同步的工作区快照。                                                                              |
 | `agent`                   | Agent          | 同步的、与之匹配的 Agent 快照。                                                                 |
 | `openPanel(id, options?)` | 工作区和 Agent | 在回调当前的上下文中打开一个已注册的面板。传入 `{ location: "explorer" }` 可以打开到 Explorer。 |

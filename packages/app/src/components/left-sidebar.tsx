@@ -1,4 +1,5 @@
 import { SidebarViewSlot } from "@/plugins/sidebar-view";
+import { useWorkbenchNavigation } from "@/features/pm-container/page-store";
 import { useAddHost } from "@/hosts/add-host";
 import {
   CircleGauge,
@@ -13,6 +14,7 @@ import {
   memo,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -75,7 +77,7 @@ import { SidebarSectionHeader } from "@/components/sidebar/sidebar-section-heade
 import { Shortcut } from "@/components/ui/shortcut";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { HEADER_INNER_HEIGHT, useIsCompactFormFactor } from "@/constants/layout";
-import { isNative as platformIsNative } from "@/constants/platform";
+import { isNative as platformIsNative, isWeb } from "@/constants/platform";
 import { useOpenAddProject } from "@/hooks/use-open-add-project";
 import { useImportSession } from "@/hooks/use-import-session";
 import { useShortcutKeys } from "@/hooks/use-shortcut-keys";
@@ -106,6 +108,7 @@ import { openSettingsFromSidebar } from "@/navigation/settings-navigation";
 import { UsageSidebarItem, UsageSidebarRoot, useUsageSummary, useOpenSidebarUsage } from "@/usage";
 import { SidebarAgentListSkeleton } from "./sidebar-agent-list-skeleton";
 import { SidebarCalloutSlot } from "./sidebar-callout-slot";
+import { WorktreeSetupCalloutSource } from "./worktree-setup-callout-source";
 import { SidebarWorkspaceList } from "./sidebar-workspace-list";
 
 type SidebarTheme = ReturnType<typeof useUnistyles>["theme"];
@@ -595,23 +598,31 @@ function MobileSidebar({
   const insets = useSafeAreaInsets();
   const hasActiveHostFilter = useSidebarViewStore((state) => state.hostFilters.length > 0);
   const { gesture: closeGesture, gestureRef: closeGestureRef } = useCloseAgentListGesture();
+  const integrated = useWorkbenchNavigation();
+  const { visibleItems, setHeaderOverrideId, workbenchActive } =
+    useVisibleSidebarNavItems(integrated);
+  const showingWorkbench = integrated && workbenchActive;
+  const agentActive = active && !showingWorkbench;
 
   const handleWorkspacePress = useCallback(() => {
     closeSidebar();
   }, [closeSidebar]);
 
-  const closeButton = useMemo(
-    () => (
+  const { agentClose, workbenchHeader } = useMemo(() => {
+    const close = (selected: boolean) => (
       <SidebarCloseButton
         label={labels.closeSidebar}
         onPress={closeSidebar}
-        testID="sidebar-close"
-        nativeID="sidebar-close"
         style={styles.mobileCloseButton(insets.right)}
+        testID={selected ? "sidebar-close" : "sidebar-close-outgoing"}
+        nativeID={selected ? "sidebar-close" : undefined}
       />
-    ),
-    [labels.closeSidebar, closeSidebar, insets.right],
-  );
+    );
+    return {
+      agentClose: close(!showingWorkbench),
+      workbenchHeader: <View style={styles.workbenchClose}>{close(showingWorkbench)}</View>,
+    };
+  }, [labels.closeSidebar, closeSidebar, insets.right, showingWorkbench]);
 
   const mobileSidebarInsetStyle = useMemo(
     () => ({
@@ -622,12 +633,18 @@ function MobileSidebar({
     [insetsTop, insetsBottom, theme.colors.surfaceSidebar],
   );
 
-  const navRows = (
-    <SidebarNavRows
-      style={styles.mobileNavRowsGroup}
-      onBeforeNavigate={closeSidebar}
-      firstRowTrailing={closeButton}
-    />
+  const header = useMemo(
+    () => (
+      <SidebarNavScroll closeGestureRef={closeGestureRef}>
+        <SidebarNavRows
+          items={visibleItems}
+          style={styles.mobileNavRowsGroup}
+          onBeforeNavigate={closeSidebar}
+          firstRowTrailing={agentClose}
+        />
+      </SidebarNavScroll>
+    ),
+    [closeGestureRef, visibleItems, closeSidebar, agentClose],
   );
 
   return (
@@ -638,10 +655,13 @@ function MobileSidebar({
     >
       <View style={styles.sidebarContent} pointerEvents="auto">
         <WindowChromeSafeArea placement="below" />
-        <SidebarNavScroll closeGestureRef={closeGestureRef}>{navRows}</SidebarNavScroll>
-
-        <SidebarViewSlot dismiss={handleWorkspacePress}>
-          <SidebarToastRegion active={active}>
+        <SidebarViewSlot
+          dismiss={handleWorkspacePress}
+          setHeaderOverrideId={setHeaderOverrideId}
+          header={header}
+          workbenchHeader={workbenchHeader}
+        >
+          <SidebarToastRegion active={agentActive}>
             {isInitialLoad && !hasActiveHostFilter ? (
               <SidebarAgentListSkeleton />
             ) : (
@@ -663,7 +683,7 @@ function MobileSidebar({
                 onAddProject={handleOpenProject}
                 onImportSession={handleImportSession}
                 parentGestureRef={closeGestureRef}
-                dragGestureHostActive={active}
+                dragGestureHostActive={agentActive}
                 listHeaderComponent={workspacesSectionHeaderElement}
               />
             )}
@@ -722,6 +742,28 @@ function SidebarNavScroll({ closeGestureRef, windowContent, children }: SidebarN
       <SidebarSeparator testID="sidebar-nav-separator" />
     </>
   );
+}
+
+// The installed view owns navigation and the scoped preference. The dock alone
+// owns geometry: icon mode never changes the user's shared Agent resize width.
+function useWorkbenchIconDock(active: boolean, overlay: boolean, divided: boolean) {
+  const enabled = active && !overlay && !divided;
+  const [icons, setIcons] = useState(false);
+  useLayoutEffect(() => {
+    if (!isWeb || !enabled) return;
+    const { dataset } = document.documentElement;
+    const onMode = (event: Event) => setIcons((event as CustomEvent<boolean>).detail === true);
+    window.addEventListener("paseo:workbench-icons", onMode);
+    dataset.workbenchDock = "true";
+    window.dispatchEvent(new Event("paseo:workbench-dock"));
+    return () => {
+      window.removeEventListener("paseo:workbench-icons", onMode);
+      delete dataset.workbenchDock;
+      window.dispatchEvent(new Event("paseo:workbench-dock"));
+      setIcons(false);
+    };
+  }, [enabled]);
+  return enabled && icons;
 }
 
 function DesktopSidebar({
@@ -822,8 +864,14 @@ function DesktopSidebar({
     ],
   );
 
+  const integrated = useWorkbenchNavigation();
+  const { visibleItems, setHeaderOverrideId, workbenchActive } =
+    useVisibleSidebarNavItems(integrated);
+  const showingWorkbench = integrated && workbenchActive;
+  const agentActive = active && !showingWorkbench;
+  const iconDock = useWorkbenchIconDock(showingWorkbench, overlay, divisionLayout !== null);
   const resizeAnimatedStyle = useAnimatedStyle(() => ({
-    width: divisionLayout?.sidebarWidth ?? resizeWidth.value,
+    width: iconDock ? 56 : (divisionLayout?.sidebarWidth ?? resizeWidth.value),
   }));
   // The panel host gets no width of its own: the dock sizes to this view and the overlay fills the
   // window. A Reanimated width on the host reached Android after React had switched presentation,
@@ -850,8 +898,24 @@ function DesktopSidebar({
   const showsChromeRow = ownsTopLeft || Boolean(DEV_BUILD_LABEL);
   // With every top item hidden the sidebar starts at the Workspaces section, as before the
   // nav scroller existed: no strip above it and no divider below it.
-  const hasNavRows = useVisibleSidebarNavItems().length > 0;
-  const showsDragStrip = hasNavRows && !showsChromeRow && !inTopBand;
+  const navHeader =
+    visibleItems.length > 0 ? (
+      <>
+        {!showsChromeRow && !inTopBand ? (
+          <View style={styles.desktopDragStrip} testID="sidebar-nav-drag-strip">
+            <TitlebarDragRegion />
+          </View>
+        ) : null}
+        {/* Electron does not clip app-region rects to scroll viewports. */}
+        <SidebarNavScroll closeGestureRef={closeGestureRef} windowContent>
+          <SidebarNavRows
+            items={visibleItems}
+            style={styles.sidebarHeaderGroup}
+            onBeforeNavigate={closeSidebar}
+          />
+        </SidebarNavScroll>
+      </>
+    ) : null;
   return (
     <MobilePanelOverlay
       panel="agent-list"
@@ -862,7 +926,7 @@ function DesktopSidebar({
       <Animated.View style={desktopSidebarStyle}>
         <View style={desktopSidebarBorderStyle}>
           <View style={styles.sidebarDragArea}>
-            {showsChromeRow ? (
+            {showsChromeRow && !iconDock ? (
               <View style={styles.desktopChromeRow}>
                 <TitlebarDragRegion />
                 {DEV_BUILD_LABEL ? (
@@ -880,23 +944,13 @@ function DesktopSidebar({
                 ) : null}
               </View>
             ) : null}
-            {showsDragStrip ? (
-              <View style={styles.desktopDragStrip} testID="sidebar-nav-drag-strip">
-                <TitlebarDragRegion />
-              </View>
-            ) : null}
           </View>
-          {/* The drag overlay stays above this viewport: Electron does not clip
-              app-region rects to scroll viewports, so a scrolled-out row would
-              still claim its no-drag rect. */}
-          {hasNavRows ? (
-            <SidebarNavScroll closeGestureRef={closeGestureRef} windowContent>
-              <SidebarNavRows style={styles.sidebarHeaderGroup} onBeforeNavigate={closeSidebar} />
-            </SidebarNavScroll>
-          ) : null}
-
-          <SidebarViewSlot dismiss={closeSidebar}>
-            <SidebarToastRegion active={active}>
+          <SidebarViewSlot
+            dismiss={closeSidebar}
+            setHeaderOverrideId={setHeaderOverrideId}
+            header={navHeader}
+          >
+            <SidebarToastRegion active={agentActive}>
               {isInitialLoad && !hasActiveHostFilter ? (
                 <SidebarAgentListSkeleton />
               ) : (
@@ -918,25 +972,39 @@ function DesktopSidebar({
                   onImportSession={handleImportSession}
                   onWorkspacePress={closeSidebar}
                   parentGestureRef={closeGestureRef}
-                  dragGestureHostActive={active}
+                  dragGestureHostActive={agentActive}
                   listHeaderComponent={workspacesSectionHeaderElement}
                 />
               )}
             </SidebarToastRegion>
           </SidebarViewSlot>
 
-          <SidebarCalloutSlot />
+          {!workbenchActive && <WorktreeSetupCalloutSource />}
+          {iconDock ? (
+            <View style={styles.iconDockFooter} testID="sidebar-footer">
+              <SidebarHelpMenu />
+              <FooterIconButton
+                onPress={handleSettings}
+                testID="sidebar-settings"
+                label={labels.settings}
+                icon={Settings}
+              />
+            </View>
+          ) : (
+            <>
+              <SidebarCalloutSlot />
+              <SidebarFooter
+                handleOpenProject={handleOpenProject}
+                handleSettings={handleSettings}
+                labels={labels}
+                handleAddHost={handleAddHost}
+                handleOpenHostSettings={handleOpenHostSettings}
+                onBeforeNavigate={closeSidebar}
+              />
+            </>
+          )}
 
-          <SidebarFooter
-            handleOpenProject={handleOpenProject}
-            handleSettings={handleSettings}
-            labels={labels}
-            handleAddHost={handleAddHost}
-            handleOpenHostSettings={handleOpenHostSettings}
-            onBeforeNavigate={closeSidebar}
-          />
-
-          {!overlay && divisionLayout === null ? (
+          {!overlay && divisionLayout === null && !iconDock ? (
             <SidebarResizeHandle
               edge="right"
               gesture={resizeGesture}
@@ -982,6 +1050,13 @@ const staticStyles = RNStyleSheet.create({
 });
 
 const styles = StyleSheet.create((theme) => ({
+  iconDockFooter: {
+    alignItems: "center",
+    paddingVertical: theme.spacing[2],
+    gap: theme.spacing[1],
+    borderTopColor: theme.colors.border,
+    borderTopWidth: RNStyleSheet.hairlineWidth,
+  },
   // The rows start flush: the chrome row, drag strip, or top band above them gives the inset.
   sidebarHeaderGroup: {
     gap: 2,
@@ -1048,6 +1123,10 @@ const styles = StyleSheet.create((theme) => ({
   footerContainer: {
     borderTopWidth: 1,
     borderTopColor: theme.colors.border,
+  },
+  workbenchClose: {
+    alignItems: "flex-end",
+    paddingHorizontal: theme.spacing[2],
   },
   // Buttons sit edge to edge; their own inset spaces the glyphs.
   // As tall as its buttons from the first frame, which places none until the row has measured.

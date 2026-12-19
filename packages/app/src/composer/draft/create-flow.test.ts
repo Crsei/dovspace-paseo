@@ -181,6 +181,40 @@ describe("useDraftAgentCreateFlow", () => {
     expect(requestCount).toBe(2);
   });
 
+  it("opens a draft agent with the original prompt and its separate project context", async () => {
+    const project = {
+      type: "text",
+      mimeType: "text/plain",
+      title: "Project draft",
+      text: "Timeline: Q2",
+    } as const;
+    const request = vi.fn(async () => ({ agentId: "private-agent", result: "created" }));
+    const { result } = renderHook(() =>
+      useDraftAgentCreateFlow({
+        draftId: "private-draft",
+        getPendingServerId: () => "host",
+        buildDraftAgent: (attempt) => attempt,
+        createRequest: request,
+        onCreateSuccess: vi.fn(),
+      }),
+    );
+    await act(async () => {
+      await result.current.handleCreateFromInput({
+        text: "Plan the milestones",
+        attachments: [],
+        contextAttachment: project,
+        cwd: "/workspace",
+      });
+    });
+    expect(request).toHaveBeenCalledWith(
+      expect.objectContaining({
+        cwd: "/workspace",
+        text: "Plan the milestones",
+        attachments: [project],
+      }),
+    );
+  });
+
   it("allows retrying an empty prompt when the draft still has context attachments", async () => {
     const attachment = {
       kind: "chat_history",

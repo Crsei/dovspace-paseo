@@ -1,18 +1,29 @@
 import { router, usePathname } from "expo-router";
 import { CalendarClock, History, Plus, Search } from "lucide-react-native";
-import { memo, useCallback, useMemo, useRef, type ComponentType, type ReactNode } from "react";
+import {
+  memo,
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentType,
+  type ReactNode,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { View, type StyleProp, type ViewStyle } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 import { SidebarHeaderRow } from "@/components/sidebar/sidebar-header-row";
 import { useShortcutKeys } from "@/hooks/use-shortcut-keys";
 import { PluginSidebarItem } from "@/plugins/sidebar-items";
+import { WORKBENCH_VIEW_ID } from "@/plugins/sidebar-view/catalog";
 import { canCreateWorktreeForProjectKind } from "@/projects/host-projects";
 import { useHostFeature } from "@/runtime/host-features";
 import {
   builtinSidebarNavLabelKey,
   builtinSidebarNavShortcutAction,
+  visibleSidebarHeaderItems,
   type BuiltinSidebarNavId,
+  type SidebarNavItem,
 } from "@/sidebar-nav/model";
 import { useSidebarNavItems } from "@/sidebar-nav/use-sidebar-nav-items";
 import { useKeyboardShortcutsStore } from "@/stores/keyboard-shortcuts-store";
@@ -29,16 +40,24 @@ interface SidebarNavRowProps {
 }
 
 interface SidebarNavRowsProps extends SidebarNavRowProps {
+  items: readonly SidebarNavItem<"header">[];
   /** Style for the group wrapper, which the sidebar owns. */
   style?: StyleProp<ViewStyle>;
   /** Sits to the right of the first row, which shrinks to make room. */
   firstRowTrailing?: ReactNode;
 }
 
-/** The top-level items the user keeps visible, in display order. */
-export function useVisibleSidebarNavItems() {
+export function useVisibleSidebarNavItems(integrated: boolean) {
   const { items } = useSidebarNavItems("header");
-  return useMemo(() => items.filter((item) => item.visible), [items]);
+  const [headerOverrideId, setHeaderOverrideId] = useState<string | null>(null);
+  // The integrated header belongs to the Agent page. Keep its rows intact as it slides out.
+  const override = integrated ? null : headerOverrideId;
+  const visibleItems = useMemo(() => visibleSidebarHeaderItems(items, override), [items, override]);
+  return {
+    visibleItems,
+    setHeaderOverrideId,
+    workbenchActive: headerOverrideId === WORKBENCH_VIEW_ID,
+  };
 }
 
 /**
@@ -46,13 +65,17 @@ export function useVisibleSidebarNavItems() {
  * `sidebarNavItems` preference. Renders nothing — not even the bordered group
  * wrapper — when every item is hidden and there is no `firstRowTrailing`.
  */
-export function SidebarNavRows({ style, onBeforeNavigate, firstRowTrailing }: SidebarNavRowsProps) {
-  const visibleItems = useVisibleSidebarNavItems();
+export function SidebarNavRows({
+  items,
+  style,
+  onBeforeNavigate,
+  firstRowTrailing,
+}: SidebarNavRowsProps) {
   const groupRef = useRef<View | null>(null);
 
-  if (visibleItems.length === 0 && !firstRowTrailing) return null;
+  if (items.length === 0 && !firstRowTrailing) return null;
 
-  const [firstRow, ...restRows] = visibleItems.map((item) => {
+  const [firstRow, ...restRows] = items.map((item) => {
     if (item.kind === "plugin") {
       return (
         <PluginSidebarItem

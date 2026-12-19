@@ -417,8 +417,9 @@ export function useModelBrowser({
         selectedProvider,
         selectedModel,
         isLoading,
+        t,
       }),
-    [isLoading, providers, selectedModel, selectedProvider],
+    [isLoading, providers, selectedModel, selectedProvider, t],
   );
 
   const triggerLabel = useMemo(() => {

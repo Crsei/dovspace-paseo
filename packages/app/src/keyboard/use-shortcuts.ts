@@ -1,5 +1,7 @@
 import { usesDesktopBindings } from "./internal/conventions";
 import { createKeyboardPipeline } from "./internal/pipeline";
+import { isWeb } from "@/constants/platform";
+import { isEmbeddedShortcut, registerEmbeddedShortcuts } from "./internal/embedded-shortcuts";
 import { overlays } from "./internal/overlays";
 import { attachKeyboardSources, publishKeyboardPolicy } from "./internal/sources";
 import type { KeyboardSourceInput } from "./internal/sources/contract";
@@ -248,6 +250,23 @@ export function useKeyboardShortcuts({
       }),
     [getContext, getBindings, isCapturing, dispatchMatch, beforeResolve, chordChanged],
   );
+
+  useEffect(() => {
+    if (!isWeb || !enabled) return;
+    const shared = bindings.filter(isEmbeddedShortcut);
+    const embedded = createKeyboardPipeline({
+      getContext,
+      getBindings: () => shared,
+      isCapturing,
+      dispatch: dispatchMatch,
+      overlays,
+    });
+    const unsubscribe = registerEmbeddedShortcuts(embedded.keyDown);
+    return () => {
+      unsubscribe();
+      embedded.dispose();
+    };
+  }, [enabled, bindings, getContext, isCapturing, dispatchMatch]);
 
   const handleKeyUp = useStableEvent((event: KeyboardInputEvent) => {
     const key = event.key ?? "";

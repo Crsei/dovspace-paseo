@@ -216,7 +216,8 @@ export class PmClient {
   }
 
   async executeCommand(workspaceId: string, command: PmCommandInput): Promise<PmCommandReceipt> {
-    if (typeof command.commandId !== "string" || command.commandId.length === 0) {
+    const { commandId } = command;
+    if (typeof commandId !== "string" || commandId.length === 0) {
       throw new PmArgumentError("A PM command requires a caller-generated commandId");
     }
     try {
@@ -226,7 +227,7 @@ export class PmClient {
       });
     } catch (error) {
       if (error instanceof PmHttpError && error.outcomeUnknown)
-        throw new PmCommandOutcomeUnknownError(command.commandId, error);
+        throw new PmCommandOutcomeUnknownError(commandId, error);
       throw error;
     }
   }

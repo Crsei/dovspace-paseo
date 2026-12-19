@@ -22,6 +22,8 @@ export type KeyboardActionId =
   | "workspace.tab.target.changes"
   | "workspace.tab.target.files"
   | "workspace.tab.close-current"
+  | "workbench.page.reopen"
+  | "workbench.page.close"
   | "workspace.tab.navigate-index"
   | "workspace.tab.navigate-relative"
   | "workspace.tab.open"
@@ -78,6 +80,8 @@ export type KeyboardActionDefinition =
   | { id: "workspace.tab.target.changes"; scope: KeyboardActionScope }
   | { id: "workspace.tab.target.files"; scope: KeyboardActionScope }
   | { id: "workspace.tab.close-current"; scope: KeyboardActionScope }
+  | { id: "workbench.page.reopen"; scope: KeyboardActionScope }
+  | { id: "workbench.page.close"; scope: KeyboardActionScope }
   | { id: "workspace.tab.navigate-index"; scope: KeyboardActionScope; index: number }
   | { id: "workspace.tab.navigate-relative"; scope: KeyboardActionScope; delta: 1 | -1 }
   | {

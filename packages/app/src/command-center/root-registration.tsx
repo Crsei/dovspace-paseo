@@ -19,6 +19,8 @@ import {
 } from "lucide-react-native";
 import { withUnistyles } from "react-native-unistyles";
 import { useIsCompactFormFactor } from "@/constants/layout";
+import { isWeb } from "@/constants/platform";
+import { openPmPage } from "@/features/pm-container/navigate";
 import { useToast } from "@/contexts/toast-context";
 import { getDesktopHost } from "@/desktop/host";
 import { useKeyboardShortcutOverrides } from "@/hooks/use-keyboard-shortcut-overrides";
@@ -231,7 +233,16 @@ export function CommandCenterRootActions() {
         group: "actions",
         groupRank: 0,
         rank: 4,
-        keywords: ["history", "sessions", "recent"],
+        keywords: [
+          "history",
+          "sessions",
+          "recent",
+          "agent history",
+          "conversations",
+          "会话",
+          "对话",
+          "历史",
+        ],
         visibility: "always",
         run: () => {
           clearCommandCenterFocusRestoreElement();
@@ -271,7 +282,8 @@ export function CommandCenterRootActions() {
         visibility: "always",
         run: () => {
           clearCommandCenterFocusRestoreElement();
-          router.push("/project-management" as Href);
+          if (isWeb) openPmPage("/pm/");
+          else router.push("/project-management" as Href);
         },
         presentation: {
           kind: "action",

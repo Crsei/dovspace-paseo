@@ -1,0 +1,204 @@
+import { describe, expect, it } from "vitest";
+import type { StreamItem } from "@/types/stream";
+import {
+  agentSource,
+  botLink,
+  chatProgress,
+  connectorTargets,
+  currentProgress,
+  executionState,
+  liveExecution,
+  readableMembership,
+  visibleExecution,
+  type ExecutionAgent,
+} from "./execution-progress";
+
+const agent: ExecutionAgent = {
+  id: "a",
+  model: null,
+  provider: "codex",
+  title: "Run",
+  status: "running",
+  pendingPermissions: [],
+  lastUserMessageAt: null,
+  labels: {},
+  turn: { phase: "open", startedAt: new Date(0), turnId: "t", cancellationRequestId: null },
+};
+const todo: StreamItem = {
+  kind: "todo_list",
+  provider: "codex",
+  id: "1",
+  turnId: "t",
+  timestamp: new Date(1),
+  items: [
+    { text: "Fix", completed: true },
+    { text: "Check", completed: false, status: "in_progress" },
+  ],
+  activity: { type: "started", task: "Check" },
+};
+
+describe("Agent execution projection", () => {
+  it("shares only online context occupancy, not raw usage or stale counters", () => {
+    const metered = {
+      ...agent,
+      lastUsage: { contextWindowUsedTokens: 2400, contextWindowMaxTokens: 8000 },
+    };
+    const row = liveExecution("host", metered, true);
+    expect(row.contextPercent).toBe(30);
+    expect(row).not.toHaveProperty("lastUsage");
+    expect(liveExecution("host", metered, false).contextPercent).toBeUndefined();
+    expect(liveExecution("host", agent, true).contextPercent).toBeUndefined();
+  });
+  it("uses latest per-call state and only exposes confirmed file edits, never shell arguments or results", () => {
+    const progress = currentProgress("t", [
+      { ...todo, turnId: "prior" },
+      { turnId: "t", item: { type: "todo", items: [{ text: "Initial", completed: false }] } },
+      todo,
+      {
+        turnId: "t",
+        item: {
+          type: "tool_call",
+          name: "edit",
+          status: "running",
+          callId: "one",
+          error: null,
+          detail: { type: "edit", filePath: "main.ts" },
+        },
+      },
+      {
+        turnId: "t",
+        item: {
+          type: "tool_call",
+          name: "edit",
+          status: "completed",
+          callId: "one",
+          error: null,
+          detail: { type: "edit", filePath: "main.ts", newString: "private" },
+        },
+      },
+      {
+        turnId: "t",
+        item: {
+          type: "tool_call",
+          name: "write",
+          status: "failed",
+          callId: "two",
+          error: null,
+          detail: { type: "write", filePath: "not-written" },
+        },
+      },
+      {
+        turnId: "t",
+        item: {
+          type: "tool_call",
+          name: "shell",
+          status: "running",
+          callId: "three",
+          error: null,
+          detail: { type: "shell", command: "private", output: "private", exitCode: null },
+        },
+      },
+      { ...todo, turnId: "other", items: [{ text: "Other chat", completed: false }] },
+    ]);
+    expect(progress).toEqual({
+      operation: "shell",
+      files: ["main.ts"],
+      plan: [
+        { text: "Fix", status: "completed" },
+        { text: "Check", status: "in_progress" },
+      ],
+    });
+    expect(liveExecution("host", agent, false, progress)).toMatchObject({
+      state: "offline",
+      turnId: null,
+      operation: null,
+      files: [],
+      plan: [],
+    });
+  });
+  it("keeps finished progress until the next prompt without inferring a successful outcome", () => {
+    const idle: ExecutionAgent = {
+      ...agent,
+      turn: { phase: "idle", cancellationRequestId: null },
+      status: "idle",
+    };
+    expect(chatProgress(idle, [todo]).operation).toBe("Check");
+    expect(executionState(idle, true)).toBe("idle");
+    expect(chatProgress({ ...idle, lastUserMessageAt: new Date(4) }, [todo]).plan).toEqual([]);
+    expect(
+      chatProgress(idle, [
+        todo,
+        { kind: "user_message", timestamp: new Date(5), id: "next", text: "New" },
+      ]).plan,
+    ).toEqual([]);
+    expect(currentProgress(null, [todo]).plan).toEqual([]);
+    expect(currentProgress("new", [todo]).plan).toEqual([]);
+  });
+  it("prioritizes questions and permission requests over running, offline over stale approvals", () => {
+    const permission = {
+      provider: "codex",
+      id: "permission",
+      kind: "tool" as const,
+      name: "write",
+    };
+    const waiting = { ...agent, pendingPermissions: [permission] };
+    expect(executionState(waiting, true)).toBe("approval");
+    expect(
+      executionState({ ...agent, pendingPermissions: [{ ...permission, kind: "question" }] }, true),
+    ).toBe("input");
+    expect(executionState(waiting, false)).toBe("offline");
+    expect(executionState(agent, true)).toBe("running");
+  });
+  it("looks up links only in readable scopes and never expands empty grants", () => {
+    const member = { id: "W", name: "Team", version: 1, capabilities: ["domain.read"] };
+    const targets = connectorTargets([
+      { ...member, id: "no-read", capabilities: [], projectIds: null },
+      { ...member, id: "none", projectIds: [] },
+      { ...member, projectIds: ["P1", "P2"] },
+      { ...member, id: "full", projectIds: null },
+    ]);
+    expect([...targets]).toEqual([
+      { workspaceId: "W", projectId: "P1" },
+      { workspaceId: "W", projectId: "P2" },
+      { workspaceId: "full", projectId: null },
+    ]);
+  });
+  it("requires explicit bot metadata, project and account authorization, excluding arbitrary background chats", () => {
+    const hidden = { ...agent, background: true };
+    expect(visibleExecution(hidden)).toBe(false);
+    const schedule = { ...hidden, labels: { "paseo.schedule-id": "nightly" } };
+    expect(visibleExecution(schedule)).toBe(true);
+    expect(agentSource(schedule)).toBe("schedule");
+    const bot = {
+      ...hidden,
+      labels: {
+        "dovspace-bots.bot": "qa",
+        "dovspace-bots.project": "P",
+        "dovspace-bots.task": "T",
+      },
+    };
+    expect(botLink(bot)).toBeNull();
+    expect(visibleExecution({ ...bot, archivedAt: new Date(0) })).toBe(false);
+    const metadata = { "dovspace-bots.pm": { workspaceId: "W", projectIds: ["P"] } };
+    const link = botLink({ ...bot, metadata })!;
+    expect(link).toEqual({ workspaceId: "W", projectId: "P", taskId: "T" });
+    expect(
+      botLink({ metadata, labels: { ...bot.labels, "dovspace-bots.project": "Other" } }),
+    ).toBeNull();
+    const member = {
+      id: "W",
+      name: "Team",
+      version: 1,
+      projectIds: ["P"],
+      capabilities: ["domain.read"],
+    };
+    expect(readableMembership(link, [member])).toEqual(member);
+    expect(
+      readableMembership(link, [
+        { ...member, capabilities: [] },
+        { ...member, id: "other" },
+        { ...member, projectIds: [] },
+      ]),
+    ).toBeUndefined();
+  });
+});

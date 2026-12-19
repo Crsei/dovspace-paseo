@@ -427,7 +427,7 @@ export type ViewedTimelineStatus =
   | "retrying";
 
 export interface ViewedTimelineUiBridge {
-  replaceVisibleAgentIds(sourceId: string, agentIds: string[]): void;
+  replaceVisibleAgentIds(sourceId: string, agentIds: string[], lifetime?: "tab" | "source"): void;
   subscribe(listener: () => void): () => void;
   getAgentTimelineStatus(agentId: string): ViewedTimelineStatus;
   getAgentTimelineError(agentId: string): string | null;
@@ -1103,12 +1103,12 @@ export function createViewedTimelineSync(ports: ViewedTimelineSyncPorts): Viewed
       openedAgentIds = next;
       publishVisibleMembership();
     },
-    replaceVisibleAgentIds(sourceId, agentIds) {
+    replaceVisibleAgentIds(sourceId, agentIds, lifetime = "tab") {
       const previouslyVisible = new Set(visibleAgentIds());
       const normalized = normalizeAgentIds(agentIds);
       if (normalized.length === 0) sources.delete(sourceId);
       else sources.set(sourceId, normalized);
-      rememberOpenedAgentIds(normalized);
+      if (lifetime === "tab") rememberOpenedAgentIds(normalized);
       publishVisibleMembership();
       if (active) {
         for (const agentId of normalized) {

@@ -1,11 +1,13 @@
 import { useCallback, useMemo } from "react";
+import { useWorkbenchNavigation } from "@/features/pm-container/page-store";
 import { useAppSettings } from "@/hooks/use-settings";
 import type { AppSettings } from "@/hooks/use-settings/storage";
 import { useInstalledPlugins } from "@/plugins/registry";
-import { groupPluginSidebarItems } from "@/plugins/sidebar-groups";
+import { groupPluginSidebarItems, type PluginSidebarGroup } from "@/plugins/sidebar-groups";
 import {
   moveSidebarNavItem,
   resolveSidebarNavItems,
+  sidebarHeaderGroups,
   setSidebarNavItemVisible,
   type SidebarNavItem,
   type SidebarSection,
@@ -19,6 +21,8 @@ const PREFERENCE_FIELDS = {
 export interface UseSidebarNavItemsReturn<Section extends SidebarSection> {
   /** Every item in the section in display order, hidden ones included. */
   items: SidebarNavItem<Section>[];
+  account?: PluginSidebarGroup;
+  observer?: PluginSidebarGroup;
   setVisible: (key: string, visible: boolean) => void;
   move: (key: string, direction: "up" | "down") => void;
 }
@@ -30,7 +34,13 @@ export function useSidebarNavItems<Section extends SidebarSection>(
   const { settings, updateSettings } = useAppSettings();
   const field = PREFERENCE_FIELDS[section];
   const preferences = settings[field];
-  const pluginGroups = useMemo(() => groupPluginSidebarItems(plugins, section), [plugins, section]);
+  const integrated = useWorkbenchNavigation();
+  const { pluginGroups, account, observer } = useMemo(() => {
+    const groups = groupPluginSidebarItems(plugins, section);
+    return section === "header"
+      ? sidebarHeaderGroups(groups, integrated)
+      : { pluginGroups: groups, account: undefined, observer: undefined };
+  }, [plugins, section, integrated]);
 
   const items = useMemo(
     () => resolveSidebarNavItems({ section, pluginGroups, preferences }),
@@ -71,5 +81,5 @@ export function useSidebarNavItems<Section extends SidebarSection>(
     [field, pluginGroups, section, updateSettings],
   );
 
-  return { items, setVisible, move };
+  return { items, setVisible, move, account, observer };
 }

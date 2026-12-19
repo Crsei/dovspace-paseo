@@ -35,6 +35,7 @@ export class AgentTurnChangedError extends Error {}
 
 export interface StartAgentRunOptions {
   idleOnly?: boolean;
+  expectedActiveTurnId?: string | null;
   admit?: () => boolean;
   /** Called after selecting the run, before consuming its events. */
   onDispatch?: (disposition: PromptDispatchDisposition) => void;
@@ -97,6 +98,16 @@ async function startOrReplaceRun(
   iterator: AsyncGenerator<import("./agent-sdk-types.js").AgentStreamEvent>;
   replaced: boolean;
 }> {
+  if (options?.expectedActiveTurnId !== undefined) {
+    const iterator = await agentManager.replaceAgentRun(
+      agentId,
+      prompt,
+      options.runOptions,
+      promptStart,
+      options.expectedActiveTurnId,
+    );
+    return { iterator, replaced: options.expectedActiveTurnId !== null };
+  }
   const replaced = Boolean(options?.replaceRunning && agentManager.hasInFlightRun(agentId));
   const iterator = replaced
     ? await agentManager.replaceAgentRun(agentId, prompt, options?.runOptions, promptStart)
@@ -110,6 +121,20 @@ async function drainAgentRunIterator(
   for await (const _ of iterator) {
     // Events are broadcast via AgentManager subscribers.
   }
+}
+
+function commandAdmission(options?: StartAgentRunOptions): (() => void) | undefined {
+  if (options?.expectedActiveTurnId !== undefined)
+    return () => {
+      throw new AgentTurnChangedError(
+        "Out-of-band commands cannot be sent as turn-conditioned prompts",
+      );
+    };
+  const admit = options?.admit;
+  if (admit)
+    return () => {
+      if (!admit()) throw new Error("Queued agent message was withdrawn");
+    };
 }
 
 export async function startAgentRun(
@@ -135,17 +160,18 @@ export async function startAgentRun(
   // Out-of-band commands (e.g. /goal pause) must run WITHOUT canceling an
   // in-flight turn — replaceAgentRun would interrupt the running turn. The
   // intercept lives at this layer so it covers every prompt entrypoint.
-  const admit = options?.admit;
-  const admitCommand = admit
-    ? () => {
-        if (!admit()) throw new Error("Queued agent message was withdrawn");
-      }
-    : undefined;
-  if (await agentManager.tryRunOutOfBand(agentId, prompt, options?.runOptions, admitCommand)) {
+  if (
+    await agentManager.tryRunOutOfBand(
+      agentId,
+      prompt,
+      options?.runOptions,
+      commandAdmission(options),
+    )
+  ) {
     options?.onDispatch?.("out_of_band");
     return { disposition: "out_of_band" };
   }
-  const promptStart = new ForegroundPromptStart(agentId, admit);
+  const promptStart = new ForegroundPromptStart(agentId, options?.admit);
   try {
     try {
       await agentManager.reloadStalePluginSession(agentId);
@@ -176,9 +202,10 @@ async function startAgentRunInner(
   promptStart: ForegroundPromptStart,
 ): Promise<PromptDispatchResult> {
   const snapshot = agentManager.getAgent(agentId);
-  const steered = options?.idleOnly
-    ? null
-    : await steerOrReplaceActiveRun(agentManager, agentId, prompt, options, promptStart);
+  const steered =
+    options?.idleOnly || options?.expectedActiveTurnId !== undefined
+      ? null
+      : await steerOrReplaceActiveRun(agentManager, agentId, prompt, options, promptStart);
   if (options?.idleOnly && agentManager.hasInFlightRun(agentId)) {
     throw new AgentTurnBusyError(`Agent ${agentId} is running`);
   }
@@ -258,6 +285,7 @@ export async function unarchiveAgentState(
 
 export interface SendPromptToAgentParams {
   idleOnly?: boolean;
+  expectedActiveTurnId?: string | null;
   admit?: StartAgentRunOptions["admit"];
   /** Awaited after the agent is loaded and its mode is set, before the prompt is handed to a run. */
   beforeDispatch?: () => Promise<void>;
@@ -452,6 +480,7 @@ export async function sendPreparedPromptToAgent(
   return await startAgentRun(params.agentManager, params.agentId, params.prompt, params.logger, {
     replaceRunning: !params.idleOnly,
     idleOnly: params.idleOnly,
+    expectedActiveTurnId: params.expectedActiveTurnId,
     admit: params.admit,
     onDispatch: params.onDispatch,
     activeTurnBehavior: params.activeTurnBehavior,

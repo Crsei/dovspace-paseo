@@ -2,8 +2,8 @@
 
 Paseo links to a separately deployed Project Management service. PM owns accounts,
 sessions, workspaces, projects, Markdown, attachments, commands, and SSE; Paseo owns the
-entry point, workspace mapping, and status surface. Neither service reads the other's
-storage.
+entry point, workspace mapping, and status surface. The services keep separate storage.
+On a shared web origin, Workbench and PM share the browser session and sidebar preferences.
 
 Two delivery paths share one PM build:
 
@@ -20,15 +20,15 @@ host split.
 
 ## Baseline
 
-| Fact           | Value                                                                                                     |
-| -------------- | --------------------------------------------------------------------------------------------------------- |
-| PM repository  | `https://github.com/Crsei/project-management-agent-v4`                                                    |
-| Local checkout | `../project-management-agent-v4` (sibling; keep its pnpm workspace and lockfile)                          |
-| PM commit      | `4c48a57d8ba9936b6b2fd57aa0fef63041be5489`                                                                |
-| PM version     | `0.1.1-preview.2`                                                                                         |
-| OpenAPI        | `docs/contracts/openapi.yaml`, SHA-256 `11249ede732705785731e00888b7e24d3069bea18a62cb4598c59f4022221089` |
-| Operations     | 187 across 174 paths                                                                                      |
-| Paseo commit   | recorded by `docs/pm-integration-clone.json` at each refresh                                              |
+| Fact           | Value                                                                              |
+| -------------- | ---------------------------------------------------------------------------------- |
+| PM repository  | `https://github.com/Crsei/project-management-agent-v4`                             |
+| Local checkout | `../project-management-agent-v4` (sibling; keep its pnpm workspace and lockfile)   |
+| PM commit      | `pmCommit` in [`pm-integration-baseline.json`](pm-integration-baseline.json)       |
+| PM version     | `0.1.1-preview.2`                                                                  |
+| OpenAPI        | `docs/contracts/openapi.yaml` in the PM checkout; the baseline records its SHA-256 |
+| Operations     | [Generated contract baseline](pm-integration-baseline.json)                        |
+| Paseo commit   | recorded by `docs/pm-integration-clone.json` at each refresh                       |
 
 `docs/pm-integration-baseline.json` is generated from the PM checkout.
 `docs/pm-integration-clone.json` records the clone, branch position, dirty-file count, and
@@ -53,18 +53,72 @@ The Paseo integration runs its own PM entry on `3225`, separate from the legacy
 `3224` gateway:
 
 ```bash
-npm run pm:local:start   # API :4195, gateway :3225, logs in .dev/pm-integration
+npm run pm:local:start   # API, worker, Agent API and gateway; logs in .dev/pm-integration
 npm run pm:local:status
 npm run pm:local:stop
 ```
 
-The API keeps PM's data root and database; only its listening port and
-`PUBLIC_ORIGIN` change. `3224`/`4194` are stopped and left free for other
-consumers; the Paseo plugin and all verification scripts use `3225`.
+Use Linux with Node 24 in the PM checkout. Build the PM backend and web first.
+Keep `.env`, `.env.worker` and `.env.agent` in that checkout. Run only one API
+and worker against the same database and data root. The launcher leaves
+`3224`/`4194` alone. For the local Paseo task connector, keep `task-sessions.json`
+and its private `paseo-host-credential` in `.dev/pm-integration/deployed-config/`.
+Do not commit either file.
+
+For read-only repository references in **Project → Knowledge base**, use the PM
+document sources or put `knowledge.json` in that same private directory before
+starting the API. It takes an array of grants: each names one `workspaceId`,
+`projectId`, a unique `sourceId` starting with `repo-`, a display `name`, an
+absolute repository `root` and `files` (explicit relative Markdown paths).
+Use the private `PM_KNOWLEDGE_CATALOG` file setting on a standalone PM API.
+Grant only files every project reader may see. This doesn't authorize a checkout,
+scripts, or writes. If a file changes, review its current version in PM before
+dispatching another task that requires it. The existing source's own permissions
+still apply when reading it through another surface.
+
+**Task → Development basis** previews the role, paths, stage and reading list.
+Previewing is not delivery. A context export records retrieval; an Agent tool
+receipt identifies the delivered versions. Neither proves model comprehension,
+Skill execution or task acceptance. Review proposed changes in **Knowledge base**
+with the PM account, not a delegated Agent tool.
+
+Start and status return nonzero if a role is missing, PM is not ready or the
+Agent API is unreachable directly or through the gateway. An Agent access
+response checks connectivity, not the user's project grants. Use the PM
+diagnostics page to locate a failed storage check. Deleting a project in PM
+does not release its registered storage: keep the project directory and its
+`.dovspace` metadata, even when cleaning up test data.
+
+The Bots directory plugin can use the same-user PM Unix socket without a PM
+login. Workspace integration policy still applies. A chat linked to one task
+can read its current decision excerpts and refresh them with `read_task_decisions`.
+The socket does not expose the full change history, draft alternatives or a
+way to approve a decision. Task displays are PM comments; publishing requires
+write access. The gateway and PM TCP API still require their usual sessions.
+If you override the default API port `4195`, set `PM_BOOTS_LOCAL_API_PORT` in
+the Paseo daemon environment.
+
+The Storyboard product partner shows questions and options in the embedded
+chat. Reviewing a candidate does not share it. The project receives only the
+proposal you submit, not the chat or personal notes.
+
+## Project work
+
+Use `npm run pm:work -- account me` before working on live PM data. Keep the
+operator's `origin` (the local gateway), `actorId`, `email`, `workspaceId` and
+`projectId` in `~/.pm-cli-sessions/dovspace-paseo/work.json` (0600, directory
+0700). Never put a password or token in that file. Run `npm run pm:work -- login`
+to renew the private CLI session. The page verifier's account is only for QA.
+
+`npm run pm:work -- task list` and `npm run pm:work -- knowledge list` use that
+project. Task creation defaults to it too. Use the same workspace in the browser:
+a project grant does not move the project into your original workspace.
+After changing `task-sessions.json`, check for active Agent runs, then use
+`scripts/pm/start-local.sh restart-agent` to reload only the PM Agent API.
 
 ## Adapter
 
-`packages/pm-integration` is Paseo's only PM API client. It has no runtime dependency
+`packages/pm-integration` is Paseo's server-side PM API client. It has no runtime dependency
 beyond `fetch`.
 
 - `src/generated/operations.gen.ts` is generated from PM's OpenAPI by
@@ -76,8 +130,9 @@ beyond `fetch`.
   and SSE reconnect with `Last-Event-ID`.
 - `src/client.ts` exposes `PmClient.request(operationId)`, `probe()`, `download()`,
   `subscribe()`, `executeCommand()`, and `getCommandReceipt()`.
-- `src/pages.ts` is the PM page registry used for deep links: 34 production routes with
-  auth level, parameters, and PM dependencies. Lab routes are excluded.
+- `src/pages.ts` registers production deep links, including `project-story`,
+  `project-workbench` and `project-displays`, with their auth level, parameters and PM dependencies.
+  Lab routes are excluded.
 
 Writes never retry. `PmClient.executeCommand()` throws
 `PmCommandOutcomeUnknownError` when a write may have committed; callers must query the
@@ -114,12 +169,17 @@ fails the probe. Pass `--token`, `--cookie`, or set `PM_INTEGRATION_TOKEN` /
   `pm.target`
 - a full screen with health, session, workspace/project selection, and every PM page
   grouped by scope
-- a sidebar footer entry, workspace-row `PM` badge for mapped workspaces, Command Center
-  entry, and settings screen
+- a sidebar entry, workspace-row `PM` badge for mapped workspaces, Command Center
+  entries for status and settings, and a host-scoped settings screen
 - settings (host-scoped): PM base URL, open mode, and Paseo workspace ↔ PM workspace/project
   mappings
 
-Credentials stay in the daemon environment:
+See [Better Paseo Tasks vs. PM](better-paseo-tasks-vs-pm.md) for the separate Agent
+board's source inventory and how its interactions and state differ from PM work items.
+The [PM experience roadmap](pm-experience-roadmap.md) lists the workspace and review
+flows, their acceptance criteria, and the planned Agent analysis features.
+
+The host's integration credentials stay in the daemon environment. They are not a web login:
 
 ```bash
 PM_INTEGRATION_BASE_URL=http://127.0.0.1:3225   # optional override of the setting
@@ -186,34 +246,179 @@ Paseo's container:
 - `index.web.tsx` renders a same-origin iframe at `/pm/`; Electron uses the same file.
   The sandbox keeps `allow-same-origin` so PM's HttpOnly session survives; the frame is
   trusted, same-origin content, not an untrusted embed.
+- With the Workbench tabs active, Paseo owns the sidebar, its width and the mobile
+  drawer. Embedded PM shows page content without a second navigation rail.
+  Standalone PM and embeds without Workbench keep their own navigation.
+- Paseo waits for PM's `pm:ready` before showing the iframe: a browser load event also
+  fires for a gateway error page. If the wait is noticeable, Paseo shows its standard
+  loading animation. You can go back while waiting, or reload the requested PM page if
+  it fails.
 - `?pmPath=/pm/...` selects the initial route. PM posts `pm:ready`, `pm:route`,
-  `pm:auth`, `pm:logout`, `pm:unauthorized`, `pm:workspace-lost`, and `pm:error` to the
-  parent; the parent checks both `event.origin` and `event.source` against the frame and
-  ignores everything else.
-- The route is reachable from the Command Center (`Project Management`). PM remains the
-  owner of login, session renewal, workspace access, and logout.
-- `index.tsx` is the mobile fallback: it opens `EXPO_PUBLIC_PM_URL` in the system browser
-  when configured and otherwise points at the PM sidebar entry. A native WebView remains
-  deferred.
+  `pm:auth`, `pm:logout`, `pm:unauthorized`, `pm:workspace-lost`, `pm:error`, and
+  `pm:exit` to the parent; the parent checks both `event.origin` and `event.source`
+  against the frame and ignores everything else.
+- In **New project**, **Create with Agent** opens a separate conversation using the
+  current Paseo workspace's Agent settings. Hiding it keeps the conversation; closing
+  the editor disconnects it. Each send shares the editable project fields and brief,
+  not the local directory or creation journal. A reply can update the draft, not
+  submit it or overwrite a field changed while the Agent was answering.
+- The conversation uses the existing Paseo runtime. PM offers a slot in the trusted
+  iframe document (`pm:project-draft-agent:v1`); Paseo fits its chat panel over that slot.
+  Standalone PM keeps the manual editor without connecting to another Agent provider.
+- Open `Project Management` from the Command Center or use the **Workbench** sidebar.
+  On the shared web origin, sign in or out once in either view. The browser requests
+  the current account's workspace and project directory from `/pm-api`. No PM session
+  is copied to the daemon. Signing out does not close local agents or terminals.
+- **Agent** restores Paseo's workspace list, History, Search, Schedules and installed
+  plugin rows. Click the Dovspace logo to browse PM and project tools without
+  leaving the current page. A PM task link opens its saved brief before you launch.
+  In local development, open PM and Workbench on the same port. A task link keeps
+  the hostname you signed in on: `localhost` and `127.0.0.1` don't share cookies.
+- Open **Settings** at the bottom of the sidebar. **General** and **Appearance**
+  apply to Agent and PM. Search for a page or topic, such as SLA, templates or
+  GitHub. Choose a workspace before changing its settings. **My teams** opens
+  one team's members, workflow and planning options. Manage host plugins under
+  **Host → Plugins**.
+- Appearance stays on your device. PM syncs personal preferences to your account.
+  Workspace admins publish shared libraries and team rules. Import previous
+  local drafts explicitly; importing a shared library publishes it to others.
+- Preview **SLA** and **My teams → Automation** before enabling a schedule.
+  Team writes run as the publishing administrator. Inbox alerts work without
+  email. To receive mail, verify your recovery address and opt in. The worker
+  needs SMTP and `NOTIFICATION_MAIL_ENABLED=true`.
+- **Authorized applications** separates personal connections and OAuth grants
+  from workspace limits. PM tools start read-only. To use an outbound provider,
+  approve its HTTPS origin and access level. The project connection and existing
+  tool or repository allowlists still apply. A **Deployment draft** grants no access.
+- **Usage & limits** estimates costs from observed runs and administrator rates,
+  without billing or hard caps. For workspace or archived team deletion, check
+  the export and confirm your password. Cancel on the same page within 30 days.
+  This retires access, not source files, backups or retained audit records.
+- **Inbox** contains your notifications. Use **Activity** for workspace changes.
+  With a notification focused, press **M** to toggle read, **E** to archive or
+  return it, or **O** to open its target. **Ctrl/Cmd+Z** undoes the last change.
+- Drag a top tab to move it. Right-click to pin it, close others or close tabs
+  to its right. Pinned tabs stay open. Use **+ → Reopen closed page** or
+  **Alt+Shift+R** to restore the last group. On the web, **Alt+Shift+W** closes
+  a page; browsers can reserve **Ctrl/Cmd+W** for the whole window tab.
+  Closing an Agent page doesn't stop its sessions.
+- Board, List, Table and other project views share a tab. Return to that tab
+  for the last view and filters. A task's Back button returns to the originating
+  view. Reloading restores tabs in this window for the same account, subject to
+  current access. Select the Agent header's project to check the execution
+  directory, open its linked task or jump to **Task results**, **Product storyboard**
+  or **Result library**.
+- **Project → Workbench** puts pending reviews and blockers first. **Results**
+  sorts by recent updates. Filter by batch or status and open a result to check
+  its files, tests, Git changes, handoffs and versions. Each task counts once.
+  Only formal review of the latest submission on the current revision counts as
+  acceptance. Finishing a task, publishing a report and passing a test are separate facts.
+- Choose **Requirements** for linked documents and criteria, **Design** for Figma
+  frames and implementation screenshots, or **Handoffs** to trace inputs and
+  results. **Archive** includes canceled and archived tasks. **Project recap**
+  exports locally; a slideshow of results is not a recording of a test run.
+- **Tools** opens the resizable panels for sessions, the publication canvas,
+  review, reading and a personal whiteboard. Layout and whiteboard edits stay
+  in this browser, scoped to your account and project.
+- Switch between **Auto**, **Guided** and **Expert** anywhere in a project. The
+  choice changes the level of explanation, not permissions or approval requirements.
+- In **Project → Storyboard**, start with an idea or review a saved requirement edit.
+  Compare options, check affected tasks, then share a proposal. A decision records
+  your choice. Apply the listed edits individually. Replanning, implementation,
+  verification and confirming the outcome are separate actions. Unknown outcomes
+  must be reconciled against the original request, never submitted as a new one.
+- **History → Development** places dated recaps alongside real publications.
+  A recap cites a source; it cannot backdate a publication or attest to approval.
+  **Decisions** replays formal decisions and compares display versions. Usage covers only
+  observable turns attributed to the change. Missing data is not zero cost.
+  **Memory** controls project-scoped notes in this browser. Only confirmed notes
+  with sharing enabled guide new partner prompts. Agent Chat retains messages
+  separately. Paseo conversations use the selected workspace's actual permissions.
+- A PM task Agent can publish a static HTML page, a blackboard of Markdown cards
+  or a report when it delivers work. To request another display from an available
+  PM session, select **Task results → Ask Agent to generate**. Publication uses
+  task comment permissions and doesn't close the task. Project readers and
+  authorized Agents can read the source without access to the original chat.
+  Hiding the comment removes its preview and canvas card, not its history.
+  For a read-only Agent integration, a workspace administrator can grant a
+  named member **Task development updates** for one project in **Authorized
+  applications**. A signed development session on the current task revision can
+  post progress or displays and propose knowledge for review. This doesn't
+  authorize other writes, external clients, acceptance or deployment. Changing
+  the membership invalidates the grant. Blocking the Agent disables it.
+- **Display canvas** connects publications in time order. Dashed lines show task
+  relationships, not execution order. Pan, zoom or drag a card to arrange the view.
+  Play the timeline, scrub to a result, or choose **Go to related display**.
+  Double-click a card to read it, or select **Open task** for its original context.
+  Use the version indicators to update only an affected display. An earlier
+  publication is not evidence that the new requirement has passed.
+- Use **Ctrl/Cmd+K** for projects, tasks, documents, Agent titles, workspaces
+  and actions. **/** searches within the project list or a task collection.
+  In Workbench, use a project's menu to favorite, pin or move it. The logo
+  brings the navigation back from Agent or the collapsed icon rail.
+- **Home** shows active sessions across authorized workspaces and connected hosts.
+  Filter by host, project, provider or source to find a Bot, scheduled run or
+  independent chat. The review queue is based on PM workflow status. Offline
+  hosts and unavailable sources do not count as completed runs.
+- In Agent, choose **Task** above the composer or in the project menu. A step
+  count comes from the current plan. **Find or create a task** searches the
+  mapped project. Confirm an existing task, an addition, a subtask or a new
+  task; sending an ordinary chat message never creates a task.
+- On a board, select an execution summary to open the task's **Agent** tab.
+  Open the original conversation to answer requests or continue work. To run
+  another Agent on the same revision, give it a distinct role in the handoff.
+  Roles share the checkout. Use **Review** to check delivery separately from
+  the run outcome, **Changes** for diffs and **Activity** for audit events.
+- Choose a PM workspace by name at the top of Workbench or in PM. The last choice is
+  scoped to the browser origin and PM account and checked against current memberships.
+  If several are available and none is selected, choose one. Choose **All workspaces**
+  to bypass restoration. Switching does not change the open checkout or grant project access.
+- PM links keep their original workspace, project and task. A link to a workspace you
+  cannot access opens the chooser instead. Sign in with another account or request an invitation.
+- The native Command Center entry uses the build's `EXPO_PUBLIC_PM_URL`. If it is
+  unset, open `Project Management settings` in the Command Center, set the Base URL,
+  and open PM from the sidebar.
 - In the Expo dev server, `packages/app/metro.config.cjs` proxies `/pm` and `/pm-api` to
   `PASEO_PM_DEV_ORIGIN` (default `http://127.0.0.1:3225`) and rewrites the dev Origin to
   that target for PM's origin check. This is dev-only; the production edge must set PM's
-  `PUBLIC_ORIGIN` to the shared origin and leave Origin unchanged.
-- The plugin's sidebar entry calls `client.openRoute("/project-management")` when the
-  host provides it, so the bottom-left PM row opens the container instead of a browser
-  tab. Older hosts without `openRoute` fall back to `baseUrl + "/pm"`.
+  `PUBLIC_ORIGIN` to the shared origin and leave Origin unchanged. `PM_PUBLIC_ORIGIN` on
+  the PM process must name that same target, as `npm run pm:local:start` does when it is
+  unset. A value left over from the unified edge rejects every POST with
+  `403 origin_forbidden` while GETs still load, so saved-change review reads fail and the
+  task description shows "Saved changes unavailable".
+- On Web and Electron, the plugin sidebar opens `/project-management` in Paseo. Links
+  from Workbench, Bots and PM to pages on the shared origin or Expo's configured
+  PM gateway open in that same tab. The address keeps the page, filters and evidence
+  anchor in `pmPath`. In PM, a normal click on a local Workbench link returns to
+  that surface in the same tab. Other PM deployments, protected account flows and
+  standalone Agent pages use the external opener. On native, the sidebar opens `/pm/` at the
+  plugin's configured Base URL in the browser.
+- On Web and Electron, open the gear → **Settings** from Agent or PM. **Agent + PM**
+  contains **General** (interface language) and **Appearance** (theme and fonts).
+  PM supports Simplified Chinese and English. Other languages show PM, including
+  project drafting, in English without changing the language of Agent.
+- In **PM**, choose display preferences, account, workspace, notifications,
+  integrations, billing, workflows and data, or Agent extensions. The workspace
+  name above the editor switches workspaces. A link to a particular PM setting
+  keeps its workspace and opens that editor in Settings. The host's **PM
+  connection & mappings** controls the plugin connection, not your PM login.
+- On a shared origin, hidden PM tabs release their live subscriptions. Where Web
+  Locks are available, one visible window subscribes; the others refresh their
+  own authorized snapshots every 15 seconds. Windows do not exchange task data.
 
 #### Visual contract
 
 Paseo's default `light` and `dark` themes mirror PM's palette and type roles. The container
 passes the host appearance into the frame through a same-origin adapter: on `pm:ready` and
 whenever Paseo's theme changes, the adapter sets the frame document's scheme and PM's CSS
-variables on `documentElement`. PM reads the variables it already uses for its own chrome,
-so this needs no PM repository change.
+variables on `documentElement`. The frame's `data-pm-theme="paseo"` marks Paseo as the
+theme owner. PM links back to the shared controls instead of showing a second picker.
+PM's settings catalog owns the editors within each group. The frame announces the
+group with the PM route, so a deep link selects the matching Settings row.
 
-The adapter does not write PM's preference store. PM keeps its own theme and accent choices
-for standalone use, and the embedded frame changes only for the life of the session. Theme
-variants are forwarded the same way. The iframe background follows the host surface from
+The adapter does not write PM's preference store. PM keeps its own language, fonts,
+theme and accent for standalone use, even when a PM-only preference is saved from
+Settings. Theme variants are forwarded the same way. The iframe background follows the host surface from
 first paint, which avoids a white flash before PM mounts. This contract applies to the
 same-origin embed; on the host split, PM runs on its own origin and keeps its own theme.
 The plan and its verification record are in `docs/refactors/pm-style-alignment.md`.
@@ -242,13 +447,13 @@ Recorded on 2026-11-26 against the local PM gateway (`:3225`) and the rebuilt PM
 | Live route probe (anonymous)    | 187/187 reachable; writes rejected before mutation                                                                                                                                                    |
 | Live route probe (test session) | 187/187 reachable (45 × 200, 67 × 400, 40 × 401, 2 × 403, 30 × 404, 3 × 503)                                                                                                                          |
 | Page matrix (3225/4195)         | 34/34 production pages passed with an isolated PM test account and Chrome                                                                                                                             |
-| Direct sidebar entry            | Opens `http://127.0.0.1:3225/pm`; unauthenticated load shows PM's login page, not the bootstrap error surface                                                                                         |
+| Direct sidebar entry            | Opens `/project-management` on the Paseo origin; PM owns the login page when no browser session exists.                                                                                               |
 | Plugin                          | typecheck + lint clean; real compiler produced client/server bundles; an isolated daemon loaded all six RPCs and returned live status, the test actor, one workspace, and an explicit unmapped target |
 | PM ready                        | **200** after removing the stale `859e19a1…/PRJ-001` mount and its project blob registration                                                                                                          |
 | PM web base build               | `PM_WEB_BASE=/pm/`; clean `dist` has 0 root-relative `/assets` URLs, all HTML script/link URLs under `/pm/`, and the provenance marker matches every emitted file                                     |
 | Same-origin gateway             | `/pm/`, `/pm/assets/*`, `/pm/agent/*`, `/pm/legal.html`, `/pm-api/api/*`, `/pm-api/health/*` return 200; `/pm-api/api/v1/internal/*` returns 404; legacy `/api/*` unchanged                           |
 | Same-origin browser load        | `/pm/` boots to the PM login page; requests use `/pm-api/api/v1/*`; an iframe receives `pm:ready` and `pm:route` from PM                                                                              |
-| Paseo container                 | Built web export; `/project-management` renders the sandboxed `/pm/` iframe, PM's login page loads, the toolbar exposes Back/Reload/Open in browser, and `pm:route` updates `?pmPath=`                |
+| Paseo container                 | Built web export; `/project-management` renders the sandboxed `/pm/` iframe; no Paseo or PM workspace top bar; PM's sidebar/back control returns to the previous Paseo page via `pm:exit`             |
 
 The page matrix used a dedicated account created with PM's `scripts/create-account.ts`,
 a sample workspace, and the session in `artifacts/pm-test-session.json` (ignored, 0600).
@@ -261,6 +466,5 @@ a sample workspace, and the session in `artifacts/pm-test-session.json` (ignored
 - Same-origin embedding was verified against the built web bundle, the PM gateway, and a
   browser iframe. The Caddyfile was not run in this checkout (`caddy` is not installed);
   run `caddy validate --config deploy/pm-integration/Caddyfile` before deploying.
-- PM page titles and content are Chinese/English by PM's own locale; Paseo only links.
 - The PM Agent API and `/mcp` are routed by the PM gateway. Paseo proxies only
   `/pm-api/agent/api/*` on the shared origin; `/mcp` and `/oauth/*` stay on the PM host.

@@ -53,7 +53,7 @@ export interface CommandCenterWorkspaceProject {
   iconDataUri: string | null;
 }
 
-/** An agent a workspace can be found by. Agents are never results of their own. */
+/** A workspace match hint, separate from the individual conversation results in All. */
 export interface CommandCenterWorkspaceAgent {
   id: string;
   title: string;

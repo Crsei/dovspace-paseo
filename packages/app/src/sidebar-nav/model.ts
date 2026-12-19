@@ -1,4 +1,5 @@
 import type { PluginSidebarGroup } from "@/plugins/sidebar-groups";
+import { WORKBENCH_VIEW_ID } from "@/plugins/sidebar-view/catalog";
 import type { PluginSidebarSection } from "@/plugins/types";
 
 export type SidebarSection = PluginSidebarSection;
@@ -77,6 +78,43 @@ export function pluginSidebarNavKey(
   group: Pick<PluginSidebarGroup, "pluginId" | "contributionId">,
 ): string {
   return `plugin:${group.pluginId}:${group.contributionId}`;
+}
+
+const pmEntry = pluginSidebarNavKey({ pluginId: "dovspace-pm", contributionId: "open-pm-header" });
+
+// Internal contributions are not reorderable launcher rows. Leave saved
+// preferences untouched so a host without Workbench gets its normal header.
+export function sidebarHeaderGroups(groups: PluginSidebarGroup[], integrated: boolean) {
+  let account: PluginSidebarGroup | undefined;
+  let observer: PluginSidebarGroup | undefined;
+  const pluginGroups = groups.filter((group) => {
+    if (group.pluginId !== "dovspace-workbench") return true;
+    if (group.contributionId === "account-settings") {
+      if (integrated) account = group;
+      return false;
+    }
+    if (integrated && group.contributionId === "workbench") {
+      observer = group;
+      return false;
+    }
+    return true;
+  });
+  return { pluginGroups, account, observer };
+}
+
+export function visibleSidebarHeaderItems(
+  items: readonly SidebarNavItem<"header">[],
+  overrideId: string | null,
+) {
+  return items.filter((item) => {
+    if (!item.visible) return false;
+    if (overrideId === null) return true;
+    if (item.kind === "builtin") return false;
+    if (overrideId !== WORKBENCH_VIEW_ID) return true;
+    // Workbench's own entry observes the active plugin route and renders
+    // nothing while its sidebar is mounted. Keep that subscription alive.
+    return item.key !== pmEntry;
+  });
 }
 
 function isBuiltinSidebarItemId<Section extends SidebarSection>(

@@ -3658,9 +3658,26 @@ export class AgentManager {
     prompt: AgentPromptInput,
     options?: AgentRunOptions,
     promptStart?: ForegroundPromptStart,
+    expectedActiveTurnId?: string | null,
   ): Promise<AsyncGenerator<AgentStreamEvent>> {
     this.requireSessionAgent(agentId);
-    return this.replaceRunInForegroundLane(agentId, prompt, options, promptStart);
+    return this.replaceRunInForegroundLane(
+      agentId,
+      prompt,
+      options,
+      promptStart,
+      expectedActiveTurnId === undefined
+        ? undefined
+        : (live) => {
+            if (
+              expectedActiveTurnId === null
+                ? this.hasInFlightRun(live.id)
+                : live.activeTurnId !== expectedActiveTurnId
+            ) {
+              throw new AgentTurnChangedError("agent_active_turn_changed");
+            }
+          },
+    );
   }
 
   async steerAgentRun(

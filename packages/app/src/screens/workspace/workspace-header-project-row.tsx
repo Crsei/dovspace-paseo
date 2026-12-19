@@ -1,6 +1,8 @@
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 import { useIsCompactFormFactor } from "@/constants/layout";
+import { AgentContext } from "@/features/pm-container/agent-context";
+import { useWorkbenchNavigation } from "@/features/pm-container/page-store";
 import { HostBadge } from "@/hosts/host-badge";
 import { useHostBadges } from "@/hosts/use-host-badges";
 
@@ -25,16 +27,22 @@ export function WorkspaceHeaderProjectRow({
   const isCompact = useIsCompactFormFactor();
   const hostBadge = useHostBadges({ enabled: isCompact }).get(serverId) ?? null;
   const showProject = isSubtitleDistinct || isCompact;
-  if (!showProject && !hostBadge) {
-    return null;
-  }
+  const integrated = useWorkbenchNavigation();
+  if (!showProject && !hostBadge && !integrated) return null;
+  const project = showProject ? (
+    <Text testID="workspace-header-subtitle" style={styles.project} numberOfLines={1}>
+      {subtitle}
+    </Text>
+  ) : null;
   return (
     <View style={styles.row}>
-      {showProject ? (
-        <Text testID="workspace-header-subtitle" style={styles.project} numberOfLines={1}>
-          {subtitle}
-        </Text>
-      ) : null}
+      {integrated ? (
+        <AgentContext serverId={serverId} project={subtitle}>
+          {project}
+        </AgentContext>
+      ) : (
+        project
+      )}
       {showProject && hostBadge ? <Text style={styles.separator}>·</Text> : null}
       {hostBadge ? <HostBadge badge={hostBadge} /> : null}
     </View>

@@ -1393,6 +1393,21 @@ test("visible agents stay subscribed even before open-tab membership arrives", a
   expect(closed.agentIds).toEqual(visible.slice(0, 5));
 });
 
+test("removing a standalone conversation releases its demand without closing a workspace chat", async () => {
+  const world = new TimelineWorld();
+  world.sync.setConnected(true);
+  world.show("workspace", ["tab"]);
+  (await world.nextMembership()).succeed();
+  (await world.nextFetch("tab")).respond({ hasNewer: false });
+  world.sync.replaceVisibleAgentIds("project", ["project-agent"], "source");
+  (await world.nextMembership()).succeed();
+  (await world.nextFetch("project-agent")).respond({ hasNewer: false });
+  world.sync.replaceVisibleAgentIds("project", [], "source");
+  const remaining = await world.nextMembership();
+  expect(remaining.agentIds).toEqual(["tab"]);
+  remaining.succeed();
+});
+
 test("reconnect restores open demand and reopening a closed chat fetches again", async () => {
   const world = new TimelineWorld();
   world.sync.setConnected(true);

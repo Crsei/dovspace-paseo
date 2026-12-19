@@ -887,8 +887,8 @@ Register async handlers with `server.addHook(name, handler)`. See [Hooks](/docs/
 
 ## Sidebar views
 
-`addSidebarView({ id, title, description?, Component })` registers an optional replacement for the
-sidebar content region. It returns cleanup. The user selects one view in Settings > Sidebar;
+`addSidebarView({ id, title, description?, hideBuiltinHeaderItems?, Component })` registers an optional
+replacement for the sidebar content region. It returns cleanup. The user selects one view in Settings > Sidebar;
 registration does not activate it. See [Build a sidebar view](sidebar-views.md) for the props,
 ref-based queries and actions, device state and theme tokens.
 
@@ -970,7 +970,7 @@ if (navigation?.supportsFocusHost) {
 }
 ```
 
-Paseo owns the route, header, close action, host picker, error boundary, and query client. The plugin owns the screen body.
+Paseo owns the route, close action, host picker, error boundary, and query client. By default it also draws the screen's title row. In Dovspace Paseo, a screen with its own navigation can register `inlineHeader: true` and place `props.headerActions` in its toolbar or menu instead. Keep these controls reachable, including while the screen's data is loading or unavailable. Clients without this option keep the standard header.
 
 `addScreen({ id, title, Component })` registers a screen. `title` is the screen header's title: a
 [display text](#runtime-translations), or a function that takes the screen's params and returns
@@ -2184,6 +2184,7 @@ Every callback receives:
 | `paseo`                   | All                 | Selected host's existing `PaseoApi`.                                                                            |
 | `rpc(contract, input)`    | All                 | Typed call to this installation's daemon-side plugin handler.                                                   |
 | `openScreen(input)`       | All                 | Opens one of this plugin's registered screens: `{ screenId, params? }`.                                         |
+| `workspaceId`             | Global              | Active cached workspace ID on the selected host, or `null` outside a workspace. Older apps may omit this field. |
 | `workspace`               | Workspace and agent | Synchronous workspace snapshot.                                                                                 |
 | `agent`                   | Agent               | Synchronous matching agent snapshot.                                                                            |
 | `openPanel(id, options?)` | Workspace and agent | Opens a registered panel in the callback's current context. Pass `{ location: "explorer" }` to target Explorer. |

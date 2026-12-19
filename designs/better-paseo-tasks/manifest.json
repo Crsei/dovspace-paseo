@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "canvasId": "hEao8I6jJc",
+    "pageId": "VPpmgKm1bU",
+    "paseo": {
+      "version": "0.17.4",
+      "commit": "cc1a5a7af"
+    },
+    "betterPaseo": {
+      "version": "1.7.0",
+      "commit": "cf97c28f",
+      "checkout": "../better-paseo"
+    }
+  },
+  "entry": "index.html",
+  "prototypeStart": "3vPabaPaWd",
+  "frames": [
+    {
+      "id": "uh6suW3j1_",
+      "title": "04.0 · 高度复刻说明",
+      "file": "index.html",
+      "x": 84,
+      "y": 86,
+      "width": 1200,
+      "height": 184
+    },
+    {
+      "id": "3vPabaPaWd",
+      "title": "04.A · 桌面｜全部泳道",
+      "file": "frames/tasks-desktop.html",
+      "x": 84,
+      "y": 304,
+      "width": 1880,
+      "height": 998
+    },
+    {
+      "id": "0NEDvshPD_",
+      "title": "04.B · 桌面｜待回答会话详情",
+      "file": "frames/tasks-card.html",
+      "x": 2036,
+      "y": 304,
+      "width": 1880,
+      "height": 998
+    },
+    {
+      "id": "fUbCeaflKy",
+      "title": "04.C · 桌面｜待答问题对话框",
+      "file": "frames/tasks-desk-question.html",
+      "x": 84,
+      "y": 1381,
+      "width": 1880,
+      "height": 998
+    },
+    {
+      "id": "Gj45zl7EWf",
+      "title": "04.D · 窄屏 Web｜待输入",
+      "file": "frames/tasks-phone.html",
+      "x": 84,
+      "y": 2458,
+      "width": 412,
+      "height": 918
+    },
+    {
+      "id": "CETSmYIGYe",
+      "title": "04.E · 窄屏 Web｜回答问题",
+      "file": "frames/tasks-phone-question.html",
+      "x": 568,
+      "y": 2458,
+      "width": 412,
+      "height": 918
+    },
+    {
+      "id": "RhKPQlip2l",
+      "title": "04.F · 1024 px｜平板宽度看板",
+      "file": "frames/tasks-tablet.html",
+      "x": 1052,
+      "y": 2458,
+      "width": 1024,
+      "height": 938
+    },
+    {
+      "id": "kUuOnz8OQ6",
+      "title": "04.G · 1024 px｜原版筛选面板",
+      "file": "frames/tasks-filters.html",
+      "x": 84,
+      "y": 3475,
+      "width": 1024,
+      "height": 938
+    }
+  ],
+  "interactions": [
+    {
+      "from": "3vPabaPaWd",
+      "to": "0NEDvshPD_",
+      "label": "打开会话卡片详情",
+      "trigger": "click",
+      "transition": "instant"
+    },
+    {
+      "from": "3vPabaPaWd",
+      "to": "fUbCeaflKy",
+      "label": "查看问题",
+      "trigger": "click",
+      "transition": "instant"
+    },
+    {
+      "from": "0NEDvshPD_",
+      "to": "3vPabaPaWd",
+      "label": "关闭详情",
+      "trigger": "click",
+      "transition": "instant"
+    },
+    {
+      "from": "fUbCeaflKy",
+      "to": "3vPabaPaWd",
+      "label": "取消",
+      "trigger": "click",
+      "transition": "instant"
+    },
+    {
+      "from": "Gj45zl7EWf",
+      "to": "CETSmYIGYe",
+      "label": "查看问题",
+      "trigger": "click",
+      "transition": "instant"
+    },
+    {
+      "from": "CETSmYIGYe",
+      "to": "Gj45zl7EWf",
+      "label": "取消",
+      "trigger": "click",
+      "transition": "instant"
+    },
+    {
+      "from": "RhKPQlip2l",
+      "to": "kUuOnz8OQ6",
+      "label": "筛选",
+      "trigger": "click",
+      "transition": "instant"
+    },
+    {
+      "from": "kUuOnz8OQ6",
+      "to": "RhKPQlip2l",
+      "label": "关闭筛选",
+      "trigger": "click",
+      "transition": "instant"
+    }
+  ]
+}

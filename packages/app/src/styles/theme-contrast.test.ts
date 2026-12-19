@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { PluginThemeContribution } from "@getpaseo/plugin";
 import { buildPluginTheme } from "@/plugins/themes";
 import { contrastRatio } from "@/utils/color";
-import { THEME_OPTIONS, type Theme } from "./theme";
+import { lightTheme, THEME_OPTIONS, type Theme } from "./theme";
 
 // Palettes of the plugin themes users run into: Catppuccin (the e2e fixture) and
 // @mousebomb/paseo-solarized 0.1.1, the palette behind issue #7471.
@@ -104,6 +104,14 @@ it("keeps Solarized Dark's selected workspace timestamp readable", () => {
   expect(
     contrastRatio(colors.foregroundSidebarSelected, colors.surfaceSidebarSelected),
   ).toBeGreaterThanOrEqual(2.5);
+});
+
+it("keeps light-mode secondary text readable on the sidebar and raised surfaces", () => {
+  const { colors } = lightTheme;
+  for (const surface of [colors.surfaceSidebar, colors.surface1]) {
+    expect(contrastRatio(colors.foregroundMuted, surface)).toBeGreaterThanOrEqual(7);
+    expect(contrastRatio(colors.foregroundExtraMuted, surface)).toBeGreaterThanOrEqual(4.5);
+  }
 });
 
 describe.each(themes)("$name", ({ theme }) => {

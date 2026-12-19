@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { SettingsCard, SettingsSection, SettingsSelect } from "@/components/settings";
+import { isWeb } from "@/constants/platform";
 import { useAppSettings, type SendShortcut, type SendBehavior } from "@/hooks/use-settings";
 import { useHardwareKeyboardPresent, supportsConfigurableComposerSendKeys } from "@/keyboard";
 import { getShortcutOs } from "@/utils/shortcut-platform";
@@ -37,7 +38,7 @@ export function SendingSection() {
     [updateSettings],
   );
   return (
-    <SettingsSection title={t("settings.general.sending")}>
+    <SettingsSection title={t(isWeb ? "settings.groups.agent" : "settings.general.sending")}>
       <SettingsCard>
         {shortcutsAvailable ? (
           <SettingsSelect

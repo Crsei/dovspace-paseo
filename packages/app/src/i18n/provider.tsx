@@ -1,5 +1,5 @@
 import * as Localization from "expo-localization";
-import { type ReactNode, useMemo } from "react";
+import { type ReactNode, useLayoutEffect, useMemo, useState } from "react";
 import { I18nextProvider } from "react-i18next";
 import { isWeb } from "@/constants/platform";
 import { useAppSettings } from "@/hooks/use-settings";
@@ -24,7 +24,13 @@ export function I18nProvider({ children }: I18nProviderProps) {
   const systemLocales = useMemo(() => getSystemLocales(), []);
   const locale = resolveSupportedLocale(settings.language, systemLocales);
 
-  ensureI18nLanguageForRender(locale, i18n);
+  // Bundled translations load synchronously. Don't notify already mounted
+  // consumers during render, or remount them when the user switches languages.
+  const [ready, setReady] = useState(i18n.language === locale);
+  useLayoutEffect(() => {
+    ensureI18nLanguageForRender(locale, i18n);
+    setReady(true);
+  }, [locale]);
 
-  return <I18nextProvider i18n={i18n}>{children}</I18nextProvider>;
+  return ready ? <I18nextProvider i18n={i18n}>{children}</I18nextProvider> : null;
 }

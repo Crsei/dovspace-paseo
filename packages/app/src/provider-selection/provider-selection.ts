@@ -5,6 +5,7 @@ import type {
   ProviderSnapshotEntry,
 } from "@getpaseo/protocol/agent-types";
 import type { AgentProviderDefinition } from "@getpaseo/protocol/provider-manifest";
+import type { TFunction } from "i18next";
 import type { DraftCommandTarget } from "@/agent-commands";
 import { i18n } from "@/i18n/i18next";
 import { compareMatchScores, scoreTextFields } from "@getpaseo/protocol/search/text-match";
@@ -191,28 +192,23 @@ export function resolveSelectedModelLabel(input: {
   selectedProvider: string;
   selectedModel: string;
   isLoading: boolean;
+  t: TFunction;
 }): string {
+  const { t } = input;
   const selectedProvider = input.selectedProvider.trim();
-  if (!selectedProvider) {
-    return input.isLoading
-      ? i18n.t("providerSelection.loading")
-      : i18n.t("providerSelection.selectModel");
-  }
-
-  const provider = input.providers.find((entry) => entry.id === selectedProvider);
+  const provider =
+    selectedProvider && input.providers.find((entry) => entry.id === selectedProvider);
   if (!provider) {
-    return input.isLoading
-      ? i18n.t("providerSelection.loading")
-      : i18n.t("providerSelection.selectModel");
+    return input.isLoading ? t("providerSelection.loading") : t("providerSelection.selectModel");
   }
   if (provider.modelSelection.kind === "loading") {
-    return i18n.t("providerSelection.loading");
+    return t("providerSelection.loading");
   }
   if (provider.modelSelection.kind === "error") {
-    return i18n.t("providerSelection.error");
+    return t("providerSelection.error");
   }
   if (provider.modelSelection.kind !== "models") {
-    return i18n.t("providerSelection.selectModel");
+    return t("providerSelection.selectModel");
   }
 
   const model = provider.modelSelection.rows.find((entry) => entry.modelId === input.selectedModel);
@@ -225,7 +221,7 @@ export function resolveSelectedModelLabel(input: {
     model?.modelLabel ??
     defaultModel?.modelLabel ??
     provider.modelSelection.rows[0]?.modelLabel ??
-    i18n.t("providerSelection.selectModel")
+    t("providerSelection.selectModel")
   );
 }
 

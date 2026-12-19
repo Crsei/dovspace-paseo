@@ -60,6 +60,8 @@ At the start of non-trivial work, list `docs/` and skim anything relevant to the
 | [docs/native-text-selection.md](docs/native-text-selection.md)       | Native diagram grouping, selection boundaries and leading inline image limitations                                             |
 | [docs/file-observation.md](docs/file-observation.md)                 | Recursive watcher ownership, Linux constraints, teardown invariants, and Parcel comparison                                     |
 | [docs/pm-integration.md](docs/pm-integration.md)                     | PM adapter, contract generation, plugin surface, edge routing, and the live page matrix                                        |
+| [docs/pm-experience-roadmap.md](docs/pm-experience-roadmap.md)       | PM page improvements and proposed AI workflows, priorities, and acceptance criteria                                            |
+| [docs/better-paseo-tasks-vs-pm.md](docs/better-paseo-tasks-vs-pm.md) | Better Paseo Tasks source inventory and differences from the PM task pages                                                     |
 | [docs/testing.md](docs/testing.md)                                   | TDD workflow, determinism, real dependencies over mocks, test organization                                                     |
 | [docs/qa.md](docs/qa.md)                                             | QA evidence bar for pull requests — platform matrix, version drift, performance, UI proof                                      |
 | [docs/mobile-testing.md](docs/mobile-testing.md)                     | Maestro and mobile test workflows                                                                                              |
@@ -99,6 +101,10 @@ Do not:
 - Hedge with "generally", "typically", or "you may want to" when the answer is "do this".
 - Clear your throat: "It's worth noting that", "In order to", "This section covers".
 
+## Doop canvases
+
+For each new Doop canvas you create for this repository, set **Share → Anyone with the link can… → Edit**. If `.dev/doop-share-recipient` exists, invite the account listed there directly as an editor so the canvas appears in their Doop home. Verify the link setting and any configured invitation before sending the link. Doop creates canvases as private; sharing is a per-canvas handoff step. Keep the recipient file local.
+
 ## Quick start
 
 ```bash
@@ -107,6 +113,7 @@ npm run dev:app                      # Start Expo against the dev daemon
 npm run dev:desktop                  # Start Electron desktop dev
 npm run cli -- ls -a -g              # List all agents
 npm run cli -- daemon status         # Check daemon status
+npm run pm:work -- account me        # Verify the pinned PM operator before project work
 npm run typecheck                    # Always run after changes
 npm run lint                         # Always run after changes
 npm run format                       # Auto-format with Biome
@@ -118,6 +125,8 @@ Repo dev commands use checkout-local state by default. In this checkout, `PASEO_
 When Mo requests an APK, use `npm run build:apk:arm64` for an ARM64 build: writes `artifacts/paseo-dogfood-arm64.apk` with diagnostics without starting a device; `npm run build:apk` builds all four Android architectures.
 
 See [docs/development.md](docs/development.md) for full setup, build sync requirements, and debugging.
+
+For real PM project work, use `npm run pm:work -- …` and the [local operator profile](docs/pm-integration.md#project-work). Verify the same account and workspace in the browser before writing. If identity or scope differs, stop. Never use the page verifier's test session for project work.
 
 ## Release branches
 

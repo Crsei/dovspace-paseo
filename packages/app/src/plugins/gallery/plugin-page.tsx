@@ -443,6 +443,18 @@ export function PluginPage({
         <PluginPageSkeleton />
       </View>
     );
+  // Built-ins contribute settings through the host catalog, not the list of manageable installs.
+  if (!plugin && subject.kind === "installed" && subject.screenId)
+    return (
+      <View>
+        {back}
+        <PluginSettingsContent
+          serverId={serverId}
+          pluginId={subject.pluginId}
+          screenId={subject.screenId}
+        />
+      </View>
+    );
   if (!plugin && !listing)
     return (
       <Alert

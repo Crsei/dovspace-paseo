@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   buildLegacyPluginSurfaceRedirectRoute,
   buildPluginSurfaceRoute,
+  isWorkbenchChatRoute,
   parsePluginSurfaceRoute,
   pluginScreenParamsFromRoute,
+  usesWorkbenchRail,
 } from "./routes";
 
 describe("buildPluginSurfaceRoute", () => {
@@ -58,6 +60,39 @@ describe("parsePluginSurfaceRoute", () => {
   it("ignores routes that are not plugin screens", () => {
     expect(parsePluginSurfaceRoute("/h/local/workspace/abc")).toBeNull();
     expect(parsePluginSurfaceRoute("/h/local/plugin/review/settings/general")).toBeNull();
+  });
+});
+
+it("keeps Agent tools in the native sidebar and project tools in the workbench", () => {
+  for (const path of [
+    "/new",
+    "/sessions",
+    "/schedules",
+    "/h/h/workspace/a",
+    "/h/h/plugin/bots/surface/bots",
+  ]) {
+    expect(usesWorkbenchRail(path)).toBe(false);
+  }
+  expect(usesWorkbenchRail("/project-management")).toBe(true);
+  expect(usesWorkbenchRail("/h/h/plugin/dovspace-workbench/surface/project")).toBe(true);
+});
+
+describe("Workbench chat links", () => {
+  const home = { kind: "surface", id: "home" } as const;
+  it("only restores chat for an unscoped Agent entry", () => {
+    expect(isWorkbenchChatRoute("dovspace-workbench", home, { serverId: "local" })).toBe(true);
+    expect(isWorkbenchChatRoute("dovspace-workbench", { kind: "surface", id: "project" }, {})).toBe(
+      false,
+    );
+    expect(isWorkbenchChatRoute("other", home, {})).toBe(false);
+  });
+
+  it("leaves task links, including invalid handoffs, with the task verifier", () => {
+    for (const taskId of ["TASK-1", "", ["TASK-1", "TASK-2"]]) {
+      expect(isWorkbenchChatRoute("dovspace-workbench", home, { "param.taskId": taskId })).toBe(
+        false,
+      );
+    }
   });
 });
 

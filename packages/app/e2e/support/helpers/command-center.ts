@@ -1,18 +1,13 @@
 import { expect, type Locator, type Page } from "@playwright/test";
+import { en } from "../../../src/i18n/resources/en";
 
 export type CommandCenterTabName = "All" | "Workspaces" | "Files" | "Actions";
 
 const TAB_PLACEHOLDERS: Record<CommandCenterTabName, string> = {
-  All: "Search workspaces, files, and actions...",
+  All: en.shell.commandCenter.global.placeholder,
   Workspaces: "Search workspaces...",
   Files: "Search files...",
   Actions: "Search actions...",
-};
-
-/** Outside a workspace there are no files to search, so All does not offer them. */
-const TAB_PLACEHOLDERS_WITHOUT_WORKSPACE: Record<CommandCenterTabName, string> = {
-  ...TAB_PLACEHOLDERS,
-  All: "Search workspaces and actions...",
 };
 
 // Opens the command center / global search palette from the sidebar and returns its panel.
@@ -55,12 +50,12 @@ export async function expectCommandCenterTab(
   name: CommandCenterTabName,
   options: { workspaceOpen?: boolean } = {},
 ): Promise<void> {
-  const placeholders =
-    options.workspaceOpen === false ? TAB_PLACEHOLDERS_WITHOUT_WORKSPACE : TAB_PLACEHOLDERS;
+  if (options.workspaceOpen === false)
+    await expect(commandCenterTab(panel, "Files")).toHaveCount(0);
   await expect(commandCenterTab(panel, name)).toHaveAttribute("aria-selected", "true");
   await expect(panel.getByTestId("command-center-input")).toHaveAttribute(
     "placeholder",
-    placeholders[name],
+    TAB_PLACEHOLDERS[name],
   );
 }
 

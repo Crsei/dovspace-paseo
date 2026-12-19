@@ -27,6 +27,7 @@ function KnownHostRoute() {
   const startupRoute = resolveStartupRoute({
     route: { kind: "host", serverId: routeServerId },
     startupBlocker: bootstrapState.startupBlocker,
+    hasGivenUpWaitingForHost: bootstrapState.hasGivenUpWaitingForHost,
     hostRegistryStatus,
     hosts,
   });

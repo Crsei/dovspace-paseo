@@ -1,10 +1,14 @@
+import type { AgentAttachment } from "@getpaseo/protocol/messages";
 import type { AttachmentMetadata, ComposerAttachment } from "@/attachments/types";
 
 export type ImageAttachment = AttachmentMetadata;
 
+export type ComposerContextAttachment = Extract<AgentAttachment, { type: "text" }>;
+
 export interface MessagePayload {
   text: string;
   attachments: ComposerAttachment[];
+  contextAttachment?: ComposerContextAttachment;
   cwd: string;
   forceSend?: boolean;
 }

@@ -7,6 +7,8 @@ import {
   useMemo,
   useState,
 } from "react";
+import { useColorScheme } from "react-native";
+import { themeForScheme } from "./system-themes";
 import { UnistylesRuntime } from "react-native-unistyles";
 import {
   DEFAULT_THEME_PREFERENCE,
@@ -65,10 +67,23 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
     return options.find((option) => option.id === settings.pluginThemeId) ?? null;
   }, [options, settings.pluginThemeId, settings.theme]);
 
+  const scheme = useColorScheme() === "dark" ? "dark" : "light";
+  // Keep Unistyles' native adaptive mode until a system palette is customized.
+  const systemTheme =
+    settings.theme === "auto" && (settings.autoLightTheme || settings.autoDarkTheme)
+      ? themeForScheme(
+          scheme,
+          scheme === "dark" ? settings.autoDarkTheme : settings.autoLightTheme,
+          options,
+        )
+      : null;
   const contentMaxWidth = resolveContentMaxWidth(settings);
   useEffect(() => {
     if (isLoading) return;
-    applyTheme({ preference: settings.theme, contributedTheme: selected });
+    applyTheme({
+      preference: typeof systemTheme === "string" ? systemTheme : settings.theme,
+      contributedTheme: typeof systemTheme === "string" ? null : (systemTheme ?? selected),
+    });
     applyAppearance({
       uiFontFamily: settings.uiFontFamily,
       monoFontFamily: settings.monoFontFamily,
@@ -82,6 +97,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
   }, [
     isLoading,
     selected,
+    systemTheme,
     settings.theme,
     settings.uiFontFamily,
     settings.monoFontFamily,

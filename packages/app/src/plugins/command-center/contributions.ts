@@ -27,7 +27,7 @@ export function buildPluginCommandCenterContributions(
         const common = createPluginCapabilities(plugin, source.navigation);
         try {
           if (item.context === "global") {
-            await item.onSelect({ context: "global", ...common });
+            await item.onSelect({ context: "global", ...common, workspaceId: source.workspaceId });
             return;
           }
           const workspace = source.workspaceId

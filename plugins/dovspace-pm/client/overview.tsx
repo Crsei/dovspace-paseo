@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useCallback, useEffect, useId, useMemo, useReducer, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import {
   openExternalUrl,
@@ -16,13 +17,22 @@ import {
   pmSessionRpc,
   pmStatusRpc,
   pmWorkspacesRpc,
+  type PmConnectionValues,
   type PmPageLink,
   type PmProject,
   type PmSession,
   type PmStatus,
   type PmWorkspace,
 } from "../shared/contracts.js";
+import {
+  browserProjects,
+  browserSession,
+  browserWorkspace,
+  browserWorkspaces,
+} from "./browser-session.js";
+import { healthLabel, failedChecks } from "./health.js";
 import { messages } from "./messages.js";
+import { pmBrowser, type PmBrowser } from "./web.js";
 
 interface PmOverviewProps extends PluginScreenProps {
   client: PluginClientContext;
@@ -193,222 +203,214 @@ function useOverviewStyles(theme: PluginScreenProps["theme"], compact: boolean):
   );
 }
 
-interface OverviewData {
-  status: PmStatus | null;
-  statusLoading: boolean;
-  statusError: string | null;
-  session: PmSession | null;
-  sessionError: string | null;
-  workspaces: PmWorkspace[] | null;
-  workspacesLoading: boolean;
-  workspacesError: string | null;
-  projects: PmProject[] | null;
-  projectsTruncated: boolean;
-  projectsLoading: boolean;
-  projectsError: string | null;
-  pages: PmPageLink[] | null;
-  pagesLoading: boolean;
-  pagesError: string | null;
-  selectedWorkspaceId: string | null;
-  selectedProjectId: string | null;
-  refresh(): void;
-  selectWorkspace(workspaceId: string): void;
-  toggleProject(projectId: string): void;
+// Private reads belong to one screen and one auth generation. A late response from
+// a previous login must never populate a new session, even for the same workspace.
+const overviewQuery = { retry: false, staleTime: Infinity, gcTime: 0 } as const;
+
+interface Selection {
+  generation: number;
+  signedOut: boolean;
+  workspaceId: string | null;
+  projectId: string | null;
 }
 
-function useOverviewData(settingsReady: boolean, configuredBaseUrl: string | null): OverviewData {
+type SelectionAction =
+  | { type: "changed" | "signed-out" }
+  | { type: "expired"; generation: number }
+  | { type: "workspace"; id: string | null }
+  | { type: "project"; id: string };
+
+function updateSelection(current: Selection, action: SelectionAction): Selection {
+  if (action.type === "expired" && current.generation !== action.generation) return current;
+  switch (action.type) {
+    case "workspace":
+      if (current.workspaceId === action.id) return current;
+      return { ...current, workspaceId: action.id, projectId: null };
+    case "project":
+      return { ...current, projectId: current.projectId === action.id ? null : action.id };
+    case "changed":
+    case "signed-out":
+    case "expired":
+      return {
+        generation: current.generation + 1,
+        signedOut: action.type !== "changed",
+        workspaceId: null,
+        projectId: null,
+      };
+  }
+}
+
+function useOverviewConnection(configuredBaseUrl: string | null, scope: readonly unknown[]) {
   const statusRpc = useRpc(pmStatusRpc);
-  const sessionRpc = useRpc(pmSessionRpc);
-  const workspacesRpc = useRpc(pmWorkspacesRpc);
-  const projectsRpc = useRpc(pmProjectsRpc);
   const pagesRpc = useRpc(pmPagesRpc);
-
-  const [status, setStatus] = useState<PmStatus | null>(null);
-  const [statusLoading, setStatusLoading] = useState(false);
-  const [statusError, setStatusError] = useState<string | null>(null);
-  const [session, setSession] = useState<PmSession | null>(null);
-  const [sessionError, setSessionError] = useState<string | null>(null);
-  const [refreshNonce, setRefreshNonce] = useState(0);
-  const [workspaces, setWorkspaces] = useState<PmWorkspace[] | null>(null);
-  const [workspacesLoading, setWorkspacesLoading] = useState(false);
-  const [workspacesError, setWorkspacesError] = useState<string | null>(null);
-  const [selectedWorkspaceId, setSelectedWorkspaceId] = useState<string | null>(null);
-  const [projects, setProjects] = useState<PmProject[] | null>(null);
-  const [projectsTruncated, setProjectsTruncated] = useState(false);
-  const [projectsLoading, setProjectsLoading] = useState(false);
-  const [projectsError, setProjectsError] = useState<string | null>(null);
-  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
-  const [pages, setPages] = useState<PmPageLink[] | null>(null);
-  const [pagesLoading, setPagesLoading] = useState(false);
-  const [pagesError, setPagesError] = useState<string | null>(null);
-
-  const refresh = useCallback(() => {
-    setRefreshNonce((nonce) => nonce + 1);
-  }, []);
-
-  useEffect(() => {
-    if (!settingsReady) return;
-    let cancelled = false;
-    setStatusLoading(true);
-    setStatusError(null);
-    setSession(null);
-    setSessionError(null);
-    void (async () => {
-      try {
-        const next = await statusRpc({ probe: true });
-        if (!cancelled) setStatus(next);
-      } catch (error) {
-        if (!cancelled) setStatusError(errorMessage(error));
-      } finally {
-        if (!cancelled) setStatusLoading(false);
-      }
-    })();
-    void (async () => {
-      try {
-        const next = await sessionRpc({});
-        if (!cancelled) setSession(next);
-      } catch (error) {
-        if (!cancelled) setSessionError(errorMessage(error));
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [settingsReady, configuredBaseUrl, refreshNonce, statusRpc, sessionRpc]);
-
-  const authenticated = session?.actor !== null && session?.actor !== undefined;
-
-  useEffect(() => {
-    if (!authenticated || !settingsReady) {
-      setWorkspaces(null);
-      setWorkspacesError(null);
-      setWorkspacesLoading(false);
-      setSelectedWorkspaceId(null);
-      setSelectedProjectId(null);
-      return;
-    }
-    let cancelled = false;
-    setWorkspacesLoading(true);
-    setWorkspacesError(null);
-    void (async () => {
-      try {
-        const page = await workspacesRpc({});
-        if (cancelled) return;
-        setWorkspaces(page.items);
-        setSelectedWorkspaceId((current) => keepExistingWorkspace(current, page.items));
-      } catch (error) {
-        if (!cancelled) {
-          setWorkspaces(null);
-          setWorkspacesError(errorMessage(error));
-        }
-      } finally {
-        if (!cancelled) setWorkspacesLoading(false);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [authenticated, settingsReady, workspacesRpc, refreshNonce]);
-
-  useEffect(() => {
-    if (!authenticated || !selectedWorkspaceId) {
-      setProjects(null);
-      setProjectsTruncated(false);
-      setProjectsError(null);
-      setProjectsLoading(false);
-      return;
-    }
-    let cancelled = false;
-    setProjects(null);
-    setProjectsTruncated(false);
-    setProjectsError(null);
-    setProjectsLoading(true);
-    void (async () => {
-      try {
-        const page = await projectsRpc({ workspaceId: selectedWorkspaceId });
-        if (cancelled) return;
-        setProjects(page.items);
-        setProjectsTruncated(page.truncated);
-      } catch (error) {
-        if (!cancelled) setProjectsError(errorMessage(error));
-      } finally {
-        if (!cancelled) setProjectsLoading(false);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [authenticated, selectedWorkspaceId, projectsRpc, refreshNonce]);
-
-  useEffect(() => {
-    if (!settingsReady) {
-      setPages(null);
-      setPagesError(null);
-      setPagesLoading(false);
-      return;
-    }
-    let cancelled = false;
-    setPages(null);
-    setPagesError(null);
-    setPagesLoading(true);
-    void (async () => {
-      try {
-        const output = await pagesRpc({
-          workspaceId: selectedWorkspaceId,
-          projectId: selectedProjectId,
-        });
-        if (!cancelled) setPages(output.pages);
-      } catch (error) {
-        if (!cancelled) setPagesError(errorMessage(error));
-      } finally {
-        if (!cancelled) setPagesLoading(false);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [settingsReady, selectedWorkspaceId, selectedProjectId, pagesRpc, refreshNonce]);
-
-  const selectWorkspace = useCallback((workspaceId: string) => {
-    setSelectedWorkspaceId(workspaceId);
-    setSelectedProjectId(null);
-  }, []);
-
-  const toggleProject = useCallback((projectId: string) => {
-    setSelectedProjectId((current) => (current === projectId ? null : projectId));
-  }, []);
-
+  const status = useQuery({
+    ...overviewQuery,
+    queryKey: [...scope, "status"],
+    enabled: !!configuredBaseUrl,
+    queryFn: () => statusRpc({ probe: true }),
+  });
+  // The environment can override the setting. Use the effective origin from
+  // either public RPC, without waiting for slow health probes or guessing.
+  const registry = useQuery({
+    ...overviewQuery,
+    queryKey: [...scope, "pages"],
+    enabled: !!configuredBaseUrl,
+    queryFn: () => pagesRpc({}),
+  });
+  const baseUrl = registry.data?.baseUrl ?? status.data?.baseUrl ?? null;
+  const browser = useMemo(() => pmBrowser(baseUrl), [baseUrl]);
   return {
-    status,
-    statusLoading,
-    statusError,
-    session,
-    sessionError,
-    workspaces,
-    workspacesLoading,
-    workspacesError,
-    projects,
-    projectsTruncated,
-    projectsLoading,
-    projectsError,
-    pages,
-    pagesLoading,
-    pagesError,
-    selectedWorkspaceId,
-    selectedProjectId,
-    refresh,
-    selectWorkspace,
-    toggleProject,
+    baseUrl,
+    browser,
+    registry,
+    status: status.data ?? null,
+    statusLoading: status.isFetching,
+    statusError: status.error?.message ?? null,
+    originError: !baseUrl && registry.error ? (status.error?.message ?? null) : null,
   };
 }
 
-function keepExistingWorkspace(
-  current: string | null,
-  items: readonly PmWorkspace[],
-): string | null {
-  if (!current) return null;
-  for (const item of items) if (item.id === current) return current;
-  return null;
+function useDirectory(
+  connection: { baseUrl: string | null; browser: PmBrowser | null; originError: string | null },
+  privateScope: readonly unknown[],
+  selection: Selection,
+  dispatch: (action: SelectionAction) => void,
+) {
+  const sessionRpc = useRpc(pmSessionRpc);
+  const workspacesRpc = useRpc(pmWorkspacesRpc);
+  const { baseUrl, browser } = connection;
+  useEffect(() => browser?.subscribeSession((type) => dispatch({ type })), [browser, dispatch]);
+
+  const signedOut = () => dispatch({ type: "expired", generation: selection.generation });
+  const sessionQuery = useQuery({
+    ...overviewQuery,
+    queryKey: [...privateScope, "session"],
+    enabled: !!baseUrl && !selection.signedOut,
+    queryFn: ({ signal }) =>
+      browser ? browserSession(browser.reader(signal, signedOut)) : sessionRpc({}),
+  });
+  const session = sessionQuery.data ?? null;
+  const actorId = session?.actor?.id;
+  const directory = useQuery({
+    ...overviewQuery,
+    queryKey: [...privateScope, "workspaces", actorId],
+    enabled: !!actorId,
+    queryFn: ({ signal }) =>
+      browser ? browserWorkspaces(browser.reader(signal, signedOut)) : workspacesRpc({}),
+  });
+  const workspaces = directory.data?.items;
+  const refetchWorkspaces = directory.refetch;
+  useEffect(() => {
+    if (!browser || !actorId) return;
+    return browser.subscribeWorkspace(actorId, (id, changed) => {
+      dispatch({ type: "workspace", id });
+      // A newly created PM workspace may not be in this screen's directory yet.
+      if (changed && id && workspaces && !workspaces.some((item) => item.id === id)) {
+        void refetchWorkspaces();
+      }
+    });
+  }, [browser, actorId, workspaces, refetchWorkspaces, dispatch]);
+
+  const workspace = browser
+    ? browserWorkspace(workspaces ?? [], selection.workspaceId)
+    : workspaces?.find((item) => item.id === selection.workspaceId);
+  const selectWorkspace = useCallback(
+    (id: string) => {
+      dispatch({ type: "workspace", id });
+      if (browser && actorId) browser.rememberWorkspace(actorId, id);
+    },
+    [actorId, browser, dispatch],
+  );
+  return {
+    workspace,
+    selectWorkspace,
+    signedOut,
+    actorId,
+    directoryUpdatedAt: directory.dataUpdatedAt,
+    session,
+    sessionError: sessionQuery.error?.message ?? connection.originError,
+    workspaces: workspaces ?? null,
+    workspacesLoading: directory.isFetching,
+    workspacesError: directory.error?.message ?? null,
+  };
+}
+
+function useOverviewData(configuredBaseUrl: string | null) {
+  const projectsRpc = useRpc(pmProjectsRpc);
+  const pagesRpc = useRpc(pmPagesRpc);
+  const instance = useId();
+  const [refreshNonce, setRefreshNonce] = useState(0);
+  const [selection, dispatch] = useReducer(updateSelection, {
+    generation: 0,
+    signedOut: false,
+    workspaceId: null,
+    projectId: null,
+  });
+  const refresh = useCallback(() => {
+    setRefreshNonce((nonce) => nonce + 1);
+    dispatch({ type: "changed" });
+  }, []);
+  const scope = ["pm-overview", instance, refreshNonce];
+  const connection = useOverviewConnection(configuredBaseUrl, scope);
+  const { baseUrl, browser, registry } = connection;
+  const privateScope = [...scope, baseUrl, selection.generation];
+  const directory = useDirectory(connection, privateScope, selection, dispatch);
+  const { workspace, actorId, signedOut } = directory;
+  const selectedWorkspaceId = workspace?.id ?? null;
+  const projects = useQuery({
+    ...overviewQuery,
+    queryKey: [
+      ...privateScope,
+      "projects",
+      actorId,
+      selectedWorkspaceId,
+      directory.directoryUpdatedAt,
+    ],
+    enabled: !!workspace,
+    queryFn: ({ signal }) => {
+      if (!workspace) throw new Error("Select a PM workspace.");
+      if (browser) return browserProjects(browser.reader(signal, signedOut), workspace);
+      return projectsRpc({ workspaceId: workspace.id });
+    },
+  });
+  const selectedProjectId =
+    selection.projectId && projects.data?.items.some((item) => item.id === selection.projectId)
+      ? selection.projectId
+      : null;
+  const scopedPages = useQuery({
+    ...overviewQuery,
+    queryKey: [...privateScope, "pages", selectedWorkspaceId, selectedProjectId],
+    enabled: !!selectedWorkspaceId,
+    queryFn: () => pagesRpc({ workspaceId: selectedWorkspaceId, projectId: selectedProjectId }),
+  });
+  const pages = selectedWorkspaceId ? scopedPages : registry;
+  const toggleProject = useCallback((id: string) => dispatch({ type: "project", id }), []);
+
+  return {
+    baseUrl,
+    browser,
+    status: connection.status,
+    statusLoading: connection.statusLoading,
+    statusError: connection.statusError,
+    session: directory.session,
+    signedOut: selection.signedOut,
+    sessionError: directory.sessionError,
+    workspaces: directory.workspaces,
+    workspacesLoading: directory.workspacesLoading,
+    workspacesError: directory.workspacesError,
+    projects: projects.data?.items ?? null,
+    projectsTruncated: projects.data?.truncated ?? false,
+    projectsLoading: projects.isFetching,
+    projectsError: projects.error?.message ?? null,
+    pages: pages.data?.pages ?? null,
+    pagesLoading: pages.isFetching,
+    pagesError: pages.error?.message ?? null,
+    selectedWorkspaceId,
+    selectedProjectId,
+    refresh,
+    selectWorkspace: directory.selectWorkspace,
+    toggleProject,
+  };
 }
 
 interface StatusBadgeProps {
@@ -420,19 +422,17 @@ interface StatusBadgeProps {
 
 function StatusBadge({ status, loading, statusError, styles }: StatusBadgeProps) {
   const { t } = useTranslation(messages);
-  let labelKey: "loading" | "live" | "ready" | "unavailable" = "unavailable";
-  if (status?.live.ok) labelKey = "live";
-  else if (status?.ready.ok) labelKey = "ready";
-  else if (!status && !statusError) labelKey = "loading";
-  let color = styles.error;
-  if (labelKey === "loading") color = styles.muted;
-  else if (labelKey === "live") color = styles.success;
-  else if (labelKey === "ready") color = styles.warning;
-  const label = loading && labelKey === "loading" ? t("loading") : t(labelKey);
+  const labelKey = healthLabel(status, loading, statusError);
+  const color = {
+    loading: styles.muted,
+    ready: styles.success,
+    degraded: styles.warning,
+    unavailable: styles.error,
+  }[labelKey];
   return (
     <View style={styles.row}>
       <Text style={styles.label}>{t("status")}</Text>
-      <Text style={color}>{label}</Text>
+      <Text style={color}>{t(labelKey)}</Text>
     </View>
   );
 }
@@ -456,16 +456,18 @@ function StatusMessages({
   const contractText = status
     ? `${t("contract")} ${status.contract.version} · ${t("commit")} ${status.contract.commit.slice(0, 8) || "—"}`
     : null;
-  const liveText = status
-    ? `live ${status.live.status ?? status.live.error ?? "?"} · ready ${status.ready.status ?? status.ready.error ?? "?"}`
+  const probeText = status
+    ? `live ${status.live.status ?? "—"} · ready ${status.ready.status ?? "—"} · Agent API ${status.agent.status ?? "—"}`
     : null;
-  const liveError = status && !status.live.ok ? status.live.error : null;
-  const readyError = status && status.live.ok && !status.ready.ok ? status.ready.error : null;
+  const failures = status ? failedChecks(status) : [];
   return (
     <>
-      {liveText ? <Text style={styles.muted}>{liveText}</Text> : null}
-      {liveError ? <Text style={styles.error}>{liveError}</Text> : null}
-      {readyError ? <Text style={styles.warning}>{readyError}</Text> : null}
+      {probeText ? <Text style={styles.muted}>{probeText}</Text> : null}
+      {failures.map((key) => (
+        <Text key={key} style={styles.warning}>
+          {t(key)}
+        </Text>
+      ))}
       {statusError ? <Text style={styles.error}>{statusError}</Text> : null}
       {contractText ? <Text style={styles.muted}>{contractText}</Text> : null}
       {settingsError ? (
@@ -520,7 +522,12 @@ function StatusCard({
           <Text style={styles.secondaryText}>{loading ? t("loading") : t("refresh")}</Text>
         </Pressable>
       </View>
-      <StatusBadge status={status} loading={loading} statusError={statusError} styles={styles} />
+      <StatusBadge
+        status={status}
+        loading={loading}
+        statusError={statusError ?? settingsError}
+        styles={styles}
+      />
       <StatusMessages
         status={status}
         statusError={statusError}
@@ -534,8 +541,6 @@ function StatusCard({
 
 interface MappingCardProps {
   paseoWorkspaceId: string;
-  settingsStatus: "loading" | "ready" | "invalid" | "error";
-  settingsError: string | null;
   mapping: { pmWorkspaceId: string; pmProjectId: string | null } | null;
   mappedHome: { loading: boolean; url: string | null; error: string | null };
   styles: OverviewStyles;
@@ -545,8 +550,6 @@ interface MappingCardProps {
 
 function MappingCard({
   paseoWorkspaceId,
-  settingsStatus,
-  settingsError,
   mapping,
   mappedHome,
   styles,
@@ -558,10 +561,7 @@ function MappingCard({
     if (mappedHome.url) onOpen(mappedHome.url);
   }, [mappedHome.url, onOpen]);
   let content;
-  if (settingsStatus === "loading") content = <Text style={styles.muted}>{t("loading")}</Text>;
-  else if (settingsError)
-    content = <Text style={styles.error}>{t("settingsLoadError", { error: settingsError })}</Text>;
-  else if (!mapping) {
+  if (!mapping) {
     content = (
       <View style={styles.stack}>
         <Text style={styles.warning}>{t("unmapped")}</Text>
@@ -613,12 +613,23 @@ interface SessionCardProps {
   session: PmSession | null;
   sessionError: string | null;
   styles: OverviewStyles;
+  onSignIn: (() => void) | null;
 }
 
-function SessionCard({ session, sessionError, styles }: SessionCardProps) {
+function SessionCard({ session, sessionError, styles, onSignIn }: SessionCardProps) {
   const { t } = useTranslation(messages);
   let content;
-  if (session === null && !sessionError) content = <Text style={styles.muted}>{t("loading")}</Text>;
+  if (onSignIn) {
+    content = (
+      <View style={styles.stack}>
+        <Text style={styles.muted}>{t("signedOut")}</Text>
+        <Pressable accessibilityRole="button" onPress={onSignIn} style={styles.button}>
+          <Text style={styles.buttonText}>{t("signIn")}</Text>
+        </Pressable>
+      </View>
+    );
+  } else if (session === null && !sessionError)
+    content = <Text style={styles.muted}>{t("loading")}</Text>;
   else if (sessionError) content = <Text style={styles.error}>{sessionError}</Text>;
   else if (session?.configured === false) {
     content = (
@@ -875,63 +886,93 @@ function PagesCard({ pages, loading, error, selectedWorkspaceId, styles, onOpen 
   );
 }
 
-export function PmOverview({ client, theme, layout, params, navigation }: PmOverviewProps) {
+export function PmOverview(props: PmOverviewProps) {
   const settings = useSettings(pmConnection);
-  const styles = useOverviewStyles(theme, layout.compact);
-  const settingsReady = settings.status === "ready";
-  const configuredBaseUrl = settings.status === "ready" ? settings.values.baseUrl : null;
+  const connection = settings.status === "ready" ? settings.values : null;
   const settingsError =
     settings.status === "error" || settings.status === "invalid" ? settings.error : null;
-  const mappings = settings.status === "ready" ? settings.values.mappings : null;
-  const openMode = settings.status === "ready" ? settings.values.openMode : "external";
-  const paseoWorkspaceId = params.paseoWorkspaceId ?? null;
-  const data = useOverviewData(settingsReady, configuredBaseUrl);
-  const [openError, setOpenError] = useState<string | null>(null);
-  const [mappedHome, setMappedHome] = useState<{
-    loading: boolean;
-    url: string | null;
-    error: string | null;
-  }>({
-    loading: false,
-    url: null,
-    error: null,
-  });
+  return (
+    <OverviewScreen
+      key={connection?.baseUrl}
+      {...props}
+      connection={connection}
+      settingsError={settingsError}
+    />
+  );
+}
+
+interface OverviewScreenProps extends PmOverviewProps {
+  connection: PmConnectionValues | null;
+  settingsError: string | null;
+}
+
+function useOverviewMapping(
+  connection: PmConnectionValues | null,
+  paseoWorkspaceId: string | null,
+  data: { baseUrl: string | null; browser: PmBrowser | null; workspaces: PmWorkspace[] | null },
+) {
   const pagesRpc = useRpc(pmPagesRpc);
-  const { t } = useTranslation(messages);
-
-  const mapping = useMemo(() => {
-    if (!mappings || !paseoWorkspaceId) return null;
-    return mappings.find((candidate) => candidate.paseoWorkspaceId === paseoWorkspaceId) ?? null;
-  }, [mappings, paseoWorkspaceId]);
-
-  useEffect(() => {
-    const workspaceId = mapping?.pmWorkspaceId ?? null;
-    if (!workspaceId) {
-      setMappedHome({ loading: false, url: null, error: null });
-      return;
+  const mapping =
+    connection?.mappings.find((item) => item.paseoWorkspaceId === paseoWorkspaceId) ?? null;
+  const mappedWorkspace =
+    data.browser && mapping
+      ? data.workspaces?.find((item) => item.id === mapping.pmWorkspaceId)
+      : null;
+  const showMapping = !!paseoWorkspaceId && !!data.baseUrl && (!data.browser || !!mappedWorkspace);
+  let visibleMapping = mapping;
+  if (mappedWorkspace && mapping?.pmProjectId) {
+    const grants = mappedWorkspace.projectIds;
+    const readable = mappedWorkspace.capabilities.includes("domain.read");
+    if (!readable || (grants && !grants.includes(mapping.pmProjectId))) {
+      visibleMapping = { ...mapping, pmProjectId: null };
     }
-    let cancelled = false;
-    setMappedHome({ loading: true, url: null, error: null });
-    void (async () => {
-      try {
-        const output = await pagesRpc({ workspaceId });
-        if (cancelled) return;
-        const home = output.pages.find((page) => page.id === "workspace-home");
-        setMappedHome({ loading: false, url: home?.url ?? null, error: null });
-      } catch (error) {
-        if (!cancelled) setMappedHome({ loading: false, url: null, error: errorMessage(error) });
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [mapping?.pmWorkspaceId, pagesRpc, data.refresh]);
+  }
+  const home = useQuery({
+    ...overviewQuery,
+    queryKey: ["pm-overview", "mapped-home", data.baseUrl, mapping?.pmWorkspaceId],
+    enabled: showMapping && !!mapping,
+    queryFn: async () => {
+      const output = await pagesRpc({ workspaceId: mapping?.pmWorkspaceId });
+      return output.pages.find((page) => page.id === "workspace-home")?.url ?? null;
+    },
+  });
 
+  const mappedHome = useMemo(
+    () => ({
+      loading: home.isFetching,
+      url: home.data ?? null,
+      error: home.error?.message ?? null,
+    }),
+    [home.data, home.error, home.isFetching],
+  );
+  return { showMapping, visibleMapping, mappedHome };
+}
+
+function OverviewScreen({
+  client,
+  theme,
+  layout,
+  params,
+  navigation,
+  connection,
+  settingsError,
+}: OverviewScreenProps) {
+  const styles = useOverviewStyles(theme, layout.compact);
+  const openMode = connection?.openMode ?? "external";
+  const paseoWorkspaceId = params.paseoWorkspaceId ?? null;
+  const data = useOverviewData(connection?.baseUrl ?? null);
+  const [openError, setOpenError] = useState<string | null>(null);
+  const { t } = useTranslation(messages);
+  const { showMapping, visibleMapping, mappedHome } = useOverviewMapping(
+    connection,
+    paseoWorkspaceId,
+    data,
+  );
   const openBrowser = navigation?.openBrowser;
   const openUrl = useCallback(
     (url: string) => {
       setOpenError(null);
-      if (openBrowser && openMode === "workspace-browser" && paseoWorkspaceId) {
+      if (!data.browser && openBrowser && openMode === "workspace-browser" && paseoWorkspaceId) {
         try {
           openBrowser({ url, workspaceId: paseoWorkspaceId });
           return;
@@ -939,19 +980,21 @@ export function PmOverview({ client, theme, layout, params, navigation }: PmOver
           setOpenError(errorMessage(error));
         }
       }
-      void openExternalUrl(url).catch((error: unknown) => setOpenError(errorMessage(error)));
+      const target = data.browser ? data.browser.pageUrl(url) : url;
+      void openExternalUrl(target).catch((error: unknown) => setOpenError(errorMessage(error)));
     },
-    [openBrowser, openMode, paseoWorkspaceId],
+    [data.browser, openBrowser, openMode, paseoWorkspaceId],
   );
 
   const openSettings = useCallback(() => {
-    client.openScreen({ screenId: "connection" });
+    client.openSettings("connection");
   }, [client]);
 
-  const pmBaseUrl = data.status?.baseUrl ?? configuredBaseUrl ?? null;
+  const pmBaseUrl = data.baseUrl;
   const openPm = useCallback(() => {
-    if (pmBaseUrl) openUrl(pmBaseUrl);
-  }, [openUrl, pmBaseUrl]);
+    if (data.browser) openUrl(`${data.browser.appOrigin}/pm/`);
+    else if (pmBaseUrl) openUrl(pmBaseUrl);
+  }, [data.browser, openUrl, pmBaseUrl]);
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -973,19 +1016,22 @@ export function PmOverview({ client, theme, layout, params, navigation }: PmOver
         onOpen={openPm}
         onRefresh={data.refresh}
       />
-      {paseoWorkspaceId ? (
+      {showMapping && paseoWorkspaceId ? (
         <MappingCard
           paseoWorkspaceId={paseoWorkspaceId}
-          settingsStatus={settings.status}
-          settingsError={settingsError}
-          mapping={mapping}
+          mapping={visibleMapping}
           mappedHome={mappedHome}
           styles={styles}
           onOpen={openUrl}
           onOpenSettings={openSettings}
         />
       ) : null}
-      <SessionCard session={data.session} sessionError={data.sessionError} styles={styles} />
+      <SessionCard
+        session={data.session}
+        sessionError={data.sessionError ?? settingsError}
+        styles={styles}
+        onSignIn={data.signedOut ? openPm : null}
+      />
       {data.session?.actor ? (
         <WorkspaceList
           workspaces={data.workspaces}

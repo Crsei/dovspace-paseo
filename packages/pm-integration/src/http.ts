@@ -24,6 +24,10 @@ export type PmErrorKind =
 
 const SAFE_METHODS: Record<string, true> = { GET: true, HEAD: true, OPTIONS: true };
 
+function isWrite(method: string): boolean {
+  return SAFE_METHODS[method.toUpperCase()] !== true;
+}
+
 export interface PmHttpErrorOptions {
   requestId?: string;
   details?: unknown;
@@ -304,7 +308,7 @@ export class PmTransport {
           {
             cause: error,
             retryable: true,
-            outcomeUnknown: SAFE_METHODS[method] !== true,
+            outcomeUnknown: isWrite(method),
           },
         );
       }
@@ -316,7 +320,7 @@ export class PmTransport {
         {
           cause: error,
           retryable: true,
-          outcomeUnknown: SAFE_METHODS[method] !== true,
+          outcomeUnknown: isWrite(method),
         },
       );
     } finally {
@@ -347,15 +351,31 @@ export class PmTransport {
       requestId,
       details: envelope.details ?? parsed ?? text,
       retryable: kind === "throttled" || kind === "unavailable",
-      outcomeUnknown: SAFE_METHODS[method] !== true && (status >= 500 || status === 429),
+      outcomeUnknown: isWrite(method) && (status >= 500 || status === 429),
     });
   }
 
   private async decode<T>(response: Response, method: string): Promise<T> {
     if (response.status === 204 || response.status === 205) return undefined as T;
     const contentType = response.headers.get("content-type") ?? "";
-    if (isJsonContentType(contentType)) return (await response.json()) as T;
-    const text = await response.text();
+    let text: string;
+    try {
+      if (isJsonContentType(contentType)) return (await response.json()) as T;
+      text = await response.text();
+    } catch (cause) {
+      const malformed = cause instanceof SyntaxError;
+      throw new PmHttpError(
+        response.status,
+        malformed ? "invalid_response" : "network_error",
+        malformed ? "PM returned malformed JSON" : "Failed to read the PM response body",
+        malformed ? "server" : "network",
+        {
+          cause,
+          requestId: response.headers.get("x-request-id") ?? undefined,
+          outcomeUnknown: isWrite(method),
+        },
+      );
+    }
     if (!text) return undefined as T;
     throw new PmHttpError(
       response.status,
@@ -365,7 +385,7 @@ export class PmTransport {
       {
         details: text.slice(0, 500),
         retryable: false,
-        outcomeUnknown: SAFE_METHODS[method] !== true,
+        outcomeUnknown: isWrite(method),
       },
     );
   }
@@ -396,18 +416,23 @@ export class PmTransport {
   private async *streamOnce(
     path: string,
     options: PmSseOptions,
-    state: { lastEventId?: string },
+    checkpoint?: string,
   ): AsyncGenerator<PmSseEvent> {
     const response = await this.send({
       method: "GET",
       path,
-      query: options.query,
+      // PM prefers query.after to Last-Event-ID. Preserve the initial query until an id arrives.
+      query:
+        checkpoint !== undefined && options.query?.after != null
+          ? { ...options.query, after: checkpoint }
+          : options.query,
       signal: options.signal,
       timeoutMs: 0,
       headers: {
         accept: "text/event-stream",
-        ...(state.lastEventId ? { "last-event-id": state.lastEventId } : {}),
+        ...(!checkpoint && options.lastEventId ? { "last-event-id": options.lastEventId } : {}),
         ...options.headers,
+        ...(checkpoint ? { "last-event-id": checkpoint } : {}),
       },
     });
     if (!response.ok) throw await this.error(response, "GET");
@@ -419,10 +444,7 @@ export class PmTransport {
         "server",
       );
     }
-    for await (const event of parseSse(response.body)) {
-      if (event.id) state.lastEventId = event.id;
-      yield event;
-    }
+    yield* parseSse(response.body);
   }
 
   async *sse(path: string, options: PmSseOptions = {}): AsyncGenerator<PmSseEvent> {
@@ -430,11 +452,12 @@ export class PmTransport {
     const maxDelay = options.maxDelayMs ?? 15_000;
     const initialDelay = options.initialDelayMs ?? 750;
     let delay = initialDelay;
-    const state: { lastEventId?: string } = { lastEventId: options.lastEventId };
+    let checkpoint: string | undefined;
     for (;;) {
       let received = false;
       try {
-        for await (const event of this.streamOnce(path, options, state)) {
+        for await (const event of this.streamOnce(path, options, checkpoint)) {
+          if (event.id) checkpoint = event.id;
           received = true;
           yield event;
         }

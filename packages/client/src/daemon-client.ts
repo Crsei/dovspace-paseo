@@ -500,6 +500,7 @@ export interface SendMessageOptions {
   sourceAgentServerId?: string;
   sessionMode?: string;
   messageId?: string;
+  expectedActiveTurnId?: string | null;
   /**
    * Agent sources default to queue: wait for the running turn to end. Human sources default to
    * interrupt and cannot queue.
@@ -4287,18 +4288,7 @@ export class DaemonClient {
     text: string,
     options: SendMessageOptions = {},
   ): Promise<AgentMessageReceipt> {
-    if (
-      options.sourceAgentId &&
-      this.lastServerInfoMessage?.features?.agentMessageProvenance !== true
-    ) {
-      throw new Error("Update the Paseo host to send messages with agent provenance.");
-    }
-    if (
-      options.sourceAgentServerId &&
-      this.lastServerInfoMessage?.features?.agentMessageBatching !== true
-    ) {
-      throw new Error("Update the Paseo host to send messages with a qualified agent address.");
-    }
+    this.requireSendCapabilities(options);
     const activeTurnBehavior = this.activeTurnBehaviorForHost(options);
     const requestId = this.createRequestId();
     const messageId = options.messageId ?? crypto.randomUUID();
@@ -4311,6 +4301,7 @@ export class DaemonClient {
       sourceAgentServerId: options.sourceAgentServerId,
       sessionMode: options.sessionMode,
       ...(messageId ? { messageId } : {}),
+      expectedActiveTurnId: options.expectedActiveTurnId,
       activeTurnBehavior,
       images: options.images,
       attachments: options.attachments,
@@ -4337,6 +4328,16 @@ export class DaemonClient {
       ...(payload.activeTurnBehavior ? { activeTurnBehavior: payload.activeTurnBehavior } : {}),
       ...(payload.guidance ? { guidance: payload.guidance } : {}),
     };
+  }
+
+  private requireSendCapabilities(options: SendMessageOptions): void {
+    const features = this.lastServerInfoMessage?.features;
+    if (options.sourceAgentId && !features?.agentMessageProvenance)
+      throw new Error("Update the Paseo host to send messages with agent provenance.");
+    if (options.sourceAgentServerId && !features?.agentMessageBatching)
+      throw new Error("Update the Paseo host to send messages with a qualified agent address.");
+    if (options.expectedActiveTurnId !== undefined && !features?.guardedAgentSend)
+      throw new Error("Update the Paseo host to send a message conditioned on the current turn.");
   }
 
   /** The behavior to put on the wire for this host. */
@@ -6917,12 +6918,17 @@ export class DaemonClient {
     requestId: string,
     response: AgentPermissionResponse,
     timeout = 15000,
+    reviewed?: { activeTurnId: string | null; request: AgentPermissionRequest },
   ): Promise<AgentPermissionResolvedPayload> {
+    if (reviewed && !this.lastServerInfoMessage?.features?.guardedPermissionResponse) {
+      throw new Error("Update the Paseo host to respond to a reviewed permission request.");
+    }
     const message = SessionInboundMessageSchema.parse({
       type: "agent_permission_response",
       agentId,
       requestId,
       response,
+      reviewed,
     });
     return this.sendRequest({
       requestId,

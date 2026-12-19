@@ -1,3 +1,4 @@
+import { AssistantPresentation } from "@/agent-stream/assistant-presentation";
 import { ChatFind, ChatFindExpansion } from "@/agent-stream/chat-find";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import React, {
@@ -41,7 +42,7 @@ import {
   type InlinePathTarget,
 } from "@/components/message";
 import { PlanCard } from "@/components/plan-card";
-import { getStreamItemMessageId, type StreamItem } from "@/types/stream";
+import { getAssistantReply, getStreamItemMessageId, type StreamItem } from "@/types/stream";
 import type { PendingMessageSubmission } from "@/composer/submission/model";
 import type { TurnPresentation } from "@/timeline/turn-liveness";
 import type { PendingPermission } from "@/types/shared";
@@ -908,8 +909,13 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
       ],
     );
 
+    const Reply = React.useContext(AssistantPresentation);
     const renderStreamItemContent = useCallback(
       (item: StreamItem, layoutItem: StreamLayoutItem) => {
+        if (Reply) {
+          const message = getAssistantReply(item);
+          if (message) return <Reply text={message.text} phase={layoutItem.phase} />;
+        }
         switch (item.kind) {
           case "user_message":
             return renderUserMessageItem(layoutItem, item);
@@ -952,6 +958,7 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
       },
       [
         agentId,
+        Reply,
         renderUserMessageItem,
         renderAssistantMessageItem,
         renderToolCallItem,

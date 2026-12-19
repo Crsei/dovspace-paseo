@@ -540,7 +540,7 @@ function buildCreationContributions(
       id: "tab:new-agent",
       rank: 0,
       title: source.labels.newAgent,
-      keywords: ["tab", "new", "agent", "chat"],
+      keywords: ["tab", "new", "start", "agent", "chat", "启动 Agent", "新建 Agent", "对话"],
       icon: source.icons.newAgent,
       shortcutKeys: source.shortcuts.newAgent,
       action: { id: "workspace.agent.new", scope: "workspace" },

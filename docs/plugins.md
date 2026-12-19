@@ -613,9 +613,9 @@ When the host’s **Check usage** switch is off, the daemon rejects usage reques
 ## Replace sidebar content
 
 The sidebar view slot is global across hosts, while header and footer contributions retain their
-host selection. The slot owns selection loading, fallback and the error boundary; the plugin owns
-its layout. This keeps plugin failures from removing navigation or recovery controls. The
-[sidebar view guide](../public-docs/plugins/sidebar-views.md) owns the author API.
+host selection. Apply a view's header override only while its surface is mounted inside the error
+boundary. A saved selection can outlive a plugin and must not hide recovery controls or rewrite
+`sidebarNavItems`. The [sidebar view guide](../public-docs/plugins/sidebar-views.md) owns the author API.
 
 ## Contribute sidebar items
 

@@ -10,6 +10,29 @@ type PluginSurfaceRoute<Kind extends PluginSurfaceContributionIdentity["kind"]> 
  */
 const SCREEN_PARAM_PREFIX = "param.";
 
+// PM uses the same URL for native chat and task handoff. Only plain home is
+// chat: even malformed or repeated task parameters belong to the plugin.
+export function isWorkbenchChatRoute(
+  pluginId: string,
+  identity: PluginSurfaceContributionIdentity | null,
+  params: Readonly<Record<string, string | string[] | undefined>>,
+): boolean {
+  return (
+    pluginId === "dovspace-workbench" &&
+    identity?.kind === "surface" &&
+    identity.id === "home" &&
+    !Object.keys(params).some((key) => key.startsWith(SCREEN_PARAM_PREFIX))
+  );
+}
+
+// History, schedules and installed plugin screens belong to the same sidebar as chat.
+export function usesWorkbenchRail(pathname: string): boolean {
+  return (
+    pathname === "/project-management" ||
+    parsePluginSurfaceRoute(pathname)?.pluginId === "dovspace-workbench"
+  );
+}
+
 /** Screen params ride in the route's query, so reload, history and deep links keep them. */
 export function buildPluginSurfaceRoute<Identity extends PluginSurfaceContributionIdentity>(
   serverId: string,

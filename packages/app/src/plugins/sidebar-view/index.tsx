@@ -1,13 +1,24 @@
 import { useTranslation } from "react-i18next";
 import { SidebarViewFrame } from "./frame";
+import { SidebarModeSlide } from "./mode-slide";
 import type { PluginSidebarViewProps } from "@getpaseo/plugin/client";
 import type { PluginTheme } from "@getpaseo/plugin";
-import { router } from "expo-router";
-import { useMemo, useCallback, type ReactNode } from "react";
+import { router, usePathname } from "expo-router";
+import { useMemo, useCallback, useLayoutEffect, useRef, type ReactNode } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import { Button } from "@/components/ui/button";
+import { useSidebarNavItems } from "@/sidebar-nav/use-sidebar-nav-items";
+import { usesWorkbenchRail } from "../routes";
+import { PluginSidebarItem } from "../sidebar-items";
+import { useWorkbenchNavigation, useWorkbenchPages } from "@/features/pm-container/page-store";
 import { useIsCompactFormFactor } from "@/constants/layout";
+import { isWeb } from "@/constants/platform";
+import {
+  useHostRegistryLoaded,
+  useHosts,
+  useHostRuntimeConnectionStatus,
+} from "@/runtime/host-runtime";
 import { useToast } from "@/contexts/toast-context";
 import {
   navigateToWorkspace,
@@ -20,63 +31,158 @@ import { createPluginClientStateSource } from "../client-state/source";
 import { entityRefs } from "../client-state/refs";
 import { PluginEnvironmentProvider } from "../popover";
 import { resolvePluginPlatform } from "../platform";
-import { useInstalledPlugins } from "../registry";
+import { useInstalledPlugins, usePluginCatalogStatus } from "../registry";
 import { SurfaceErrorBoundary } from "../surface-error-boundary";
 import { toPluginTheme } from "../theme";
-import { sidebarViews, type SidebarViewEntry } from "./catalog";
+import { sidebarViews, type SidebarViewEntry, WORKBENCH_VIEW_ID } from "./catalog";
 import { useSidebarViewSelection } from "./selection";
 
 const source = createPluginClientStateSource();
 const themeMapping = (theme: Theme) => ({ theme: toPluginTheme(theme) });
 
-export function SidebarViewSlot({ children, dismiss }: { children: ReactNode; dismiss(): void }) {
+interface SidebarViewSlotProps {
+  children: ReactNode;
+  header: ReactNode;
+  workbenchHeader?: ReactNode;
+  dismiss(): void;
+  setHeaderOverrideId(id: string | null): void;
+}
+
+export function SidebarViewSlot({
+  children,
+  header,
+  workbenchHeader,
+  dismiss,
+  setHeaderOverrideId,
+}: SidebarViewSlotProps) {
   const { t } = useTranslation();
   const installed = useInstalledPlugins();
-  const { state, reload, setSelection, pending, error } = useSidebarViewSelection();
+  const views = useMemo(() => sidebarViews(installed), [installed]);
+  const selection = useSidebarViewSelection(views);
+  const { state, setSelection, pending } = selection;
+  const pathname = usePathname();
+  const integrated = useWorkbenchNavigation();
+  const browsing = useWorkbenchPages((pages) => pages.browsing);
+  const showAgent = integrated && !browsing && !usesWorkbenchRail(pathname);
+  const entry =
+    state.status === "ready" ? views.find((view) => view.id === state.selection) : undefined;
+  const catalogPending = useSidebarCatalogPending();
+  const loading = isWeb && !showAgent && !entry && (state.status === "loading" || catalogPending);
+  useLayoutEffect(() => {
+    if (!loading) return;
+    setHeaderOverrideId(WORKBENCH_VIEW_ID);
+    return () => setHeaderOverrideId(null);
+  }, [loading, setHeaderOverrideId]);
+  const failedDefault =
+    state.status === "ready" && state.workbenchAvailable && entry?.id === WORKBENCH_VIEW_ID;
   const restoreDefault = useCallback(() => setSelection("default"), [setSelection]);
   const renderError = useCallback(
-    () => (
-      <View style={styles.placeholder}>
-        <Text style={styles.text}>{t("sidebar.view.failed")}</Text>
-        <Button onPress={restoreDefault} disabled={pending}>
-          {t("sidebar.view.useDefault")}
-        </Button>
-        {error ? <Text style={styles.text}>{error.message}</Text> : null}
-      </View>
-    ),
-    [restoreDefault, pending, error, t],
+    () =>
+      showAgent ? null : (
+        <>
+          {integrated && header}
+          <View style={styles.placeholder}>
+            <Text style={styles.text}>{t("sidebar.view.failed")}</Text>
+            {!failedDefault && (
+              <Button onPress={restoreDefault} disabled={pending}>
+                {t("sidebar.view.useDefault")}
+              </Button>
+            )}
+          </View>
+          {failedDefault && children}
+        </>
+      ),
+    [showAgent, integrated, header, failedDefault, children, restoreDefault, pending, t],
   );
-  const entry =
-    state.status === "ready"
-      ? sidebarViews(installed).find((view) => view.id === state.selection)
-      : undefined;
-  const view = entry ? (
-    <View style={styles.content} testID="plugin-sidebar-view">
-      <SurfaceErrorBoundary
-        installation={entry.plugin}
-        Surface={entry.view.Component}
-        renderError={renderError}
-      >
-        <ThemedSidebarView entry={entry} dismiss={dismiss} uniProps={themeMapping} />
-      </SurfaceErrorBoundary>
-    </View>
-  ) : null;
+  const agentPage = useMemo(
+    () => (
+      <>
+        {header}
+        {children}
+      </>
+    ),
+    [header, children],
+  );
+  const view = useMemo(
+    () =>
+      entry ? (
+        <View style={styles.content} testID="plugin-sidebar-view">
+          {integrated && !showAgent && <WorkbenchRouteObserver />}
+          <SurfaceErrorBoundary
+            installation={entry.plugin}
+            Surface={entry.view.Component}
+            renderError={renderError}
+          >
+            {integrated && workbenchHeader}
+            <ThemedSidebarView
+              entry={entry}
+              headerActive={!showAgent}
+              dismiss={dismiss}
+              setHeaderOverrideId={setHeaderOverrideId}
+              uniProps={themeMapping}
+            />
+          </SurfaceErrorBoundary>
+        </View>
+      ) : null,
+    [entry, integrated, showAgent, renderError, workbenchHeader, dismiss, setHeaderOverrideId],
+  );
   return (
-    <SidebarViewFrame state={state} fallback={children} reload={reload}>
-      {view}
-    </SidebarViewFrame>
+    <>
+      {!integrated && header}
+      <SidebarViewFrame selection={selection} fallback={children} catalogPending={loading}>
+        {integrated ? (
+          <SidebarModeSlide showAgent={showAgent} agent={agentPage} workbench={view} />
+        ) : (
+          view
+        )}
+      </SidebarViewFrame>
+    </>
+  );
+}
+
+// The plugin's header contribution supplies currentScreen to its project tree.
+function WorkbenchRouteObserver() {
+  const { observer } = useSidebarNavItems("header");
+  const anchor = useRef<View | null>(null);
+  if (!observer) return null;
+  return <PluginSidebarItem group={observer} section="header" fallbackAnchorRef={anchor} />;
+}
+
+// Local storage resolves before the host sends its first plugin catalog. Don't
+// mount the development list in between, or wait for unrelated offline hosts.
+function useSidebarCatalogPending() {
+  const loaded = useHostRegistryLoaded();
+  const hosts = useHosts();
+  const serverId = hosts[0]?.serverId ?? "";
+  const connection = useHostRuntimeConnectionStatus(serverId);
+  const catalog = usePluginCatalogStatus(serverId);
+  return (
+    !loaded ||
+    (serverId !== "" &&
+      (connection === "connecting" || (connection === "online" && catalog === "loading")))
   );
 }
 
 function SidebarView({
   entry,
+  headerActive,
   dismiss,
+  setHeaderOverrideId,
   theme,
 }: {
   entry: SidebarViewEntry;
+  headerActive: boolean;
   dismiss(): void;
+  setHeaderOverrideId: SidebarViewSlotProps["setHeaderOverrideId"];
   theme: PluginTheme;
 }) {
+  // Tie the override to the committed surface: the error boundary also unmounts it on failure.
+  const hideBuiltinHeaderItems = headerActive && entry.view.hideBuiltinHeaderItems === true;
+  useLayoutEffect(() => {
+    if (!hideBuiltinHeaderItems) return;
+    setHeaderOverrideId(entry.id);
+    return () => setHeaderOverrideId(null);
+  }, [entry.id, hideBuiltinHeaderItems, setHeaderOverrideId]);
   const { t } = useTranslation();
   const toast = useToast();
   const compact = useIsCompactFormFactor();

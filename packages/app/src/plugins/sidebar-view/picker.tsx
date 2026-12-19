@@ -4,13 +4,13 @@ import { useTranslation } from "react-i18next";
 import { SettingsCard, SettingsRow, SettingsSection, SettingsSelect } from "@/components/settings";
 import { Button } from "@/components/ui/button";
 import { useInstalledPlugins } from "../registry";
-import { sidebarViews } from "./catalog";
+import { sidebarViews, WORKBENCH_VIEW_ID } from "./catalog";
 import { useSidebarViewSelection } from "./selection";
 
 export function SidebarViewPicker() {
   const { t } = useTranslation();
   const views = sidebarViews(useInstalledPlugins());
-  const { state, reload, setSelection, pending, error } = useSidebarViewSelection();
+  const { state, reload, setSelection, pending, error } = useSidebarViewSelection(views);
   let content;
   if (state.status === "loading") {
     content = (
@@ -28,23 +28,28 @@ export function SidebarViewPicker() {
       </SettingsRow>
     );
   } else {
-    const missing =
-      state.selection !== "default" && !views.some((view) => view.id === state.selection);
-    const value = missing ? "default" : state.selection;
+    if (state.workbenchAvailable && views.length === 1 && !state.missing) return null;
+    const defaultLabel = state.workbenchAvailable
+      ? t("sidebar.view.workbench")
+      : t("settings.appearance.sidebar.view.default");
     let hint: string | undefined;
-    if (missing) hint = t("settings.appearance.sidebar.view.unavailable");
+    if (state.missing)
+      hint = t("settings.appearance.sidebar.view.unavailable", { view: defaultLabel });
     if (error) hint = error.message;
     const options = [
-      { value: "default", label: t("settings.appearance.sidebar.view.default") },
-      ...views.map((view) => ({ value: view.id, label: view.title })),
+      { value: state.workbenchAvailable ? WORKBENCH_VIEW_ID : "default", label: defaultLabel },
     ];
+    for (const view of views) {
+      if (state.workbenchAvailable && view.id === WORKBENCH_VIEW_ID) continue;
+      options.push({ value: view.id, label: view.title });
+    }
     content = (
       <SettingsSelect
         label={t("settings.appearance.sidebar.view.label")}
-        value={value}
+        value={state.selection}
         options={options}
         onValueChange={setSelection}
-        disabled={pending}
+        disabled={pending || options.length === 1}
         hint={hint}
       />
     );

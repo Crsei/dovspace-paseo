@@ -1,8 +1,11 @@
 import { router, useLocalSearchParams } from "expo-router";
+import { useIsFocused } from "expo-router/react-navigation";
+import { useWorkbenchNavigation, useWorkbenchPages } from "@/features/pm-container/page-store";
+import type { WorkbenchPage } from "@/features/pm-container/page-tabs";
 import type { PluginIcon, PluginScreenParams, PluginScreenProps } from "@getpaseo/plugin/client";
 import type { PluginTheme } from "@getpaseo/plugin";
 import { X } from "lucide-react-native";
-import { useCallback, useMemo, type ComponentType } from "react";
+import { useCallback, useLayoutEffect, useMemo, type ComponentType } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import { HeaderIconBadge } from "@/components/headers/header-icon-badge";
@@ -15,6 +18,7 @@ import { HostFilter } from "@/components/hosts/host-filter";
 import type { HostPickerHost } from "@/components/hosts/host-picker";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useIsCompactFormFactor } from "@/constants/layout";
+import { WorkbenchChatEntry } from "@/features/pm-container/workbench-chat-entry";
 import {
   useHostRuntimeClient,
   useHostRuntimeConnectionStatus,
@@ -22,11 +26,16 @@ import {
 } from "@/runtime/host-runtime";
 import type { Theme } from "@/styles/theme";
 import type { ShortcutKey } from "@/utils/format-shortcut";
+import { WindowChromeSafeArea } from "@/utils/desktop-window";
 import { usePluginHostNavigation } from "./host-navigation";
 import { PluginIconView } from "./icons";
 import { toPluginTheme } from "./theme";
 import { useInstalledPlugin, usePluginCatalogStatus, usePluginInstallations } from "./registry";
-import { buildPluginSurfaceRoute, pluginScreenParamsFromRoute } from "./routes";
+import {
+  buildPluginSurfaceRoute,
+  isWorkbenchChatRoute,
+  pluginScreenParamsFromRoute,
+} from "./routes";
 import {
   legacySidebarItemHostKey,
   pluginScreensHostKey,
@@ -90,6 +99,7 @@ function SurfaceRenderer({
   host,
   params,
   theme,
+  headerActions,
 }: {
   Surface: ComponentType<PluginScreenProps>;
   plugin: NonNullable<ReturnType<typeof useInstalledPlugin>>;
@@ -97,12 +107,26 @@ function SurfaceRenderer({
   host: PluginScreenProps["host"];
   params: PluginScreenParams;
   theme: PluginTheme;
+  headerActions?: PluginScreenProps["headerActions"];
 }) {
   const navigation = usePluginHostNavigation(host.id);
-  return (
+  const content = (
     <PluginInstallationProvider plugin={plugin}>
-      <Surface theme={theme} host={host} layout={layout} navigation={navigation} params={params} />
+      <Surface
+        theme={theme}
+        host={host}
+        layout={layout}
+        navigation={navigation}
+        params={params}
+        headerActions={headerActions}
+      />
     </PluginInstallationProvider>
+  );
+  if (!headerActions) return content;
+  return (
+    <WindowChromeSafeArea placement="below" style={styles.inlineBody}>
+      {content}
+    </WindowChromeSafeArea>
   );
 }
 
@@ -182,13 +206,28 @@ export function PluginSurfaceScreen() {
     const serverIds = getPluginSurfaceContributionServerIds(installations, pluginId, identity);
     return hosts.filter((candidate) => serverIds.includes(candidate.serverId));
   }, [hosts, identity, installations, pluginId]);
-  const title = useMemo(() => {
-    if (surface && plugin)
-      return resolvePluginScreenTitle(surface, sidebarItem, params, (text) =>
-        plugin.i18n.resolve(text, plugin.locale),
-      );
-    if (sidebarItem && plugin) return plugin.i18n.resolve(sidebarItem.title, plugin.locale);
-    return pluginId || "Plugin";
+  const { title, titles } = useMemo(() => {
+    if (surface && plugin) {
+      let translations: WorkbenchPage["titles"];
+      const label = resolvePluginScreenTitle(surface, sidebarItem, params, (text) => {
+        if (pluginId === "dovspace-workbench" && typeof text !== "string") {
+          translations = {
+            en: plugin.i18n.resolve(text, "en"),
+            "zh-CN": plugin.i18n.resolve(text, "zh-CN"),
+          };
+          return translations[plugin.locale === "zh-CN" ? "zh-CN" : "en"];
+        }
+        return plugin.i18n.resolve(text, plugin.locale);
+      });
+      return { title: label, titles: translations };
+    }
+    return {
+      title:
+        sidebarItem && plugin
+          ? plugin.i18n.resolve(sidebarItem.title, plugin.locale)
+          : pluginId || "Plugin",
+      titles: undefined,
+    };
   }, [params, plugin, pluginId, sidebarItem, surface]);
   const icon = sidebarItem?.icon ?? null;
   const close = useCallback(() => {
@@ -242,10 +281,20 @@ export function PluginSurfaceScreen() {
     ),
     [close, hostFilter],
   );
-
-  return (
-    <View style={styles.screen}>
-      {compact ? (
+  const inlineHeader = surface?.inlineHeader === true && !!client;
+  const headerActions = useMemo(
+    () =>
+      inlineHeader ? (
+        <View style={styles.headerActions}>
+          {!compact && <SidebarMenuToggle />}
+          {headerRight}
+        </View>
+      ) : undefined,
+    [compact, headerRight, inlineHeader],
+  );
+  const header = useMemo(
+    () =>
+      compact ? (
         <CompactHeader
           navigation="back"
           onBack={close}
@@ -255,19 +304,57 @@ export function PluginSurfaceScreen() {
         />
       ) : (
         <ScreenHeader left={headerLeft} right={headerRight} />
-      )}
+      ),
+    [close, compact, headerLeft, headerRight, hostFilter, title],
+  );
+
+  const chat = isWorkbenchChatRoute(pluginId, identity, routeParams);
+  const focused = useIsFocused();
+  const integrated = useWorkbenchNavigation();
+  useLayoutEffect(() => {
+    if (!integrated || !focused || !identity || !surface || !serverId || !pluginId) return;
+    const pages = useWorkbenchPages.getState();
+    if (chat) {
+      pages.browse(false);
+      return;
+    }
+    const path = buildPluginSurfaceRoute(serverId, pluginId, identity, params);
+    const suffix = pluginId === "dovspace-workbench" && params.taskId ? ` · ${params.taskId}` : "";
+    pages.visit({
+      kind: "plugin",
+      id: path,
+      path,
+      title: title + suffix,
+      titles:
+        titles && suffix ? { en: titles.en + suffix, "zh-CN": titles["zh-CN"] + suffix } : titles,
+    });
+  }, [chat, focused, identity, integrated, params, pluginId, serverId, surface, title, titles]);
+
+  if (chat && surface && client) {
+    return connectionStatus === "online" ? (
+      <WorkbenchChatEntry key={serverId} serverId={serverId} />
+    ) : (
+      <PluginSurfacePlaceholder status={placeholderStatus} />
+    );
+  }
+
+  return (
+    <View style={styles.screen}>
+      {!inlineHeader && header}
       <View style={styles.body}>
         {plugin && surface && client ? (
           <SurfaceErrorBoundary
             key={`${serverId}/${pluginId}/${identity?.kind}/${contributionId}`}
             installation={plugin}
             Surface={surface.Component}
+            errorHeader={inlineHeader ? header : undefined}
           >
             <ThemedSurfaceRenderer
               Surface={surface.Component}
               plugin={plugin}
               host={host}
               layout={layout}
+              headerActions={headerActions}
               params={params}
               uniProps={pluginThemeMapping}
             />
@@ -280,13 +367,25 @@ export function PluginSurfaceScreen() {
   );
 }
 
-const styles = StyleSheet.create((theme) => ({
+const styles = StyleSheet.create((theme, runtime) => ({
   screen: {
     flex: 1,
     backgroundColor: theme.colors.surface0,
   },
   body: {
     flex: 1,
+  },
+  inlineBody: {
+    flex: 1,
+    marginTop: runtime.insets.top,
+    marginLeft: runtime.insets.left,
+    marginRight: runtime.insets.right,
+  },
+  headerActions: {
+    flexDirection: "row",
+    alignItems: "center",
+    flexShrink: 1,
+    gap: theme.spacing[2],
   },
   loading: {
     flex: 1,

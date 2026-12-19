@@ -277,7 +277,12 @@ export function runPluginClientBundle(
       surfaceIds.add(normalizedId);
       return register(
         collector.surfaces,
-        { id: normalizedId, title, Component: contribution.Component },
+        {
+          id: normalizedId,
+          title,
+          Component: contribution.Component,
+          inlineHeader: contribution.inlineHeader === true,
+        },
         () => surfaceIds.delete(normalizedId),
       );
     },

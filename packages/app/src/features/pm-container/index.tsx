@@ -40,7 +40,7 @@ export function PmContainer() {
             })
           : t("pmContainer.mobileUnavailable", {
               defaultValue:
-                "Set EXPO_PUBLIC_PM_URL for this build, or open Project Management from the PM sidebar entry.",
+                "This build has no PM browser URL. Open “Project Management settings” in the Command Center, set the Base URL, then open Project Management from the sidebar.",
             })}
       </Text>
       {url && (

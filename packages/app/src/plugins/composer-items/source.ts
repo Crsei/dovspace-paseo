@@ -8,17 +8,20 @@ import type { InstalledPlugin } from "../types";
 import { toPluginComposer } from "./model";
 
 const NO_COMPOSERS: readonly PluginComposer[] = Object.freeze([]);
-const sources = new WeakMap<InstalledPlugin, PluginComposersSource>();
+// The runtime holds the installation, while React receives a fresh presentation
+// snapshot on registry updates. Both must resolve a given composer to one handle.
+const sources = new WeakMap<AbortSignal, PluginComposersSource>();
 
 /**
  * The composers a plugin reaches by reference: one per running agent, open in a tab or not. The
  * same source serves `useComposers` in every surface and `composers()` in every command.
  */
 export function pluginComposersSource(plugin: InstalledPlugin): PluginComposersSource {
-  let source = sources.get(plugin);
+  const { signal } = plugin.lifetime;
+  let source = sources.get(signal);
   if (!source) {
     source = createSource(plugin);
-    sources.set(plugin, source);
+    sources.set(signal, source);
   }
   return source;
 }

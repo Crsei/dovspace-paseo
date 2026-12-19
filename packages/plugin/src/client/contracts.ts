@@ -1,6 +1,6 @@
 import type { WorkspaceRef, AgentRef, ProjectRef, TerminalRef } from "../refs.js";
 import type { PluginText } from "../text.js";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import type { PluginPaseoApi } from "./reference-api.js";
 import type { AgentTimelineItem, JsonValue } from "@getpaseo/protocol/agent-types";
 import type { ZodType, input as ZodInput, output as ZodOutput } from "zod";
@@ -90,6 +90,8 @@ export interface PluginSurfaceProps extends PluginNavigableHostProps {}
 export interface PluginScreenProps extends PluginSurfaceProps {
   /** The params the screen was opened with; `{}` when none. */
   params: PluginScreenParams;
+  /** Host navigation controls to place in an inline-header screen's own toolbar or menu. */
+  headerActions?: ReactNode;
 }
 
 export interface PluginPopoverProps extends PluginHostProps {
@@ -127,6 +129,8 @@ export interface PluginSidebarViewContribution<Text extends PluginText = string>
   id: string;
   title: Text;
   description?: Text;
+  /** Hide built-in header rows while this view renders, without changing the user's preferences. */
+  hideBuiltinHeaderItems?: boolean;
   Component: ComponentType<PluginSidebarViewProps>;
 }
 
@@ -314,6 +318,8 @@ export type PluginScreenTitle<Text extends PluginText = string> =
 export interface PluginScreenContribution<Text extends PluginText = string> {
   id: string;
   title: PluginScreenTitle<Text>;
+  /** Omit the host title row and provide its controls to the screen instead. */
+  inlineHeader?: boolean;
   Component: ComponentType<PluginScreenProps>;
 }
 
@@ -384,6 +390,8 @@ export interface PluginCommandCapabilities {
 
 export interface PluginGlobalCommandContext extends PluginCommandCapabilities {
   context: "global";
+  /** Active cached workspace on this installation's host, when supplied by the app. */
+  workspaceId?: string | null;
 }
 
 export interface PluginWorkspaceCommandContext extends PluginCommandCapabilities {

@@ -88,6 +88,41 @@ describe("PmClient", () => {
     ]);
   });
 
+  it.each([
+    { bodyFailure: "malformed JSON", truncated: false, code: "invalid_response" },
+    { bodyFailure: "a truncated transfer", truncated: true, code: "network_error" },
+  ])("keeps the submitted commandId after $bodyFailure", async ({ truncated, code }) => {
+    const partialReceipt = '{"commandId":';
+    const test = await testServer((_request, response) => {
+      response.writeHead(200, {
+        "content-type": "application/json",
+        "x-request-id": "receipt-request",
+        ...(truncated ? { "content-length": 100, connection: "close" } : {}),
+      });
+      response.end(partialReceipt);
+    });
+    const client = new PmClient({ baseUrl: test.baseUrl });
+    const commandId = "5f0f7a9e-8b76-4f6e-a0cc-0f5f1f9b2d10";
+    const command = { commandId, commandType: "CreateWorkItem", payload: {} };
+    const submitted = client.executeCommand("w", command);
+    command.commandId = "another-command";
+
+    const error = await submitted.catch((caught: unknown) => caught);
+    expect(error).toBeInstanceOf(PmCommandOutcomeUnknownError);
+    expect(error).toMatchObject({
+      commandId,
+      cause: { status: 200, code, requestId: "receipt-request", outcomeUnknown: true },
+    });
+    await expect(client.getCommandReceipt("w", commandId)).rejects.toMatchObject({
+      name: "PmHttpError",
+      status: 200,
+      code,
+      outcomeUnknown: false,
+    });
+    expect(test.requests.map(({ method }) => method)).toEqual(["POST", "GET"]);
+    expect(JSON.parse(test.requests[0]!.body).commandId).toBe(commandId);
+  });
+
   it("does not wrap rejected commands as unknown outcomes", async () => {
     const test = await testServer((_request, response) =>
       json(response, 409, { error: { code: "version_conflict", message: "Stale" } }),

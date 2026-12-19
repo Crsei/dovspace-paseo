@@ -6,6 +6,8 @@ import {
   pluginSidebarNavKey,
   resolveSidebarNavItems,
   setSidebarNavItemVisible,
+  visibleSidebarHeaderItems,
+  sidebarHeaderGroups,
   type SidebarNavItem,
   type SidebarNavPreference,
 } from "./model";
@@ -112,6 +114,73 @@ describe("resolveSidebarNavItems", () => {
       { key: "schedules", visible: true },
     ]);
   });
+});
+
+it("suppresses only duplicate entries in Workbench and restores the user's header on exit", () => {
+  const pm = group("dovspace-pm", "open-pm-header");
+  const workbench = group("dovspace-workbench", "workbench");
+  const otherAction = group("dovspace-pm", "other-action");
+  const items = resolveSidebarNavItems({
+    section: "header",
+    pluginGroups: [pm, workbench, otherAction, notes, kanban],
+    preferences: [
+      { key: notesKey, visible: false },
+      { key: "search", visible: false },
+      { key: kanbanKey, visible: true },
+    ],
+  });
+  const header = (id: string | null) =>
+    visibleSidebarHeaderItems(items, id).map((item) => item.key);
+  expect(header("dovspace-workbench/workbench")).toEqual([
+    kanbanKey,
+    pluginSidebarNavKey(workbench),
+    pluginSidebarNavKey(otherAction),
+  ]);
+  expect(header("custom/board")).toEqual([
+    kanbanKey,
+    pluginSidebarNavKey(pm),
+    pluginSidebarNavKey(workbench),
+    pluginSidebarNavKey(otherAction),
+  ]);
+  expect(header(null)).toEqual([
+    kanbanKey,
+    "new-workspace",
+    "history",
+    "schedules",
+    pluginSidebarNavKey(pm),
+    pluginSidebarNavKey(workbench),
+    pluginSidebarNavKey(otherAction),
+  ]);
+});
+
+it("restores native actions and plugin order without duplicating the logo or exposing the account", () => {
+  const workbench = group("dovspace-workbench", "workbench");
+  const account = group("dovspace-workbench", "account-settings");
+  const bots = group("bots", "bots");
+  const contributions = [notes, workbench, account, bots, kanban];
+  const { pluginGroups } = sidebarHeaderGroups(contributions, true);
+  const items = resolveSidebarNavItems({
+    section: "header",
+    pluginGroups,
+    preferences: [
+      { key: notesKey, visible: false },
+      { key: kanbanKey, visible: true },
+    ],
+  });
+  expect(visibleSidebarHeaderItems(items, null).map((item) => item.key)).toEqual([
+    kanbanKey,
+    "new-workspace",
+    "history",
+    "search",
+    "schedules",
+    pluginSidebarNavKey(bots),
+  ]);
+  expect(sidebarHeaderGroups(contributions, false).pluginGroups).toEqual([
+    notes,
+    workbench,
+    bots,
+    kanban,
+  ]);
 });
 
 describe("resolveSidebarNavItems for the Usage item", () => {

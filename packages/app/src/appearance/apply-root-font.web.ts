@@ -1,15 +1,20 @@
+import { webFontRules } from "./fonts.web";
+
 // Apply the interface (UI) font app-wide on web.
 //
 // react-native-web stamps a hardcoded default font onto every text element, so a
 // plain `body { font-family }` never cascades in — the element already has its own
-// font. Instead we inject ONE rule that points all text at a CSS variable and set
-// that variable live. The selector is high-specificity (1,2,0) so it deterministically
+// font. Inject a rule that reads a live CSS variable. Its high specificity
+// (1,2,0) deterministically
 // beats both RN-web's base font and Unistyles' generated classes (0,1,0) — no reliance
 // on stylesheet order. Code/diff/terminal surfaces carry `data-pmono` (and have their
 // subtree excluded via `:not([data-pmono] *)`) so they keep their monospace font.
 const STYLE_ID = "paseo-ui-font";
-const RULE =
-  ":is(#root, #overlay-root) *:not([data-pmono]):not([data-pmono] *){font-family:var(--paseo-ui-font);}";
+const RULE = `
+:is(#root, #overlay-root) *:not([data-pmono]):not([data-pmono] *){font-family:var(--paseo-ui-font);}
+:is(#root, #overlay-root) [data-sidebar-nav-label]{font-weight:450;}
+:is(#root, #overlay-root) [aria-selected="true"] [data-sidebar-nav-label]{font-weight:550;}
+`;
 
 export function applyRootUiFont(uiFontStack: string): void {
   if (typeof document === "undefined") return;
@@ -28,7 +33,7 @@ export function applyRootUiFont(uiFontStack: string): void {
   if (!style) {
     style = document.createElement("style");
     style.id = STYLE_ID;
-    style.textContent = RULE;
+    style.textContent = webFontRules() + RULE;
     document.head.appendChild(style);
   }
 }

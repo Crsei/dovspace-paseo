@@ -38,6 +38,7 @@ export const pmStatusRpc = defineRpc({
     baseUrl: z.string(),
     authenticated: z.boolean(),
     live: probe,
+    agent: probe,
     ready: probe.extend({
       checks: z
         .record(z.string(), z.union([z.boolean(), z.number(), z.string(), z.null()]))

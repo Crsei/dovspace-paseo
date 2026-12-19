@@ -1608,6 +1608,34 @@ test("does not replace a newer foreground turn after unavailable steer fallback 
   }
 });
 
+test("only one replacement can claim a reviewed turn; idle-only dispatch does not replace it", async () => {
+  const session = new SteeringTestSession({ provider: "codex", cwd: process.cwd() });
+  const { manager, agentId, workdir } = await startAndSteerThroughManager(session);
+  try {
+    const expected = manager.getAgent(agentId)!.activeTurnId!;
+    const results = await Promise.allSettled(
+      ["continue A", "continue B"].map((prompt) =>
+        startAgentRun(manager, agentId, prompt, logger, { expectedActiveTurnId: expected }),
+      ),
+    );
+    expect(results.filter((result) => result.status === "fulfilled")).toHaveLength(1);
+    expect(results.find((result) => result.status === "rejected")).toMatchObject({
+      reason: { message: "agent_active_turn_changed" },
+    });
+    expect(session.interruptCount).toBe(1);
+    await manager.cancelAgentRun(agentId);
+    const admitted = await startAgentRun(manager, agentId, "from idle", logger, {
+      expectedActiveTurnId: null,
+    });
+    expect(admitted.disposition).toBe("turn_started");
+    if (admitted.disposition === "turn_started") await admitted.started;
+    expect(session.startPrompts.at(-1)).toBe("from idle");
+  } finally {
+    await manager.closeAgent(agentId);
+    rmSync(workdir, { recursive: true, force: true });
+  }
+});
+
 test("concurrent interrupting sends each start their own turn in order", async () => {
   const session = new SteeringTestSession({ provider: "codex", cwd: process.cwd() });
   const { manager, agentId, workdir } = await startAndSteerThroughManager(session, "interrupt");

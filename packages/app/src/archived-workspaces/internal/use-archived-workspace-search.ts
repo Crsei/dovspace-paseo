@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useShallow } from "zustand/shallow";
-import { useAgentHistory } from "@/hooks/use-agent-history";
+import { useAgentHistory, type AgentHistoryResult } from "@/hooks/use-agent-history";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useSessionStore, type WorkspaceDescriptor } from "@/stores/session-store";
 import {
@@ -14,6 +14,8 @@ const NO_WORKSPACES: Record<string, ReadonlyMap<string, WorkspaceDescriptor>> = 
 const NO_ARCHIVED_WORKSPACES: ArchivedWorkspace[] = [];
 
 export interface ArchivedWorkspaceSearch {
+  /** The same host search supplies individual conversations. Never expose a previous query's page. */
+  history?: AgentHistoryResult;
   /** Newest archive first. Empty without a query. */
   workspaces: ArchivedWorkspace[];
   /**
@@ -79,5 +81,10 @@ export function useArchivedWorkspaceSearch(
     [activeIds, enabled, history.agents],
   );
   const matchedByHost = search === trimmed && !history.isLoading && !history.isPreviousResults;
-  return { workspaces, matchedByHost, pending: enabled && !matchedByHost };
+  return {
+    workspaces,
+    matchedByHost,
+    pending: enabled && !matchedByHost,
+    history: enabled && matchedByHost ? history : undefined,
+  };
 }

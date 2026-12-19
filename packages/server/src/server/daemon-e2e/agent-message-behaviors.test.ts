@@ -78,6 +78,20 @@ async function createWorkingRecipient(options: { olderClient?: boolean } = {}) {
   }
 }
 
+test("a guarded message from a stale board cannot interrupt a different turn or an unexpectedly busy agent", async () => {
+  const { client, recipient, runtime, close } = await createWorkingRecipient();
+  try {
+    for (const expectedActiveTurnId of [null, "a-different-turn"]) {
+      await expect(
+        client.sendAgentMessage(recipient.id, "Stale instruction", { expectedActiveTurnId }),
+      ).rejects.toThrow("agent_active_turn_changed");
+    }
+    expect(runtime.prompts).toEqual(["Long work"]);
+  } finally {
+    await close();
+  }
+});
+
 test("an agent's message without a behavior waits for the running turn and says how to deliver it now", async () => {
   const { client, runtime, recipient, sender, close } = await createWorkingRecipient();
   try {

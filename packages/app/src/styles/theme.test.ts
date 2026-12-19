@@ -112,8 +112,6 @@ describe("PM-aligned palettes", () => {
       surfaceSidebar: "#fafaf9",
       surfaceWorkspace: "#ffffff",
       foreground: "#232322",
-      foregroundMuted: "#666660",
-      foregroundExtraMuted: "#6f6f68",
       border: "rgba(0, 0, 0, 0.1)",
       borderAccent: "rgba(0, 0, 0, 0.18)",
       accent: "#4b5bd6",

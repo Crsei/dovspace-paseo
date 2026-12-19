@@ -110,7 +110,7 @@ const record = {
   ahead: originHead ? git(["rev-list", "--count", `${originHead}..HEAD`]) : null,
   behind: originHead ? git(["rev-list", "--count", `HEAD..${originHead}`]) : null,
   dirtyFiles,
-  paseoCommit: git(root, ["rev-parse", "HEAD"]) ?? null,
+  paseoCommit: git(["-C", root, "rev-parse", "HEAD"]),
   pmVersion: pmPackage.version,
   openapiVersion: openapiVersion ?? null,
   openapiSha256: createHash("sha256").update(openapi).digest("hex"),

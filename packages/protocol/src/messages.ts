@@ -1537,6 +1537,8 @@ export const SendAgentMessageRequestSchema = z.object({
   sourceAgentServerId: z.string().min(1).optional(),
   sessionMode: z.string().optional(),
   messageId: z.string().optional(), // Client-provided ID for deduplication
+  /** Human prompt precondition at dispatch: null means idle, a turn ID names the exact replacement. */
+  expectedActiveTurnId: z.string().min(1).nullable().optional(),
   /** queue needs an agent sender. */
   activeTurnBehavior: AgentActiveTurnBehaviorSchema.optional(),
   images: z.array(ImageAttachmentSchema).optional(),
@@ -2461,6 +2463,9 @@ export const AgentPermissionResponseMessageSchema = z.object({
   agentId: z.string(),
   requestId: z.string(),
   response: AgentPermissionResponseSchema,
+  reviewed: z
+    .object({ activeTurnId: z.string().nullable(), request: AgentPermissionRequestPayloadSchema })
+    .optional(),
 });
 
 const CheckoutErrorCodeSchema = z.enum([
@@ -4200,6 +4205,8 @@ export const ServerInfoStatusPayloadSchema = z
         agentMessageBatching: z.boolean().optional(),
         // COMPAT(agentActiveTurnBehaviors): added in v0.17.2, remove gate after 2027-05-22.
         agentActiveTurnBehaviors: z.boolean().optional(),
+        guardedAgentSend: z.boolean().optional(),
+        guardedPermissionResponse: z.boolean().optional(),
         // COMPAT(agentTurnIdentity): accept peers that observed pre-release v0.2.6 through 2027-01-31.
         agentTurnIdentity: z.boolean().optional(),
         // COMPAT(stableProjectIdentity): added in v0.1.109, remove gate after 2027-01-15.

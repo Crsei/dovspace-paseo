@@ -5,9 +5,11 @@ import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import type { TFunction } from "i18next";
 import { SquarePen } from "lucide-react-native";
 import React, {
+  createContext,
   memo,
   type ReactNode,
   useCallback,
+  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -70,7 +72,7 @@ import { useStableEvent } from "@/hooks/use-stable-event";
 import { useContainerWidthBelow } from "@/hooks/use-container-width";
 import { reconcileMissingAgentStateWithPresentAgent } from "@/panels/agent-panel-load-state";
 import { TimelineSyncStatus } from "@/timeline/sync-status";
-import { usePaneContext, usePaneFocus } from "@/panels/pane-context";
+import { usePaneContext, usePaneFocus, type PaneContextValue } from "@/panels/pane-context";
 import { useAgentFactsLine } from "@/panels/agent-facts-line";
 import { PaneSubtitle } from "@/panels/pane-subtitle";
 import { definePanel } from "@/panels/panel-registry";
@@ -114,6 +116,7 @@ import { derivePendingPermissionKey, normalizeAgentSnapshot } from "@/utils/agen
 import { applyLegacyDaemonWorkspaceOwnership } from "@/workspace/legacy-daemon-workspaces";
 import type { WorkspaceFileOpenRequest } from "@/workspace/file-open";
 import { buildDraftAgentSetup, type ClientSlashCommand } from "@/client-slash-commands";
+import type { ComposerContextAttachment } from "@/composer/types";
 
 interface ChatAgentStateShape {
   serverId: string | null;
@@ -342,6 +345,27 @@ function storeFetchedAgentDetail(input: {
 
 type ConversationTarget = Extract<WorkspaceTabTarget, { kind: "agent" } | { kind: "draft" }>;
 
+interface ConversationHost {
+  host: PaneContextValue["host"] | "standalone";
+  tabId: string;
+  workspaceId: string;
+  retargetCurrentTab: (target: ConversationTarget) => void;
+  openImportSheet?: () => void;
+  emptyState?: ReactNode;
+  getContextAttachment?: () => ComposerContextAttachment;
+  placeholder?: string;
+  editingSession?: ComposerEditingSession;
+  replyDraftKey?: string;
+}
+
+const ConversationHostContext = createContext<ConversationHost | null>(null);
+
+function useConversationHost(): ConversationHost {
+  const host = useContext(ConversationHostContext);
+  invariant(host, "Conversation host is required");
+  return host;
+}
+
 /** The agent a conversation shows; a draft has none until its first prompt creates one. */
 function resolveConversationAgentId(target: ConversationTarget): string | undefined {
   return target.kind === "agent" ? target.agentId.trim() || undefined : undefined;
@@ -352,7 +376,8 @@ function resolveConversationAgentId(target: ConversationTarget): string | undefi
  * first prompt creates the agent and the tab retargets. The agent gates are idle for a draft.
  */
 export function AgentConversationPanel() {
-  const { serverId, workspaceId, target, openFileInWorkspace } = usePaneContext();
+  const pane = usePaneContext();
+  const { serverId, target, openFileInWorkspace } = pane;
   const { isInteractive } = usePaneFocus();
   invariant(
     target.kind === "agent" || target.kind === "draft",
@@ -360,15 +385,42 @@ export function AgentConversationPanel() {
   );
 
   return (
-    <RetainedChatContent>
-      <AgentPanelContent
-        serverId={serverId}
-        workspaceId={workspaceId}
-        target={target}
-        isPaneFocused={isInteractive}
-        onOpenWorkspaceFile={openFileInWorkspace}
-      />
-    </RetainedChatContent>
+    <HostedAgentConversation
+      host={pane}
+      serverId={serverId}
+      target={target}
+      isPaneFocused={isInteractive}
+      onOpenWorkspaceFile={openFileInWorkspace}
+    />
+  );
+}
+
+/** A standalone host owns its target and editor; it never impersonates a workspace tab. */
+export function HostedAgentConversation({
+  host,
+  serverId,
+  target,
+  isPaneFocused,
+  onOpenWorkspaceFile,
+}: {
+  host: ConversationHost;
+  serverId: string;
+  target: ConversationTarget;
+  isPaneFocused: boolean;
+  onOpenWorkspaceFile?: (request: WorkspaceFileOpenRequest) => void;
+}) {
+  return (
+    <ConversationHostContext.Provider value={host}>
+      <RetainedChatContent>
+        <AgentPanelContent
+          serverId={serverId}
+          workspaceId={host.workspaceId}
+          target={target}
+          isPaneFocused={isPaneFocused}
+          onOpenWorkspaceFile={onOpenWorkspaceFile}
+        />
+      </RetainedChatContent>
+    </ConversationHostContext.Provider>
   );
 }
 
@@ -686,7 +738,7 @@ function ChatAgentContent({
   onOpenWorkspaceFile?: (request: WorkspaceFileOpenRequest) => void;
 }) {
   const { t } = useTranslation();
-  const { tabId } = usePaneContext();
+  const { tabId } = useConversationHost();
   const agentId = resolveConversationAgentId(target);
   const isPaneVisible = useRetainedPanelActive();
   const { api: toastApi, toast: toastState, dismiss: dismissToast } = useToastHost();
@@ -1041,6 +1093,14 @@ function ChatAgentContent({
   );
 }
 
+function showsWorkspaceTracks(
+  host: ConversationHost["host"],
+  active: boolean,
+  draft: DraftConversation | null,
+) {
+  return active && !draft && host !== "standalone";
+}
+
 const ChatAgentReadyContent = memo(function ChatAgentReadyContent({
   serverId,
   workspaceId,
@@ -1099,10 +1159,11 @@ const ChatAgentReadyContent = memo(function ChatAgentReadyContent({
 }) {
   const { t } = useTranslation();
   // The workspace sheet is for looking; Open as tab brings the agent back with its composer.
-  const paneHost = usePaneContext().host;
+  const conversationHost = useConversationHost();
+  const paneHost = conversationHost.host;
   const showsComposer = draft !== null || paneHost !== "sheet";
   // The dock lays out fullscreen for the same session the composer edits in.
-  const composerEditingSession = useComposerEditingSession("chat");
+  const composerEditingSession = useComposerEditingSession("chat", conversationHost.editingSession);
   const isComposerFullscreen = useComposerFullscreen(composerEditingSession);
   const hasActiveComposer = !agentState.archivedAt && !isArchivingCurrentAgent;
   const focusRestoredComposer = useStableEvent(() => {
@@ -1121,14 +1182,13 @@ const ChatAgentReadyContent = memo(function ChatAgentReadyContent({
     [focusRestoredComposer, streamViewRef],
   );
   const hasAgentComposer = showsComposer && hasActiveComposer && !draft;
+  const hasWorkspaceTracks = showsWorkspaceTracks(paneHost, hasActiveComposer, draft);
+  const revealInitialHistory = hasCachedHistory || showHistorySyncError;
   const parentAgentId = useParentAgentId(serverId, agentId);
   // With a composer the parent is a pill above it; without one, the box takes the composer's place.
   const parentPillAgentId = showsComposer ? parentAgentId : null;
   const rawAgentInputDraft = useAgentInputDraft({
-    draftKey: buildDraftStoreKey({
-      serverId,
-      agentId,
-    }),
+    draftKey: conversationHost.replyDraftKey ?? buildDraftStoreKey({ serverId, agentId }),
   });
   // Stabilize the agentInputDraft object identity so that memo(AgentComposerSection) can bail out
   // when only toast state changes (which does not affect any draft field).
@@ -1224,17 +1284,15 @@ const ChatAgentReadyContent = memo(function ChatAgentReadyContent({
           routeBottomAnchorRequest={routeBottomAnchorRequest}
           hasAppliedAuthoritativeHistory={hasAppliedAuthoritativeHistory}
           isInitialHistoryLoading={
-            routeBottomAnchorRequest?.reason === "initial-entry" &&
-            !hasCachedHistory &&
-            !showHistorySyncError
+            routeBottomAnchorRequest?.reason === "initial-entry" && !revealInitialHistory
           }
-          revealInitialHistory={hasCachedHistory || showHistorySyncError}
-          hasActiveComposer={hasActiveComposer}
+          revealInitialHistory={revealInitialHistory}
+          hasWorkspaceTracks={hasWorkspaceTracks}
           toast={toastApi}
           onOpenWorkspaceFile={onOpenWorkspaceFile}
         />
       </RenderProfile>
-      {hasActiveComposer && !draft ? (
+      {hasWorkspaceTracks ? (
         <AgentTracks
           serverId={serverId}
           workspaceId={workspaceId}
@@ -1413,7 +1471,7 @@ const AgentStreamSection = memo(function AgentStreamSection({
   hasAppliedAuthoritativeHistory,
   isInitialHistoryLoading,
   revealInitialHistory,
-  hasActiveComposer,
+  hasWorkspaceTracks,
   toast,
   onOpenWorkspaceFile,
 }: {
@@ -1426,17 +1484,18 @@ const AgentStreamSection = memo(function AgentStreamSection({
   hasAppliedAuthoritativeHistory: boolean;
   isInitialHistoryLoading: boolean;
   revealInitialHistory: boolean;
-  hasActiveComposer: boolean;
+  hasWorkspaceTracks: boolean;
   toast: ReturnType<typeof useToastHost>["api"];
   onOpenWorkspaceFile?: (request: WorkspaceFileOpenRequest) => void;
 }) {
+  const { emptyState, host } = useConversationHost();
   const isCompactFormFactor = useIsCompactFormFactor();
   // The track bar's space is reserved whenever the bar is mounted, pills or not: pills come and go
   // every turn, and the transcript must not jump with them.
-  const bottomOverlayTailClearance = hasActiveComposer
+  const bottomOverlayTailClearance = hasWorkspaceTracks
     ? resolveComposerTrackTailClearance(isCompactFormFactor)
     : 0;
-  const bottomOverlayControlClearance = hasActiveComposer
+  const bottomOverlayControlClearance = hasWorkspaceTracks
     ? resolveComposerTrackControlClearance(isCompactFormFactor)
     : 0;
   const streamItemsRaw = useAgentStreamTail(serverId, agentId);
@@ -1494,6 +1553,7 @@ const AgentStreamSection = memo(function AgentStreamSection({
         context={draftTimeline.agent}
         streamItems={draftTimeline.streamItems}
         pendingPermissions={EMPTY_PENDING_PERMISSIONS}
+        readOnly={host === "standalone"}
         bottomOverlayTailClearance={bottomOverlayTailClearance}
         bottomOverlayControlClearance={bottomOverlayControlClearance}
         toast={toast}
@@ -1504,7 +1564,7 @@ const AgentStreamSection = memo(function AgentStreamSection({
     );
   }
   if (!agent) {
-    return null;
+    return draft ? (emptyState ?? null) : null;
   }
   return (
     <AgentStreamView
@@ -1514,6 +1574,7 @@ const AgentStreamSection = memo(function AgentStreamSection({
       context={agent}
       streamItems={streamItems}
       pendingPermissions={pendingPermissions}
+      readOnly={host === "standalone"}
       routeBottomAnchorRequest={routeBottomAnchorRequest}
       isAuthoritativeHistoryReady={hasAppliedAuthoritativeHistory}
       isInitialHistoryLoading={isInitialHistoryLoading}
@@ -1540,7 +1601,8 @@ function DraftComposerSection({
   isPaneFocused: boolean;
   editingSession: ComposerEditingSession;
 }) {
-  const { openImportSheet, retargetCurrentTab } = usePaneContext();
+  const { host, openImportSheet, retargetCurrentTab, getContextAttachment, placeholder } =
+    useConversationHost();
   const handleCreated = useCallback(
     (agentSnapshot: Parameters<typeof normalizeAgentSnapshot>[0]) => {
       const normalized = normalizeAgentSnapshot(agentSnapshot, serverId);
@@ -1561,6 +1623,9 @@ function DraftComposerSection({
       isPaneFocused={isPaneFocused}
       editingSession={editingSession}
       onCreated={handleCreated}
+      isolated={host === "standalone"}
+      getContextAttachment={getContextAttachment}
+      placeholder={placeholder}
       onOpenImportSheet={openImportSheet}
     />
   );
@@ -1652,7 +1717,7 @@ function ActiveAgentComposer({
     COMPACT_CONTENT_WIDTH,
     { initialIsBelow: isCompactFormFactor },
   );
-  const paneContext = usePaneContext();
+  const paneContext = useConversationHost();
   const openInSidePane = useSettings((settings) => settings.openInSidePane);
   const { workspaceId, tabId, retargetCurrentTab } = paneContext;
   const { archiveAgent } = useArchiveAgent();
@@ -1728,12 +1793,17 @@ function ActiveAgentComposer({
         workspaceId={workspaceId}
         blurOnSubmit={isNative}
         isPaneFocused={isPaneFocused}
+        outsideWorkspacePanels={paneContext.host === "standalone"}
         textSource={agentInputDraft.textSource}
         onChangeText={agentInputDraft.editText}
         textReplacement={agentInputDraft.textReplacement}
         attachments={agentInputDraft.attachments}
-        attachmentScopeKeys={attachmentScopeKeys}
-        onOpenWorkspaceAttachment={handleOpenWorkspaceAttachment}
+        attachmentScopeKeys={paneContext.host === "standalone" ? undefined : attachmentScopeKeys}
+        getContextAttachment={paneContext.getContextAttachment}
+        placeholder={paneContext.placeholder}
+        onOpenWorkspaceAttachment={
+          paneContext.host === "standalone" ? undefined : handleOpenWorkspaceAttachment
+        }
         onChangeAttachments={agentInputDraft.setAttachments}
         cwd={cwd}
         clearDraft={agentInputDraft.clear}
@@ -1745,7 +1815,9 @@ function ActiveAgentComposer({
         onAttentionPromptSend={onAttentionPromptSend}
         onComposerHeightChange={onComposerHeightChange}
         onMessageSent={onMessageSent}
-        onClientSlashCommand={handleClientSlashCommand}
+        onClientSlashCommand={
+          paneContext.host === "standalone" ? undefined : handleClientSlashCommand
+        }
         isCompactLayout={isCompactComposerLayout}
       />
     </View>

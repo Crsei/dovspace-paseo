@@ -172,6 +172,18 @@ describe("keyboard-shortcuts", () => {
       action: "shortcuts.dialog.toggle",
     },
     {
+      name: "reopens the last closed workbench group without taking browser reload",
+      event: { key: "R", code: "KeyR", altKey: true, shiftKey: true },
+      context: { usesDesktopBindings: false },
+      action: "workbench.page.reopen",
+    },
+    {
+      name: "offers a page close when the browser delivers Ctrl+W",
+      event: { key: "w", code: "KeyW", ctrlKey: true },
+      context: { usesDesktopBindings: false },
+      action: "workbench.page.close",
+    },
+    {
       name: "matches workspace index jump on web via Alt+digit",
       event: { key: "2", code: "Digit2", altKey: true },
       context: { usesDesktopBindings: false },

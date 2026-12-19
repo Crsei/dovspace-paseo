@@ -18,10 +18,22 @@ export async function withSidebarViews(
   const original = await readFile(entry, "utf8");
   await writeFile(
     entry,
-    original.replace(
-      "const cleanups = [",
-      'client.addSidebarView({ id: "broken", title: "Broken example", Component() { throw new Error("View failed"); } });\n  const cleanups = [',
-    ),
+    `import { useState } from "react";
+import { Pressable, Text } from "react-native";
+${original.replace(
+  "const cleanups = [",
+  `const cleanups = [
+    client.addSidebarHeaderItem({ id: "shortcut", title: "Plugin shortcut",
+      Component: () => <Text testID="example-header-shortcut">Plugin shortcut</Text> }),
+    client.addSidebarView({ id: "custom", title: "Custom navigation", hideBuiltinHeaderItems: true,
+      Component() {
+        const [failed, setFailed] = useState(false);
+        if (failed) throw new Error("View failed");
+        return <Pressable accessibilityRole="button" onPress={() => setFailed(true)}><Text>Fail view</Text></Pressable>;
+      } }),
+    client.addSidebarView({ id: "broken", title: "Broken example", hideBuiltinHeaderItems: true,
+      Component() { throw new Error("View failed"); } }),`,
+)}`,
   );
   const client = await connectNewWorkspaceDaemonClient({ ownProjects: false });
   const workspace = await seedWorkspace({
@@ -69,6 +81,7 @@ function sidebarViews(
     await expect(visibleTestId(page, "sidebar-settings")).toBeVisible();
   }
   return {
+    choose,
     expectDefault,
     async chooseWorkspaces() {
       await choose("Example workspaces");
@@ -199,5 +212,6 @@ function sidebarViews(
       ).toBeVisible();
       await leaveSettings(page);
     },
+    enableChosenView: () => client.enablePlugin("sidebar-views"),
   };
 }

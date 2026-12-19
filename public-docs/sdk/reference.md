@@ -112,6 +112,8 @@ workspace the call creates is background too. With a `parent` and no value, the 
 
 `workspaceId` through `archivedAt` mirror the last snapshot the handle observed. A handle from `ref()` reads `null` for all of them until `refresh()`, `run()`, `waitForFinish()`, a timeline refetch, or `subscribe()` delivers a snapshot. Optional values in an observed snapshot also read as `null`. Call `current()` when you need the whole snapshot or need to distinguish those states.
 
+For a send based on a displayed snapshot, pass `expectedActiveTurnId: null` to start only if idle, or the exact turn ID to interrupt only that turn. This requires `features.guardedAgentSend`; a changed turn rejects the send. Guarded sends accept direct human prompts, not mode changes or out-of-band commands. Use the same `messageId` when looking up the original action; never issue a new ID because a connection dropped.
+
 `PaseoAgentRunResult` contains `status`, `final`, `error`, and `lastMessage`. `final` refreshes the handle when present.
 
 `PaseoAgentCommandsResult` contains `agentId`, `commands`, and `error`. Each command has `name`, `description`, `argumentHint`, and an optional `kind` of `"command"` or `"skill"`. A provider that cannot answer reports it in `error` rather than rejecting; providers that expose no command list at all return an empty array.

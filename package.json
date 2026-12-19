@@ -50,6 +50,7 @@
     "pm:contract:check": "node scripts/pm/sync-contract.mjs --check && node scripts/pm/sync-plugin-vendor.mjs --check",
     "pm:theme-tokens": "node scripts/pm/sync-theme-tokens.mjs",
     "pm:probe": "tsx scripts/pm/probe.mts",
+    "pm:work": "node scripts/pm/work.mjs",
     "pm:pages:verify": "tsx scripts/pm/verify-pages.mts",
     "pm:stack:status": "pnpm --dir ../project-management-agent-v4 run services:status",
     "pm:stack:start": "pnpm --dir ../project-management-agent-v4 run services:start",
@@ -142,6 +143,9 @@
     "pm:local:start": "scripts/pm/start-local.sh start",
     "pm:local:stop": "scripts/pm/start-local.sh stop",
     "pm:local:status": "scripts/pm/start-local.sh status"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-sc": "5.3.1"
   },
   "devDependencies": {
     "@types/ws": "^8.5.14",

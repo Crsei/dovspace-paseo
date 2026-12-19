@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { resolveWorkbenchChat } from "@/features/pm-container/workbench-chat";
+import { agent, workspace as checkout } from "@/plugins/client-state/fixtures";
+import { createDefaultLayout, openTabInLayoutFocused } from "@/stores/workspace-layout-actions";
 import type { ActiveWorkspaceSelection } from "@/stores/last-workspace-selection";
 import type { WorkspaceTabTarget } from "@/workspace-tabs/model";
 import { parseHostWorkspaceRouteFromPathname } from "@/utils/host-routes";
@@ -69,6 +72,89 @@ function createLastSelectionDeps(
     remembered: base.remembered,
   };
 }
+
+describe("returning to Agent from Workbench", () => {
+  const other = { ...checkout, id: "other" };
+  const directory = {
+    serverId: agent.serverId,
+    agents: new Map([[agent.id, agent]]),
+    agentDetails: new Map(),
+    workspaces: new Map([
+      [checkout.id, checkout],
+      [other.id, other],
+    ]),
+  };
+  const current = { serverId: agent.serverId, workspaceId: checkout.id };
+  const key = `${agent.serverId}:${checkout.id}`;
+  function open(target: WorkspaceTabTarget, layout = createDefaultLayout()) {
+    const tab = openTabInLayoutFocused({
+      layout,
+      target,
+      now: 1,
+      placement: { mode: "focused" },
+      explorerSidebarPaneId: null,
+    });
+    if (!tab) throw new Error("Unable to open the test tab");
+    return tab;
+  }
+
+  it("keeps the draft when a newer conversation updates in the same checkout", () => {
+    const target = { kind: "draft", draftId: "unfinished" } as const;
+    const conversation = open({ kind: "agent", agentId: agent.id });
+    const draft = open(target, conversation.layout);
+    const chat = resolveWorkbenchChat(directory, current, { [key]: draft.layout }, {});
+    expect(chat).toEqual({ ...current, target });
+  });
+
+  it("returns from a terminal to the last focused chat, not the first tab", () => {
+    const draft = open({ kind: "draft", draftId: "unfinished" });
+    const conversation = open({ kind: "agent", agentId: agent.id }, draft.layout);
+    const terminal = open({ kind: "terminal", terminalId: "t" }, conversation.layout);
+    const history = {
+      [terminal.layout.focusedPaneId!]: [terminal.tabId, conversation.tabId, draft.tabId],
+    };
+    const chat = resolveWorkbenchChat(
+      directory,
+      current,
+      { [key]: terminal.layout },
+      { [key]: history },
+    );
+    expect(chat?.target).toEqual({ kind: "agent", agentId: agent.id });
+  });
+
+  it("opens a draft rather than a restored agent belonging to another checkout", () => {
+    const stale = open({ kind: "agent", agentId: agent.id });
+    const layouts = { [`${agent.serverId}:${other.id}`]: stale.layout };
+    expect(
+      resolveWorkbenchChat(directory, { ...current, workspaceId: other.id }, layouts, {}),
+    ).toEqual({
+      ...current,
+      workspaceId: other.id,
+      target: { kind: "draft", draftId: "new" },
+    });
+  });
+
+  it("does not pick a hidden agent or guess among unused checkouts on a different host", () => {
+    const hidden = { ...agent, background: true };
+    const empty = { ...directory, agents: new Map([[hidden.id, hidden]]) };
+    expect(resolveWorkbenchChat(empty, { ...current, serverId: "elsewhere" }, {}, {})).toBeNull();
+    expect(
+      resolveWorkbenchChat(
+        { ...empty, workspaces: new Map([[checkout.id, checkout]]) },
+        null,
+        {},
+        {},
+      ),
+    ).toEqual({
+      ...current,
+      target: { kind: "draft", draftId: "new" },
+    });
+    expect(resolveWorkbenchChat(directory, null, {}, {})).toEqual({
+      ...current,
+      target: { kind: "agent", agentId: agent.id },
+    });
+  });
+});
 
 describe("workspace navigation", () => {
   it("reveals even a current workspace without agents", () => {

@@ -1,4 +1,8 @@
-import { useOverlayRegistration, type KeyboardInputEvent } from "@/keyboard";
+import {
+  useHardwareKeyboardPresent,
+  useOverlayRegistration,
+  type KeyboardInputEvent,
+} from "@/keyboard";
 import { Modal } from "@/components/ui/modal";
 import equal from "fast-deep-equal";
 import { recordRenderProfileReasons } from "@/utils/render-profiler";
@@ -74,7 +78,8 @@ import {
 import { focusWithRetries } from "@/utils/web-focus";
 import { navigateToAgent } from "@/utils/navigate-to-agent";
 import { projectIconPlaceholderLabelFromDisplayName } from "@/utils/project-display-name";
-import { getProjectSummaryForHostProject } from "@/utils/projects";
+import { getProjectSummaryForHostProject, type ProjectSummary } from "@/utils/projects";
+import { useGlobalSearch } from "./global-search";
 import {
   COMMAND_CENTER_LINE_HEIGHT,
   COMMAND_CENTER_LIST_METRICS,
@@ -171,6 +176,8 @@ function titledAgents(
 }
 
 interface WorkspaceRows {
+  agents: readonly AggregatedAgent[];
+  projects: readonly ProjectSummary[];
   active: CommandCenterWorkspaceResult[];
   archived: CommandCenterWorkspaceResult[];
   /** The workspace list has not loaded yet, so rows are still arriving. */
@@ -315,6 +322,8 @@ function useWorkspaceRows(
   return {
     active,
     archived,
+    agents,
+    projects,
     // Opening a workspace route loads that workspace before the rest of the directory, so rows
     // are no sign that the list is complete.
     loading: agentsLoading || projectsLoading || workspacesArriving,
@@ -347,11 +356,35 @@ interface CommandCenterState {
   rows: readonly CommandCenterListRow[];
   offsets: readonly number[];
   inputRef: React.RefObject<EditingTextInputHandle | null>;
-  fileSearchLoading: boolean;
+  loading: boolean;
   fileSearchError: string | null;
+  searchError: string;
+  notice: string | null;
   close(): void;
   select(result: CommandCenterResult): void;
   key(event: { key: string; shiftKey?: boolean }): boolean;
+}
+
+function useSearchMessages(
+  global: ReturnType<typeof useGlobalSearch>,
+  history: ReturnType<typeof useArchivedWorkspaceSearch>["history"],
+) {
+  const { t } = useTranslation();
+  let historyError = null;
+  if (history?.isError) historyError = t("shell.commandCenter.global.historyUnavailable");
+  else if (history?.hostErrors.length) {
+    historyError = t("sessions.hostLoadFailed", {
+      host: history.hostErrors.map((error) => error.serverName).join(", "),
+    });
+  }
+  const searchError = joinSubtitleParts([
+    global.error ? t("shell.commandCenter.global.pmUnavailable") : null,
+    historyError,
+  ]);
+  let notice = null;
+  if (global.chooseWorkspace) notice = t("shell.commandCenter.global.chooseWorkspace");
+  else if (history?.hasMore || history?.isSearchTruncated) notice = t("sessions.tooManyMatches");
+  return { searchError, notice };
 }
 
 function useCommandCenterState(
@@ -378,6 +411,16 @@ function useCommandCenterState(
     enabled: open && listsWorkspaces,
   });
   const workspaceRows = useWorkspaceRows(open, archivedSearch.workspaces);
+  const history = archivedSearch.history;
+  const global = useGlobalSearch({
+    open,
+    tab,
+    hasQuery: !!query.trim(),
+    registered: snapshot.contributions,
+    projects: workspaceRows.projects,
+    agents: workspaceRows.agents,
+    history: history?.agents,
+  });
   const [rankWorkspaces] = useState(createWorkspaceRanker);
   const currentWorkspaceId = activeWorkspace
     ? `workspace:${activeWorkspace.serverId}:${activeWorkspace.workspaceId}`
@@ -418,7 +461,7 @@ function useCommandCenterState(
             archivedMatchedByHost: archivedSearch.matchedByHost,
             showBackground,
             currentWorkspaceId,
-            contributions: snapshot.contributions,
+            contributions: global.contributions,
             files,
             titles: {
               recentWorkspaces: t("shell.commandCenter.recentWorkspaces"),
@@ -435,10 +478,11 @@ function useCommandCenterState(
       query,
       rankWorkspaces,
       showBackground,
-      snapshot.contributions,
+      global.contributions,
       t,
       tab,
-      workspaceRows,
+      workspaceRows.active,
+      workspaceRows.archived,
     ],
   );
   const projection = useMemo(
@@ -446,7 +490,10 @@ function useCommandCenterState(
     [listMetrics, sections],
   );
   const loading =
-    fileSearchLoading || (listsWorkspaces && (archivedSearch.pending || workspaceRows.loading));
+    global.loading ||
+    fileSearchLoading ||
+    (listsWorkspaces && (archivedSearch.pending || workspaceRows.loading));
+  const { searchError, notice } = useSearchMessages(global, history);
   useLayoutEffect(() => {
     interaction.update({ open, tab, query, projection, loading });
   }, [interaction, open, tab, query, projection, loading]);
@@ -537,8 +584,10 @@ function useCommandCenterState(
     rows: projection.rows,
     offsets: projection.offsets,
     inputRef,
-    fileSearchLoading,
+    loading,
     fileSearchError,
+    searchError,
+    notice,
     close,
     select,
     key,
@@ -901,6 +950,7 @@ function placeholderKey(tab: CommandCenterTab, tabs: readonly CommandCenterTab[]
 export function CommandCenter() {
   const { t } = useTranslation();
   const isCompact = useIsCompactFormFactor();
+  const hardwareKeyboard = useHardwareKeyboardPresent();
   const listRef = useRef<FlatList<CommandCenterListRow>>(null);
   const bottomSheetListRef = useRef<BottomSheetFlatListMethods>(null);
   const bottomSheetInputRef = useRef<EditingTextInputHandle>(null);
@@ -966,23 +1016,32 @@ export function CommandCenter() {
   const keyExtractor = useCallback((row: CommandCenterListRow) => row.key, []);
   const empty = useMemo(
     () =>
-      state.fileSearchError || state.fileSearchLoading ? null : (
+      state.fileSearchError || state.searchError || state.loading || state.notice ? null : (
         <Text style={styles.emptyText}>{t("shell.commandCenter.noMatches")}</Text>
       ),
-    [state.fileSearchError, state.fileSearchLoading, t],
+    [state.fileSearchError, state.searchError, state.loading, state.notice, t],
   );
-  const fileSearchError = useMemo(
-    () =>
-      state.fileSearchError ? (
+  const status = (
+    <>
+      {state.fileSearchError ? (
         <Text
           accessibilityLiveRegion="polite"
-          style={styles.errorText}
+          style={[styles.noticeText, styles.errorText]}
           testID="command-center-file-search-error"
         >
           {t("common.errors.error")}: {state.fileSearchError}
         </Text>
-      ) : null,
-    [state.fileSearchError, t],
+      ) : null}
+      {state.searchError || state.notice ? (
+        <Text
+          accessibilityLiveRegion="polite"
+          style={[styles.noticeText, !!state.searchError && styles.errorText]}
+          testID="command-center-search-status"
+        >
+          {state.searchError || state.notice}
+        </Text>
+      ) : null}
+    </>
   );
   const commonListProps = {
     data: state.rows,
@@ -1043,7 +1102,12 @@ export function CommandCenter() {
       testID="command-center-tabs"
     />
   );
-  const placeholder = t(placeholderKey(state.tab, state.tabs));
+  const placeholder =
+    isWeb && state.tab === "all"
+      ? t("shell.commandCenter.global.placeholder")
+      : t(placeholderKey(state.tab, state.tabs));
+  const loadingLabel =
+    state.tab === "files" ? t("shell.commandCenter.searchingFiles") : t("paneFind.searching");
 
   if (showBottomSheet) {
     return (
@@ -1074,19 +1138,17 @@ export function CommandCenter() {
                 onChangeText={state.setQuery}
                 onSubmitEditing={submit}
                 placeholder={placeholder}
+                accessibilityLabel={placeholder}
                 style={[styles.input, styles.growingInput]}
                 autoCapitalize="none"
                 autoCorrect={false}
                 autoFocus
               />
-              <FileSearchLoadingIndicator
-                loading={state.fileSearchLoading}
-                label={t("shell.commandCenter.searchingFiles")}
-              />
+              <SearchLoadingIndicator loading={state.loading} label={loadingLabel} />
             </View>
           </View>
           <View style={styles.tabBar}>{tabs}</View>
-          {fileSearchError}
+          {status}
           <BottomSheetFlatList ref={bottomSheetListRef} {...commonListProps} />
         </OverlayLayerProvider>
       </IsolatedBottomSheetModal>
@@ -1107,20 +1169,33 @@ export function CommandCenter() {
                   initialValue={state.query}
                   onChangeText={state.setQuery}
                   placeholder={placeholder}
+                  accessibilityLabel={placeholder}
                   style={[styles.input, styles.growingInput]}
                   autoCapitalize="none"
                   autoCorrect={false}
                   autoFocus
                 />
-                <FileSearchLoadingIndicator
-                  loading={state.fileSearchLoading}
-                  label={t("shell.commandCenter.searchingFiles")}
-                />
+                <SearchLoadingIndicator loading={state.loading} label={loadingLabel} />
               </View>
             </View>
             <View style={styles.tabBar}>{tabs}</View>
-            {fileSearchError}
+            {status}
             <FlatList ref={listRef} {...commonListProps} />
+            {hardwareKeyboard && !isCompact ? (
+              <View style={styles.hints}>
+                <Shortcut keys={["Up"]} />
+                <Shortcut keys={["Down"]} />
+                <Text style={styles.hint}>{t("shell.commandCenter.global.move")}</Text>
+                {isWeb ? <Shortcut keys={["Tab"]} /> : null}
+                {isWeb ? (
+                  <Text style={styles.hint}>{t("shell.commandCenter.global.switchTab")}</Text>
+                ) : null}
+                <Shortcut keys={["Enter"]} />
+                <Text style={styles.hint}>{t("shell.commandCenter.global.select")}</Text>
+                <Shortcut keys={["Esc"]} />
+                <Text style={styles.hint}>{t("common.actions.close")}</Text>
+              </View>
+            ) : null}
           </View>
         </View>
       </Modal>
@@ -1128,7 +1203,7 @@ export function CommandCenter() {
   );
 }
 
-function FileSearchLoadingIndicator({ loading, label }: { loading: boolean; label: string }) {
+function SearchLoadingIndicator({ loading, label }: { loading: boolean; label: string }) {
   return (
     <View style={styles.fileSearchStatus} testID="command-center-file-search-status">
       {loading ? (
@@ -1280,14 +1355,31 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.foregroundMuted,
     fontSize: theme.fontSize.base,
   },
-  errorText: {
+  hints: {
+    flexDirection: "row",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: theme.spacing[1],
     paddingHorizontal: theme.spacing[4],
-    paddingVertical: theme.spacing[3],
+    paddingVertical: theme.spacing[2],
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.border,
+  },
+  hint: {
+    color: theme.colors.foregroundMuted,
+    fontSize: theme.fontSize.sm,
+    fontWeight: theme.fontWeight.medium,
+    marginRight: theme.spacing[2],
+  },
+  noticeText: {
+    paddingHorizontal: theme.spacing[4],
+    paddingVertical: theme.spacing[2],
     borderBottomWidth: 1,
     borderBottomColor: theme.colors.border,
-    color: theme.colors.statusDanger,
-    fontSize: theme.fontSize.base,
+    color: theme.colors.foregroundMuted,
+    fontSize: theme.fontSize.sm,
   },
+  errorText: { color: theme.colors.statusDanger },
   sheetBackground: { backgroundColor: theme.colors.surface0 },
   sheetHandle: { backgroundColor: theme.colors.palette.zinc[600] },
 }));

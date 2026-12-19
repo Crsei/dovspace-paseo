@@ -8,8 +8,8 @@ import {
   type PmSession,
   type PmStatus,
   type PmTarget,
-  type PmWorkspace,
 } from "../shared/contracts.js";
+import { actorResponse, projectPage, workspacePage } from "../shared/directory.js";
 import { PM_CONTRACT_METADATA } from "./vendor/pm-contract.gen.js";
 import { PmHttpError, PmTransport } from "./vendor/pm-http.gen.js";
 import { PM_PAGES } from "./vendor/pm-pages.gen.js";
@@ -87,23 +87,28 @@ function describeError(error: unknown): { kind: string; code: string; message: s
 }
 
 async function health(
-  connection: PmServerConnection,
+  transport: PmTransport,
   path: string,
-): Promise<{ ok: boolean; status: number | null; error: string | null; body: unknown }> {
+  expected: z.ZodType,
+): Promise<{ probe: PmStatus["live"]; body: unknown }> {
   try {
-    const response = await connection.transport.raw({ method: "GET", path, timeoutMs: 5_000 });
-    const body = await response.json().catch(() => undefined);
+    const response = await transport.raw({ method: "GET", path, timeoutMs: 5_000 });
+    const body: unknown = await response.json().catch(() => undefined);
     return {
-      ok: response.ok,
-      status: response.status,
-      error: response.ok ? null : `HTTP ${response.status}`,
+      probe: {
+        ok: response.ok && expected.safeParse(body).success,
+        status: response.status,
+        error: response.ok ? null : `HTTP ${response.status}`,
+      },
       body,
     };
   } catch (error) {
     return {
-      ok: false,
-      status: null,
-      error: error instanceof Error ? error.message : String(error),
+      probe: {
+        ok: false,
+        status: null,
+        error: error instanceof Error ? error.message : String(error),
+      },
       body: undefined,
     };
   }
@@ -126,21 +131,33 @@ function readinessChecks(body: unknown): PmStatus["ready"]["checks"] {
   return result;
 }
 
+const liveResponse = z.object({ status: z.literal("alive") });
+const readyResponse = z.object({
+  status: z.literal("ready"),
+  checks: z.object({
+    database: z.literal(true),
+    storage: z.literal(true),
+    worker: z.literal(true),
+    core: z.literal(true),
+    quarantinedEvents: z.literal(0),
+  }),
+});
+const agentResponse = z.object({ authorized: z.boolean() });
+
 export async function readStatus(connection: PmServerConnection): Promise<PmStatus> {
-  const [live, ready] = await Promise.all([
-    health(connection, "/health/live"),
-    health(connection, "/health/ready"),
+  // Health is public. In particular, never forward the PM session to the Agent upstream.
+  const transport = new PmTransport({ baseUrl: connection.baseUrl, credentials: "omit" });
+  const [live, ready, agent] = await Promise.all([
+    health(transport, "/health/live", liveResponse),
+    health(transport, "/health/ready", readyResponse),
+    health(transport, "/agent/api/access", agentResponse),
   ]);
   return {
     baseUrl: connection.baseUrl,
     authenticated: Boolean(connection.token || connection.cookie),
-    live: { ok: live.ok, status: live.status, error: live.error },
-    ready: {
-      ok: ready.ok,
-      status: ready.status,
-      error: ready.error,
-      checks: readinessChecks(ready.body),
-    },
+    live: live.probe,
+    agent: agent.probe,
+    ready: { ...ready.probe, checks: readinessChecks(ready.body) },
     contract: {
       version: PM_CONTRACT_METADATA.version,
       commit: PM_CONTRACT_METADATA.pmCommit,
@@ -148,8 +165,6 @@ export async function readStatus(connection: PmServerConnection): Promise<PmStat
     },
   };
 }
-
-const actorSchema = z.object({ id: z.string(), name: z.string(), email: z.string() });
 
 export async function readSession(connection: PmServerConnection): Promise<PmSession> {
   if (connection.credentialError) {
@@ -166,82 +181,25 @@ export async function readSession(connection: PmServerConnection): Promise<PmSes
   if (!connection.token && !connection.cookie)
     return { configured: false, actor: null, error: null };
   try {
-    const body = await connection.transport.json<{ actor?: unknown }>({
+    const body = await connection.transport.json<unknown>({
       method: "GET",
       path: "/api/v1/auth/me",
     });
-    const actor = actorSchema.parse(body.actor);
+    const { actor } = actorResponse.parse(body);
     return { configured: true, actor, error: null };
   } catch (error) {
     return { configured: true, actor: null, error: describeError(error) };
   }
 }
 
-const workspaceSchema = z.object({
-  id: z.string(),
-  name: z.string(),
-  icon: z.string().nullable().optional(),
-  color: z.string().nullable().optional(),
-  capabilities: z.array(z.string()).default([]),
-  projectIds: z.array(z.string()).nullable().optional(),
-  cursor: z.string().default(""),
-});
-
-const workspacePageSchema = z.object({
-  items: z.array(workspaceSchema).default([]),
-  pendingInitializations: z
-    .array(
-      z.object({
-        workspaceId: z.string(),
-        name: z.string(),
-        key: z.string().nullable().optional(),
-      }),
-    )
-    .default([]),
-});
-
-export interface PmWorkspacePage {
-  items: PmWorkspace[];
-  pendingInitializations: { workspaceId: string; name: string; key: string | null }[];
-}
-
-export async function readWorkspaces(connection: PmServerConnection): Promise<PmWorkspacePage> {
+export async function readWorkspaces(connection: PmServerConnection) {
   requireSession(connection);
   const body = await connection.transport.json<unknown>({
     method: "GET",
     path: "/api/v1/workspaces",
   });
-  const page = workspacePageSchema.parse(body);
-  return {
-    items: page.items.map((workspace) => ({
-      id: workspace.id,
-      name: workspace.name,
-      icon: workspace.icon ?? null,
-      color: workspace.color ?? null,
-      capabilities: workspace.capabilities,
-      projectIds: workspace.projectIds ?? null,
-      cursor: workspace.cursor,
-    })),
-    pendingInitializations: page.pendingInitializations.map((pending) => ({
-      workspaceId: pending.workspaceId,
-      name: pending.name,
-      key: pending.key ?? null,
-    })),
-  };
+  return workspacePage.parse(body);
 }
-
-const projectEntitySchema = z.object({
-  id: z.string(),
-  title: z.string(),
-  status: z.string().nullable().optional(),
-  archived: z.boolean().optional(),
-  archivedAt: z.string().nullable().optional(),
-});
-
-const entityPageSchema = z.object({
-  items: z.array(projectEntitySchema).default([]),
-  nextCursor: z.string().nullable().optional(),
-});
 
 export async function readProjects(
   connection: PmServerConnection,
@@ -253,18 +211,8 @@ export async function readProjects(
     path: `/api/v1/workspaces/${encodeURIComponent(workspaceId)}/entities`,
     query: { kind: "project", limit: 100 },
   });
-  const page = entityPageSchema.parse(body);
-  return {
-    items: page.items.map((project) => ({
-      id: project.id,
-      title: project.title,
-      status: project.status ?? null,
-      archived:
-        project.archived === true ||
-        (project.archivedAt !== null && project.archivedAt !== undefined),
-    })),
-    truncated: page.nextCursor !== null && page.nextCursor !== undefined,
-  };
+  const page = projectPage.parse(body);
+  return { items: page.items, truncated: page.nextCursor !== null };
 }
 
 export interface PmPageParams {

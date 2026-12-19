@@ -1,4 +1,5 @@
 import { router, type Href } from "expo-router";
+import { useWorkbenchPages } from "@/features/pm-container/page-store";
 import {
   navigateToWorkspace,
   navigateToLastWorkspace,
@@ -58,6 +59,16 @@ export function openProviderSettings(serverId: string, providerId: string): void
 
 export function returnFromSettings(view: SettingsView): void {
   if (view.kind === "root") {
+    const { pages, activeId } = useWorkbenchPages.getState();
+    const origin = pages.find((page) => page.id === activeId);
+    if (origin && origin.kind !== "agent") {
+      router.dismissTo(
+        origin.kind === "pm"
+          ? ({ pathname: "/project-management", params: { pmPath: origin.path } } as Href)
+          : (origin.path as Href),
+      );
+      return;
+    }
     const destination = getSettingsSidebarReturn();
     if (destination && usePanelStore.getState().mobilePanel.target === "agent-list") {
       navigateToWorkspace({

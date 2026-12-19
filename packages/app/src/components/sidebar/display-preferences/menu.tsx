@@ -164,7 +164,11 @@ const TRAILING_LABEL_KEYS: Record<SidebarTrailingChoice, string> = {
  * shape is deliberate — every option of every decision on one surface is what this menu used to
  * be, and it grew a row for each host on top of that.
  */
-export function SidebarDisplayPreferencesMenu(): ReactElement {
+export function SidebarDisplayPreferencesMenu({
+  conversations = false,
+}: {
+  conversations?: boolean;
+}): ReactElement {
   const { t } = useTranslation();
   const preferences = useSidebarDisplayPreferences();
   const hosts = useHosts();
@@ -315,14 +319,16 @@ export function SidebarDisplayPreferencesMenu(): ReactElement {
           sheetTitle={t("sidebar.display.heading")}
           testID="sidebar-display-preferences-content"
         >
-          <MenuSubTrigger
-            id="grouping"
-            value={t(GROUPING_LABEL_KEYS[preferences.grouping])}
-            testID="sidebar-display-grouping"
-          >
-            {t("sidebar.display.grouping.label")}
-          </MenuSubTrigger>
-          {preferences.grouping === "project" ? (
+          {!conversations ? (
+            <MenuSubTrigger
+              id="grouping"
+              value={t(GROUPING_LABEL_KEYS[preferences.grouping])}
+              testID="sidebar-display-grouping"
+            >
+              {t("sidebar.display.grouping.label")}
+            </MenuSubTrigger>
+          ) : null}
+          {!conversations && preferences.grouping === "project" ? (
             <MenuSubTrigger
               id="sort"
               value={
@@ -341,9 +347,11 @@ export function SidebarDisplayPreferencesMenu(): ReactElement {
           >
             {t("sidebar.display.titleSource.label")}
           </MenuSubTrigger>
-          <MenuSubTrigger id="show" testID="sidebar-display-show">
-            {t("sidebar.display.show.label")}
-          </MenuSubTrigger>
+          {!conversations ? (
+            <MenuSubTrigger id="show" testID="sidebar-display-show">
+              {t("sidebar.display.show.label")}
+            </MenuSubTrigger>
+          ) : null}
           {showHostFilter ? (
             <>
               <MenuSeparator />
@@ -385,14 +393,18 @@ export function SidebarDisplayPreferencesMenu(): ReactElement {
               </MenuSubTrigger>
             </>
           ) : null}
-          <MenuSeparator />
-          <MenuItem
-            selected={preferences.showBackground}
-            closeOnSelect={false}
-            onSelect={preferences.toggleBackground}
-          >
-            {t("sidebar.display.showBackground")}
-          </MenuItem>
+          {!conversations ? (
+            <>
+              <MenuSeparator />
+              <MenuItem
+                selected={preferences.showBackground}
+                closeOnSelect={false}
+                onSelect={preferences.toggleBackground}
+              >
+                {t("sidebar.display.showBackground")}
+              </MenuItem>
+            </>
+          ) : null}
         </MenuSurface>
       </MenuRoot>
       <WorkspaceLabelManagerModal visible={managerOpen} onClose={closeManager} />

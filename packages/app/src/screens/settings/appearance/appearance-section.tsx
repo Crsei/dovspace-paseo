@@ -4,15 +4,14 @@ import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import {
-  SYNTAX_THEME_OPTIONS,
-  type SyntaxThemeId,
-  type SyntaxThemeOption,
-} from "@getpaseo/highlight";
+import { SYNTAX_THEME_OPTIONS, type SyntaxThemeId } from "@getpaseo/highlight";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { DropdownTrigger } from "@/components/ui/dropdown-trigger";
 import { SettingsSection } from "@/components/settings/headings/settings-section";
 import { ThemePicker } from "@/appearance/theme-picker";
+import { useContributedThemes } from "@/appearance/provider";
+import { themeForScheme, type Scheme } from "@/appearance/system-themes";
+import { rememberPluginThemeHost } from "@/plugins/themes";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { EditingTextInput, type EditingTextInputHandle } from "@/components/ui/text-input";
 import {
@@ -28,7 +27,7 @@ import {
   type AppSettings,
   type ContentWidthPreset,
 } from "@/hooks/use-settings";
-import { DEFAULT_MONO_FONT_STACK, DEFAULT_UI_FONT_STACK } from "@/styles/theme";
+import { DEFAULT_MONO_FONT_STACK, DEFAULT_UI_FONT_STACK, THEME_OPTIONS } from "@/styles/theme";
 import { isNative } from "@/constants/platform";
 import { settingsStyles } from "@/styles/settings";
 import { AppearancePreview } from "./appearance-preview";
@@ -213,13 +212,13 @@ function syntaxLabelForId(id: SyntaxThemeId): string {
   return option ? option.label : id;
 }
 
-interface SyntaxMenuItemProps {
-  option: SyntaxThemeOption;
+interface ThemeMenuItemProps<Id extends string> {
+  option: { id: Id; label: string };
   selected: boolean;
-  onChange: (id: SyntaxThemeId) => void;
+  onChange: (id: Id) => void;
 }
 
-function SyntaxMenuItem({ option, selected, onChange }: SyntaxMenuItemProps) {
+function ThemeMenuItem<Id extends string>({ option, selected, onChange }: ThemeMenuItemProps<Id>) {
   const handleSelect = useCallback(() => {
     onChange(option.id);
   }, [onChange, option.id]);
@@ -258,7 +257,7 @@ function SyntaxRow({ value, onChange }: SyntaxRowProps) {
         </DropdownTrigger>
         <DropdownMenuContent side="bottom" align="end" width={200}>
           {SYNTAX_THEME_OPTIONS.map((option) => (
-            <SyntaxMenuItem
+            <ThemeMenuItem
               key={option.id}
               option={option}
               selected={value === option.id}
@@ -274,6 +273,61 @@ function SyntaxRow({ value, onChange }: SyntaxRowProps) {
 // ---------------------------------------------------------------------------
 // Page
 // ---------------------------------------------------------------------------
+
+function SystemThemeRow({ scheme }: { scheme: Scheme }) {
+  const { t } = useTranslation();
+  const { settings, updateSettings } = useAppSettings();
+  const { options } = useContributedThemes();
+  const setting = scheme === "light" ? "autoLightTheme" : "autoDarkTheme";
+  const selected = themeForScheme(scheme, settings[setting], options);
+  const selectedId = typeof selected === "string" ? selected : selected.id;
+  const title = t(`settings.appearance.theme.${setting}`);
+  const choices = THEME_OPTIONS.filter(
+    (option) => "theme" in option && option.theme.colorScheme === scheme,
+  ).map((option) => ({
+    id: String(option.name),
+    label: t(`settings.appearance.theme.options.${option.name}`),
+  }));
+  for (const option of options) {
+    if (option.theme.colorScheme === scheme) choices.push({ id: option.id, label: option.name });
+  }
+  const choose = useCallback(
+    (id: string) => {
+      const plugin = options.find((option) => option.id === id);
+      if (plugin) rememberPluginThemeHost(plugin);
+      void updateSettings({ [setting]: id === scheme ? null : id });
+    },
+    [options, scheme, setting, updateSettings],
+  );
+  const label =
+    typeof selected === "string"
+      ? t(`settings.appearance.theme.options.${selected}`)
+      : selected.name;
+  return (
+    <View style={styles.rowWithBorder}>
+      <View style={settingsStyles.rowContent}>
+        <Text style={settingsStyles.rowTitle}>{title}</Text>
+      </View>
+      {choices.length === 1 ? (
+        <Text style={settingsStyles.rowHint}>{label}</Text>
+      ) : (
+        <DropdownMenu>
+          <DropdownTrigger accessibilityLabel={`${title}: ${label}`}>{label}</DropdownTrigger>
+          <DropdownMenuContent side="bottom" align="end" width={220}>
+            {choices.map((option) => (
+              <ThemeMenuItem
+                key={option.id}
+                option={option}
+                selected={selectedId === option.id}
+                onChange={choose}
+              />
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
+    </View>
+  );
+}
 
 export function AppearanceSection() {
   const { t } = useTranslation();
@@ -413,6 +467,12 @@ export function AppearanceSection() {
       <SettingsSection title={t("settings.appearance.theme.title")}>
         <View style={[settingsStyles.card, styles.themeCard]}>
           <ThemePicker />
+          {settings.theme === "auto" && (
+            <>
+              <SystemThemeRow scheme="light" />
+              <SystemThemeRow scheme="dark" />
+            </>
+          )}
         </View>
       </SettingsSection>
       <SettingsSection title={t("settings.appearance.fonts.title")}>

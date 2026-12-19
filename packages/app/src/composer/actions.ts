@@ -19,11 +19,13 @@ import { createUserMessage, generateMessageId, type UserMessageItem } from "@/ty
 import type { MessageSubmissionRejectionOutcome } from "@/composer/submission/model";
 import type { PickedImageAttachmentInput } from "@/hooks/image-attachment-picker";
 import { i18n } from "@/i18n/i18next";
+import type { ComposerContextAttachment } from "@/composer/types";
 
 export interface QueuedComposerMessage {
   id: string;
   text: string;
   attachments: ComposerAttachment[];
+  contextAttachment?: ComposerContextAttachment;
 }
 
 export interface AttachmentPersister {
@@ -190,6 +192,7 @@ export interface DispatchComposerAgentMessageInput {
   agentId: string;
   text: string;
   attachments: ComposerAttachment[];
+  contextAttachment?: ComposerContextAttachment;
   attachmentSubmitFormat?: ComposerAttachmentSubmitFormat;
   encodeImages: (
     images: AttachmentMetadata[],
@@ -205,6 +208,7 @@ export async function dispatchComposerAgentMessage(
   const wirePayload = splitComposerAttachmentsForSubmit(input.attachments, {
     format: input.attachmentSubmitFormat,
   });
+  if (input.contextAttachment) wirePayload.attachments.push(input.contextAttachment);
   const clientMessageId = generateMessageId();
   const userMessage = createUserMessage({
     clientMessageId,
@@ -236,6 +240,7 @@ export interface QueueComposerMessageInput {
   agentId: string;
   text: string;
   attachments: ComposerAttachment[];
+  contextAttachment?: ComposerContextAttachment;
   queue: QueueWriter;
 }
 
@@ -252,6 +257,7 @@ export function queueComposerMessage(input: QueueComposerMessageInput): QueueCom
     id: generateMessageId(),
     text: trimmed,
     attachments: input.attachments,
+    ...(input.contextAttachment && { contextAttachment: input.contextAttachment }),
   };
   input.queue.write((prev) => {
     const next = new Map(prev);
@@ -295,7 +301,7 @@ export interface SendQueuedComposerMessageNowInput {
   agentId: string;
   messageId: string;
   queue: QueueWriter;
-  submitMessage: (input: { text: string; attachments: ComposerAttachment[] }) => Promise<void>;
+  submitMessage: (input: Omit<QueuedComposerMessage, "id">) => Promise<void>;
   failedToSendMessage?: string;
 }
 
@@ -318,7 +324,12 @@ export async function sendQueuedComposerMessageNow(
     return next;
   });
   try {
-    await input.submitMessage({ text: item.text, attachments: item.attachments });
+    const { text, attachments, contextAttachment } = item;
+    await input.submitMessage({
+      text,
+      attachments,
+      ...(contextAttachment && { contextAttachment }),
+    });
     return { status: "submitted" };
   } catch (error) {
     input.queue.write((prev) => {

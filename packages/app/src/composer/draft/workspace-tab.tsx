@@ -48,6 +48,7 @@ import {
 import { openWorkspaceChanges } from "@/workspace-tabs/open-supporting-view";
 import { useSettings } from "@/hooks/use-settings";
 import { draftCreationKey } from "@/composer/draft/creation-key";
+import type { ComposerContextAttachment } from "@/composer/types";
 
 interface AutoSubmitConfig {
   provider: string;
@@ -114,6 +115,7 @@ async function submitDraftCreateRequest(input: {
   client: DaemonClient | null;
   workspaceDirectory: string | null;
   workspaceId: string | null;
+  background?: boolean;
   autoSubmitConfig: AutoSubmitConfig | null;
   composerState: {
     selectedProvider: string | null;
@@ -168,6 +170,7 @@ async function submitDraftCreateRequest(input: {
   const request = {
     config,
     workspaceId,
+    ...(input.background && { background: true }),
     initialPrompt: text,
     clientMessageId: attempt.clientMessageId,
     ...(Object.keys(composerState.metadata).length > 0 ? { metadata: composerState.metadata } : {}),
@@ -263,6 +266,17 @@ interface WorkspaceDraftComposerProps {
   editingSession: ComposerEditingSession;
   onCreated: (snapshot: AgentSnapshotPayload) => void;
   onOpenImportSheet?: () => void;
+  isolated?: boolean;
+  getContextAttachment?: () => ComposerContextAttachment;
+  placeholder?: string;
+}
+
+function draftProviderError(
+  state: NonNullable<ReturnType<typeof useAgentInputDraft>["composerState"]>,
+  noProviders: string,
+): string | null {
+  if (state.modelError) return state.modelError;
+  return state.isAllModelsLoading || state.modelSelectorProviders.length ? null : noProviders;
 }
 
 function resolveImportPillPress(
@@ -289,6 +303,9 @@ export function WorkspaceDraftComposer({
   editingSession,
   onCreated,
   onOpenImportSheet,
+  isolated = false,
+  getContextAttachment,
+  placeholder,
 }: WorkspaceDraftComposerProps) {
   const { t } = useTranslation();
   const client = useHostRuntimeClient(serverId);
@@ -376,8 +393,11 @@ export function WorkspaceDraftComposer({
   const draftAttachmentScopeKey = useDraftWorkspaceAttachmentScopeKey(draftId);
   const openInSidePane = useSettings((settings) => settings.openInSidePane);
   const attachmentScopeKeys = useMemo(
-    () => [draftAttachmentScopeKey, workspaceAttachmentScopeKey].filter(Boolean),
-    [draftAttachmentScopeKey, workspaceAttachmentScopeKey],
+    () =>
+      isolated
+        ? [draftAttachmentScopeKey]
+        : [draftAttachmentScopeKey, workspaceAttachmentScopeKey].filter(Boolean),
+    [draftAttachmentScopeKey, isolated, workspaceAttachmentScopeKey],
   );
   const clearWorkspaceAttachments = useWorkspaceAttachmentsStore(
     (state) => state.clearWorkspaceAttachments,
@@ -448,6 +468,7 @@ export function WorkspaceDraftComposer({
           client,
           workspaceDirectory: draftWorkingDirectory,
           workspaceId: workspaceFields?.id ?? null,
+          background: isolated,
           autoSubmitConfig,
           composerState,
           hostDisconnectedMessage: t("workspace.terminal.hostDisconnected"),
@@ -548,7 +569,10 @@ export function WorkspaceDraftComposer({
         serverId={serverId}
         workspaceId={workspaceId}
         isPaneFocused={isPaneFocused}
+        outsideWorkspacePanels={isolated}
         onSubmitMessage={handleCreateFromInput}
+        getContextAttachment={getContextAttachment}
+        placeholder={placeholder}
         isSubmitLoading={isSubmitting}
         blurOnSubmit={true}
         textSource={draftInput.textSource}
@@ -556,7 +580,7 @@ export function WorkspaceDraftComposer({
         textReplacement={draftInput.textReplacement}
         attachments={draftInput.attachments}
         attachmentScopeKeys={attachmentScopeKeys}
-        onOpenWorkspaceAttachment={handleOpenWorkspaceAttachment}
+        onOpenWorkspaceAttachment={isolated ? undefined : handleOpenWorkspaceAttachment}
         onChangeAttachments={draftInput.setAttachments}
         cwd={composerState.workingDir}
         clearDraft={draftInput.clear}
@@ -567,7 +591,12 @@ export function WorkspaceDraftComposer({
         commandDraft={composerState.commandDraft}
         agentControls={composerAgentControls}
         isCompactLayout={isCompactComposerLayout}
-        error={formErrorMessage || null}
+        error={
+          formErrorMessage ||
+          (isolated
+            ? draftProviderError(composerState, t("providerSelection.readiness.noProviders"))
+            : null)
+        }
       />
     </View>
   );
