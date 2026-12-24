@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dovspace · 页面样板对照</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f4f3;
+        color: #242424;
+        font:
+          14px/1.6 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1760px;
+        margin: auto;
+        padding: 24px clamp(16px, 3vw, 56px);
+      }
+      header,
+      nav,
+      fieldset,
+      figcaption {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      header,
+      nav,
+      figcaption {
+        justify-content: space-between;
+      }
+      header {
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 16px;
+      }
+      b {
+        font-size: 17px;
+        letter-spacing: -0.03em;
+      }
+      small {
+        color: #626262;
+        font-variant-numeric: tabular-nums;
+      }
+      nav {
+        margin: 24px 0 16px;
+      }
+      fieldset {
+        border: 0;
+        margin: 0;
+        padding: 4px;
+        gap: 0;
+        background: #e9e9e7;
+        border-radius: 10px;
+      }
+      label {
+        position: relative;
+        cursor: pointer;
+      }
+      input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+      span {
+        display: block;
+        padding: 8px 14px;
+        border-radius: 7px;
+        color: #545454;
+      }
+      input:checked + span {
+        background: white;
+        color: #181818;
+        font-weight: 600;
+        box-shadow: 0 1px 3px #0001;
+      }
+      :focus-visible,
+      input:focus-visible + span {
+        outline: 3px solid #4757cd;
+        outline-offset: 2px;
+      }
+      h1 {
+        font-size: 24px;
+        line-height: 1.3;
+        margin: 24px 0 8px;
+      }
+      p {
+        margin: 0 0 20px;
+        color: #555;
+      }
+      a {
+        color: #3949aa;
+        text-underline-offset: 4px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: auto;
+      }
+      section.phone {
+        max-width: 796px;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      figcaption {
+        padding: 0 0 8px;
+        font-weight: 600;
+      }
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        background: white;
+      }
+      .pair {
+        grid-column: 1/-1;
+      }
+      footer {
+        margin-top: 20px;
+        text-align: center;
+      }
+      @media (max-width: 700px) {
+        section {
+          grid-template-columns: 1fr;
+        }
+        section.phone {
+          max-width: 390px;
+        }
+        span {
+          padding: 10px 8px;
+        }
+        nav {
+          margin-top: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><b>Dovspace</b><small>浏览器样板对照　·　2026-12-25</small></header>
+      <nav aria-label="选择对照范围">
+        <fieldset aria-label="页面">
+          <label
+            ><input type="radio" name="page" value="projects" checked /><span>项目列表</span></label
+          >
+          <label><input type="radio" name="page" value="workbench" /><span>工作台</span></label>
+          <label><input type="radio" name="page" value="story" /><span>故事板</span></label>
+        </fieldset>
+        <fieldset aria-label="视口">
+          <label><input type="radio" name="size" value="desktop" /><span>桌面</span></label>
+          <label><input type="radio" name="size" value="phone" checked /><span>手机</span></label>
+        </fieldset>
+      </nav>
+      <div aria-live="polite">
+        <h1></h1>
+        <p></p>
+        <section aria-label="原始浏览器截图"></section>
+        <footer></footer>
+      </div>
+    </main>
+    <script>
+      const examples = {
+        projects: [
+          "项目列表",
+          "桌面首屏保留 13 条完整项目行，项目名与表头左对齐。",
+          "手机首屏从 3 条增至 5 条。展开行末箭头可查看里程碑、团队和更新时间。",
+          "查看展开行",
+          "projects-phone-expanded.png",
+        ],
+        workbench: [
+          "工作台",
+          "目录和正文独立滚动。对照两栏标题、外壳留白和验收入口。",
+          "深链直接进入正文。对照返回、目录和验收入口的位置。",
+        ],
+        story: [
+          "故事板",
+          "在同一份提案中对照阅读宽度、变更状态、起因和方案的层次。",
+          "正文保留 16 px 边距。收起产品地图后继续阅读原段落。",
+          "查看文末待确认项",
+          "story-phone-end.png",
+        ],
+      };
+      function render() {
+        const page = document.querySelector("[name=page]:checked").value;
+        const size = document.querySelector("[name=size]:checked").value;
+        const phone = size === "phone";
+        const [title, desktopNote, phoneNote, extra, href] = examples[page];
+        const stage = document.querySelector("section");
+        document.querySelector("h1").textContent = title;
+        document.querySelector("p").textContent = phone ? phoneNote : desktopNote;
+        stage.className = size;
+        stage.replaceChildren();
+        function show(label, source, pair = false) {
+          const item = document.createElement("figure");
+          if (pair) item.className = "pair";
+          const caption = document.createElement("figcaption");
+          caption.textContent = label;
+          const dimensions = document.createElement("small");
+          dimensions.textContent = phone ? "390 × 844" : "1440 × 900";
+          caption.append(dimensions);
+          const link = document.createElement("a");
+          link.href = source;
+          const image = document.createElement("img");
+          image.alt = title + " · " + label + "，打开原图";
+          image.src = source;
+          link.append(image);
+          item.append(caption, link);
+          stage.append(item);
+        }
+        if (page === "workbench")
+          show(
+            "左为改前，右为改后 · 12 月 24 日留档",
+            "../workbench-inset/" + size + ".webp",
+            true,
+          );
+        else {
+          show("改前", page + "-" + size + "-before.png");
+          show("改后", page + "-" + size + "-after.png");
+        }
+        const footer = document.querySelector("footer");
+        footer.textContent = "选择截图查看原图";
+        if (phone && extra) {
+          const link = document.createElement("a");
+          link.href = href;
+          link.textContent = extra;
+          footer.append("　·　", link);
+        }
+      }
+      document.querySelector("nav").addEventListener("change", render);
+      render();
+    </script>
+  </body>
+</html>

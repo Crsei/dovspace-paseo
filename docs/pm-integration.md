@@ -30,9 +30,15 @@ host split.
 | Operations     | [Generated contract baseline](pm-integration-baseline.json)                        |
 | Paseo commit   | recorded by `docs/pm-integration-clone.json` at each refresh                       |
 
-`docs/pm-integration-baseline.json` is generated from the PM checkout.
-`docs/pm-integration-clone.json` records the clone, branch position, dirty-file count, and
-when it was captured. Re-run `node scripts/pm/clone.mjs` after changing the PM checkout.
+The [baseline](pm-integration-baseline.json) pins the PM commit, package version and
+SHA-256 of its OpenAPI document. Both sync and check compare the local schema and
+package version with that commit. Unrelated worktree changes can stay in place.
+The [clone record](pm-integration-clone.json) describes the checkout used for the last
+refresh. Its Paseo commit is the source revision before generating the snapshots.
+
+The [Projects baseline and design samples](qa-evidence/projects/README.md) identify
+the builds used for standalone PM and the embedded page. Use those revisions to
+repeat the measurements.
 
 Do not add PM to Paseo's npm workspace. PM remains a pnpm workspace; the two repositories
 are built and installed independently.
@@ -144,13 +150,25 @@ unknown outcome.
 
 ### Refresh the contract
 
+In the PM checkout, run `pnpm contracts:generate` and `pnpm contracts:check`.
+Review and commit intended changes in PM before syncing. To inspect a different
+revision, use a separate checkout. Set `PM_REPO` to its absolute path for the sync and check scripts.
+
+From the Paseo root, use `npm run pm:clone` to clone or fetch the sibling PM
+checkout and refresh the snapshots and clone record. Fetch leaves its HEAD and
+working files in place. To refresh from the current commit without fetching, run
+
 ```bash
-node scripts/pm/clone.mjs                 # fetch PM + regenerate operation manifest and plugin vendor files
-node scripts/pm/sync-contract.mjs --check # CI gate: fails on PM OpenAPI drift
-node scripts/pm/sync-plugin-vendor.mjs --check
+npm run pm:contract:sync
+node scripts/pm/sync-plugin-vendor.mjs
+npm run pm:contract:check
 npm run typecheck --workspace=@getpaseo/pm-integration
-npx vitest run --config vitest.config.ts # from packages/pm-integration
 ```
+
+For a read-only comparison, run `npm run pm:contract:check`. It checks the manifest,
+baseline and plugin copies. Keep the [page registry](../packages/pm-integration/src/pages.ts)
+in sync with PM routes separately. Run `npx vitest run test/contract-sync.test.ts --bail=1`
+from `packages/pm-integration` for generator changes and `test/pages.test.ts` for page changes.
 
 ### Live route probe
 
@@ -439,7 +457,7 @@ The page matrix treats a page as passing only when the routed app renders withou
 login redirect, the not-found page, or the bootstrap error boundary. PM readiness is
 separate: `/health/ready` must be 200 for writes and page data to be trusted.
 
-## Current verification
+## Historical verification
 
 Recorded on 2026-11-26 against the local PM gateway (`:3225`) and the rebuilt PM API:
 

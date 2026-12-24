@@ -35,15 +35,11 @@ function parseArgs(argv) {
   return args;
 }
 
-function git(repo, args) {
-  try {
-    return execFileSync("git", ["-C", repo, ...args], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
-  } catch {
-    return undefined;
-  }
+function git(repo, ...args) {
+  return execFileSync("git", ["-C", repo, ...args], {
+    encoding: "utf8",
+    maxBuffer: 32 * 1024 * 1024,
+  });
 }
 
 function schemaRef(schema) {
@@ -201,17 +197,29 @@ function renderModule(document, operations, baseline) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const openapiPath = path.join(args.pmRepo, "docs", "contracts", "openapi.yaml");
+  const contractPath = "docs/contracts/openapi.yaml";
+  const openapiPath = path.join(args.pmRepo, contractPath);
   if (!existsSync(openapiPath)) throw new Error(`PM OpenAPI contract not found at ${openapiPath}`);
+  // Pin the object once. A successful check must be reproducible from a fresh PM checkout.
+  const pmCommit = git(args.pmRepo, "rev-parse", "--verify", "HEAD^{commit}").trim();
   const source = await readFile(openapiPath, "utf8");
+  const pmPackage = JSON.parse(git(args.pmRepo, "show", `${pmCommit}:package.json`));
+  const localPackage = JSON.parse(await readFile(path.join(args.pmRepo, "package.json"), "utf8"));
+  if (
+    source !== git(args.pmRepo, "show", `${pmCommit}:${contractPath}`) ||
+    pmPackage.version !== localPackage.version
+  ) {
+    throw new Error(
+      `PM OpenAPI or package version differs from PM HEAD (${pmCommit}). Check the PM contract with pnpm contracts:check and sync from the intended committed version.`,
+    );
+  }
   const document = parse(source);
   const operations = operationsFrom(document);
-  const pmPackage = JSON.parse(await readFile(path.join(args.pmRepo, "package.json"), "utf8"));
   const baseline = {
-    pmRepo: path.basename(args.pmRepo),
-    pmCommit: git(args.pmRepo, ["rev-parse", "HEAD"]) ?? "unknown",
+    pmRepo: pmPackage.name,
+    pmCommit,
     pmVersion: pmPackage.version ?? "unknown",
-    openapiPath: "docs/contracts/openapi.yaml",
+    openapiPath: contractPath,
     openapiVersion: document.info?.version ?? "unknown",
     openapiSha256: createHash("sha256").update(source).digest("hex"),
     pathCount: Object.keys(document.paths ?? {}).length,

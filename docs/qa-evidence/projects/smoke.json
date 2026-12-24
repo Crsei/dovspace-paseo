@@ -1,0 +1,2316 @@
+{
+  "started": "2026-12-24T23:16:15.890Z",
+  "browser": "138.0.7204.92",
+  "node": "v24.21.0",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "datasets": {
+    "small": {
+      "projects": 24,
+      "tasksPerProject": 3
+    },
+    "large": {
+      "projects": 108,
+      "tasksPerProject": 3
+    }
+  },
+  "search": ["PRJ-00", "PRJ-001", "PRJ-0", "PRJ-01", "PRJ-012", ""],
+  "pm": "2cf9266212d04d3f7c88c70a83615290e2371c7c",
+  "paseo": "e755d5209fc4457c24fd688f524f8bb9b2242288",
+  "pmIndex": "7200d9a849ce2727a7bb19576a7dae61188879af753ea4550d5826f84d05ffb4",
+  "paseoIndex": "2c0d0c444a8d87f88693964c5081ef4849af1ef34b837282428157abc683f963",
+  "samples": [
+    {
+      "size": "small",
+      "layout": "cover",
+      "mode": "pm",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 1933,
+          "requests": 166,
+          "api": 14,
+          "bytes": 11435017,
+          "longTasks": 5,
+          "longMs": 933,
+          "commits": 26,
+          "hostCommits": 0
+        },
+        {
+          "phase": "loaded",
+          "ms": 2432,
+          "requests": 166,
+          "api": 14,
+          "bytes": 11549565,
+          "longTasks": 8,
+          "longMs": 1190,
+          "commits": 37,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 261,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 1,
+          "longMs": 53,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 43,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 121,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 45,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 51,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 136,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 28,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 33,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "open",
+          "ms": 575,
+          "requests": 10,
+          "api": 6,
+          "bytes": 2205,
+          "longTasks": 2,
+          "longMs": 153,
+          "commits": 12,
+          "hostCommits": 0
+        },
+        {
+          "phase": "back",
+          "ms": 447,
+          "requests": 2,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 2,
+          "longMs": 260,
+          "commits": 5,
+          "hostCommits": 0
+        }
+      ]
+    },
+    {
+      "size": "small",
+      "layout": "cover",
+      "mode": "paseo",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 3988,
+          "requests": 171,
+          "api": 14,
+          "bytes": 37235577,
+          "longTasks": 8,
+          "longMs": 2495,
+          "commits": 26,
+          "hostCommits": 20
+        },
+        {
+          "phase": "loaded",
+          "ms": 4717,
+          "requests": 171,
+          "api": 14,
+          "bytes": 37550309,
+          "longTasks": 10,
+          "longMs": 2662,
+          "commits": 34,
+          "hostCommits": 20
+        },
+        {
+          "phase": "search",
+          "ms": 199,
+          "requests": 0,
+          "api": 0,
+          "bytes": 7263,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 34,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 124,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 43,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 37,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 136,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 29,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 33,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "open",
+          "ms": 623,
+          "requests": 8,
+          "api": 6,
+          "bytes": 2521,
+          "longTasks": 2,
+          "longMs": 155,
+          "commits": 14,
+          "hostCommits": 5
+        },
+        {
+          "phase": "back",
+          "ms": 346,
+          "requests": 1,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 2,
+          "longMs": 282,
+          "commits": 5,
+          "hostCommits": 2
+        }
+      ]
+    },
+    {
+      "size": "small",
+      "layout": "browse",
+      "mode": "pm",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 1642,
+          "requests": 165,
+          "api": 14,
+          "bytes": 11373982,
+          "longTasks": 5,
+          "longMs": 875,
+          "commits": 26,
+          "hostCommits": 0
+        },
+        {
+          "phase": "loaded",
+          "ms": 1958,
+          "requests": 165,
+          "api": 14,
+          "bytes": 11489150,
+          "longTasks": 7,
+          "longMs": 1007,
+          "commits": 34,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 200,
+          "requests": 0,
+          "api": 0,
+          "bytes": 4568,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 72,
+          "requests": 0,
+          "api": 0,
+          "bytes": 2695,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 106,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 38,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 41,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 100,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 30,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 34,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "open",
+          "ms": 544,
+          "requests": 10,
+          "api": 6,
+          "bytes": 2227,
+          "longTasks": 2,
+          "longMs": 158,
+          "commits": 12,
+          "hostCommits": 0
+        },
+        {
+          "phase": "back",
+          "ms": 304,
+          "requests": 2,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 2,
+          "longMs": 226,
+          "commits": 7,
+          "hostCommits": 0
+        }
+      ]
+    },
+    {
+      "size": "small",
+      "layout": "browse",
+      "mode": "paseo",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 3924,
+          "requests": 170,
+          "api": 14,
+          "bytes": 37235577,
+          "longTasks": 6,
+          "longMs": 2515,
+          "commits": 26,
+          "hostCommits": 20
+        },
+        {
+          "phase": "loaded",
+          "ms": 4451,
+          "requests": 170,
+          "api": 14,
+          "bytes": 37489894,
+          "longTasks": 8,
+          "longMs": 2649,
+          "commits": 34,
+          "hostCommits": 20
+        },
+        {
+          "phase": "search",
+          "ms": 185,
+          "requests": 0,
+          "api": 0,
+          "bytes": 468,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 39,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 90,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 42,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 43,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 120,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 30,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 34,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "open",
+          "ms": 613,
+          "requests": 8,
+          "api": 6,
+          "bytes": 2521,
+          "longTasks": 1,
+          "longMs": 92,
+          "commits": 14,
+          "hostCommits": 5
+        },
+        {
+          "phase": "back",
+          "ms": 322,
+          "requests": 1,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 1,
+          "longMs": 167,
+          "commits": 5,
+          "hostCommits": 2
+        }
+      ]
+    },
+    {
+      "size": "small",
+      "layout": "table",
+      "mode": "pm",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 1492,
+          "requests": 165,
+          "api": 14,
+          "bytes": 11315347,
+          "longTasks": 3,
+          "longMs": 686,
+          "commits": 26,
+          "hostCommits": 0
+        },
+        {
+          "phase": "loaded",
+          "ms": 1794,
+          "requests": 165,
+          "api": 14,
+          "bytes": 11486644,
+          "longTasks": 5,
+          "longMs": 802,
+          "commits": 34,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 223,
+          "requests": 0,
+          "api": 0,
+          "bytes": 4568,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 57,
+          "requests": 0,
+          "api": 0,
+          "bytes": 2695,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 202,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 39,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 39,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 121,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 30,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 33,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "open",
+          "ms": 578,
+          "requests": 10,
+          "api": 6,
+          "bytes": 2521,
+          "longTasks": 2,
+          "longMs": 170,
+          "commits": 14,
+          "hostCommits": 0
+        },
+        {
+          "phase": "back",
+          "ms": 311,
+          "requests": 2,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 2,
+          "longMs": 270,
+          "commits": 5,
+          "hostCommits": 0
+        }
+      ]
+    },
+    {
+      "size": "small",
+      "layout": "table",
+      "mode": "paseo",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 3922,
+          "requests": 170,
+          "api": 14,
+          "bytes": 37441918,
+          "longTasks": 6,
+          "longMs": 2447,
+          "commits": 27,
+          "hostCommits": 19
+        },
+        {
+          "phase": "loaded",
+          "ms": 4360,
+          "requests": 170,
+          "api": 14,
+          "bytes": 37489894,
+          "longTasks": 8,
+          "longMs": 2585,
+          "commits": 35,
+          "hostCommits": 19
+        },
+        {
+          "phase": "search",
+          "ms": 96,
+          "requests": 0,
+          "api": 0,
+          "bytes": 2695,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 38,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 106,
+          "requests": 0,
+          "api": 0,
+          "bytes": 468,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 41,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 42,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 136,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 29,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 33,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "open",
+          "ms": 674,
+          "requests": 8,
+          "api": 6,
+          "bytes": 2521,
+          "longTasks": 2,
+          "longMs": 156,
+          "commits": 14,
+          "hostCommits": 5
+        },
+        {
+          "phase": "back",
+          "ms": 334,
+          "requests": 1,
+          "api": 0,
+          "bytes": 586,
+          "longTasks": 2,
+          "longMs": 273,
+          "commits": 5,
+          "hostCommits": 2
+        }
+      ]
+    },
+    {
+      "size": "small",
+      "layout": "compact",
+      "mode": "pm",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 1746,
+          "requests": 165,
+          "api": 15,
+          "bytes": 11078736,
+          "longTasks": 4,
+          "longMs": 768,
+          "commits": 24,
+          "hostCommits": 0
+        },
+        {
+          "phase": "loaded",
+          "ms": 2154,
+          "requests": 165,
+          "api": 15,
+          "bytes": 11428655,
+          "longTasks": 4,
+          "longMs": 768,
+          "commits": 31,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 197,
+          "requests": 0,
+          "api": 0,
+          "bytes": 4568,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 6,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 38,
+          "requests": 0,
+          "api": 0,
+          "bytes": 2695,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 60,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 173,
+          "requests": 1,
+          "api": 1,
+          "bytes": 2111,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 6,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 146,
+          "requests": 1,
+          "api": 1,
+          "bytes": 2085,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 6,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 66,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 30,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 34,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "summary",
+          "ms": 228,
+          "requests": 3,
+          "api": 1,
+          "bytes": 2100,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 8,
+          "hostCommits": 0
+        },
+        {
+          "phase": "open",
+          "ms": 515,
+          "requests": 10,
+          "api": 6,
+          "bytes": 2521,
+          "longTasks": 1,
+          "longMs": 91,
+          "commits": 14,
+          "hostCommits": 0
+        },
+        {
+          "phase": "back",
+          "ms": 297,
+          "requests": 2,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 1,
+          "longMs": 143,
+          "commits": 5,
+          "hostCommits": 0
+        }
+      ]
+    },
+    {
+      "size": "small",
+      "layout": "compact",
+      "mode": "paseo",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 3553,
+          "requests": 171,
+          "api": 15,
+          "bytes": 37235577,
+          "longTasks": 4,
+          "longMs": 2170,
+          "commits": 26,
+          "hostCommits": 20
+        },
+        {
+          "phase": "loaded",
+          "ms": 4170,
+          "requests": 171,
+          "api": 15,
+          "bytes": 37492006,
+          "longTasks": 4,
+          "longMs": 2170,
+          "commits": 36,
+          "hostCommits": 20
+        },
+        {
+          "phase": "search",
+          "ms": 184,
+          "requests": 0,
+          "api": 0,
+          "bytes": 4568,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 6,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 58,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 3,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 76,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 172,
+          "requests": 1,
+          "api": 1,
+          "bytes": 2111,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 6,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 191,
+          "requests": 1,
+          "api": 1,
+          "bytes": 2085,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 6,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 84,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 29,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 34,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "summary",
+          "ms": 237,
+          "requests": 2,
+          "api": 1,
+          "bytes": 2100,
+          "longTasks": 1,
+          "longMs": 54,
+          "commits": 8,
+          "hostCommits": 3
+        },
+        {
+          "phase": "open",
+          "ms": 541,
+          "requests": 8,
+          "api": 6,
+          "bytes": 2521,
+          "longTasks": 1,
+          "longMs": 89,
+          "commits": 14,
+          "hostCommits": 4
+        },
+        {
+          "phase": "back",
+          "ms": 292,
+          "requests": 1,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 1,
+          "longMs": 134,
+          "commits": 5,
+          "hostCommits": 2
+        }
+      ]
+    },
+    {
+      "size": "large",
+      "layout": "cover",
+      "mode": "pm",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 6097,
+          "requests": 168,
+          "api": 16,
+          "bytes": 11656348,
+          "longTasks": 4,
+          "longMs": 1268,
+          "commits": 34,
+          "hostCommits": 0
+        },
+        {
+          "phase": "loaded",
+          "ms": 6490,
+          "requests": 168,
+          "api": 16,
+          "bytes": 11901584,
+          "longTasks": 6,
+          "longMs": 1600,
+          "commits": 37,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 565,
+          "requests": 0,
+          "api": 0,
+          "bytes": 19521,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 38,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 724,
+          "requests": 0,
+          "api": 0,
+          "bytes": 11432,
+          "longTasks": 1,
+          "longMs": 293,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 56,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 38,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 603,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 30,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 34,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "open",
+          "ms": 1096,
+          "requests": 10,
+          "api": 6,
+          "bytes": 2204,
+          "longTasks": 1,
+          "longMs": 89,
+          "commits": 11,
+          "hostCommits": 0
+        },
+        {
+          "phase": "back",
+          "ms": 1283,
+          "requests": 2,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 3,
+          "longMs": 842,
+          "commits": 7,
+          "hostCommits": 0
+        }
+      ]
+    },
+    {
+      "size": "large",
+      "layout": "cover",
+      "mode": "paseo",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 7643,
+          "requests": 173,
+          "api": 16,
+          "bytes": 37720181,
+          "longTasks": 5,
+          "longMs": 3070,
+          "commits": 32,
+          "hostCommits": 20
+        },
+        {
+          "phase": "loaded",
+          "ms": 8655,
+          "requests": 175,
+          "api": 18,
+          "bytes": 38028484,
+          "longTasks": 7,
+          "longMs": 3481,
+          "commits": 35,
+          "hostCommits": 21
+        },
+        {
+          "phase": "search",
+          "ms": 697,
+          "requests": 0,
+          "api": 0,
+          "bytes": 19521,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 40,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 622,
+          "requests": 0,
+          "api": 0,
+          "bytes": 11900,
+          "longTasks": 1,
+          "longMs": 214,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 55,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 40,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 790,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 33,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 31,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "open",
+          "ms": 1055,
+          "requests": 8,
+          "api": 6,
+          "bytes": 1864,
+          "longTasks": 1,
+          "longMs": 72,
+          "commits": 11,
+          "hostCommits": 5
+        },
+        {
+          "phase": "back",
+          "ms": 1233,
+          "requests": 1,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 3,
+          "longMs": 748,
+          "commits": 8,
+          "hostCommits": 2
+        }
+      ]
+    },
+    {
+      "size": "large",
+      "layout": "browse",
+      "mode": "pm",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 4456,
+          "requests": 165,
+          "api": 15,
+          "bytes": 11648298,
+          "longTasks": 4,
+          "longMs": 1066,
+          "commits": 29,
+          "hostCommits": 0
+        },
+        {
+          "phase": "loaded",
+          "ms": 6133,
+          "requests": 171,
+          "api": 21,
+          "bytes": 11897383,
+          "longTasks": 7,
+          "longMs": 1282,
+          "commits": 31,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 1998,
+          "requests": 0,
+          "api": 0,
+          "bytes": 31901,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 12,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 39,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 541,
+          "requests": 0,
+          "api": 0,
+          "bytes": 11432,
+          "longTasks": 1,
+          "longMs": 168,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 36,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 44,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 313,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 30,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 33,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "open",
+          "ms": 1029,
+          "requests": 10,
+          "api": 6,
+          "bytes": 2226,
+          "longTasks": 1,
+          "longMs": 89,
+          "commits": 12,
+          "hostCommits": 0
+        },
+        {
+          "phase": "back",
+          "ms": 927,
+          "requests": 2,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 2,
+          "longMs": 522,
+          "commits": 7,
+          "hostCommits": 0
+        }
+      ]
+    },
+    {
+      "size": "large",
+      "layout": "browse",
+      "mode": "paseo",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 7124,
+          "requests": 171,
+          "api": 16,
+          "bytes": 37649757,
+          "longTasks": 6,
+          "longMs": 2682,
+          "commits": 32,
+          "hostCommits": 20
+        },
+        {
+          "phase": "loaded",
+          "ms": 7258,
+          "requests": 172,
+          "api": 17,
+          "bytes": 37712846,
+          "longTasks": 6,
+          "longMs": 2682,
+          "commits": 32,
+          "hostCommits": 21
+        },
+        {
+          "phase": "search",
+          "ms": 1536,
+          "requests": 0,
+          "api": 0,
+          "bytes": 31421,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 8,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 44,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 289,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 54,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 40,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 321,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 29,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 34,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "open",
+          "ms": 1115,
+          "requests": 8,
+          "api": 6,
+          "bytes": 2226,
+          "longTasks": 1,
+          "longMs": 97,
+          "commits": 12,
+          "hostCommits": 5
+        },
+        {
+          "phase": "back",
+          "ms": 1135,
+          "requests": 1,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 3,
+          "longMs": 654,
+          "commits": 7,
+          "hostCommits": 2
+        }
+      ]
+    },
+    {
+      "size": "large",
+      "layout": "table",
+      "mode": "pm",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 5597,
+          "requests": 170,
+          "api": 19,
+          "bytes": 11777253,
+          "longTasks": 5,
+          "longMs": 1266,
+          "commits": 33,
+          "hostCommits": 0
+        },
+        {
+          "phase": "loaded",
+          "ms": 6176,
+          "requests": 172,
+          "api": 21,
+          "bytes": 11840320,
+          "longTasks": 5,
+          "longMs": 1266,
+          "commits": 33,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 937,
+          "requests": 0,
+          "api": 0,
+          "bytes": 19521,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 37,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 956,
+          "requests": 0,
+          "api": 0,
+          "bytes": 11432,
+          "longTasks": 1,
+          "longMs": 238,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 82,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 40,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 472,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 29,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 33,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "open",
+          "ms": 1287,
+          "requests": 10,
+          "api": 6,
+          "bytes": 2226,
+          "longTasks": 2,
+          "longMs": 168,
+          "commits": 12,
+          "hostCommits": 0
+        },
+        {
+          "phase": "back",
+          "ms": 1638,
+          "requests": 2,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 4,
+          "longMs": 1258,
+          "commits": 5,
+          "hostCommits": 0
+        }
+      ]
+    },
+    {
+      "size": "large",
+      "layout": "table",
+      "mode": "paseo",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 8398,
+          "requests": 172,
+          "api": 16,
+          "bytes": 37834578,
+          "longTasks": 8,
+          "longMs": 3106,
+          "commits": 29,
+          "hostCommits": 21
+        },
+        {
+          "phase": "loaded",
+          "ms": 9197,
+          "requests": 174,
+          "api": 18,
+          "bytes": 37968069,
+          "longTasks": 9,
+          "longMs": 3344,
+          "commits": 32,
+          "hostCommits": 21
+        },
+        {
+          "phase": "search",
+          "ms": 956,
+          "requests": 0,
+          "api": 0,
+          "bytes": 19521,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 38,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 842,
+          "requests": 0,
+          "api": 0,
+          "bytes": 11900,
+          "longTasks": 2,
+          "longMs": 379,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 74,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 39,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 419,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 30,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 33,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "open",
+          "ms": 1022,
+          "requests": 8,
+          "api": 6,
+          "bytes": 1864,
+          "longTasks": 1,
+          "longMs": 93,
+          "commits": 11,
+          "hostCommits": 5
+        },
+        {
+          "phase": "back",
+          "ms": 1471,
+          "requests": 1,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 4,
+          "longMs": 1065,
+          "commits": 5,
+          "hostCommits": 2
+        }
+      ]
+    },
+    {
+      "size": "large",
+      "layout": "compact",
+      "mode": "pm",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 6285,
+          "requests": 167,
+          "api": 17,
+          "bytes": 11706681,
+          "longTasks": 5,
+          "longMs": 1052,
+          "commits": 32,
+          "hostCommits": 0
+        },
+        {
+          "phase": "loaded",
+          "ms": 7697,
+          "requests": 169,
+          "api": 19,
+          "bytes": 11899496,
+          "longTasks": 6,
+          "longMs": 1183,
+          "commits": 35,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 989,
+          "requests": 0,
+          "api": 0,
+          "bytes": 19521,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 6,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 39,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 1088,
+          "requests": 0,
+          "api": 0,
+          "bytes": 11432,
+          "longTasks": 1,
+          "longMs": 126,
+          "commits": 5,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 501,
+          "requests": 1,
+          "api": 1,
+          "bytes": 2111,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 6,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 608,
+          "requests": 1,
+          "api": 1,
+          "bytes": 2085,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 6,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 218,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 30,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 34,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "summary",
+          "ms": 708,
+          "requests": 3,
+          "api": 1,
+          "bytes": 2100,
+          "longTasks": 2,
+          "longMs": 256,
+          "commits": 8,
+          "hostCommits": 0
+        },
+        {
+          "phase": "open",
+          "ms": 1245,
+          "requests": 10,
+          "api": 6,
+          "bytes": 2204,
+          "longTasks": 2,
+          "longMs": 168,
+          "commits": 12,
+          "hostCommits": 0
+        },
+        {
+          "phase": "back",
+          "ms": 380,
+          "requests": 2,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 1,
+          "longMs": 298,
+          "commits": 5,
+          "hostCommits": 0
+        }
+      ]
+    },
+    {
+      "size": "large",
+      "layout": "compact",
+      "mode": "paseo",
+      "trial": 0,
+      "measurements": [
+        {
+          "phase": "cold",
+          "ms": 8660,
+          "requests": 173,
+          "api": 17,
+          "bytes": 37834579,
+          "longTasks": 7,
+          "longMs": 2799,
+          "commits": 32,
+          "hostCommits": 21
+        },
+        {
+          "phase": "loaded",
+          "ms": 10022,
+          "requests": 175,
+          "api": 19,
+          "bytes": 37962847,
+          "longTasks": 8,
+          "longMs": 2952,
+          "commits": 35,
+          "hostCommits": 21
+        },
+        {
+          "phase": "search",
+          "ms": 3151,
+          "requests": 0,
+          "api": 0,
+          "bytes": 38756,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 12,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 40,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 289,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 569,
+          "requests": 1,
+          "api": 1,
+          "bytes": 2111,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 6,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 505,
+          "requests": 1,
+          "api": 1,
+          "bytes": 2085,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 6,
+          "hostCommits": 0
+        },
+        {
+          "phase": "search",
+          "ms": 168,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 2,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 30,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "scroll",
+          "ms": 34,
+          "requests": 0,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 0,
+          "longMs": 0,
+          "commits": 0,
+          "hostCommits": 0
+        },
+        {
+          "phase": "summary",
+          "ms": 703,
+          "requests": 2,
+          "api": 1,
+          "bytes": 2100,
+          "longTasks": 2,
+          "longMs": 260,
+          "commits": 8,
+          "hostCommits": 3
+        },
+        {
+          "phase": "open",
+          "ms": 1059,
+          "requests": 8,
+          "api": 6,
+          "bytes": 2226,
+          "longTasks": 2,
+          "longMs": 160,
+          "commits": 12,
+          "hostCommits": 4
+        },
+        {
+          "phase": "back",
+          "ms": 426,
+          "requests": 1,
+          "api": 0,
+          "bytes": 0,
+          "longTasks": 1,
+          "longMs": 340,
+          "commits": 5,
+          "hostCommits": 2
+        }
+      ]
+    }
+  ],
+  "resumed": [
+    {
+      "at": "2026-12-24T23:20:22.110Z",
+      "after": 14
+    }
+  ]
+}
