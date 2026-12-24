@@ -186,7 +186,7 @@ export const PM_PAGES = [
     group: "project",
     auth: "project",
     params: ["workspaceSlug", "projectId"],
-    requires: ["core", "task comments", "artifacts", "submissions", "reviews"],
+    requires: ["core", "task comments", "artifacts", "submissions", "reviews", "display-context"],
   },
   {
     id: "project-roadmap",

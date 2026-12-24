@@ -132,7 +132,10 @@ beyond `fetch`.
   `subscribe()`, `executeCommand()`, and `getCommandReceipt()`.
 - `src/pages.ts` registers production deep links, including `project-story`,
   `project-workbench` and `project-displays`, with their auth level, parameters and PM dependencies.
-  Lab routes are excluded.
+  Lab routes are excluded. With PM's Display feature enabled, `project-displays` opens the
+  authorized result view. `?view=overview` keeps the library; `?view=display&focus=TASK-001`
+  narrows the view to one task. Pass IDs only, not questions, credentials or signed URLs.
+  PM owns snapshot history and permission checks. The host does not initiate planning.
 
 Writes never retry. `PmClient.executeCommand()` throws
 `PmCommandOutcomeUnknownError` when a write may have committed; callers must query the
@@ -308,21 +311,20 @@ Paseo's container:
   current access. Select the Agent header's project to check the execution
   directory, open its linked task or jump to **Task results**, **Product storyboard**
   or **Result library**.
-- **Project → Workbench** puts pending reviews and blockers first. **Results**
-  sorts by recent updates. Filter by batch or status and open a result to check
-  its files, tests, Git changes, handoffs and versions. Each task counts once.
-  Only formal review of the latest submission on the current revision counts as
-  acceptance. Finishing a task, publishing a report and passing a test are separate facts.
-- Choose **Requirements** for linked documents and criteria, **Design** for Figma
-  frames and implementation screenshots, or **Handoffs** to trace inputs and
-  results. **Archive** includes canceled and archived tasks. **Project recap**
-  exports locally; a slideshow of results is not a recording of a test run.
-- **Tools** opens the resizable panels for sessions, the publication canvas,
-  review, reading and a personal whiteboard. Layout and whiteboard edits stay
-  in this browser, scoped to your account and project.
+- **Project → Workbench** opens the delivery overview. **Results** opens the
+  same collection by recent update. See the [Workbench guide](workbench.md)
+  for Agent handoff, evidence, sign-off, panels, presentations and exports.
+- **Knowledge base → Session notes** collects deliberately
+  shared recaps. `pm_read_gallery` reads those notes and current publications
+  together; it does not read private chats or partner notes. Copying a handoff
+  never dispatches work.
 - Switch between **Auto**, **Guided** and **Expert** anywhere in a project. The
   choice changes the level of explanation, not permissions or approval requirements.
-- In **Project → Storyboard**, start with an idea or review a saved requirement edit.
+- In **Project → Storyboard**, use the [product map](storyboard-refactor.md)
+  to browse the story tree by topic or find shared notes and decisions by tag
+  or task. Numbered links open the same reader. Open a cited version in
+  Workbench or copy a handoff. Pins and unread markers are personal.
+  Start with an idea or review a saved requirement edit under **Changes**.
   Compare options, check affected tasks, then share a proposal. A decision records
   your choice. Apply the listed edits individually. Replanning, implementation,
   verification and confirming the outcome are separate actions. Unknown outcomes

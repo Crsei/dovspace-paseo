@@ -1,10 +1,10 @@
 {
   "pmRepo": "project-management-agent-v4",
-  "pmCommit": "44a328f4c80e3b0f85bd6379d73394f57ab98513",
+  "pmCommit": "dca7a0b72089df3fd1f66e7d3ba8e0271f86538c",
   "pmVersion": "0.1.1-preview.2",
   "openapiPath": "docs/contracts/openapi.yaml",
   "openapiVersion": "0.1.0",
-  "openapiSha256": "d2ad8701da6ed65582f6282ca906378282721d307192fde93c574eca09283a54",
-  "pathCount": 183,
-  "operationCount": 199
+  "openapiSha256": "7efffb38ad2ad4c1fc87fe826ecc5747ff0818c926a36d27f75b0b91797a972c",
+  "pathCount": 192,
+  "operationCount": 208
 }

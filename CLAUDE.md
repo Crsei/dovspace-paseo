@@ -60,6 +60,8 @@ At the start of non-trivial work, list `docs/` and skim anything relevant to the
 | [docs/native-text-selection.md](docs/native-text-selection.md)       | Native diagram grouping, selection boundaries and leading inline image limitations                                             |
 | [docs/file-observation.md](docs/file-observation.md)                 | Recursive watcher ownership, Linux constraints, teardown invariants, and Parcel comparison                                     |
 | [docs/pm-integration.md](docs/pm-integration.md)                     | PM adapter, contract generation, plugin surface, edge routing, and the live page matrix                                        |
+| [docs/workbench.md](docs/workbench.md)                               | Workbench guide: project delivery, Agent handoff, evidence, review, presentations and recaps                                   |
+| [docs/storyboard-refactor.md](docs/storyboard-refactor.md)           | Storyboard plan: product map, scenarios, decisions, reading, handoff and acceptance criteria                                   |
 | [docs/pm-experience-roadmap.md](docs/pm-experience-roadmap.md)       | PM page improvements and proposed AI workflows, priorities, and acceptance criteria                                            |
 | [docs/better-paseo-tasks-vs-pm.md](docs/better-paseo-tasks-vs-pm.md) | Better Paseo Tasks source inventory and differences from the PM task pages                                                     |
 | [docs/testing.md](docs/testing.md)                                   | TDD workflow, determinism, real dependencies over mocks, test organization                                                     |

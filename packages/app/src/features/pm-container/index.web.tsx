@@ -19,6 +19,8 @@ import {
   type PmSettingsSection,
 } from "@/utils/host-routes";
 import { ProjectAgentHost } from "./project-agent-host.web";
+import { PresentationLauncher } from "./presentation/launcher.web";
+import { pmGatewayOrigin } from "./gateway";
 import { isPmPagePath } from "./links";
 import { openWorkbenchChat } from "./workbench-chat-entry";
 import { ExecutionHost } from "./execution-host.web";
@@ -477,6 +479,7 @@ export function PmContainer() {
       {/* eslint-disable eslint-plugin-react/iframe-missing-sandbox -- PM must keep its HttpOnly session and run its own bundle; the frame is same-origin and trusted. */}
       <iframe
         data-pm-theme="paseo"
+        data-pm-studio-origin={pmGatewayOrigin ?? process.env.EXPO_PUBLIC_PM_URL?.trim()}
         data-pm-locale={i18n.language === "zh-CN" ? "zh-CN" : "en"}
         data-pm-settings={settingsSection}
         data-pm-navigation={integrated ? "tabs" : undefined}
@@ -495,6 +498,8 @@ export function PmContainer() {
           frameDocument={readyDocument}
           active={!error && !workspaceLost}
           integrated={integrated}
+          path={safePmPath(pmPath)}
+          navigate={navigate}
         />
       )}
     </View>
@@ -505,16 +510,28 @@ function PmConnections({
   frameDocument,
   active,
   integrated,
+  path,
+  navigate,
 }: {
   frameDocument: Document;
   active: boolean;
   integrated: boolean;
+  path: string;
+  navigate: (path: string) => void;
 }) {
   const focused = useIsFocused();
   return (
     <>
       <ThemedPmThemeSync documentElement={frameDocument.documentElement} />
       {active && <ProjectAgentHost frameDocument={frameDocument} />}
+      {active && focused && (
+        <PresentationLauncher
+          key={path}
+          path={path}
+          frameDocument={frameDocument}
+          navigate={navigate}
+        />
+      )}
       {active && integrated && focused && <ExecutionHost frameDocument={frameDocument} />}
     </>
   );
