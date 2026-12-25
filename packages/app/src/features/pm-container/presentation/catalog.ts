@@ -10,6 +10,7 @@ export interface Target {
   revision: string | null;
   page: "story" | "workbench";
   query: string;
+  taskScope?: readonly string[];
 }
 export function parseTarget(path: string): Target | null {
   const match =
@@ -18,14 +19,16 @@ export function parseTarget(path: string): Target | null {
     );
   if (!match || !z.uuid().safeParse(match[1]).success) return null;
   const params = new URLSearchParams(match[4]);
+  const story = match[3] === "story" || params.get("view") === "story";
+  const display = params.get("display");
   return {
     workspaceId: match[1],
     projectId: match[2],
-    page: match[3] === "story" ? "story" : "workbench",
+    page: story ? "story" : "workbench",
     taskId: params.get("task"),
-    display: params.get("display"),
-    revision: params.get("version"),
-    query: params.get("q")?.trim() ?? "",
+    display,
+    revision: display ? params.get("version") : null,
+    query: !display && !story && !params.has("task") ? (params.get("q")?.trim() ?? "") : "",
   };
 }
 export function projectPath(target: Pick<Target, "workspaceId" | "projectId">) {
@@ -314,7 +317,12 @@ export async function readCatalog(
       receipts.set(task, rows);
     }
   }
-  const live = items.filter((item) => !item.data.archived && !item.data.archivedAt);
+  // The embedded reader can only narrow what the authorized project read returned.
+  const selection = target.taskScope && new Set(target.taskScope);
+  const live = items.filter(
+    (item) =>
+      !item.data.archived && !item.data.archivedAt && (!selection || selection.has(item.id)),
+  );
   const scenes: Scene[] = [];
   const tasks: Scene[] = [];
   // Comments are paged by task. Bound fan-out even for a project with hundreds of tasks.
@@ -365,7 +373,8 @@ export async function readCatalog(
     scenes.push(...(published.length ? published : [first]));
   }
   for (const change of products.changes) {
-    const path = `${project}/story?view=story`;
+    if (selection && live.length !== items.length) continue;
+    const path = `${project}/story?view=story&change=${encodeURIComponent(change.id)}&version=${change.version}`;
     scenes.push({
       id: change.id,
       type: "change",

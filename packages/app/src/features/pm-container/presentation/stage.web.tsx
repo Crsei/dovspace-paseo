@@ -476,17 +476,22 @@ export function ProjectStage({ target, onExit, onOpen, style, login, scheme }: S
     function visible() {
       if (!document.hidden) void refetch();
     }
+    function workspaceChanged(event: Event) {
+      // The sidebar can finish resolving this same workspace after the reader opens.
+      if ((event as CustomEvent).detail?.workspaceId !== target.workspaceId) onExit();
+      else void refetch();
+    }
     document.addEventListener("visibilitychange", visible);
     window.addEventListener("pm-session-changed", checkScope);
     window.addEventListener("pm-session-cleared", onExit);
-    window.addEventListener("pm-workspace-changed", onExit);
+    window.addEventListener("pm-workspace-changed", workspaceChanged);
     return () => {
       document.removeEventListener("visibilitychange", visible);
       window.removeEventListener("pm-session-changed", checkScope);
       window.removeEventListener("pm-session-cleared", onExit);
-      window.removeEventListener("pm-workspace-changed", onExit);
+      window.removeEventListener("pm-workspace-changed", workspaceChanged);
     };
-  }, [actor, onExit, refetch]);
+  }, [actor, onExit, refetch, target.workspaceId]);
   const failed = access.isError || data.isError;
   const ready = !failed && !!data.data && data.data.actor === actor;
   const cancel = useStableEvent((e: React.SyntheticEvent<HTMLDialogElement>) => {

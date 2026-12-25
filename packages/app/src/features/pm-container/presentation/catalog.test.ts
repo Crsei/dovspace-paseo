@@ -5,7 +5,14 @@ it("opens only project Workbench or Storyboard links and decodes filters once", 
   const base = "/pm/e4923cb2-5d8d-429a-a121-1b469571c614/projects/PRJ-009";
   expect(
     parseTarget(`${base}/story?task=TASK-002&display=published&version=4&q=abc%2520`),
-  ).toMatchObject({ taskId: "TASK-002", page: "story", revision: "4", query: "abc%20" });
+  ).toMatchObject({ taskId: "TASK-002", page: "story", revision: "4", query: "" });
+  expect(parseTarget(`${base}/workbench?view=recent&q=abc%2520`)?.query).toBe("abc%20");
+  expect(parseTarget(`${base}/workbench?view=story&entry=note%3A1&version=3&q=old`)).toMatchObject({
+    page: "story",
+    revision: null,
+    display: null,
+    query: "",
+  });
   expect(parseTarget(`${base}/workbench`)?.projectId).toBe("PRJ-009");
   expect(parseTarget(`${base}/issues`)).toBeNull();
   expect(parseTarget(`${base}%2F..%2Fother/workbench`)).toBeNull();

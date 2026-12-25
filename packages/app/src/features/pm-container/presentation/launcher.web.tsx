@@ -1,5 +1,5 @@
 import { useStableEvent } from "@/hooks/use-stable-event";
-import { lazy, Suspense, useMemo, useState, type CSSProperties } from "react";
+import { lazy, Suspense, useLayoutEffect, useMemo, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
@@ -15,9 +15,20 @@ interface Props {
 }
 export function PresentationLauncher({ path, frameDocument, navigate }: Props) {
   const { i18n } = useTranslation();
-  const [opened, setOpened] = useState<string | null>(null);
+  const [opened, setOpened] = useState<ReturnType<typeof parseTarget>>(null);
   const target = parseTarget(path);
-  const showStage = useStableEvent(() => setOpened(path));
+  const showStage = useStableEvent(() => setOpened(target));
+  const presentScope = useStableEvent((event: Event) => {
+    const tasks: unknown = (event as CustomEvent).detail?.tasks;
+    if (
+      target &&
+      Array.isArray(tasks) &&
+      tasks.length &&
+      tasks.every((id) => typeof id === "string")
+    ) {
+      setOpened({ ...target, taskScope: tasks, query: "" });
+    }
+  });
   const closeStage = useStableEvent(() => setOpened(null));
   const openSource = useStableEvent((source: string) => {
     setOpened(null);
@@ -26,24 +37,40 @@ export function PresentationLauncher({ path, frameDocument, navigate }: Props) {
   const root = frameDocument.documentElement;
   const font = root.style.getPropertyValue("--font-sans");
   const style = useMemo(() => ({ "--ds-font": font }) as CSSProperties, [font]);
+  const integrated =
+    !!target &&
+    /[?&]view=(?:pending|all|recent|story)(?:&|$)/.test(path) &&
+    !/[?&](?:classic|tools)=1(?:&|$)/.test(path) &&
+    path.includes("/workbench?");
+  useLayoutEffect(() => {
+    if (!integrated) return;
+    root.dataset.pmPresentation = "true";
+    frameDocument.addEventListener("pm:present", presentScope);
+    return () => {
+      delete root.dataset.pmPresentation;
+      frameDocument.removeEventListener("pm:present", presentScope);
+    };
+  }, [frameDocument, integrated, root, presentScope]);
   if (!target) return null;
   const label = i18n.language === "zh-CN" ? "展示空间" : "Present";
   return (
     <View style={styles.launcher}>
-      <Button
-        size="sm"
-        variant="secondary"
-        leftIcon={PanelsTopLeft}
-        accessibilityLabel={label}
-        testID="pm-present"
-        onPress={showStage}
-      >
-        {label}
-      </Button>
-      {opened === path && (
+      {!integrated && (
+        <Button
+          size="sm"
+          variant="secondary"
+          leftIcon={PanelsTopLeft}
+          accessibilityLabel={label}
+          testID="pm-present"
+          onPress={showStage}
+        >
+          {label}
+        </Button>
+      )}
+      {opened && (
         <Suspense fallback={null}>
           <Stage
-            target={target}
+            target={opened}
             scheme={root.style.colorScheme}
             style={style}
             onExit={closeStage}
