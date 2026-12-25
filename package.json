@@ -60,6 +60,8 @@
     "pm:sdk:verify": "node --import tsx scripts/pm/verify-agent-sdk.mjs",
     "pm:work:verify": "node --import tsx scripts/pm/verify-project-flow.mjs",
     "pm:publication:verify": "node scripts/pm/verify-agent-publication.mjs",
+    "pm:docs:sync": "node --conditions=development scripts/pm/sync-developer-docs.mjs",
+    "pm:docs:check": "npm run pm:contract:check && node --conditions=development scripts/pm/sync-developer-docs.mjs --check",
     "pm:present": "node packages/app/scripts/pm-present.mjs",
     "pm:pages:verify": "tsx scripts/pm/verify-pages.mts",
     "pm:stack:status": "pnpm --dir ../project-management-agent-v4 run services:status",
