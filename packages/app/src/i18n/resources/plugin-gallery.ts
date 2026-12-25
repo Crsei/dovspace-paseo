@@ -39,7 +39,8 @@ export const pluginGallery = {
       showMore: "Show more",
       browse: "Browse plugins",
     },
-    off: { title: "Plugins are off on {{host}}" },
+    bundled: "Included with host · {{version}}",
+    off: { title: "External plugins are off on {{host}}" },
     empty: { noMatches: "No plugins match" },
     directory: {
       errorTitle: "Unable to load the plugin directory",
@@ -98,7 +99,8 @@ export const pluginGallery = {
       showMore: "عرض المزيد",
       browse: "تصفّح الإضافات",
     },
-    off: { title: "الإضافات متوقفة على {{host}}" },
+    bundled: "مضمّن مع المضيف · {{version}}",
+    off: { title: "الإضافات الخارجية متوقفة على {{host}}" },
     empty: { noMatches: "لا توجد إضافات مطابقة" },
     directory: {
       errorTitle: "تعذّر تحميل دليل الإضافات",
@@ -157,7 +159,8 @@ export const pluginGallery = {
       showMore: "Mostrar más",
       browse: "Explorar plugins",
     },
-    off: { title: "Los plugins están desactivados en {{host}}" },
+    bundled: "Incluido con el servidor · {{version}}",
+    off: { title: "Los plugins externos están desactivados en {{host}}" },
     empty: { noMatches: "Ningún plugin coincide" },
     directory: {
       errorTitle: "No se pudo cargar el directorio de plugins",
@@ -220,7 +223,8 @@ export const pluginGallery = {
       showMore: "Afficher plus",
       browse: "Parcourir les plugins",
     },
-    off: { title: "Les plugins sont désactivés sur {{host}}" },
+    bundled: "Fourni avec l’hôte · {{version}}",
+    off: { title: "Les plugins externes sont désactivés sur {{host}}" },
     empty: { noMatches: "Aucun plugin ne correspond" },
     directory: {
       errorTitle: "Impossible de charger l’annuaire des plugins",
@@ -287,7 +291,8 @@ export const pluginGallery = {
       showMore: "さらに表示",
       browse: "プラグインを見つける",
     },
-    off: { title: "{{host}} ではプラグインがオフです" },
+    bundled: "ホストに同梱 · {{version}}",
+    off: { title: "{{host}} では外部プラグインがオフです" },
     empty: { noMatches: "一致するプラグインはありません" },
     directory: {
       errorTitle: "プラグインディレクトリを読み込めません",
@@ -351,7 +356,8 @@ export const pluginGallery = {
       showMore: "더 보기",
       browse: "플러그인 찾아보기",
     },
-    off: { title: "{{host}}에서 플러그인이 꺼져 있습니다" },
+    bundled: "호스트에 포함 · {{version}}",
+    off: { title: "{{host}}에서 외부 플러그인이 꺼져 있습니다" },
     empty: { noMatches: "일치하는 플러그인이 없습니다" },
     directory: {
       errorTitle: "플러그인 디렉터리를 로드할 수 없습니다",
@@ -410,7 +416,8 @@ export const pluginGallery = {
       showMore: "Mostrar mais",
       browse: "Explorar plugins",
     },
-    off: { title: "Os plugins estão desativados em {{host}}" },
+    bundled: "Incluído com o host · {{version}}",
+    off: { title: "Os plugins externos estão desativados em {{host}}" },
     empty: { noMatches: "Nenhum plugin corresponde" },
     directory: {
       errorTitle: "Não foi possível carregar o diretório de plugins",
@@ -477,7 +484,8 @@ export const pluginGallery = {
       showMore: "Показать ещё",
       browse: "Обзор плагинов",
     },
-    off: { title: "Плагины выключены на {{host}}" },
+    bundled: "Входит в комплект хоста · {{version}}",
+    off: { title: "Внешние плагины выключены на {{host}}" },
     empty: { noMatches: "Нет подходящих плагинов" },
     directory: {
       errorTitle: "Не удалось загрузить каталог плагинов",
@@ -536,7 +544,8 @@ export const pluginGallery = {
       showMore: "显示更多",
       browse: "浏览插件",
     },
-    off: { title: "{{host}} 上的插件已关闭" },
+    bundled: "随主机更新 · {{version}}",
+    off: { title: "{{host}} 上的外部插件已关闭" },
     empty: { noMatches: "没有匹配的插件" },
     directory: {
       errorTitle: "无法加载插件目录",

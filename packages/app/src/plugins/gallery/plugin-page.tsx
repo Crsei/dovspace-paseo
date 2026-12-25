@@ -36,6 +36,7 @@ import { useListingMeta } from "./browse-tab";
 import { ListingInstallControl } from "./install-control";
 import { InstallPluginSheet, type InstallTarget } from "./install-sheet";
 import {
+  bundledPluginVersion,
   categoryLabel,
   installedByListing,
   installedListingId,
@@ -228,8 +229,10 @@ function detailSource(plugin: PluginListItem | undefined, listing: PluginListing
 
 function Details({ plugin, listing }: { plugin?: PluginListItem; listing?: PluginListing }) {
   const { t } = useTranslation();
-  const version = plugin?.installation?.currentRevision ?? (listing && listingVersion(listing));
-  const source = detailSource(plugin, listing);
+  const bundled = bundledPluginVersion(plugin);
+  const version =
+    bundled ?? plugin?.installation?.currentRevision ?? (listing && listingVersion(listing));
+  const source = bundled && plugin ? `bundled:${plugin.id}` : detailSource(plugin, listing);
   const repository = listing?.repository.url;
   return (
     <SettingsSection title={t("settings.plugins.gallery.sections.details")}>

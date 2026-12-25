@@ -58,6 +58,15 @@ export function formatInstallCount(count: number): string {
   return `${Math.round(count / 1000)}k`;
 }
 
+/** A bundled installation moves with the host. Show its restore source instead of a build path. */
+export function bundledPluginVersion(plugin: PluginListItem | undefined) {
+  const installed = plugin?.installation;
+  if (installed?.identity.kind !== "directory") return undefined;
+  const prefix = "bundled@";
+  const revision = installed.currentRevision;
+  return revision?.startsWith(prefix) ? revision.slice(prefix.length) : undefined;
+}
+
 /** The registry listing an installed plugin came from, if it came from one. */
 export function installedListingId(plugin: PluginListItem): string | undefined {
   const identity = plugin.installation?.identity;

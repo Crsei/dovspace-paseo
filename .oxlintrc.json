@@ -5,6 +5,7 @@
   },
   "ignorePatterns": [
     ".dev/**",
+    "plugins/dovspace-intelligent-ui/**",
     "packages/react-native-enriched-markdown/**",
     "**/*.gen.ts",
     "**/*.gen.tsx"

@@ -27,6 +27,7 @@ import { runPluginBuild } from "./preparation.js";
 import { PluginRuntime, type PluginWorktreeManagerRuntime } from "./runtime.js";
 import type { PluginRuntimeSubscription } from "./runtime-subscription.js";
 import { BuiltinPluginLoader, type BuiltinPlugin } from "./builtin/index.js";
+import { BundledUi, bundledUiId } from "./builtin/bundled-ui.js";
 import type {
   PluginProviderInstallationMetadata,
   PluginProviderMetadata,
@@ -100,6 +101,7 @@ export class PluginService {
   private readonly managedSources: ManagedPluginSources | null;
   private readonly builtinPluginIds: ReadonlySet<string>;
   private readonly builtinPlugins: BuiltinPluginLoader;
+  private bundledUi?: BundledUi;
   private readonly logger: pino.Logger;
   private readonly errors = new Map<string, string>();
   private readonly listeners = new Set<(pluginId: string) => void>();
@@ -259,10 +261,17 @@ export class PluginService {
     this.globalStartsBlocked = config.pluginsEnabled !== true;
     await this.builtinPlugins.load(async (plugin) => {
       try {
-        await this.runtime.startBuiltinPlugin?.(plugin);
-        await this.publishProviderRegistrations(plugin.id, plugin.directory);
-        this.publishUsageSources(plugin.id);
+        if (plugin.id === bundledUiId) {
+          if (!this.dependencies.settingsDirectory)
+            throw new Error("Missing plugin settings directory");
+          const ui = new BundledUi(plugin, this.dependencies.settingsDirectory);
+          this.bundledUi = ui;
+          await ui.initialize(config.plugins);
+          if (!ui.enabled) return;
+        }
+        await this.startBuiltin(plugin);
       } catch (error) {
+        this.recordFailure(plugin.id, error);
         this.logger.error({ err: error, pluginId: plugin.id }, "Failed to start built-in plugin");
       }
     });
@@ -283,6 +292,69 @@ export class PluginService {
     this.configStore.onFieldChange("pluginsEnabled", (value) => {
       this.handleGlobalSwitch(value === true);
     });
+  }
+
+  private async startBuiltin(plugin: BuiltinPlugin): Promise<void> {
+    await this.runtime.startBuiltinPlugin?.(plugin);
+    await this.publishProviderRegistrations(plugin.id, plugin.directory);
+    this.publishUsageSources(plugin.id);
+  }
+
+  private installedUi(id: string) {
+    if (id === bundledUiId && this.bundledUi?.installed) return this.bundledUi;
+    return undefined;
+  }
+
+  // Serialize the shipped copy's state and runtime changes together. It never
+  // accepts a path from the caller or participates in remote plugin updates.
+  private async changeUi(
+    action: "install" | "enable" | "disable" | "reload",
+  ): Promise<PluginListItem> {
+    return this.enqueue(async () => {
+      const ui = this.bundledUi;
+      if (!ui) throw new Error("This daemon does not ship Dovspace Intelligent UI");
+      const id = ui.plugin.id;
+      if (action === "install") {
+        const conflict = await ui.conflict(this.configStore.get().plugins);
+        if (conflict) throw new Error(`Remove the existing ${conflict} installation first`);
+        if (ui.installed) throw new Error(`${id} is already installed; use enable or reload`);
+      } else if (!ui.installed) {
+        throw new Error(`Plugin is not configured: ${id}`);
+      }
+      if (action === "reload" && !ui.enabled) throw new Error(`Plugin is disabled: ${id}`);
+      if (action === "disable") {
+        await ui.save("disabled");
+        await this.stopPlugin(id);
+      } else {
+        const running = this.runtime.catalog().some((entry) => entry.id === id);
+        if (running && action === "enable") return this.requireItem(id);
+        if (running) await this.stopPlugin(id);
+        try {
+          await this.startBuiltin(ui.plugin);
+          if (!ui.enabled) await ui.save("enabled");
+        } catch (error) {
+          await this.stopPlugin(id);
+          this.recordFailure(id, error);
+          this.notify(id);
+          throw error;
+        }
+      }
+      this.errors.delete(id);
+      this.notify(id);
+      return this.requireItem(id);
+    });
+  }
+
+  private checkInstallId(id: string, manifestId: string): void {
+    if (
+      this.bundledUi?.installed &&
+      (this.bundledUi.conflicts(id) || this.bundledUi.conflicts(manifestId))
+    ) {
+      throw new Error(`Remove ${bundledUiId} before installing another copy or GenUI`);
+    }
+    if (this.builtinPluginIds.has(id) && !(id === bundledUiId && this.bundledUi)) {
+      throw new Error(`Plugin ID "${id}" is reserved for a built-in plugin`);
+    }
   }
 
   async listPlugins(): Promise<PluginListItem[]> {
@@ -323,6 +395,15 @@ export class PluginService {
         return item;
       }),
     );
+    if (this.bundledUi?.installed) {
+      plugins.push(
+        await this.bundledUi.describe(
+          this.daemonVersion,
+          running.has(bundledUiId),
+          this.errors.get(bundledUiId),
+        ),
+      );
+    }
     return plugins.sort((left, right) => left.id.localeCompare(right.id));
   }
 
@@ -343,9 +424,7 @@ export class PluginService {
       const manifest = await readPluginManifest(directory);
       assertPluginCompatibility({ ...manifest, version: this.daemonVersion, runtime: "daemon" });
       const pluginId = PluginIdSchema.parse(input.id ?? manifest.id);
-      if (this.builtinPluginIds.has(pluginId)) {
-        throw new Error(`Plugin ID "${pluginId}" is reserved for a built-in plugin`);
-      }
+      this.checkInstallId(pluginId, manifest.id);
       if (this.configStore.get().plugins?.[pluginId]) {
         throw new Error(
           `Plugin ID "${pluginId}" is already configured; choose another ID with --id`,
@@ -371,9 +450,13 @@ export class PluginService {
     id?: string;
     ref?: string;
   }): Promise<PluginListItem> {
-    if (input.id && this.builtinPluginIds.has(input.id)) {
-      throw new Error(`Plugin ID "${input.id}" is reserved for a built-in plugin`);
+    if (input.source.startsWith("bundled:")) {
+      if (input.source !== `bundled:${bundledUiId}` || input.id || input.ref) {
+        throw new Error(`Use bundled:${bundledUiId} without an ID, ref or path override`);
+      }
+      return this.changeUi("install");
     }
+    if (input.id) this.checkInstallId(input.id, input.id);
     const reference = parsePluginSourceReference(input.source);
     if (reference.kind === "directory") {
       const directory = path.resolve(expandTilde(reference.source));
@@ -394,9 +477,7 @@ export class PluginService {
       try {
         await this.checkRequirements(candidate.directory);
         pluginId = PluginIdSchema.parse(input.id ?? candidate.defaultId);
-        if (this.builtinPluginIds.has(pluginId)) {
-          throw new Error(`Plugin ID "${pluginId}" is reserved for a built-in plugin`);
-        }
+        this.checkInstallId(pluginId, candidate.defaultId);
         if (this.configStore.get().plugins?.[pluginId]) {
           throw new Error(
             `Plugin ID "${pluginId}" is already configured; choose another ID with --id`,
@@ -443,13 +524,21 @@ export class PluginService {
   async statusSources(pluginId?: string): Promise<PluginSourceStatusItem[]> {
     return this.enqueue(async () => {
       const sources = this.configStore.get().plugins ?? {};
-      const selected = pluginId
-        ? [[pluginId, this.requireSource(pluginId)] as const]
-        : Object.entries(sources);
-      const managedSources = this.requireManagedSources();
+      const ids = pluginId ? [pluginId] : Object.keys(sources);
+      if (!pluginId && this.bundledUi?.installed) ids.push(bundledUiId);
       const statuses: PluginSourceStatusItem[] = [];
-      for (const [id, source] of selected) {
-        statuses.push(await managedSources.status(id, source.path));
+      for (const id of ids) {
+        const ui = this.installedUi(id);
+        if (ui) {
+          statuses.push({
+            id,
+            source: "directory",
+            path: ui.plugin.directory,
+            installation: ui.installation(this.daemonVersion),
+          });
+        } else {
+          statuses.push(await this.requireManagedSources().status(id, this.requireSource(id).path));
+        }
       }
       return statuses.sort((left, right) => left.id.localeCompare(right.id));
     });
@@ -467,10 +556,22 @@ export class PluginService {
     if (input.target && !input.pluginId)
       throw new Error("An explicit update target requires one plugin ID");
     const sources = this.configStore.get().plugins ?? {};
-    const ids = input.pluginId ? [input.pluginId] : Object.keys(sources).sort();
+    const ids = input.pluginId ? [input.pluginId] : Object.keys(sources);
+    if (!input.pluginId && this.bundledUi?.installed) ids.push(bundledUiId);
     return Promise.all(
-      ids.map(async (id) => {
+      ids.sort().map(async (id) => {
         try {
+          const ui = this.installedUi(id);
+          if (ui) {
+            if (input.target)
+              throw new Error(`${id} updates with the daemon, not a Git or npm target`);
+            return {
+              id,
+              outcome: "current" as const,
+              current: ui.installation(this.daemonVersion),
+              links: [],
+            };
+          }
           return await this.requireManagedSources().preview(
             id,
             this.requireSource(id).path,
@@ -507,6 +608,7 @@ export class PluginService {
   }
 
   async reloadPlugin(pluginId: string): Promise<PluginListItem> {
+    if (this.installedUi(pluginId)) return this.changeUi("reload");
     return this.enqueue(async () => {
       const source = this.requireEnabledSource(pluginId);
       if (this.configStore.get().pluginsEnabled !== true) {
@@ -521,6 +623,7 @@ export class PluginService {
   }
 
   async enablePlugin(pluginId: string): Promise<PluginListItem> {
+    if (this.installedUi(pluginId)) return this.changeUi("enable");
     await this.patchSource(pluginId, (source) => ({ ...source, enabled: true }));
     this.errors.delete(pluginId);
     return this.enqueue(async () => {
@@ -536,6 +639,7 @@ export class PluginService {
   }
 
   async disablePlugin(pluginId: string): Promise<PluginListItem> {
+    if (this.installedUi(pluginId)) return this.changeUi("disable");
     const operation = {
       kind: "disable",
       completion: this.patchSource(pluginId, (source) => ({ ...source, enabled: false })),
@@ -557,6 +661,15 @@ export class PluginService {
   }
 
   async removePlugin(pluginId: string): Promise<void> {
+    const ui = this.installedUi(pluginId);
+    if (ui) {
+      return this.enqueue(async () => {
+        if (!ui.installed) throw new Error(`Plugin is not configured: ${pluginId}`);
+        await ui.save("removed");
+        await this.stopPlugin(pluginId);
+        await this.clearInstallation(pluginId);
+      });
+    }
     this.requireSource(pluginId);
     const operation = { kind: "remove", completion: this.removeSource(pluginId) } as const;
     this.pendingOperations.set(pluginId, operation);
@@ -569,16 +682,20 @@ export class PluginService {
     const stopping = this.stopPlugin(pluginId);
     await this.enqueue(async () => {
       await stopping;
-      this.runtime.clearLogs(pluginId);
-      this.errors.delete(pluginId);
-      this.notify(pluginId);
       await this.managedSources?.remove(pluginId);
-      if (this.dependencies.settingsDirectory)
-        await rm(path.join(this.dependencies.settingsDirectory, pluginId), {
-          recursive: true,
-          force: true,
-        });
+      await this.clearInstallation(pluginId);
     });
+  }
+
+  private async clearInstallation(pluginId: string): Promise<void> {
+    this.runtime.clearLogs(pluginId);
+    this.errors.delete(pluginId);
+    this.notify(pluginId);
+    if (this.dependencies.settingsDirectory)
+      await rm(path.join(this.dependencies.settingsDirectory, pluginId), {
+        recursive: true,
+        force: true,
+      });
   }
 
   invokePluginRpc(pluginId: string, method: string, input: unknown): Promise<unknown> {

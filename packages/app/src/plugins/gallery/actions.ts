@@ -40,9 +40,10 @@ export function usePluginActions(serverId: string) {
         const confirmed = await confirmDialog({
           title: t("settings.plugins.removeConfirmTitle", { name }),
           // A plugin installed from a source has its download deleted; a local folder is kept.
-          message: plugin.installation
-            ? t("settings.plugins.removeConfirmMessage")
-            : t("settings.plugins.removeConfirmLocalMessage"),
+          message:
+            plugin.installation && plugin.installation.identity.kind !== "directory"
+              ? t("settings.plugins.removeConfirmMessage")
+              : t("settings.plugins.removeConfirmLocalMessage"),
           confirmLabel: t("settings.plugins.actions.remove"),
           destructive: true,
         });

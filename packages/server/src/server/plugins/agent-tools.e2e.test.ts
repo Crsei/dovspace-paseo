@@ -531,6 +531,95 @@ test("built-in plugins attach and execute tools while configured plugins are dis
   }
 }, 60_000);
 
+test("the bundled UI skill generates a usable card only for interactive agents and detaches on removal", async () => {
+  const id = "dovspace-intelligent-ui";
+  const recorder = recordingProvider(true);
+  const daemon = await createTestPaseoDaemon({
+    daemonVersion: "0.17.4",
+    agentClients: { codex: recorder.provider },
+    pluginsEnabled: false,
+    builtinPlugins: new BuiltinPluginLoader(undefined, [id]),
+  });
+  const client = new DaemonClient({
+    url: `ws://127.0.0.1:${daemon.port}/ws`,
+    appVersion: "0.17.4",
+  });
+  const config = { provider: "codex", cwd: daemon.paseoHome } as const;
+  const manager = daemon.daemon.agentManager;
+  try {
+    await client.connect();
+    await manager.createAgent(config, undefined, {});
+    const launch = recorder.launches.at(-1)!;
+    const catalog = launch.context!.paseoTools!;
+    expect(
+      launch.config.pluginAppendSystemPrompt?.filter((p) =>
+        p.includes("# dovspace-intelligent-ui"),
+      ),
+    ).toHaveLength(1);
+    expect(catalog.getTool("render_ui")).toBeUndefined();
+    const result = await catalog.executeTool("dovspace_ui_generate", {
+      id: "scope",
+      intent: "choose",
+      title: "Test scope?",
+      groups: [
+        {
+          id: "tests",
+          items: [
+            { key: "focus", label: "Focused", detail: "Changed paths" },
+            { key: "all", label: "Full", detail: "All paths" },
+          ],
+        },
+      ],
+    });
+    expect(result.isError).not.toBe(true);
+    const raw = result.content[0].text!.split("\n");
+    expect(raw[0]).toBe("```dovspace-ui");
+    expect(JSON.parse(raw[1]!)).toMatchObject({ id: "scope", kind: "composition" });
+    const validated = await catalog.executeTool("dovspace_ui_validate", { json: raw[1] });
+    expect(validated.content[0].text).toContain("Valid composition");
+    const report = await catalog.executeTool("dovspace_ui_report", {
+      id: "ship",
+      title: "Review",
+      reports: [
+        {
+          id: "review-1",
+          taskId: "nav",
+          title: "Navigation",
+          group: "Web",
+          agent: "Dev",
+          status: "review",
+          summary: "QA pending",
+        },
+      ],
+    });
+    expect(JSON.parse(report.content[0].text!.split("\n")[1]!)).toMatchObject({
+      kind: "report",
+      reports: [{ status: "review" }],
+    });
+    await manager.createAgent(config, undefined, {
+      metadata: { "dovspace-intelligent-ui.suggestCards": false },
+    });
+    expect(
+      recorder.launches.at(-1)!.context!.paseoTools!.getTool("dovspace_ui_generate"),
+    ).toBeUndefined();
+    await manager.createAgent(config, undefined, { background: true });
+    expect(recorder.launches.at(-1)!.config.pluginAppendSystemPrompt).toBeUndefined();
+    await manager.createAgent({ ...config, internal: true }, undefined, {});
+    expect(
+      recorder.launches.at(-1)!.context!.paseoTools!.getTool("dovspace_ui_report"),
+    ).toBeUndefined();
+    await client.removePlugin(id);
+    expect(await catalog.executeTool("dovspace_ui_validate", { json: raw[1] })).toMatchObject({
+      isError: true,
+    });
+    await manager.createAgent(config, undefined, {});
+    expect(recorder.launches.at(-1)!.config.pluginAppendSystemPrompt).toBeUndefined();
+  } finally {
+    await client.close();
+    await daemon.close();
+  }
+}, 60_000);
+
 test("a session hook missing tools reports a schema issue", async () => {
   const h = await setup(
     false,

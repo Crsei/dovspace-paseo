@@ -117,6 +117,111 @@ export default function contribute() { void payload; return () => {}; }`,
   }
 }, 60_000);
 
+test("bundled UI follows the shipped version and preserves disable/remove across upgrades", async () => {
+  const id = "dovspace-intelligent-ui";
+  const root = await mkdtemp(path.join(os.tmpdir(), "paseo-ui-lifecycle-"));
+  roots.push(root);
+  const staticDir = path.join(root, "static");
+  await mkdir(staticDir);
+  async function visit(version: string, run: (client: DaemonClient) => Promise<void>) {
+    const plugins = path.join(root, version);
+    await mkdir(plugins, { recursive: true });
+    const dir = await fixture(plugins, id, true);
+    const daemon = await createTestPaseoDaemon({
+      daemonVersion: version,
+      pluginsEnabled: false,
+      builtinPlugins: new BuiltinPluginLoader(plugins, [id]),
+      paseoHomeRoot: root,
+      cleanup: false,
+      staticDir,
+    });
+    const client = new DaemonClient({
+      url: `ws://127.0.0.1:${daemon.port}/ws`,
+      appVersion: version,
+    });
+    try {
+      await client.connect();
+      await run(client);
+      expect((await client.getDaemonConfig()).config.pluginsEnabled).toBe(false);
+      expect((await readPluginManifest(dir)).id).toBe(id);
+    } finally {
+      await client.close();
+      await daemon.close();
+    }
+  }
+  await visit("0.17.4", async (client) => {
+    expect(await client.listPlugins()).toMatchObject([{ id, status: "running" }]);
+    await expect(
+      client.installDirectoryPlugin(path.join(root, "0.17.4", id), "other-ui"),
+    ).rejects.toThrow(/another copy/);
+    await client.reloadPlugin(id);
+    expect((await client.getPluginCatalog()).map((item) => item.id)).toEqual([id]);
+  });
+  await visit("0.17.5", async (client) => {
+    expect(await client.listPlugins()).toMatchObject([
+      {
+        id,
+        path: path.join(root, "0.17.5", id),
+        installation: { currentRevision: "bundled@0.17.5" },
+      },
+    ]);
+    await client.disablePlugin(id);
+    expect(await client.getPluginCatalog()).toEqual([]);
+  });
+  await visit("0.17.6", async (client) => {
+    expect(await client.listPlugins()).toMatchObject([{ id, enabled: false, status: "disabled" }]);
+    await expect(client.reloadPlugin(id)).rejects.toThrow(/disabled/);
+    await client.enablePlugin(id);
+    expect((await client.getPluginCatalog()).map((item) => item.id)).toEqual([id]);
+    await client.removePlugin(id);
+    expect(await client.listPlugins()).toEqual([]);
+  });
+  await visit("0.17.7", async (client) => {
+    expect(await client.listPlugins()).toEqual([]);
+    expect(await client.getPluginCatalog()).toEqual([]);
+    await expect(
+      client.installPluginSource({ source: `bundled:${id}`, ref: "override" }),
+    ).rejects.toThrow(/without/);
+    await client.installPluginSource({ source: `bundled:${id}` });
+    expect(await client.listPlugins()).toMatchObject([{ id, enabled: true, status: "running" }]);
+  });
+}, 60_000);
+
+test("a pre-existing disabled directory keeps ownership of the UI and is never executed as a built-in", async () => {
+  const id = "dovspace-intelligent-ui";
+  const root = await mkdtemp(path.join(os.tmpdir(), "paseo-ui-external-"));
+  roots.push(root);
+  await fixture(root, id, true);
+  const external = path.join(root, "custom");
+  await mkdir(external);
+  const directory = await fixture(external, id, true);
+  const daemon = await createTestPaseoDaemon({
+    daemonVersion: "0.17.4",
+    builtinPlugins: new BuiltinPluginLoader(root, [id]),
+    pluginsEnabled: true,
+    plugins: { "custom-ui": { source: "directory", enabled: false, path: directory } },
+  });
+  const client = new DaemonClient({
+    url: `ws://127.0.0.1:${daemon.port}/ws`,
+    appVersion: "0.17.4",
+  });
+  try {
+    await client.connect();
+    expect(await client.listPlugins()).toMatchObject([{ id: "custom-ui", enabled: false }]);
+    expect(await client.getPluginCatalog()).toEqual([]);
+    await expect(client.installPluginSource({ source: `bundled:${id}` })).rejects.toThrow(
+      /custom-ui/,
+    );
+    await client.removePlugin("custom-ui");
+    await client.installPluginSource({ source: `bundled:${id}` });
+    expect((await client.getPluginCatalog()).map((item) => item.id)).toEqual([id]);
+    expect((await readPluginManifest(directory)).id).toBe(id);
+  } finally {
+    await client.close();
+    await daemon.close();
+  }
+}, 60_000);
+
 test("directory, Git, and npm installs reject a built-in ID", async () => {
   const root = await mkdtemp(path.join(os.tmpdir(), "paseo-builtin-install-"));
   roots.push(root);

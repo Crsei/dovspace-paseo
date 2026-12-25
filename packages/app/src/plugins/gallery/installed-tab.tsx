@@ -17,7 +17,12 @@ import { usePluginEvaluationError } from "@/plugins/registry";
 import { pluginDisplayName } from "@/plugins/plugin-list";
 import { settingsStyles } from "@/styles/settings";
 import { usePluginActions } from "./actions";
-import { listingAuthor, listingAuthorAvatar, installedListingId } from "./listing";
+import {
+  bundledPluginVersion,
+  listingAuthor,
+  listingAuthorAvatar,
+  installedListingId,
+} from "./listing";
 import { updatePlugins, usePluginOperation } from "./operations";
 import { PluginRow } from "./plugin-row";
 import { usePluginUpdates } from "./queries";
@@ -132,6 +137,10 @@ function InstalledRow({
 }) {
   const { t } = useTranslation();
   const name = pluginDisplayName(plugin);
+  const version = bundledPluginVersion(plugin);
+  const meta = version
+    ? t("settings.plugins.gallery.bundled", { version })
+    : installedMeta(plugin, listing);
   const error = usePluginEvaluationError(serverId, plugin.id) ?? plugin.error;
   const failed = error !== undefined || plugin.status === "failed";
   const open = useCallback(
@@ -152,7 +161,7 @@ function InstalledRow({
       icon={listing?.icon}
       badge={badge}
       description={plugin.description ?? listing?.description}
-      meta={installedMeta(plugin, listing)}
+      meta={meta}
       authorAvatar={listing && listingAuthorAvatar(listing)}
       error={error}
       onPress={open}

@@ -410,6 +410,39 @@ test("installs, reloads, recovers, disables, and removes a trusted local plugin"
   await toggleRemoveAndReinstallLocalPlugin(page, directory);
 });
 
+test("bundled Intelligent UI can be restored without trusting external plugins", async ({
+  page,
+  pluginEnvironment: { client },
+}, testInfo) => {
+  const id = "dovspace-intelligent-ui";
+  const name = "Dovspace Intelligent UI";
+  await client.patchDaemonConfig({ pluginsEnabled: false });
+  await gotoAppShell(page);
+  await openPluginSettings(page);
+  await selectInstalledTab(page);
+  await expectPluginsOff(page);
+  await expectPluginOn(page, name);
+  await expectPluginHealthy(page, id);
+  await expect(pluginRow(page, id)).toContainText("Included with host");
+  await page.screenshot({ path: testInfo.outputPath("bundled-skill.png") });
+  await turnPluginOff(page, name);
+  await turnPluginOn(page, name);
+  await openPluginPage(page, name, id);
+  const restoreSource = `bundled:${id}`;
+  await expect(
+    page.getByText(restoreSource, { exact: true }).filter({ visible: true }),
+  ).toBeVisible();
+  await removePluginFromPage(page, name);
+  await expectPluginRemoved(page, id);
+  await openSourceInstall(page);
+  await submitSourceInstall(page, restoreSource);
+  await expectSourceInstalled(page, name);
+  await expectPluginOn(page, name);
+  await expectPluginHealthy(page, id);
+  await expectPluginsOff(page);
+  expect((await client.getDaemonConfig()).config.pluginsEnabled).toBe(false);
+});
+
 test("installs a Git source after a failed source remains editable, then updates it", async ({
   page,
   pluginEnvironment,

@@ -45,6 +45,7 @@
     "dev:app": "cross-env PASEO_LISTEN=127.0.0.1:6768 EXPO_PORT=8081 ./scripts/dev-app.sh",
     "dev:android": "npm run dev:android --workspace=@getpaseo/app",
     "dev:ios": "npm run dev:ios --workspace=@getpaseo/app",
+    "ui:sync": "node scripts/sync-intelligent-ui.mjs",
     "pm:clone": "node scripts/pm/clone.mjs",
     "pm:contract:sync": "node scripts/pm/sync-contract.mjs",
     "pm:contract:check": "node scripts/pm/sync-contract.mjs --check && node scripts/pm/sync-plugin-vendor.mjs --check",

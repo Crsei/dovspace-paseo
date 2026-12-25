@@ -103,7 +103,7 @@ export async function expectPluginRemoved(page: Page, pluginId: string): Promise
 // Plugins on the host
 
 function pluginsOffAlert(page: Page) {
-  return page.getByRole("alert").filter({ hasText: "Plugins are off on" });
+  return page.getByTestId("plugins-off");
 }
 
 export async function expectPluginsOff(page: Page): Promise<void> {

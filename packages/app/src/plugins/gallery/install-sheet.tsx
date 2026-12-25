@@ -49,8 +49,9 @@ export function InstallPluginSheet({
   const client = useHostRuntimeClient(serverId);
   const hostLabel = useHostLabel(serverId);
   const { config } = useDaemonConfig(serverId);
-  const pluginsOff = config?.pluginsEnabled !== true;
   const [source, setSource] = useState("");
+  const bundled = target.kind === "source" && source.trim().startsWith("bundled:");
+  const enablePlugins = !bundled && config?.pluginsEnabled !== true;
   const sourceRun = usePluginOperation(serverId, target.kind === "source" ? SOURCE_SUBJECT : "");
   const sourceRunning = target.kind === "source" && sourceRun?.status === "running";
   const close = useCallback(() => {
@@ -72,7 +73,7 @@ export function InstallPluginSheet({
   );
   const confirm = useCallback(() => {
     if (!client) return;
-    const request = { client, queryClient, serverId, enablePlugins: pluginsOff, onInstalled };
+    const request = { client, queryClient, serverId, enablePlugins, onInstalled };
     if (target.kind === "listing") {
       void installPlugin({ ...request, source: target.listing.id, subject: target.listing.id });
       onClose();
@@ -87,7 +88,7 @@ export function InstallPluginSheet({
         close();
       },
     });
-  }, [client, close, onClose, onInstalled, pluginsOff, queryClient, serverId, source, target]);
+  }, [client, close, onClose, onInstalled, enablePlugins, queryClient, serverId, source, target]);
 
   const header = useMemo<SheetHeader>(
     () => ({
@@ -171,7 +172,7 @@ export function InstallPluginSheet({
           variant="warning"
           title={t("settings.plugins.gallery.install.warningTitle", { host: hostLabel })}
           description={
-            pluginsOff
+            enablePlugins
               ? t("settings.plugins.gallery.install.turnsOn")
               : t("settings.plugins.gallery.install.warningDescription")
           }

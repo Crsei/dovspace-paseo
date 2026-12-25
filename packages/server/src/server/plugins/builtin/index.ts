@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { bundledUiId } from "./bundled-ui.js";
 
 export const builtinPlugins = [
   "antigravity-provider",
@@ -8,6 +9,7 @@ export const builtinPlugins = [
   "codex-usage-source",
   "copilot-usage-source",
   "cursor-usage-source",
+  bundledUiId,
   "dovspace-pm",
   "fx-provider",
   "goose-provider",

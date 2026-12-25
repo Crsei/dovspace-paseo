@@ -165,6 +165,8 @@ test.describe("Sidebar items in Appearance settings", () => {
         { key: "schedules", visible: true },
         { key: "history", visible: false },
         { key: "search", visible: true },
+        { key: "plugin:dovspace-intelligent-ui:gallery", visible: true },
+        { key: "plugin:dovspace-pm:open-pm-header", visible: true },
       ]);
 
       await leaveSettings(page);
@@ -185,6 +187,8 @@ test.describe("Sidebar items in Appearance settings", () => {
       { key: "history", visible: false },
       { key: "search", visible: false },
       { key: "schedules", visible: false },
+      { key: "plugin:dovspace-intelligent-ui:gallery", visible: false },
+      { key: "plugin:dovspace-pm:open-pm-header", visible: false },
     ]);
     await gotoAppShell(page);
 

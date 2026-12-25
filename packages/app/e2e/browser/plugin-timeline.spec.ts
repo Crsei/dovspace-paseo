@@ -1,4 +1,6 @@
 import { expect, test } from "../support/fixtures";
+import { submitMessageWithButton } from "../support/helpers/composer";
+import { openAgentRoute, seedMockAgentWorkspace } from "../support/helpers/mock-agent";
 import {
   expectChatHistoryAttachment,
   forkMostRecentAssistantTurnToNewTab,
@@ -16,6 +18,56 @@ import {
   trackPluginChatRecovery,
   reconnectPluginChat,
 } from "../support/helpers/plugin-timeline";
+
+test("bundled Intelligent UI renders assistant cards and the interactive demo", async ({
+  page,
+}, info) => {
+  const session = await seedMockAgentWorkspace({
+    repoPrefix: "ui-cards-",
+    title: "Release checklist",
+    initialPrompt: "How many tasks are ready for release, by project?",
+    featureValues: {
+      mockAssistantResponse: [
+        "```ui",
+        '$team = "Web"',
+        'Card("Release checklist", [',
+        '  Choice($team, ["Web", "Mobile"]),',
+        '  Metric("Verified tasks", $team == "Web" ? "7 of 8" : "5 of 6")',
+        "])",
+        "```",
+      ].join("\n"),
+    },
+  });
+  try {
+    await openAgentRoute(page, session);
+    await expect(page.getByText("7 of 8", { exact: true })).toBeVisible();
+    await page.getByText("Mobile", { exact: true }).click();
+    await expect(page.getByText("5 of 6", { exact: true })).toBeVisible();
+    await page.screenshot({ path: info.outputPath("assistant-card.png") });
+    await submitMessageWithButton(page, "/genui-demo ");
+    await expect(page.getByText("Go with Pro", { exact: true })).toBeVisible();
+    await page.getByText("Basic", { exact: true }).click();
+    await expect(page.getByText("Go with Basic", { exact: true })).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 820 });
+    const suggest = page.getByRole("button", { name: "Suggest cards on next open", exact: true });
+    await expect(suggest).toBeHidden();
+    await expect(page.getByText("Go with Basic", { exact: true })).toBeInViewport();
+    await page.screenshot({ path: info.outputPath("card-demo-mobile.png") });
+    await page.getByRole("button", { name: /^Select model \(/ }).click();
+    const capture = page.getByRole("button", {
+      name: "Automatic session review (includes history)",
+      exact: true,
+    });
+    await expect(suggest).toContainText("On");
+    await expect(capture).toContainText("Off");
+    await capture.scrollIntoViewIfNeeded();
+    await expect(suggest).toBeInViewport({ ratio: 1 });
+    await expect(capture).toBeInViewport({ ratio: 1 });
+    await page.screenshot({ path: info.outputPath("card-preferences.png") });
+  } finally {
+    await session.cleanup();
+  }
+});
 
 for (const width of [1100, 390]) {
   test(`assistant plugin receives the whole streaming message at width ${width}`, async ({

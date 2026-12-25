@@ -13,6 +13,7 @@
   "bracketSpacing": true,
   "ignorePatterns": [
     "*.lock",
+    "plugins/dovspace-intelligent-ui/**",
     "**/*.gen.ts",
     "**/*.gen.tsx",
     "packages/react-native-enriched-markdown/**"

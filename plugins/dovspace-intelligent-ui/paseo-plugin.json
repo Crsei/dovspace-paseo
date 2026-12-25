@@ -1,0 +1,6 @@
+{
+  "id": "dovspace-intelligent-ui",
+  "name": "Dovspace Intelligent UI",
+  "description": "Suggest Dovspace cards, GenUI dashboards and Orca figures in interactive chats. Review session changes, tools and results in Paseo. Automatic session capture is opt-in.",
+  "requirements": { "paseo": ">=0.17.4" }
+}

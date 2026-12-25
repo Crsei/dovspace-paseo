@@ -1,0 +1,15 @@
+Dovspace Intelligent UI – upstream source notices
+
+Paseo @getpaseo/protocol 0.17.4, timeline-turn helpers (daemon bundle)
+https://github.com/getpaseo/paseo
+Apache License 2.0: genui/LICENSE.
+
+GenUI for Paseo 0.3.3 by anh-chu, ported from ComicBit/bb-plugin-genui
+https://github.com/anh-chu/paseo-plugin-genui/tree/675d62be26764348ec0d74f1f29f242dd0ecb889
+Apache License 2.0: genui/LICENSE. Excalifont: genui/assets/fonts/Excalifont-OFL.txt.
+Dovspace modifications: pinned workspace dependencies, lifecycle and consent changes for Paseo 0.17.4, confined local resources, self-contained gallery packaging and Web host integration. The distributed code is adapted, not an endorsement by upstream. GenUI and the Dovspace plugin must not both claim the same assistant messages.
+
+Intelligent UI 4.4.0, Copyright (c) 2026 lyh20073
+https://github.com/lyh20073/orca-intelligent-ui/tree/d80a6caf9ed73679f775a2729694319d500b9a6f
+MIT license: orca/LICENSE. The included Acorn and JSX parsers retain their licenses under orca/intelligent-ui/vendor/.
+Dovspace adapts the host layer and packages the restricted compiler, examples, runtime and export tools for browser and Paseo. Native Orca and DeepSeek Harness installation and update entrypoints are independent. No third-party host is installed or updated by browsing this collection.
