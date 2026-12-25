@@ -10,6 +10,11 @@
   ],
   "type": "module",
   "exports": {
+    "./agent-sdk": {
+      "types": "./dist/agent-sdk.d.ts",
+      "source": "./src/agent-sdk.ts",
+      "default": "./dist/agent-sdk.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "source": "./src/index.ts",

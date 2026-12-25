@@ -52,6 +52,12 @@
     "pm:theme-tokens": "node scripts/pm/sync-theme-tokens.mjs",
     "pm:probe": "tsx scripts/pm/probe.mts",
     "pm:work": "node scripts/pm/work.mjs",
+    "pm:sdk": "node --import tsx scripts/pm/agent-sdk.mjs",
+    "pm:sdk:access": "node --import tsx scripts/pm/check-sdk-access.mjs",
+    "pm:sdk:build": "node scripts/pm/build-agent-sdk.mjs",
+    "pm:sdk:workflow": "node scripts/pm/verify-sdk-workflow.mjs",
+    "pm:sdk:session": "node --conditions=development scripts/pm/verify-sdk-session.mjs",
+    "pm:sdk:verify": "node --import tsx scripts/pm/verify-agent-sdk.mjs",
     "pm:work:verify": "node --import tsx scripts/pm/verify-project-flow.mjs",
     "pm:present": "node packages/app/scripts/pm-present.mjs",
     "pm:pages:verify": "tsx scripts/pm/verify-pages.mts",
@@ -151,6 +157,7 @@
     "@fontsource-variable/noto-sans-sc": "5.3.1"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
     "@types/ws": "^8.5.14",
     "@typescript/native-preview": "7.0.0-dev.20260423.1",
     "@vercel/nft": "^1.5.0",
@@ -158,6 +165,7 @@
     "cross-env": "^10.1.0",
     "electron": "44.2.0",
     "electron-builder": "26.18.0",
+    "esbuild": "0.27.3",
     "expo-module-scripts": "^5.0.8",
     "get-port-cli": "^3.0.0",
     "js-yaml": "^4.1.1",
