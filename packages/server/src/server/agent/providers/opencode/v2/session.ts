@@ -308,7 +308,7 @@ export class OpenCodeV2Session implements AgentSession {
   }
   async *streamHistory() {
     await this.reconnectIfExited();
-    const history = new V2Timeline(false);
+    const history = new V2Timeline();
     const events: AgentStreamEvent[] = [];
     const [info, list] = await Promise.all([
       // Session totals are extra; history replays without them.

@@ -236,13 +236,24 @@ export class V2Runtime {
       ? configured
       : decorateOpenCodeV2Env(configured, plugin, bridge ? {} : { mode: "structured-only" });
     const args = [...launch.args, "serve", "--hostname", "127.0.0.1", "--port", "0"];
+    // The OpenCode plugin fetches Paseo's authenticated loopback bridge in the
+    // child process, outside the daemon's own proxy dispatcher.
+    const env: NodeJS.ProcessEnv = { ...globalThis.process.env, ...decorated };
+    const direct = (value: string | undefined) =>
+      Array.from(new Set([...(value?.split(",") ?? []), "127.0.0.1"].filter(Boolean))).join(",");
+    const loopback = bridge
+      ? {
+          NO_PROXY: direct(env.NO_PROXY ?? env.no_proxy),
+          no_proxy: direct(env.no_proxy ?? env.NO_PROXY),
+        }
+      : {};
     const process = spawnProcess(launch.command, args, {
       cwd,
       detached: globalThis.process.platform !== "win32",
       stdio: ["ignore", "pipe", "pipe"],
       ...createProviderEnvSpec({
         runtimeSettings: settings,
-        overlays: [{ ...decorated, OPENCODE_PASSWORD: password }],
+        overlays: [{ ...decorated, ...loopback, OPENCODE_PASSWORD: password }],
       }),
     });
     const processAbort = new AbortController();

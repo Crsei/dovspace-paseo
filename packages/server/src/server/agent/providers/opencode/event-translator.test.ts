@@ -1561,7 +1561,7 @@ describe("translateOpenCodeEvent", () => {
 });
 
 describe("OpenCode v2 history reconciliation", () => {
-  it("keeps client message identity on live echoes but omits it from history", async () => {
+  it("keeps submitted and native identities on both live echoes and replay", async () => {
     const user: SessionMessageUser = {
       id: "native-message",
       type: "user",
@@ -1572,10 +1572,17 @@ describe("OpenCode v2 history reconciliation", () => {
     expect(await collectTimelineSnapshot(new V2Timeline(), [user])).toMatchObject([
       { item: { clientMessageId: "client-message", messageId: "native-message" } },
     ]);
-    expect(await collectTimelineSnapshot(new V2Timeline(false), [user])).toMatchObject([
-      { item: { type: "user_message", messageId: "native-message" } },
+    const replay = JSON.parse(JSON.stringify(user)) as SessionMessageUser;
+    expect(await collectTimelineSnapshot(new V2Timeline(), [replay])).toMatchObject([
+      {
+        item: {
+          type: "user_message",
+          clientMessageId: "client-message",
+          messageId: "native-message",
+        },
+      },
     ]);
-    const [event] = await collectTimelineSnapshot(new V2Timeline(false), [user]);
+    const [event] = await collectTimelineSnapshot(new V2Timeline(), [{ ...user, metadata: {} }]);
     expect(event && "item" in event && event.item).not.toHaveProperty("clientMessageId");
   });
   function assistant(text: string): SessionMessageAssistant {

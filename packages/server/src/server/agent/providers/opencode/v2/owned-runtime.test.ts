@@ -24,7 +24,10 @@ test("an owned helper uses an installed bridge once and survives catalog refresh
     script,
     `
     const http = require('node:http');
-    require('node:fs').writeFileSync(${JSON.stringify(record)}, process.env.OPENCODE_CONFIG_CONTENT);
+    const { OPENCODE_CONFIG_CONTENT, NO_PROXY, no_proxy } = process.env;
+    require('node:fs').writeFileSync(${JSON.stringify(record)}, JSON.stringify({
+      config: JSON.parse(OPENCODE_CONFIG_CONTENT), NO_PROXY, no_proxy,
+    }));
     const server = http.createServer((_request, response) => {
       response.writeHead(200, { 'content-type': 'application/json' });
       response.end(JSON.stringify({ version: '2.0.10', pid: process.pid, urls: [], paths: { tmp: '/tmp' } }));
@@ -38,13 +41,22 @@ test("an owned helper uses an installed bridge once and survives catalog refresh
     selection: { kind: "owned" },
     settings: {
       command: { mode: "replace", argv: [process.execPath, script] },
-      env: { XDG_CONFIG_HOME: path.join(root, "config"), OPENCODE_CONFIG_CONTENT: "{}" },
+      env: {
+        XDG_CONFIG_HOME: path.join(root, "config"),
+        OPENCODE_CONFIG_CONTENT: "{}",
+        NO_PROXY: "internal.invalid",
+        no_proxy: "localhost,127.0.0.1",
+      },
     },
   });
   try {
     const first = await runtime.acquire();
     const pid = (await first.client.server.info()).pid;
-    expect(JSON.parse(await readFile(record, "utf8"))).toEqual({});
+    expect(JSON.parse(await readFile(record, "utf8"))).toEqual({
+      config: {},
+      NO_PROXY: "internal.invalid,127.0.0.1",
+      no_proxy: "localhost,127.0.0.1",
+    });
     await first.release();
     const refreshed = await runtime.acquire({ fresh: true });
     expect((await refreshed.client.server.info()).pid).toBe(pid);

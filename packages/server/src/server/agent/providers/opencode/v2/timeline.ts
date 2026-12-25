@@ -32,8 +32,6 @@ export class V2Timeline {
     this.streams.set(textPartKey(part.assistantMessageID, part.type, part.ordinal), "");
   }
 
-  constructor(private readonly includeClientMessageId = true) {}
-
   delta(event: TextPartDelta): AgentStreamEvent | null {
     const key = textPartKey(event.assistantMessageID, event.type, event.ordinal);
     const streamed = this.streams.get(key);
@@ -104,9 +102,9 @@ export class V2Timeline {
       type: "user_message",
       text: message.text,
       messageId: message.id,
-      ...(this.includeClientMessageId && typeof clientMessageId === "string"
-        ? { clientMessageId }
-        : {}),
+      // Keep the native ID for rewind and the submitted ID for matching receipts
+      // after OpenCode replays a session with a new set of timeline sequences.
+      ...(typeof clientMessageId === "string" && clientMessageId ? { clientMessageId } : {}),
     });
   }
 
