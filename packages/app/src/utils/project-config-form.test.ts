@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { PaseoConfigRawSchema } from "@getpaseo/protocol/paseo-config-schema";
 import type { PaseoConfigRaw } from "@getpaseo/protocol/messages";
-import { applyDraftToConfig, configToDraft, type ProjectConfigDraft } from "./project-config-form";
+import {
+  applyDraftToConfig,
+  configToDraft,
+  duplicateScriptNames,
+  type ProjectConfigDraft,
+} from "./project-config-form";
 
 function emptyDraft(): ProjectConfigDraft {
   return {
@@ -66,6 +71,20 @@ describe("configToDraft", () => {
 });
 
 describe("applyDraftToConfig", () => {
+  it("rejects script names that collide after trimming, retaining the original entry", () => {
+    const base = {
+      scripts: { dev: { command: "echo original", port: 3100 }, tools: { command: "echo tools" } },
+    };
+    const draft = configToDraft(base);
+    draft.scripts[1].name = " dev ";
+    expect([...duplicateScriptNames(draft.scripts)]).toEqual(["dev"]);
+    expect(() => applyDraftToConfig({ draft, base })).toThrow("Duplicate script name");
+    expect(base.scripts.dev).toEqual({ command: "echo original", port: 3100 });
+    draft.scripts[1].name = " tools ";
+    expect(duplicateScriptNames(draft.scripts).size).toBe(0);
+    expect(applyDraftToConfig({ draft, base }).scripts).toEqual(base.scripts);
+  });
+
   it("preserves the original string kind when editing an existing setup field", () => {
     const base: PaseoConfigRaw = { worktree: { setup: "npm install" } };
     const draft = configToDraft(base);

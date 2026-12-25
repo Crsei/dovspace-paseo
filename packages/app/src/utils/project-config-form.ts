@@ -146,6 +146,17 @@ export function configToDraft(config: PaseoConfigRaw | null | undefined): Projec
   };
 }
 
+export function duplicateScriptNames(scripts: readonly ProjectScriptDraft[]): Set<string> {
+  const seen = new Set<string>();
+  const duplicates = new Set<string>();
+  for (const { name } of scripts) {
+    const key = name.trim();
+    if (key && seen.has(key)) duplicates.add(key);
+    seen.add(key);
+  }
+  return duplicates;
+}
+
 interface ApplyDraftInput {
   draft: ProjectConfigDraft;
   base: PaseoConfigRaw | null | undefined;
@@ -172,11 +183,14 @@ export function applyDraftToConfig(input: ApplyDraftInput): PaseoConfigRaw {
     nextWorktree.teardown = nextTeardown;
   }
 
-  const nextScripts: Record<string, PaseoScriptEntryRaw> = {};
+  const nextScripts: Record<string, PaseoScriptEntryRaw> = Object.create(null);
   for (const row of input.draft.scripts) {
     const trimmedName = row.name.trim();
     if (trimmedName.length === 0) {
       continue;
+    }
+    if (Object.hasOwn(nextScripts, trimmedName)) {
+      throw new Error("Duplicate script name");
     }
     const baseEntry = row.rawEntry;
     const nextEntry: Record<string, unknown> = { ...baseEntry };

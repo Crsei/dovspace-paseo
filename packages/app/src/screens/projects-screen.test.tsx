@@ -100,6 +100,24 @@ vi.mock("lucide-react-native", async (importOriginal) => {
   };
 });
 
+vi.mock("@/components/ui/search-field", () => ({
+  SearchField: ({
+    value,
+    onChangeText,
+    placeholder,
+  }: {
+    value: string;
+    onChangeText: (value: string) => void;
+    placeholder: string;
+  }) => {
+    const handleInput = React.useCallback(
+      (event: React.FormEvent<HTMLInputElement>) => onChangeText(event.currentTarget.value),
+      [onChangeText],
+    );
+    return <input type="search" value={value} placeholder={placeholder} onInput={handleInput} />;
+  },
+}));
+
 vi.mock("expo-router", () => ({
   router: { push },
 }));
@@ -352,6 +370,35 @@ describe("ProjectsScreen", () => {
     expect(banner?.textContent).toContain("alpha");
     expect(banner?.textContent).not.toContain("beta");
     expect(container?.querySelector('[data-testid^="project-row-"]')).not.toBeNull();
+  });
+
+  it("filters the current host by name and recovers the list after clearing", () => {
+    setProjectsState({
+      projects: [
+        project({
+          viewKey: "weekly",
+          hosts: [hostEntry({ projectId: "weekly", projectName: "Weekly report" })],
+        }),
+        project({
+          viewKey: "calendar",
+          hosts: [hostEntry({ projectId: "calendar", projectName: "Calendar" })],
+        }),
+      ],
+    });
+    render();
+    const search = container!.querySelector<HTMLInputElement>("input[type=search]")!;
+    const filter = (value: string) =>
+      act(() => {
+        search.value = value;
+        search.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    filter(" WEEK ");
+    expect(container?.textContent).toContain("Weekly report");
+    expect(container?.textContent).not.toContain("Calendar");
+    filter("absent");
+    expect(container?.querySelector('[data-testid^="project-row-"]')).toBeNull();
+    filter("");
+    expect(container?.querySelectorAll('[data-testid^="project-row-"]')).toHaveLength(2);
   });
 
   it("shows only projects belonging to the selected host", () => {

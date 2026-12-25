@@ -1712,6 +1712,8 @@ export const ptBR: TranslationResources = {
     },
   },
   openProject: {
+    searchHost: "Buscar um projeto neste host",
+    title: "Abrir um projeto",
     tiles: {
       addProject: {
         title: "Adicionar um projeto",
@@ -3334,6 +3336,9 @@ export const ptBR: TranslationResources = {
       },
     },
     project: {
+      discardTitle: "Descartar alterações?",
+      discardMessage: "As alterações na configuração do projeto não foram salvas.",
+      discardConfirm: "Descartar",
       noEditableTarget: "Este projeto não pode ser editado neste host.",
       backToProjects: "Voltar para projetos",
       edit: {
@@ -3386,6 +3391,7 @@ export const ptBR: TranslationResources = {
         nameAccessibility: "Nome do script",
         commandAccessibility: "Comando do script",
         nameRequired: "O nome é obrigatório",
+        duplicateName: "Já existe um script com esse nome. Escolha outro nome.",
         commandRequired: "O comando é obrigatório",
         newScript: "Novo script",
         editScript: "Editar {{name}}",

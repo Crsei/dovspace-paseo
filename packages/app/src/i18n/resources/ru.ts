@@ -1710,6 +1710,8 @@ export const ru: TranslationResources = {
     },
   },
   openProject: {
+    searchHost: "Поиск проекта на этом хосте",
+    title: "Открыть проект",
     tiles: {
       addProject: {
         title: "Добавить проект",
@@ -3346,6 +3348,9 @@ export const ru: TranslationResources = {
       },
     },
     project: {
+      discardTitle: "Отменить изменения?",
+      discardMessage: "Изменения настроек проекта не сохранены.",
+      discardConfirm: "Отменить",
       noEditableTarget: "Этот проект нельзя редактировать на этом хосте.",
       backToProjects: "Вернуться к проектам",
       edit: {
@@ -3398,6 +3403,7 @@ export const ru: TranslationResources = {
         nameAccessibility: "Название скрипта",
         commandAccessibility: "Команда скрипта",
         nameRequired: "Укажите название",
+        duplicateName: "Скрипт с таким именем уже есть. Выберите другое имя.",
         commandRequired: "Требуется команда",
         newScript: "Новый скрипт",
         editScript: "Изменить {{name}}",

@@ -16,6 +16,7 @@ const PageScrollView = Platform.OS === "android" ? KeyboardAwareScrollView : Scr
 
 interface PageLayoutProps {
   title?: string;
+  parent?: PageTitleParent;
   /** Compact back button. Defaults to navigating back. */
   onBack?: () => void;
   testID?: string;
@@ -34,6 +35,7 @@ interface PageLayoutProps {
  */
 export function PageLayout({
   title,
+  parent,
   onBack,
   testID,
   titleTestID,
@@ -61,7 +63,9 @@ export function PageLayout({
         testID={testID}
       >
         <View style={width === "wide" ? styles.contentWide : styles.content}>
-          {showTitle ? <PageTitle title={title} actions={actions} testID={titleTestID} /> : null}
+          {showTitle ? (
+            <PageTitle title={title} parent={parent} actions={actions} testID={titleTestID} />
+          ) : null}
           {children}
         </View>
       </PageScrollView>

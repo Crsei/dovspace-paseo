@@ -487,7 +487,7 @@ export async function expectHostConnectionsCard(page: Page, port: string): Promi
 export async function expectHostInjectMcpCard(page: Page): Promise<void> {
   const card = page.getByTestId("host-page-inject-mcp-card");
   await expect(card).toBeVisible();
-  await expect(card.getByRole("switch", { name: "Inject Paseo tools" })).toBeVisible();
+  await expect(card.getByRole("switch", { name: "Inject Dovspace tools" })).toBeVisible();
 }
 
 function idleAgentReleaseSwitch(page: Page) {
@@ -785,7 +785,8 @@ export async function changeSettingsTypography(page: Page): Promise<void> {
   const navigation = page.getByRole("navigation", { name: "Settings" });
   await expect(navigation.getByText("Appearance", { exact: true })).toHaveCSS("font-size", "18px");
   await expect(navigation.getByText("Providers", { exact: true })).toHaveCSS("font-size", "18px");
-  await expect(page.getByText("Dracula", { exact: true })).toHaveCSS("font-size", "18px");
+  // DropdownTrigger uses the control scale, one step below the interface base.
+  await expect(page.getByText("Dracula", { exact: true })).toHaveCSS("font-size", "17px");
   const familyInput = page.getByRole("textbox", { name: "Code font family", exact: true });
   await familyInput.fill("Courier New, Courier, monospace");
   await familyInput.press("Enter");

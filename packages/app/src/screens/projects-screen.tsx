@@ -1,9 +1,10 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Pressable, Text, View, type PressableStateCallbackType } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import { ChevronRight } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { ProjectIconView } from "@/components/project-icon-view";
+import { SearchField } from "@/components/ui/search-field";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { useProjects, type ProjectHostError } from "@/hooks/use-projects";
 import { useProjectIcons } from "@/projects/icons";
@@ -33,6 +34,11 @@ export default function ProjectsScreen({ serverId }: ProjectsScreenProps) {
       ),
     [projects, serverId],
   );
+  const [search, setSearch] = useState("");
+  const needle = search.trim().toLocaleLowerCase();
+  const visible = hostProjects.filter(({ host }) =>
+    host.projectName.toLocaleLowerCase().includes(needle),
+  );
   const scopedErrors = hostErrors.filter((error) => error.serverId === serverId);
   const iconTargets = useMemo(
     () =>
@@ -60,7 +66,11 @@ export default function ProjectsScreen({ serverId }: ProjectsScreenProps) {
   if (hostProjects.length === 0) {
     return (
       <View style={styles.centered} testID="projects-list">
-        <Text style={styles.emptyText}>{t("sidebar.project.empty.title")}</Text>
+        {scopedErrors.length ? (
+          <HostErrorsBanner errors={scopedErrors} />
+        ) : (
+          <Text style={styles.emptyText}>{t("sidebar.project.empty.title")}</Text>
+        )}
       </View>
     );
   }
@@ -68,17 +78,34 @@ export default function ProjectsScreen({ serverId }: ProjectsScreenProps) {
   return (
     <View testID="projects-list">
       {scopedErrors.length > 0 ? <HostErrorsBanner errors={scopedErrors} /> : null}
-      <View style={settingsStyles.card}>
-        {hostProjects.map(({ project, host }, index) => (
-          <ProjectRow
-            key={host.projectId}
-            project={project}
-            host={host}
-            isFirst={index === 0}
-            iconDataUri={iconDataByProjectViewKey.get(project.viewKey) ?? null}
-          />
-        ))}
+      <View style={styles.search}>
+        <Text style={styles.host} numberOfLines={1}>
+          {hostProjects[0]?.host.serverName} · {visible.length} / {hostProjects.length}
+        </Text>
+        <SearchField
+          value={search}
+          onChangeText={setSearch}
+          placeholder={t("openProject.searchHost")}
+          clearAccessibilityLabel={t("sessions.actions.clearSearch")}
+          testID="host-projects-search"
+          fullWidth
+        />
       </View>
+      {visible.length === 0 ? (
+        <Text style={styles.emptyText}>{t("common.empty.noResults")}</Text>
+      ) : (
+        <View style={settingsStyles.card}>
+          {visible.map(({ project, host }, index) => (
+            <ProjectRow
+              key={host.projectId}
+              project={project}
+              host={host}
+              isFirst={index === 0}
+              iconDataUri={iconDataByProjectViewKey.get(project.viewKey) ?? null}
+            />
+          ))}
+        </View>
+      )}
     </View>
   );
 }
@@ -173,6 +200,8 @@ function ProjectRowIcon({
 }
 
 const styles = StyleSheet.create((theme) => ({
+  search: { marginBottom: theme.spacing[4], gap: theme.spacing[2] },
+  host: { color: theme.colors.foregroundMuted, fontSize: theme.fontSize.sm },
   centered: {
     flex: 1,
     alignItems: "center",

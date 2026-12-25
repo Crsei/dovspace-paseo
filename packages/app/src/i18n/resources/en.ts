@@ -1707,6 +1707,8 @@ export const en = {
     },
   },
   openProject: {
+    searchHost: "Find a project on this host",
+    title: "Open a project",
     tiles: {
       addProject: {
         title: "Add a project",
@@ -3422,6 +3424,9 @@ export const en = {
       },
     },
     project: {
+      discardTitle: "Discard changes?",
+      discardMessage: "Your changes to the project configuration have not been saved.",
+      discardConfirm: "Discard",
       noEditableTarget: "This project isn't editable on this host.",
       backToProjects: "Back to projects",
       edit: {
@@ -3474,6 +3479,7 @@ export const en = {
         nameAccessibility: "Script name",
         commandAccessibility: "Script command",
         nameRequired: "Name is required",
+        duplicateName: "A script with this name already exists. Choose a different name.",
         commandRequired: "Command is required",
         newScript: "New script",
         editScript: "Edit {{name}}",

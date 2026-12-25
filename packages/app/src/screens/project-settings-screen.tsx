@@ -30,6 +30,7 @@ import { SettingsTextAreaCard } from "@/components/settings-textarea";
 import { SettingsGroup } from "@/components/settings/headings/settings-group";
 import { SettingsSection } from "@/components/settings/headings/settings-section";
 import type { PageTitleParent } from "@/components/page-layout";
+import { isWeb } from "@/constants/platform";
 import { useIsCompactFormFactor } from "@/constants/layout";
 import { SettingsDetailHeader } from "@/components/settings";
 import { settingsStyles } from "@/styles/settings";
@@ -45,7 +46,7 @@ import {
   applyDraftToConfig,
   configToDraft,
   METADATA_PROMPT_KEYS,
-  type LifecycleOriginalKind,
+  duplicateScriptNames,
   type MetadataPromptKey,
   type ProjectConfigDraft,
   type ProjectScriptDraft,
@@ -93,7 +94,13 @@ const WORKTREE_DOCS_URL = "https://paseo.sh/docs/worktrees";
 
 type ReadProjectConfigData = Awaited<ReturnType<DaemonClient["readProjectConfig"]>>;
 
-export interface ProjectSettingsScreenProps {
+interface ProjectLeaveProps {
+  onRegisterBeforeLeave: (
+    guard: { isDirty: () => boolean; confirmDiscard: () => Promise<boolean> } | null,
+  ) => void;
+}
+
+export interface ProjectSettingsScreenProps extends ProjectLeaveProps {
   serverId: string;
   projectId: string;
   onBackToProjects: () => void;
@@ -103,6 +110,7 @@ export default function ProjectSettingsScreen({
   serverId,
   projectId,
   onBackToProjects,
+  onRegisterBeforeLeave,
 }: ProjectSettingsScreenProps) {
   const { projects } = useProjects();
   const project = useMemo(
@@ -133,6 +141,7 @@ export default function ProjectSettingsScreen({
       client={client}
       isHostGone={isHostGone}
       onBackToProjects={onBackToProjects}
+      onRegisterBeforeLeave={onRegisterBeforeLeave}
     />
   );
 }
@@ -182,7 +191,7 @@ function useProjectsParent(onPress: () => void): PageTitleParent {
   );
 }
 
-interface ProjectSettingsBodyProps {
+interface ProjectSettingsBodyProps extends ProjectLeaveProps {
   project: ProjectSummary;
   selectedHost: ProjectHostEntry;
   client: DaemonClient;
@@ -196,6 +205,7 @@ function ProjectSettingsBody({
   client,
   isHostGone,
   onBackToProjects,
+  onRegisterBeforeLeave,
 }: ProjectSettingsBodyProps) {
   const { t } = useTranslation();
   const [isEditSheetOpen, setIsEditSheetOpen] = useState(false);
@@ -318,12 +328,13 @@ function ProjectSettingsBody({
         onReload: handleReload,
         isHostGone,
         onBackToProjects,
+        onRegisterBeforeLeave,
       })}
     </View>
   );
 }
 
-interface RenderContentInput {
+interface RenderContentInput extends ProjectLeaveProps {
   readQuery: ReturnType<typeof useQuery<ReadProjectConfigData>>;
   loadedConfig: PaseoConfigRaw | null;
   loadedRevision: PaseoConfigRevision | null;
@@ -349,6 +360,7 @@ function renderContent({
   onReload,
   isHostGone,
   onBackToProjects,
+  onRegisterBeforeLeave,
 }: RenderContentInput) {
   if (readQuery.isLoading) {
     return (
@@ -389,6 +401,7 @@ function renderContent({
       queryKey={queryKey}
       client={client}
       onReload={onReload}
+      onRegisterBeforeLeave={onRegisterBeforeLeave}
     />
   );
 }
@@ -462,7 +475,7 @@ function errorToDetail(error: unknown): string | null {
   return null;
 }
 
-interface ProjectConfigFormProps {
+interface ProjectConfigFormProps extends ProjectLeaveProps {
   baseConfig: PaseoConfigRaw;
   revision: PaseoConfigRevision | null;
   hasUncommittedWorktreeSetupChanges: boolean;
@@ -480,14 +493,16 @@ function ProjectConfigForm({
   queryKey,
   client,
   onReload,
+  onRegisterBeforeLeave,
 }: ProjectConfigFormProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const toast = useToast();
 
-  const [draft, setDraft] = useState<ProjectConfigDraft>(() => configToDraft(baseConfig));
+  const [initial] = useState(() => configToDraft(baseConfig));
+  const [draft, setDraft] = useState<ProjectConfigDraft>(initial);
   const [writeError, setWriteError] = useState<ProjectConfigRpcError | null>(null);
-  const [editingScriptId, setEditingScriptId] = useState<string | null>(null);
+  const [editingScript, setEditingScript] = useState<ProjectScriptDraft | null>(null);
 
   const saveMutation = useMutation({
     mutationFn: async (input: {
@@ -576,68 +591,71 @@ function ProjectConfigForm({
     [t, updateDraft],
   );
 
-  const handleEditScript = useCallback((script: ProjectScriptDraft) => {
-    setEditingScriptId(script.id);
+  const handleAddScript = useCallback(() => {
+    setEditingScript({
+      id: `script-draft-new-${Date.now()}`,
+      name: "",
+      commandText: "",
+      commandOriginalKind: "missing",
+      type: "",
+      portText: "",
+      rawEntry: {},
+    });
   }, []);
 
-  const handleAddScript = useCallback(() => {
-    const id = `script-draft-new-${Date.now()}`;
+  // Only commit a modal edit to the page draft when its own Save button is pressed.
+  const handleCancelEditing = useCallback(() => setEditingScript(null), []);
+  const handleSaveEditing = useCallback(() => {
+    if (!editingScript) return;
+    const entry = { ...editingScript, name: editingScript.name.trim() };
     updateDraft((d) => ({
       ...d,
-      scripts: [
-        ...d.scripts,
-        {
-          id,
-          name: "",
-          commandText: "",
-          commandOriginalKind: "missing" satisfies LifecycleOriginalKind,
-          type: "",
-          portText: "",
-          rawEntry: {},
-        },
-      ],
+      scripts: d.scripts.some((row) => row.id === entry.id)
+        ? d.scripts.map((row) => (row.id === entry.id ? entry : row))
+        : [...d.scripts, entry],
     }));
-    setEditingScriptId(id);
-  }, [updateDraft]);
+    setEditingScript(null);
+  }, [editingScript, updateDraft]);
 
-  const handleEditingDraftChange = useCallback(
-    (next: ProjectScriptDraft) => {
-      updateDraft((d) => ({
-        ...d,
-        scripts: d.scripts.map((entry) => (entry.id === next.id ? next : entry)),
-      }));
-    },
-    [updateDraft],
-  );
-
-  const handleCancelEditing = useCallback(() => {
-    if (!editingScriptId) {
-      return;
-    }
-    updateDraft((d) => {
-      const entry = d.scripts.find((row) => row.id === editingScriptId);
-      if (!entry) return d;
-      const isEmpty =
-        entry.name.trim().length === 0 &&
-        entry.commandText.trim().length === 0 &&
-        entry.type.trim().length === 0 &&
-        entry.portText.trim().length === 0;
-      if (!isEmpty) return d;
-      return { ...d, scripts: d.scripts.filter((row) => row.id !== editingScriptId) };
+  const duplicates = useMemo(() => duplicateScriptNames(draft.scripts), [draft.scripts]);
+  const hasInvalidScripts =
+    duplicates.size > 0 || draft.scripts.some((script) => validateScript(script, t).hasErrors);
+  const originalScript = draft.scripts.find((s) => s.id === editingScript?.id);
+  const modalDirty =
+    editingScript &&
+    (originalScript
+      ? JSON.stringify(originalScript) !== JSON.stringify(editingScript)
+      : Boolean(editingScript.name || editingScript.commandText || editingScript.type));
+  const dirty = Boolean(modalDirty) || JSON.stringify(draft) !== JSON.stringify(initial);
+  useEffect(() => {
+    if (!dirty) return;
+    let discarded = false;
+    onRegisterBeforeLeave({
+      isDirty: () => !discarded,
+      confirmDiscard: async () => {
+        if (discarded) return true;
+        if (saveMutation.isPending) return false;
+        discarded = await confirmDialog({
+          title: t("settings.project.discardTitle"),
+          message: t("settings.project.discardMessage"),
+          confirmLabel: t("settings.project.discardConfirm"),
+          cancelLabel: t("settings.project.actions.cancel"),
+          destructive: true,
+        });
+        return discarded;
+      },
     });
-    setEditingScriptId(null);
-  }, [editingScriptId, updateDraft]);
-
-  const handleSaveEditing = useCallback(() => {
-    setEditingScriptId(null);
-  }, []);
-
-  const editingScript = draft.scripts.find((entry) => entry.id === editingScriptId);
-
-  const hasInvalidScripts = useMemo(
-    () => draft.scripts.some((script) => validateScript(script, t).hasErrors),
-    [draft.scripts, t],
-  );
+    const unload = (event: BeforeUnloadEvent) => {
+      if (discarded) return;
+      event.preventDefault();
+      event.returnValue = true;
+    };
+    if (isWeb) window.addEventListener("beforeunload", unload);
+    return () => {
+      onRegisterBeforeLeave(null);
+      if (isWeb) window.removeEventListener("beforeunload", unload);
+    };
+  }, [dirty, onRegisterBeforeLeave, saveMutation.isPending, t]);
 
   const scriptsTrailing = useMemo(
     () => (
@@ -730,6 +748,9 @@ function ProjectConfigForm({
         testID="scripts-group"
       >
         <View style={settingsStyles.card} testID="scripts-list">
+          {duplicates.size > 0 && (
+            <Text style={styles.fieldError}>{t("settings.project.scripts.duplicateName")}</Text>
+          )}
           {draft.scripts.length === 0 ? (
             <View style={settingsStyles.row}>
               <Text style={styles.emptyScripts}>{t("settings.project.scripts.empty")}</Text>
@@ -740,7 +761,7 @@ function ProjectConfigForm({
                 key={script.id}
                 script={script}
                 isFirst={index === 0}
-                onEdit={handleEditScript}
+                onEdit={setEditingScript}
                 onRemove={handleRemoveScript}
               />
             ))
@@ -817,7 +838,10 @@ function ProjectConfigForm({
       {editingScript ? (
         <ScriptEditModal
           script={editingScript}
-          onChange={handleEditingDraftChange}
+          duplicate={draft.scripts.some(
+            (s) => s.id !== editingScript.id && s.name.trim() === editingScript.name.trim(),
+          )}
+          onChange={setEditingScript}
           onCancel={handleCancelEditing}
           onSave={handleSaveEditing}
         />
@@ -941,9 +965,14 @@ interface ScriptValidation {
   commandError: string | null;
 }
 
-function validateScript(script: ProjectScriptDraft, t: TFunction): ScriptValidation {
-  const nameError =
-    script.name.trim().length === 0 ? t("settings.project.scripts.nameRequired") : null;
+function validateScript(
+  script: ProjectScriptDraft,
+  t: TFunction,
+  duplicate = false,
+): ScriptValidation {
+  let nameError = null;
+  if (!script.name.trim()) nameError = t("settings.project.scripts.nameRequired");
+  else if (duplicate) nameError = t("settings.project.scripts.duplicateName");
   const commandError =
     script.commandText.trim().length === 0 ? t("settings.project.scripts.commandRequired") : null;
   return {
@@ -954,6 +983,7 @@ function validateScript(script: ProjectScriptDraft, t: TFunction): ScriptValidat
 }
 
 interface ScriptEditModalProps {
+  duplicate: boolean;
   script: ProjectScriptDraft;
   onChange: (next: ProjectScriptDraft) => void;
   onCancel: () => void;
@@ -968,7 +998,7 @@ interface ScriptFieldsTouched {
 const ALL_TOUCHED: ScriptFieldsTouched = { name: true, command: true };
 const NONE_TOUCHED: ScriptFieldsTouched = { name: false, command: false };
 
-function ScriptEditModal({ script, onChange, onCancel, onSave }: ScriptEditModalProps) {
+function ScriptEditModal({ script, onChange, onCancel, onSave, duplicate }: ScriptEditModalProps) {
   const { t } = useTranslation();
   const [touched, setTouched] = useState<ScriptFieldsTouched>(NONE_TOUCHED);
 
@@ -996,7 +1026,7 @@ function ScriptEditModal({ script, onChange, onCancel, onSave }: ScriptEditModal
   const handleNameBlur = useCallback(() => markTouched("name"), [markTouched]);
   const handleCommandBlur = useCallback(() => markTouched("command"), [markTouched]);
 
-  const validation = validateScript(script, t);
+  const validation = validateScript(script, t, duplicate);
 
   const handleSavePress = useCallback(() => {
     if (validation.hasErrors) {
@@ -1006,7 +1036,7 @@ function ScriptEditModal({ script, onChange, onCancel, onSave }: ScriptEditModal
     onSave();
   }, [validation.hasErrors, onSave]);
 
-  const showNameError = touched.name && validation.nameError;
+  const showNameError = (touched.name || duplicate) && validation.nameError;
   const showCommandError = touched.command && validation.commandError;
   const isService = script.type === SCRIPT_SERVICE_TYPE;
   const sheetHeader = useMemo<SheetHeader>(

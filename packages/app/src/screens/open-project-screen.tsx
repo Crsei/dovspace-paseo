@@ -51,12 +51,12 @@ export function OpenProjectScreen() {
 
   const handleOpenProviders = useCallback(() => {
     chooseHost({
-      title: "Choose host",
+      title: t("settings.hostPicker.switchHost"),
       onChooseHost: (serverId) => {
         router.push(buildSettingsHostSectionRoute(serverId, "providers"));
       },
     });
-  }, [chooseHost, router]);
+  }, [chooseHost, router, t]);
 
   return (
     <View style={styles.container}>
@@ -68,7 +68,10 @@ export function OpenProjectScreen() {
       >
         <View style={styles.content}>
           <View style={styles.logo}>
-            <DovspaceLogo size={52} />
+            <DovspaceLogo size={36} />
+            <Text accessibilityRole="header" style={styles.heading}>
+              {t("openProject.title")}
+            </Text>
           </View>
           {hosts.map((host) => (
             <HostError key={host.serverId} serverId={host.serverId} label={host.label} />
@@ -141,7 +144,6 @@ interface HomeTileProps {
 }
 
 function HomeTile({ icon: Icon, title, description, onPress, testID, accent }: HomeTileProps) {
-  // useUnistyles is acceptable here: leaf component, off the hot path (home screen renders once).
   const { theme } = useUnistyles();
   const [hovered, setHovered] = useState(false);
   const handleHoverIn = useCallback(() => setHovered(true), []);
@@ -161,6 +163,9 @@ function HomeTile({ icon: Icon, title, description, onPress, testID, accent }: H
   return (
     <Pressable
       onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={title}
+      accessibilityHint={description}
       onHoverIn={handleHoverIn}
       onHoverOut={handleHoverOut}
       testID={testID}
@@ -198,7 +203,17 @@ const styles = StyleSheet.create((theme) => ({
     paddingTop: { xs: theme.spacing[12], md: theme.spacing[6] },
   },
   logo: {
-    marginBottom: theme.spacing[8],
+    width: "100%",
+    maxWidth: 460,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.spacing[3],
+  },
+  heading: {
+    flexShrink: 1,
+    color: theme.colors.foreground,
+    fontWeight: theme.fontWeight.semibold,
+    fontSize: theme.fontSize["2xl"],
   },
   hostError: {
     color: theme.colors.destructive,
@@ -207,17 +222,19 @@ const styles = StyleSheet.create((theme) => ({
     textAlign: "center",
   },
   tiles: {
-    marginTop: { xs: theme.spacing[6], md: theme.spacing[12] },
+    marginTop: theme.spacing[6],
     width: "100%",
-    maxWidth: 452,
+    maxWidth: 460,
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "flex-start",
     gap: theme.spacing[3],
   },
   tile: {
-    width: { xs: "100%", md: 220 },
-    minHeight: { xs: 0, md: 132 },
+    width: "100%",
+    flexDirection: "row",
+    alignItems: "center",
+    minHeight: 74,
     padding: theme.spacing[4],
     backgroundColor: theme.colors.surface1,
     borderWidth: 1,
@@ -233,12 +250,13 @@ const styles = StyleSheet.create((theme) => ({
     opacity: 0.85,
   },
   tileText: {
+    flex: 1,
     gap: theme.spacing[1],
   },
   tileTitle: {
     color: theme.colors.foreground,
     fontSize: theme.fontSize.base,
-    fontWeight: theme.fontWeight.normal,
+    fontWeight: theme.fontWeight.semibold,
   },
   tileDescription: {
     color: theme.colors.foregroundMuted,

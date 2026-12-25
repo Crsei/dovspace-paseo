@@ -1722,6 +1722,8 @@ export const fr: TranslationResources = {
     },
   },
   openProject: {
+    searchHost: "Rechercher un projet sur cet hôte",
+    title: "Ouvrir un projet",
     tiles: {
       addProject: {
         title: "Ajouter un projet",
@@ -3359,6 +3361,9 @@ export const fr: TranslationResources = {
       },
     },
     project: {
+      discardTitle: "Ignorer les modifications ?",
+      discardMessage: "Les modifications de la configuration du projet ne sont pas enregistrées.",
+      discardConfirm: "Ignorer",
       noEditableTarget: "Ce projet n’est pas modifiable sur cet hôte.",
       backToProjects: "Retour aux projets",
       edit: {
@@ -3411,6 +3416,7 @@ export const fr: TranslationResources = {
         nameAccessibility: "Nom du script",
         commandAccessibility: "Commande du script",
         nameRequired: "Le nom est obligatoire",
+        duplicateName: "Un script porte déjà ce nom. Choisissez un autre nom.",
         commandRequired: "La commande est obligatoire",
         newScript: "Nouveau script",
         editScript: "Modifier {{name}}",

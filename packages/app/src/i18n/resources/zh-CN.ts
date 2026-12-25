@@ -1662,9 +1662,11 @@ export const zhCN: TranslationResources = {
     },
   },
   openProject: {
+    searchHost: "搜索此主机上的项目",
+    title: "打开项目",
     tiles: {
       addProject: {
-        title: "添加 project",
+        title: "添加项目",
         description: "打开此机器上的文件夹",
       },
       importSession: {
@@ -1672,12 +1674,12 @@ export const zhCN: TranslationResources = {
         description: "导入最近的外部 CLI 会话",
       },
       setupProviders: {
-        title: "设置 providers",
+        title: "设置模型服务",
         description: "配置 Claude Code、Codex 等",
       },
       pairDevice: {
         title: "配对设备",
-        description: "将手机连接到此 daemon",
+        description: "将手机连接到此主机",
       },
     },
   },
@@ -2162,7 +2164,7 @@ export const zhCN: TranslationResources = {
     },
     diff: {
       changesLabel: "更改",
-      diffLabel: "Diff",
+      diffLabel: "代码差异",
       changesSubtitle: "工作区差异",
       commitSubtitle: "提交差异",
       uncommittedSubtitle: "未提交的更改",
@@ -2433,7 +2435,7 @@ export const zhCN: TranslationResources = {
       agentProfiles: "智能体配置文件",
       metadata: "元数据",
       voice: "语音",
-      workspaces: "Workspaces",
+      workspaces: "工作区",
       providers: "Providers",
       usage: "使用情况",
       terminals: "Terminals",
@@ -3252,6 +3254,9 @@ export const zhCN: TranslationResources = {
       },
     },
     project: {
+      discardTitle: "放弃更改？",
+      discardMessage: "项目配置有尚未保存的更改。",
+      discardConfirm: "放弃",
       noEditableTarget: "此项目无法在这个 Host 上编辑。",
       backToProjects: "返回 Projects",
       edit: {
@@ -3302,6 +3307,7 @@ export const zhCN: TranslationResources = {
         nameAccessibility: "Script 名称",
         commandAccessibility: "Script 命令",
         nameRequired: "名称必填",
+        duplicateName: "已有同名脚本，请换一个名称。",
         commandRequired: "命令必填",
         newScript: "新建 script",
         editScript: "编辑 {{name}}",

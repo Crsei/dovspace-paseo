@@ -1727,6 +1727,8 @@ export const es: TranslationResources = {
     },
   },
   openProject: {
+    searchHost: "Buscar un proyecto en este host",
+    title: "Abrir un proyecto",
     tiles: {
       addProject: {
         title: "Agregar un proyecto",
@@ -3353,6 +3355,9 @@ export const es: TranslationResources = {
       },
     },
     project: {
+      discardTitle: "¿Descartar cambios?",
+      discardMessage: "No se han guardado los cambios en la configuración del proyecto.",
+      discardConfirm: "Descartar",
       noEditableTarget: "Este proyecto no se puede editar en este host.",
       backToProjects: "Volver a proyectos",
       edit: {
@@ -3405,6 +3410,7 @@ export const es: TranslationResources = {
         nameAccessibility: "Nombre del guión",
         commandAccessibility: "Comando de guión",
         nameRequired: "El nombre es obligatorio",
+        duplicateName: "Ya existe un script con ese nombre. Elige otro nombre.",
         commandRequired: "Se requiere comando",
         newScript: "Nuevo guión",
         editScript: "Editar{{name}}",

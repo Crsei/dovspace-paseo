@@ -259,6 +259,62 @@ test.describe("Projects settings", () => {
     });
   });
 
+  test("cancelled and duplicate scripts cannot replace a saved command", async ({
+    page,
+    editableProject,
+  }) => {
+    await openProjects(page);
+    await openProjectSettings(page, editableProject.name);
+    const list = page.getByTestId("scripts-list");
+    await list.getByText("dev", { exact: true }).click();
+    await page.getByTestId("script-edit-command").fill("echo canceled");
+    await page.getByTestId("script-edit-cancel").click();
+    await expect(list).toContainText("npm run dev");
+    await page.getByTestId("scripts-add-button").click();
+    await page.getByTestId("script-edit-name").fill("dev");
+    await page.getByTestId("script-edit-command").fill("echo duplicate");
+    await page.getByTestId("script-edit-save").click();
+    await expect(page.getByTestId("script-edit-name-error")).toContainText("already exists");
+    await page.getByTestId("script-edit-name").fill(" dev ");
+    await page.getByTestId("script-edit-save").click();
+    await expect(page.getByTestId("script-edit-name-error")).toBeVisible();
+    await page.getByTestId("script-edit-cancel").click();
+    await page.getByTestId("scripts-add-button").click();
+    await page.getByTestId("script-edit-name").fill("unfinished");
+    await page.getByTestId("script-edit-cancel").click();
+    await expectScriptRowCount(page, 1);
+    await editWorktreeSetup(page, updatedSetup);
+    await clickSaveProjectSettings(page);
+    await expectProjectConfigSaved(editableProject);
+    await returnToProjectsList(page);
+  });
+
+  test("unsaved changes warn before returning to the projects list", async ({
+    page,
+    editableProject,
+  }) => {
+    await openProjects(page);
+    await openProjectSettings(page, editableProject.name);
+    const field = page.getByTestId("worktree-teardown-input");
+    await field.fill("echo pending");
+    const back = page.getByRole("button", { name: "Back to projects", exact: true });
+    const prompts: string[] = [];
+    page.on("dialog", async (dialog) => {
+      prompts.push(dialog.message());
+      if (prompts.length === 1) await dialog.dismiss();
+      else await dialog.accept();
+    });
+    await back.click();
+    await expect(field).toHaveValue("echo pending");
+    await returnToProjectsList(page);
+    expect(prompts).toEqual([
+      expect.stringContaining("Discard changes?"),
+      expect.stringContaining("Discard changes?"),
+    ]);
+    await openProjectSettings(page, editableProject.name);
+    await expect(field).toHaveValue("echo cleanup");
+  });
+
   test("user edits worktree setup on a non-GitHub remote project", async ({
     page,
     gitlabRemoteProject,

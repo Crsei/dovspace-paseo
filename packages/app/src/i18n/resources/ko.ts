@@ -1690,6 +1690,8 @@ export const ko: TranslationResources = {
     },
   },
   openProject: {
+    searchHost: "이 호스트에서 프로젝트 검색",
+    title: "프로젝트 열기",
     tiles: {
       addProject: {
         title: "프로젝트 추가",
@@ -3305,6 +3307,9 @@ export const ko: TranslationResources = {
       },
     },
     project: {
+      discardTitle: "변경 사항을 버리시겠습니까?",
+      discardMessage: "프로젝트 설정 변경 사항이 저장되지 않았습니다.",
+      discardConfirm: "버리기",
       noEditableTarget: "이 호스트에서는 이 프로젝트를 편집할 수 없습니다.",
       backToProjects: "프로젝트로 돌아가기",
       edit: {
@@ -3355,6 +3360,7 @@ export const ko: TranslationResources = {
         nameAccessibility: "스크립트 이름",
         commandAccessibility: "스크립트 명령",
         nameRequired: "이름을 입력하세요",
+        duplicateName: "같은 이름의 스크립트가 있습니다. 다른 이름을 선택하세요.",
         commandRequired: "명령을 입력하세요",
         newScript: "새 스크립트",
         editScript: "{{name}} 편집",

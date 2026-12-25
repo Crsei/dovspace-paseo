@@ -1679,6 +1679,8 @@ export const ar: TranslationResources = {
     },
   },
   openProject: {
+    searchHost: "ابحث عن مشروع على هذا المضيف",
+    title: "فتح مشروع",
     tiles: {
       addProject: {
         title: "أضف مشروعًا",
@@ -3323,6 +3325,9 @@ export const ar: TranslationResources = {
       },
     },
     project: {
+      discardTitle: "تجاهل التغييرات؟",
+      discardMessage: "لم يتم حفظ تغييرات إعدادات المشروع.",
+      discardConfirm: "تجاهل",
       noEditableTarget: "هذا المشروع غير متاح للتحرير على هذا المضيف.",
       backToProjects: "العودة إلى المشاريع",
       edit: {
@@ -3374,6 +3379,7 @@ export const ar: TranslationResources = {
         nameAccessibility: "اسم البرنامج النصي",
         commandAccessibility: "أمر البرنامج النصي",
         nameRequired: "الاسم مطلوب",
+        duplicateName: "يوجد نص برمجي بهذا الاسم. اختر اسما آخر.",
         commandRequired: "الأمر مطلوب",
         newScript: "نص جديد",
         editScript: "تحرير{{name}}",

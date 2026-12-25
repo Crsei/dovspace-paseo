@@ -1699,6 +1699,8 @@ export const ja: TranslationResources = {
     },
   },
   openProject: {
+    searchHost: "このホストでプロジェクトを検索",
+    title: "プロジェクトを開く",
     tiles: {
       addProject: {
         title: "プロジェクトを追加",
@@ -3321,6 +3323,9 @@ export const ja: TranslationResources = {
       },
     },
     project: {
+      discardTitle: "変更を破棄しますか？",
+      discardMessage: "プロジェクト設定の変更が保存されていません。",
+      discardConfirm: "破棄",
       noEditableTarget: "このホストではこのプロジェクトを編集できません。",
       backToProjects: "プロジェクトに戻る",
       edit: {
@@ -3373,6 +3378,7 @@ export const ja: TranslationResources = {
         nameAccessibility: "スクリプト名",
         commandAccessibility: "スクリプトコマンド",
         nameRequired: "名前は必須です",
+        duplicateName: "同名のスクリプトがあります。別の名前を入力してください。",
         commandRequired: "コマンドは必須です",
         newScript: "新しいスクリプト",
         editScript: "{{name}}を編集",
