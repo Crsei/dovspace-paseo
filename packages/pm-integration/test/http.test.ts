@@ -192,6 +192,62 @@ describe("PmTransport", () => {
 });
 
 describe("SSE", () => {
+  it.each([
+    ["cursor_expired", "invalid"],
+    ["invalid_cursor", "invalid"],
+    ["not_found_or_forbidden", "forbidden"],
+    ["permission_denied", "forbidden"],
+  ])("stops a live stream on %s without advancing or reconnecting", async (code, kind) => {
+    const test = await testServer((_request, response) => {
+      response.writeHead(200, { "content-type": "text/event-stream" });
+      response.end(`event: stream_error\ndata: ${JSON.stringify({ code })}\n\n`);
+    });
+    const stream = new PmTransport({ baseUrl: test.baseUrl }).sse("/events", { initialDelayMs: 1 });
+    await expect(stream.next()).rejects.toMatchObject({ code, kind, retryable: false });
+    expect(test.requests).toHaveLength(1);
+  });
+
+  it.each([403, 410])(
+    "stops on HTTP %s after an interrupted frame and resumes only at the last complete id",
+    async (status) => {
+      const test = await testServer((_request, response) => {
+        if (test.requests.length === 1) {
+          response.writeHead(200, { "content-type": "text/event-stream" });
+          response.end(
+            'id: 8\nevent: checkpoint\ndata: {"cursor":"8"}\n\nid: 9\ndata: {"unfinished"',
+          );
+        } else
+          json(response, status, {
+            error: { code: status === 403 ? "permission_denied" : "cursor_expired" },
+          });
+      });
+      const stream = new PmTransport({ baseUrl: test.baseUrl }).sse("/events", {
+        query: { after: "3", projectId: "PRJ-004" },
+        initialDelayMs: 1,
+      });
+      expect((await stream.next()).value?.id).toBe("8");
+      await expect(stream.next()).rejects.toMatchObject({ status, retryable: false });
+      expect(test.requests).toHaveLength(2);
+      expect(test.requests[1]?.headers["last-event-id"]).toBe("8");
+      expect(new URL(test.requests[1]!.url, test.baseUrl).searchParams.get("after")).toBe("8");
+    },
+  );
+
+  it("cancels a quiet response after headers and does not reconnect", async () => {
+    const test = await testServer((_request, response) => {
+      response.writeHead(200, { "content-type": "text/event-stream" });
+      response.write("id: 1\ndata: first\n\n");
+    });
+    const controller = new AbortController();
+    const stream = new PmTransport({ baseUrl: test.baseUrl }).sse("/events", {
+      signal: controller.signal,
+    });
+    expect((await stream.next()).value?.id).toBe("1");
+    const pending = stream.next();
+    controller.abort();
+    expect((await pending).done).toBe(true);
+    expect(test.requests).toHaveLength(1);
+  });
   it("parses comments, multi-line data, ids, and events", async () => {
     const test = await testServer((_request, response) => {
       response.writeHead(200, { "content-type": "text/event-stream" });
@@ -266,6 +322,18 @@ describe("SSE", () => {
 });
 
 describe("parseSse", () => {
+  it("does not split a CRLF across two network chunks into two events", async () => {
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        for (const text of ["id: 7\r", "\ndata: part 1\r", "\ndata: part 2\r\n\r", "\n"])
+          controller.enqueue(new TextEncoder().encode(text));
+        controller.close();
+      },
+    });
+    const events = [];
+    for await (const event of parseSse(stream)) events.push(event);
+    expect(events).toEqual([{ id: "7", data: "part 1\npart 2" }]);
+  });
   it("dispatches a trailing event without a final blank line", async () => {
     const stream = new ReadableStream<Uint8Array>({
       start(controller) {

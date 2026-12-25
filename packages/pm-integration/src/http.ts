@@ -134,7 +134,7 @@ function errorKind(status: number): PmErrorKind {
   if (status === 403) return "forbidden";
   if (status === 404) return "not_found";
   if (status === 409) return "conflict";
-  if (status === 400 || status === 422) return "invalid";
+  if (status === 400 || status === 410 || status === 422) return "invalid";
   if (status === 429) return "throttled";
   if (status === 502 || status === 503 || status === 504) return "unavailable";
   if (status >= 500) return "server";
@@ -444,7 +444,12 @@ export class PmTransport {
         "server",
       );
     }
-    yield* parseSse(response.body);
+    // HTTP headers have already arrived. Keep cancellation live during a quiet stream too.
+    for await (const event of readEvents(response.body, options.signal)) {
+      if (options.signal?.aborted) return;
+      if (event.event === "stream_error") throw streamFailure(event);
+      yield event;
+    }
   }
 
   async *sse(path: string, options: PmSseOptions = {}): AsyncGenerator<PmSseEvent> {
@@ -465,7 +470,7 @@ export class PmTransport {
         if (!reconnect || options.signal?.aborted) throw error;
         if (error instanceof PmHttpError) {
           if (error.kind === "aborted") throw error;
-          if (error.status !== null && !error.retryable) throw error;
+          if (!error.retryable) throw error;
         }
       }
       if (!reconnect || options.signal?.aborted) return;
@@ -475,16 +480,33 @@ export class PmTransport {
   }
 }
 
+// PM can revoke access or expire the cursor after HTTP 200. Only an explicit
+// transient outage permits reopening the stream with the same checkpoint.
+function streamFailure(event: PmSseEvent) {
+  const detail = decodeSseData(event);
+  const code =
+    detail && typeof detail === "object" && "code" in detail && typeof detail.code === "string"
+      ? detail.code
+      : "stream_error";
+  let kind: PmErrorKind = "unknown";
+  if (code === "temporarily_unavailable") kind = "unavailable";
+  if (code === "invalid_cursor" || code === "cursor_expired") kind = "invalid";
+  if (code === "not_found_or_forbidden" || code === "permission_denied") kind = "forbidden";
+  if (code === "unauthenticated") kind = "unauthenticated";
+  return new PmHttpError(null, code, "PM event stream interrupted", kind);
+}
+
 class SseParser {
   private event: PmSseEvent | undefined;
   private lineBuffer = "";
 
-  push(chunk: string): PmSseEvent[] {
+  push(chunk: string, final = false): PmSseEvent[] {
     this.lineBuffer += chunk;
     const output: PmSseEvent[] = [];
     for (;;) {
       const match = /\r\n|\r|\n/.exec(this.lineBuffer);
       if (!match) break;
+      if (!final && match[0] === "\r" && match.index + 1 === this.lineBuffer.length) break;
       const line = this.lineBuffer.slice(0, match.index);
       this.lineBuffer = this.lineBuffer.slice(match.index + match[0].length);
       const event = this.consumeLine(line);
@@ -536,18 +558,34 @@ class SseParser {
 
 /** Parses the SSE wire format. `data` lines join with `\n` as the spec requires. */
 export async function* parseSse(body: ReadableStream<Uint8Array>): AsyncGenerator<PmSseEvent> {
+  yield* readEvents(body, undefined, true);
+}
+
+// A static document may have an unterminated final event. A reconnecting stream
+// must never checkpoint an incomplete frame and skip its replay.
+async function* readEvents(
+  body: ReadableStream<Uint8Array>,
+  signal?: AbortSignal,
+  flushTail = false,
+): AsyncGenerator<PmSseEvent> {
   const reader = body.getReader();
   const decoder = new TextDecoder();
   const parser = new SseParser();
+  const abort = () => {
+    void reader.cancel().catch(() => undefined);
+  };
+  signal?.addEventListener("abort", abort, { once: true });
   try {
+    if (signal?.aborted) return;
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
       for (const event of parser.push(decoder.decode(value, { stream: true }))) yield event;
     }
-    for (const event of parser.push(decoder.decode())) yield event;
-    for (const event of parser.finish()) yield event;
+    for (const event of parser.push(decoder.decode(), true)) yield event;
+    if (flushTail) for (const event of parser.finish()) yield event;
   } finally {
+    signal?.removeEventListener("abort", abort);
     reader.releaseLock();
     await body.cancel().catch(() => undefined);
   }
