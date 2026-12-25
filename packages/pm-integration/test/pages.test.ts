@@ -46,6 +46,28 @@ describe("PM page registry", () => {
     );
   });
 
+  it("keeps a project selection inside the integration catalog query", () => {
+    expect(
+      pmPagePath("project-integrations", { workspaceSlug: "w", projectId: "P&project=other#x" }),
+    ).toBe("/pm/w/settings/plugins?project=P%26project%3Dother%23x");
+    expect(() => pmPagePath("project-integrations", { workspaceSlug: "w" })).toThrow(
+      "requires parameter projectId",
+    );
+  });
+
+  it("keeps board and delivery alerts scoped without allowing query injection", () => {
+    const params = { workspaceSlug: "w 1", projectId: "PRJ-2&project=PRJ-3" };
+    expect(pmPagePath("project-board", params)).toBe(
+      "/pm/w%201/projects/PRJ-2%26project%3DPRJ-3/issues?view=kanban",
+    );
+    expect(pmPagePath("project-delivery-alerts", params)).toBe(
+      "/pm/w%201/notifications?section=delivery&project=PRJ-2%26project%3DPRJ-3",
+    );
+    expect(pmPagePath("workspace-delivery-alerts", params)).toBe(
+      "/pm/w%201/notifications?section=delivery",
+    );
+  });
+
   it("refuses a page link without its required parameters", () => {
     expect(() => pmPagePath("workspace-home", {})).toThrow("requires parameter workspaceSlug");
   });

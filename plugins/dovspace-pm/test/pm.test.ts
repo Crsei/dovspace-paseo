@@ -130,12 +130,30 @@ describe("PM page links", () => {
       "http://pm.test/pm/w-1/projects/PRJ-1/entities/TASK-1",
     );
     expect(byId.get("workspace-settings-page")?.url).toBe("http://pm.test/pm/w-1/settings/general");
+    expect(byId.get("project-integrations")?.url).toBe(
+      "http://pm.test/pm/w-1/settings/plugins?project=PRJ-1",
+    );
+    expect(byId.get("project-board")?.url).toBe(
+      "http://pm.test/pm/w-1/projects/PRJ-1/issues?view=kanban",
+    );
+    expect(byId.get("project-delivery-alerts")?.url).toBe(
+      "http://pm.test/pm/w-1/notifications?section=delivery&project=PRJ-1",
+    );
     expect(byId.get("agent")?.url).toBe("http://pm.test/agent");
     expect(byId.get("home")?.url).toBe("http://pm.test/pm");
   });
 
   it("marks links whose parameters are missing instead of inventing URLs", () => {
     const pages = pageLinks("http://pm.test", { workspaceId: "w-1" });
+    expect(pages.find((page) => page.id === "workspace-integrations")?.url).toBe(
+      "http://pm.test/pm/w-1/settings/plugins",
+    );
+    expect(pages.find((page) => page.id === "project-integrations")?.url).toBeNull();
+    expect(pages.find((page) => page.id === "project-delivery-alerts")?.url).toBeNull();
+    expect(pages.find((page) => page.id === "project-board")?.url).toBeNull();
+    expect(pages.find((page) => page.id === "workspace-delivery-alerts")?.url).toBe(
+      "http://pm.test/pm/w-1/notifications?section=delivery",
+    );
     const project = pages.find((page) => page.id === "project-issue-new");
     expect(project?.url).toBeNull();
     expect(project?.missingParams).toEqual(["projectId"]);
