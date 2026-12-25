@@ -100,6 +100,7 @@ import { pageLabel, type PageCloseMode, type WorkbenchPage } from "./page-tabs";
 import { useWindowTabs } from "./use-window-tabs";
 import { pageAttention } from "./page-attention";
 import { watchAgentExecution } from "./execution-source";
+import "./page-bar.css";
 
 export function WorkbenchNavigation({ children }: { children: ReactNode }) {
   const plugins = useInstalledPlugins();
@@ -264,6 +265,11 @@ function RestorePageItem() {
 }
 
 const tabScrollDataset = { ...WINDOW_NO_DRAG_DATASET, overlayScrollbar: "true" };
+const activeTabDataset = { workbenchTab: "active" };
+const idleTabDataset = { workbenchTab: "idle" };
+const tabSurfaceDataset = { workbenchTabSurface: "" };
+const tabFoot = 8;
+const barHeight = bySizing({ touch: 48, pointer: 40 });
 
 function PageStrip({
   scroll,
@@ -391,9 +397,12 @@ function PageBar({ serverId, pathname }: { serverId: string; pathname: string })
         style={styles.switcher}
         dataSet={WINDOW_NO_DRAG_DATASET}
       >
-        <DovspaceLogo size={28} />
+        {compact ? (
+          <DensityIcon icon={PanelsTopLeft} size="md" color="foreground" />
+        ) : (
+          <DovspaceLogo size={28} />
+        )}
       </ToolbarButton>
-      <View style={styles.divider} />
       <PageStrip scroll={scroll}>
         <SortableInlineList
           data={pages}
@@ -408,6 +417,8 @@ function PageBar({ serverId, pathname }: { serverId: string; pathname: string })
             kind="menu"
             label={t("workspace.tabs.actions.newTab")}
             testID="workbench-new-tab"
+            compact={compact}
+            style={styles.newTab}
           >
             <DensityIcon icon={Plus} size="md" color="foregroundMuted" />
           </ToolbarButton>
@@ -506,8 +517,9 @@ function PageTab({
       if (!tab) return;
       const bounds = view.getBoundingClientRect();
       const item = tab.getBoundingClientRect();
-      if (item.left < bounds.left) view.scrollLeft += item.left - bounds.left - 8;
-      else if (item.right > bounds.right) view.scrollLeft += item.right - bounds.right + 8;
+      if (item.left - tabFoot < bounds.left) view.scrollLeft += item.left - tabFoot - bounds.left;
+      else if (item.right + tabFoot > bounds.right)
+        view.scrollLeft += item.right + tabFoot - bounds.right;
     } else {
       scroll.current?.scrollTo({ x: Math.max(0, position.current - 32), animated: false });
     }
@@ -537,7 +549,12 @@ function PageTab({
   const selected = useMemo(() => ({ selected: active }), [active]);
   return (
     <ContextMenu>
-      <View style={[styles.tab, active && styles.active]} onLayout={onLayout}>
+      <View
+        style={styles.tab}
+        dataSet={active ? activeTabDataset : idleTabDataset}
+        onLayout={onLayout}
+      >
+        <View pointerEvents="none" dataSet={tabSurfaceDataset} style={styles.tabSurface} />
         <Tooltip delayDuration={450} enabledOnDesktop enabledOnMobile={false}>
           <TooltipTrigger asChild triggerRefProp="triggerRef">
             <ContextMenuTrigger
@@ -552,7 +569,7 @@ function PageTab({
               testID={`workbench-tab-${page.id}`}
               onPress={select}
               style={compact ? styles.compactButton : styles.tabButton}
-              highlightStyle={styles.highlight}
+              highlightStyle={active ? undefined : styles.highlight}
             >
               {(!compact || page.pinned) && (
                 <DensityIcon
@@ -576,7 +593,7 @@ function PageTab({
             label={t("sidebar.view.closePage", { page: title })}
             shortcut={active ? closeKeys : null}
             onPress={close}
-            compact
+            compact={compact}
             testID={`workbench-close-${page.id}`}
           >
             <DensityIcon icon={X} size="sm" color="foregroundMuted" />
@@ -668,10 +685,8 @@ const styles = StyleSheet.create((theme) => ({
     flexDirection: "row",
     alignItems: "center",
     gap: theme.spacing[1],
-    height: bySizing({ touch: 48, pointer: 42 }),
-    backgroundColor: theme.colors.surfaceSidebar,
-    borderBottomWidth: 1,
-    borderColor: theme.colors.border,
+    height: barHeight,
+    backgroundColor: theme.colors.surfaceWorkbenchShell,
   },
   switcher: {
     justifyContent: "center",
@@ -680,32 +695,34 @@ const styles = StyleSheet.create((theme) => ({
     height: bySizing({ touch: 44, pointer: 36 }),
     borderRadius: theme.borderRadius.md,
   },
-  divider: {
-    height: 18,
-    width: 1,
-    backgroundColor: theme.colors.border,
-    marginHorizontal: theme.spacing[1],
-  },
+  newTab: { marginLeft: tabFoot },
   scroller: { flex: 1, minWidth: 0, alignSelf: "stretch" },
   tabThumb: {
     position: "absolute",
-    bottom: 0,
+    top: 0,
     left: 0,
     height: WEB_SCROLLBAR_SIZE_PX - 4,
     borderRadius: theme.borderRadius.full,
     backgroundColor: theme.colors.foregroundExtraMuted,
   },
-  tabs: { alignItems: "center", gap: theme.spacing[1] },
+  tabs: { alignItems: "center", paddingLeft: tabFoot },
   tab: {
     flexDirection: "row",
     alignItems: "center",
-    height: bySizing({ touch: 40, pointer: 32 }),
-    borderRadius: theme.borderRadius.lg,
-    borderWidth: 1,
-    borderColor: "transparent",
-    paddingRight: theme.spacing[1],
+    height: barHeight,
+    paddingTop: theme.spacing[0.5],
+    paddingRight: theme.spacing[1.5],
   },
-  active: { backgroundColor: theme.colors.surface0, borderColor: theme.colors.border },
+  tabSurface: {
+    position: "absolute",
+    top: theme.spacing[1],
+    bottom: theme.spacing[0.5],
+    left: 0,
+    right: 0,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+    backgroundColor: theme.colors.surfaceWorkbench,
+  },
   notices: { flexDirection: "row", alignItems: "center", gap: theme.spacing[1] },
   notice: { flexDirection: "row", alignItems: "center", gap: theme.spacing[0.5] },
   noticeCount: { fontSize: theme.fontSize.sm, color: theme.colors.foreground },
@@ -723,9 +740,10 @@ const styles = StyleSheet.create((theme) => ({
   },
   tabButton: {
     height: "100%",
-    minWidth: 84,
+    minWidth: 92,
     maxWidth: 200,
-    paddingHorizontal: theme.spacing[2],
+    paddingLeft: theme.spacing[3],
+    paddingRight: theme.spacing[2],
     borderRadius: theme.borderRadius.md,
     flexDirection: "row",
     alignItems: "center",
@@ -734,9 +752,9 @@ const styles = StyleSheet.create((theme) => ({
   tabText: {
     flexShrink: 1,
     color: theme.colors.foregroundMuted,
-    fontSize: theme.fontSize.sm,
+    fontSize: theme.fontSize.control,
     fontWeight: "500",
   },
   activeText: { color: theme.colors.foreground, fontWeight: "600" },
-  highlight: { backgroundColor: theme.colors.surfaceSidebarHover },
+  highlight: { backgroundColor: theme.colors.interactionHighlight },
 }));

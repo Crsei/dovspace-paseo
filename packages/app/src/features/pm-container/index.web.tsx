@@ -53,6 +53,8 @@ const hiddenFrameStyle = { ...frameStyle, visibility: "hidden" } as const;
 function pmThemeVars(theme: Theme): Record<string, string> {
   return {
     "--background": theme.colors.surfaceSidebar,
+    "--pm-workbench-shell": theme.colors.surfaceWorkbenchShell,
+    "--pm-workbench-paper": theme.colors.surfaceWorkbench,
     "--surface": theme.colors.surface0,
     "--surface-raised": theme.colors.surface1,
     "--card": theme.colors.surface0,

@@ -624,13 +624,16 @@ function MobileSidebar({
     };
   }, [labels.closeSidebar, closeSidebar, insets.right, showingWorkbench]);
 
+  const sidebarSurface = showingWorkbench
+    ? theme.colors.surfaceWorkbenchShell
+    : theme.colors.surfaceSidebar;
   const mobileSidebarInsetStyle = useMemo(
     () => ({
       paddingTop: insetsTop,
       paddingBottom: insetsBottom,
-      backgroundColor: theme.colors.surfaceSidebar,
+      backgroundColor: sidebarSurface,
     }),
-    [insetsTop, insetsBottom, theme.colors.surfaceSidebar],
+    [insetsTop, insetsBottom, sidebarSurface],
   );
 
   const header = useMemo(
@@ -882,7 +885,7 @@ function DesktopSidebar({
   );
   const desktopSidebarBorderStyle = useMemo(
     () => [
-      styles.desktopSidebarBorder(divisionLayout !== null),
+      styles.desktopSidebarBorder(divisionLayout !== null, showingWorkbench),
       {
         flex: 1,
         paddingTop: insetsTop,
@@ -890,7 +893,7 @@ function DesktopSidebar({
         paddingLeft: resolveDesktopSidebarInsetLeft({ overlay, safeAreaLeft: insets.left }),
       },
     ],
-    [insetsTop, insets.bottom, insets.left, overlay, divisionLayout],
+    [insetsTop, insets.bottom, insets.left, overlay, divisionLayout, showingWorkbench],
   );
   const inTopBand = useTopBand() !== null;
   // Windows and Linux draw their window controls top-right, so the sidebar has no chrome
@@ -1085,10 +1088,10 @@ const styles = StyleSheet.create((theme) => ({
   mobileCloseButton: (rightInset: number) => ({
     marginRight: theme.spacing[2] + rightInset,
   }),
-  desktopSidebarBorder: (hasDivision: boolean) => ({
-    borderRightWidth: hasDivision ? 0 : 1,
+  desktopSidebarBorder: (hasDivision: boolean, workbench: boolean) => ({
+    borderRightWidth: hasDivision || workbench ? 0 : 1,
     borderRightColor: theme.colors.border,
-    backgroundColor: theme.colors.surfaceSidebar,
+    backgroundColor: workbench ? theme.colors.surfaceWorkbenchShell : theme.colors.surfaceSidebar,
   }),
   sidebarDragArea: {
     position: "relative",

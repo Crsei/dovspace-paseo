@@ -1,0 +1,77 @@
+[data-workbench-tab-surface],
+[data-workbench-tab]::before,
+[data-workbench-tab]::after {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease-out;
+}
+
+[data-workbench-tab="active"] > [data-workbench-tab-surface] {
+  opacity: 1;
+}
+
+/* Cut a quarter circle out of each foot, leaving the neighboring tab visible. */
+[data-workbench-tab-surface]::before,
+[data-workbench-tab-surface]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  background-color: inherit;
+  mask-image: radial-gradient(circle at 0 0, transparent 7.5px, black 8px);
+}
+
+[data-workbench-tab-surface]::before {
+  right: 100%;
+}
+
+[data-workbench-tab-surface]::after {
+  left: 100%;
+  transform: scaleX(-1);
+}
+
+[data-workbench-tab]::before {
+  content: "";
+  position: absolute;
+  inset: 6px 2px 4px;
+  border-radius: 8px;
+  background: var(--colors-interaction-highlight);
+}
+
+@media (hover: hover) {
+  [data-workbench-tab="idle"]:hover::before {
+    opacity: 1;
+  }
+}
+
+[data-workbench-tab]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(50% - 7px);
+  width: 1px;
+  height: 16px;
+  background: var(--colors-border-accent);
+}
+
+/* SortableInlineList gives each tab its own drag wrapper. */
+div:has(> [data-workbench-tab="idle"]:not(:hover))
+  + div
+  > [data-workbench-tab="idle"]:not(:hover)::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-workbench-tab-surface],
+  [data-workbench-tab]::before,
+  [data-workbench-tab]::after {
+    transition: none;
+  }
+}
+
+[data-workbench-tab] :is([role="tab"], [role="button"]):focus-visible {
+  outline: 2px solid var(--colors-foreground);
+  outline-offset: -3px;
+  border-radius: 8px;
+}

@@ -205,6 +205,8 @@ const darkStatusDotColors = {
 
 export interface LightThemeConfig {
   surface0: string;
+  surfaceWorkbenchShell?: string;
+  surfaceWorkbench?: string;
   surface1: string;
   surface2: string;
   surface3: string;
@@ -262,6 +264,8 @@ export function buildLightSemanticColors(tint: LightThemeConfig) {
     foregroundSidebarHover: tint.foregroundSidebarHover ?? tint.foregroundExtraMuted,
     foregroundSidebarSelected: tint.foregroundSidebarSelected ?? tint.foregroundExtraMuted,
     surfaceWorkspace: tint.surface0,
+    surfaceWorkbenchShell: tint.surfaceWorkbenchShell ?? tint.surfaceSidebar,
+    surfaceWorkbench: tint.surfaceWorkbench ?? tint.surface0,
     interactionHighlight: "rgba(0, 0, 0, 0.06)",
 
     foreground: tint.foreground,
@@ -308,6 +312,8 @@ export function buildLightSemanticColors(tint: LightThemeConfig) {
 
 const lightSemanticColors = buildLightSemanticColors({
   ...PM_LIGHT_COLORS,
+  surfaceWorkbenchShell: "#efefef",
+  surfaceWorkbench: "#f9f9f9",
   destructiveForeground: PM_LIGHT_COLORS.surfaceSidebar,
   terminalBlack: "#1a1a1e",
   terminalBrightBlack: "#3f3f46",
@@ -379,6 +385,8 @@ export function buildDarkSemanticColors(tint: DarkThemeConfig) {
     foregroundSidebarHover: tint.foregroundSidebarHover ?? tint.foregroundExtraMuted,
     foregroundSidebarSelected: tint.foregroundSidebarSelected ?? tint.foregroundExtraMuted,
     surfaceWorkspace: tint.surfaceWorkspace ?? tint.surface1,
+    surfaceWorkbenchShell: tint.surfaceSidebar,
+    surfaceWorkbench: tint.surface0,
     interactionHighlight: "rgba(255, 255, 255, 0.08)",
 
     foreground,

@@ -75,8 +75,8 @@ describe("Pure black theme", () => {
 // sidebar surface rather than a hand-picked fill.
 describe("Sidebar interaction surfaces", () => {
   it("derives Light hover and selection from the PM sidebar", () => {
-    expect(lightTheme.colors.surfaceSidebarHover).toBe("#eaeae9");
-    expect(lightTheme.colors.surfaceSidebarSelected).toBe("#d9d9d8");
+    expect(lightTheme.colors.surfaceSidebarHover).toBe("#e7e7e8");
+    expect(lightTheme.colors.surfaceSidebarSelected).toBe("#d6d7d7");
   });
 
   it("derives Dark hover and selection from the PM sidebar", () => {
@@ -90,7 +90,7 @@ describe("Built-in light theme", () => {
     expect(lightTheme.colors).toMatchObject({
       primary: "#232322",
       primaryForeground: "#fafaf9",
-      destructiveForeground: "#fafaf9",
+      destructiveForeground: "#f7f7f8",
       accent: "#4b5bd6",
       ring: "#4b5bd6",
       terminal: {
@@ -105,14 +105,16 @@ describe("PM-aligned palettes", () => {
   it("rebases the default light and dark themes on PM's surfaces", () => {
     expect(lightTheme.colors).toMatchObject({
       surface0: "#ffffff",
-      surface1: "#f4f4f2",
-      surface2: "#f4f4f2",
-      surface3: "#eaeae6",
+      surface1: "#f7f7f8",
+      surface2: "#f4f4f6",
+      surface3: "#e9e9ed",
       surface4: "#dcdcd6",
-      surfaceSidebar: "#fafaf9",
+      surfaceSidebar: "#f7f7f8",
       surfaceWorkspace: "#ffffff",
-      foreground: "#232322",
-      border: "rgba(0, 0, 0, 0.1)",
+      foreground: "#202124",
+      foregroundMuted: "#50535b",
+      foregroundExtraMuted: "#686c75",
+      border: "#e5e5e8",
       borderAccent: "rgba(0, 0, 0, 0.18)",
       accent: "#4b5bd6",
       accentBright: "#6b78e0",

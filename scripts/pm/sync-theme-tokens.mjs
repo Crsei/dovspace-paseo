@@ -152,7 +152,8 @@ const lightColors = {
   surface4: PASEO_EXTENSIONS.light.surface4,
   surfaceSidebar: hex(lightEffective, "--background"),
   foreground: hex(lightEffective, "--foreground"),
-  foregroundMuted: hex(lightEffective, "--text-secondary"),
+  // The host reuses this color on raised surfaces and the navigation rail (7:1).
+  foregroundMuted: hex(lightEffective, "--text-on-raised"),
   foregroundExtraMuted: hex(lightEffective, "--text-muted"),
   border: lightEffective.value("--border"),
   borderAccent: lightEffective.value("--border-hover"),

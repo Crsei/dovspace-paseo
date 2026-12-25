@@ -114,6 +114,13 @@ it("keeps light-mode secondary text readable on the sidebar and raised surfaces"
   }
 });
 
+it("keeps quiet metadata readable on light interactive surfaces", () => {
+  const { colors } = lightTheme;
+  for (const surface of [colors.surface0, colors.surface2, colors.surface3]) {
+    expect(contrastRatio(colors.foregroundMuted, surface)).toBeGreaterThanOrEqual(4.5);
+  }
+});
+
 describe.each(themes)("$name", ({ theme }) => {
   const colors = theme.colors;
 
