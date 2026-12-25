@@ -150,9 +150,20 @@ function SessionsScreenContent() {
     );
   }, [hasMore, isLoadingMore, isSearchTruncated, loadMore, t]);
 
+  const openImport = importSession.open;
+  const importAction = useMemo(
+    () =>
+      agents.length > 0 ? (
+        <Button variant="ghost" leftIcon={Import} onPress={openImport} testID="sessions-import">
+          {t("importSession.title")}
+        </Button>
+      ) : undefined,
+    [agents.length, openImport, t],
+  );
+
   return (
     <View style={styles.container}>
-      <MenuHeader title={t("sessions.title")} />
+      <MenuHeader title={t("sessions.title")} rightContent={importAction} />
       {showFilterRow ? (
         <View style={styles.filterContainer}>
           {isSearchSupported ? (
@@ -184,9 +195,9 @@ function SessionsScreenContent() {
       ) : null}
       {!isInitialLoad && showLoadError ? (
         <View style={styles.emptyContainer}>
-          <Text style={styles.emptyText}>Unable to load sessions</Text>
+          <Text style={styles.emptyText}>{t("sessions.loadFailed")}</Text>
           <Button variant="ghost" onPress={handleRefresh}>
-            Try again
+            {t("common.actions.retry")}
           </Button>
         </View>
       ) : null}
@@ -199,7 +210,7 @@ function SessionsScreenContent() {
             </Button>
           ) : (
             <Button variant="ghost" leftIcon={ChevronLeft} onPress={handleBack}>
-              Back
+              {t("common.actions.back")}
             </Button>
           )}
           <Button variant="ghost" leftIcon={Import} onPress={importSession.open}>
@@ -230,6 +241,9 @@ const styles = StyleSheet.create((theme) => ({
     backgroundColor: theme.colors.surface0,
   },
   filterContainer: {
+    paddingBottom: theme.spacing[3],
+    borderBottomWidth: theme.borderWidth[1],
+    borderBottomColor: theme.colors.border,
     flexDirection: "row",
     alignItems: "center",
     gap: theme.spacing[2],

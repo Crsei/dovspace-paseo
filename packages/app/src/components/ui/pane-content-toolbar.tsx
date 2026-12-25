@@ -204,7 +204,7 @@ const styles = StyleSheet.create((theme) => ({
   },
   toolbar: {
     height: WORKSPACE_SECONDARY_HEADER_HEIGHT,
-    backgroundColor: theme.colors.surface0,
+    backgroundColor: theme.colors.surface1,
     borderBottomWidth: 1,
     borderBottomColor: theme.colors.border,
     flexShrink: 0,
@@ -212,7 +212,7 @@ const styles = StyleSheet.create((theme) => ({
   controls: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 1,
+    gap: theme.spacing[1],
   },
   tooltipRow: {
     flexDirection: "row",

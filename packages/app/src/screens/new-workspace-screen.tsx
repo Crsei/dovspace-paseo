@@ -1831,8 +1831,7 @@ function NewWorkspaceLayout({
 }) {
   // In the header on compact layouts, under the composer otherwise.
   const importSessionButton = <ImportSessionButton compact={isCompact} onPress={onImportSession} />;
-  // Compact has no title: the fields name themselves. The free space above pushes them down onto
-  // the composer, where the thumb is.
+  // Keep setup fields near the composer while the compact header names the page.
   const setupFields = isCompact ? (
     <>
       <View style={styles.compactSetupSpace} pointerEvents="none" />
@@ -1849,7 +1848,11 @@ function NewWorkspaceLayout({
   return (
     <>
       {fullscreen ? null : (
-        <MenuHeader borderless rightContent={isCompact ? importSessionButton : undefined} />
+        <MenuHeader
+          title={isCompact ? title : undefined}
+          borderless={!isCompact}
+          rightContent={isCompact ? importSessionButton : undefined}
+        />
       )}
       <View style={styles.content}>
         <TitlebarDragRegion />
@@ -1879,13 +1882,13 @@ const styles = StyleSheet.create((theme) => ({
     flex: 1,
   },
   composerTitleContainer: {
-    marginBottom: theme.spacing[8],
+    marginBottom: theme.spacing[4],
     paddingLeft: theme.spacing[6],
     paddingRight: theme.spacing[4],
   },
   composerTitle: {
     fontSize: theme.fontSize["2xl"],
-    fontWeight: theme.fontWeight.normal,
+    fontWeight: theme.fontWeight.semibold,
     color: theme.colors.foreground,
   },
 }));

@@ -130,6 +130,7 @@ function useNewTabDescriptor() {
 }
 
 const NewTabPanel = memo(function NewTabPanel(): ReactElement {
+  const { t } = useTranslation();
   const { host, serverId, tabId } = usePaneContext();
   const { isInteractive, focusPane } = usePaneFocus();
   const containerRef = useRef<View | null>(null);
@@ -248,6 +249,11 @@ const NewTabPanel = memo(function NewTabPanel(): ReactElement {
         <View style={styles.rail}>
           {groups.map((group) => (
             <View key={group.id} style={styles.group}>
+              {group.id === "tabs" && (
+                <Text accessibilityRole="header" style={styles.launchHeading}>
+                  {t("workspace.tabs.actions.newTab")}
+                </Text>
+              )}
               {group.label ? (
                 <View style={styles.groupHeader}>
                   <Text style={styles.groupLabel}>{group.label}</Text>
@@ -288,7 +294,13 @@ const styles = StyleSheet.create((theme) => ({
   rail: {
     width: "100%",
     maxWidth: LAUNCHER_MAX_WIDTH,
-    gap: theme.spacing[12],
+    gap: theme.spacing[6],
+  },
+  launchHeading: {
+    marginBottom: theme.spacing[2],
+    color: theme.colors.foreground,
+    fontSize: theme.fontSize.lg,
+    fontWeight: theme.fontWeight.semibold,
   },
   group: {
     gap: theme.spacing[1],
@@ -301,7 +313,7 @@ const styles = StyleSheet.create((theme) => ({
     paddingHorizontal: theme.spacing[3],
     borderRadius: theme.borderRadius.lg,
     borderWidth: theme.borderWidth[1],
-    borderColor: "transparent",
+    borderColor: theme.colors.border,
     outlineWidth: 0,
     outlineColor: "transparent",
     backgroundColor: theme.colors.surface1,

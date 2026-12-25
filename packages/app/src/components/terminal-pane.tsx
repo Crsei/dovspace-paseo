@@ -1305,7 +1305,7 @@ const styles = StyleSheet.create((theme) => ({
   keyboardContainer: {
     borderTopWidth: 1,
     borderTopColor: theme.colors.border,
-    backgroundColor: theme.colors.surface0,
+    backgroundColor: theme.colors.surface1,
     paddingHorizontal: theme.spacing[2],
     paddingVertical: theme.spacing[2],
   },
@@ -1323,14 +1323,14 @@ const styles = StyleSheet.create((theme) => ({
   keyButton: {
     flex: 1,
     minWidth: 0,
-    height: 34,
+    height: 40,
     borderRadius: theme.borderRadius.md,
     borderWidth: 1,
     borderColor: theme.colors.border,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: theme.spacing[1],
-    backgroundColor: theme.colors.surface1,
+    backgroundColor: theme.colors.surface0,
   },
   keyButtonHovered: {
     backgroundColor: theme.colors.surface2,

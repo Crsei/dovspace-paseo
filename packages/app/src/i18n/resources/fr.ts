@@ -320,7 +320,20 @@ export const fr: TranslationResources = {
       unarchive: "Désarchiver",
     },
   },
+  schedules: {
+    title: "Planifications",
+    active: "En cours",
+    ended: "Terminées",
+    create: "Nouvelle planification",
+    empty: "Aucune planification active",
+    description:
+      "Choisissez un espace de travail, une consigne et l’heure de lancement de l’agent.",
+    noEnded: "Aucune planification terminée",
+    loadFailed: "Chargement des planifications impossible",
+    guide: "Guide de planification",
+  },
   sessions: {
+    loadFailed: "Chargement des sessions impossible",
     title: "Historique",
     empty: "Aucune session pour l’instant",
     noMatches: "Aucune session correspondante",
