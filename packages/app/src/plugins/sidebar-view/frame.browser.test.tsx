@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, it } from "vitest";
 import { page } from "vitest/browser";
 import { i18n } from "@/i18n/i18next";
 import { RetainedPanelActivity } from "@/components/retained-panel";
+import { ScreenSidebarFrame, ScreenSidebarProvider, useScreenSidebar } from "./screen-sidebar";
 import { SidebarModeSlide } from "./mode-slide.web";
 import { resolveSidebarView } from "./catalog";
 import { SidebarViewFrame } from "./frame";
@@ -79,9 +80,72 @@ afterEach(() => {
 });
 
 const railPages = {
-  agent: <button type="button">Agent</button>,
-  workbench: <button type="button">Projects</button>,
+  left: <button type="button">Agent</button>,
+  right: <button type="button">Projects</button>,
 };
+
+const ScreenHost = React.createContext("wrong host");
+function TestScreen({ focused }: { focused: boolean }) {
+  const { Sidebar: Directory, collapsed } = useScreenSidebar(focused);
+  if (!Directory) return <span>Inline list</span>;
+  return (
+    <>
+      {collapsed && <button type="button">Reopen</button>}
+      <Directory>
+        <ScreenHost.Consumer>{(host) => <button type="button">{host}</button>}</ScreenHost.Consumer>
+      </Directory>
+    </>
+  );
+}
+
+it("slides the focused screen's own list into the rail, preserving its host and global selection", async () => {
+  const rail = document.createElement("div");
+  rail.style.cssText = "display:flex;flex-direction:column;width:320px;height:400px";
+  document.body.appendChild(rail);
+  container = rail;
+  root = createRoot(rail);
+  function render({ focused = true, visible = true, available = true, browsing = false } = {}) {
+    act(() =>
+      root?.render(
+        <ScreenSidebarProvider visible={visible} available={available}>
+          <ScreenSidebarFrame browsing={browsing}>{railPages.left}</ScreenSidebarFrame>
+          <ScreenHost.Provider value="Team chats">
+            <TestScreen focused={focused} />
+          </ScreenHost.Provider>
+        </ScreenSidebarProvider>,
+      ),
+    );
+  }
+  render({ focused: false });
+  const original = rail.querySelector("button")!;
+  expect(original.getBoundingClientRect().left).toBe(rail.getBoundingClientRect().left);
+  render();
+  const chats = rail.querySelector("[data-screen-sidebar] button")!;
+  expect(chats.textContent).toBe("Team chats");
+  expect(rail.innerText).not.toContain("Inline list");
+  const [animation] = rail.getAnimations({ subtree: true });
+  animation.pause();
+  animation.currentTime = 60;
+  expect(chats.getBoundingClientRect().left).toBeGreaterThan(rail.getBoundingClientRect().left);
+  expect(original.closest("[inert]")).not.toBeNull();
+  await act(async () => {
+    animation.finish();
+    await animation.finished;
+  });
+  expect(original.isConnected).toBe(false);
+  render({ visible: false });
+  expect(rail.innerText).toContain("Reopen");
+  render({ browsing: true });
+  expect(chats.closest("[inert][aria-hidden=true]")).not.toBeNull();
+  render();
+  expect(chats.closest("[inert]")).toBeNull();
+  render({ focused: false });
+  expect(chats.isConnected).toBe(false);
+  expect(rail.innerText).toContain("Agent");
+  render({ visible: false, available: false });
+  expect(rail.querySelector("[data-screen-sidebar]")).toBeNull();
+  expect(rail.innerText).toContain("Inline list");
+});
 
 function showRail(showAgent: boolean, active = true) {
   if (!container || !root) {
@@ -93,7 +157,7 @@ function showRail(showAgent: boolean, active = true) {
   act(() => {
     root?.render(
       <RetainedPanelActivity active={active}>
-        <SidebarModeSlide showAgent={showAgent} {...railPages} />
+        <SidebarModeSlide showLeft={showAgent} {...railPages} />
       </RetainedPanelActivity>,
     );
   });

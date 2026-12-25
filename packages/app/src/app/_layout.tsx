@@ -51,6 +51,7 @@ import { AppearanceStyleBoundary } from "@/components/appearance-style-boundary"
 import { LeftSidebar } from "@/components/left-sidebar";
 import { WorkbenchNavigation, WorkbenchPageBar } from "@/features/pm-container/page-bar";
 import { useWorkbenchNavigation } from "@/features/pm-container/page-store";
+import { ScreenSidebarProvider } from "@/plugins/sidebar-view/screen-sidebar";
 import { WindowSidebarMenuToggle } from "@/components/headers/sidebar-menu-toggle";
 import { DesktopWindowControls } from "@/components/desktop/window-controls";
 import { SidebarModelProvider } from "@/components/sidebar/sidebar-model";
@@ -469,7 +470,7 @@ function AppContainer({ children, chromeEnabled: chromeEnabledOverride }: AppCon
     isSettingsRoute: pathname.includes("/settings"),
   });
   const desktopSidebarMounted = hasMountedDesktopSidebar && !isWorkspaceFocusModeEnabled;
-  const desktopSidebarVisible = resolveDesktopSidebarVisibility({
+  const sidebarLayout = {
     chromeEnabled,
     isCompactLayout,
     isMounted: desktopSidebarMounted,
@@ -480,7 +481,8 @@ function AppContainer({ children, chromeEnabled: chromeEnabledOverride }: AppCon
       requestedSidebarWidth: sidebarWidth,
       viewportWidth,
     }),
-  });
+  };
+  const desktopSidebarVisible = resolveDesktopSidebarVisibility(sidebarLayout);
   const { presentation: sidebarPresentation, visible: sidebarVisible } =
     useSettingsSidebarPresentation({
       visible: chromeEnabled,
@@ -595,7 +597,11 @@ function AppContainer({ children, chromeEnabled: chromeEnabledOverride }: AppCon
   );
 
   return (
-    <AppContainerLifetime sidebarGesturesEnabled={sidebarPresentation === "overlay"}>
+    <AppContainerLifetime
+      sidebarGesturesEnabled={sidebarPresentation === "overlay"}
+      sidebarAvailable={resolveDesktopSidebarVisibility({ ...sidebarLayout, isOpen: true })}
+      sidebarVisible={desktopSidebarVisible}
+    >
       <SheetHostScope enabled={isCompactLayout}>{surface}</SheetHostScope>
     </AppContainerLifetime>
   );
@@ -632,15 +638,21 @@ function CompactSidebarHost({
 function AppContainerLifetime({
   children,
   sidebarGesturesEnabled,
+  sidebarAvailable,
+  sidebarVisible,
 }: {
   children: ReactNode;
   sidebarGesturesEnabled: boolean;
+  sidebarAvailable: boolean;
+  sidebarVisible: boolean;
 }) {
   return (
     <ComposerEditingSessionsProvider>
       <CommandCenterProvider>
         <MobileGestureWrapper chromeEnabled={sidebarGesturesEnabled}>
-          {children}
+          <ScreenSidebarProvider available={sidebarAvailable} visible={sidebarVisible}>
+            {children}
+          </ScreenSidebarProvider>
         </MobileGestureWrapper>
       </CommandCenterProvider>
     </ComposerEditingSessionsProvider>

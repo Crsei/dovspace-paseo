@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { SidebarViewFrame } from "./frame";
 import { SidebarModeSlide } from "./mode-slide";
+import { ScreenSidebarFrame } from "./screen-sidebar";
 import type { PluginSidebarViewProps } from "@getpaseo/plugin/client";
 import type { PluginTheme } from "@getpaseo/plugin";
 import { router, usePathname } from "expo-router";
@@ -127,16 +128,16 @@ export function SidebarViewSlot({
     [entry, integrated, showAgent, renderError, workbenchHeader, dismiss, setHeaderOverrideId],
   );
   return (
-    <>
+    <ScreenSidebarFrame browsing={integrated && browsing}>
       {!integrated && header}
       <SidebarViewFrame selection={selection} fallback={children} catalogPending={loading}>
         {integrated ? (
-          <SidebarModeSlide showAgent={showAgent} agent={agentPage} workbench={view} />
+          <SidebarModeSlide showLeft={showAgent} left={agentPage} right={view} />
         ) : (
           view
         )}
       </SidebarViewFrame>
-    </>
+    </ScreenSidebarFrame>
   );
 }
 

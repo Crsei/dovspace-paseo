@@ -28,6 +28,7 @@ import type { Theme } from "@/styles/theme";
 import type { ShortcutKey } from "@/utils/format-shortcut";
 import { WindowChromeSafeArea } from "@/utils/desktop-window";
 import { usePluginHostNavigation } from "./host-navigation";
+import { useScreenSidebar } from "./sidebar-view/screen-sidebar";
 import { PluginIconView } from "./icons";
 import { toPluginTheme } from "./theme";
 import { useInstalledPlugin, usePluginCatalogStatus, usePluginInstallations } from "./registry";
@@ -94,6 +95,7 @@ const ThemedPluginHeaderIcon = withUnistyles(PluginHeaderIcon);
 
 function SurfaceRenderer({
   Surface,
+  Sidebar,
   plugin,
   layout,
   host,
@@ -102,6 +104,7 @@ function SurfaceRenderer({
   headerActions,
 }: {
   Surface: ComponentType<PluginScreenProps>;
+  Sidebar?: PluginScreenProps["Sidebar"];
   plugin: NonNullable<ReturnType<typeof useInstalledPlugin>>;
   layout: PluginScreenProps["layout"];
   host: PluginScreenProps["host"];
@@ -119,6 +122,7 @@ function SurfaceRenderer({
         navigation={navigation}
         params={params}
         headerActions={headerActions}
+        Sidebar={Sidebar}
       />
     </PluginInstallationProvider>
   );
@@ -281,6 +285,8 @@ export function PluginSurfaceScreen() {
     ),
     [close, hostFilter],
   );
+  const focused = useIsFocused();
+  const { Sidebar, collapsed } = useScreenSidebar(focused && !compact);
   const inlineHeader = surface?.inlineHeader === true && !!client;
   const headerActions = useMemo(
     () =>
@@ -309,7 +315,6 @@ export function PluginSurfaceScreen() {
   );
 
   const chat = isWorkbenchChatRoute(pluginId, identity, routeParams);
-  const focused = useIsFocused();
   const integrated = useWorkbenchNavigation();
   useLayoutEffect(() => {
     if (!integrated || !focused || !identity || !surface || !serverId || !pluginId) return;
@@ -340,7 +345,7 @@ export function PluginSurfaceScreen() {
 
   return (
     <View style={styles.screen}>
-      {!inlineHeader && header}
+      {(!inlineHeader || collapsed) && header}
       <View style={styles.body}>
         {plugin && surface && client ? (
           <SurfaceErrorBoundary
@@ -351,6 +356,7 @@ export function PluginSurfaceScreen() {
           >
             <ThemedSurfaceRenderer
               Surface={surface.Component}
+              Sidebar={Sidebar}
               plugin={plugin}
               host={host}
               layout={layout}

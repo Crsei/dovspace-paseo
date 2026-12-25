@@ -92,6 +92,8 @@ export interface PluginScreenProps extends PluginSurfaceProps {
   params: PluginScreenParams;
   /** Host navigation controls to place in an inline-header screen's own toolbar or menu. */
   headerActions?: ReactNode;
+  /** Render the screen's directory here while the window sidebar is available. */
+  Sidebar?: ComponentType<{ children: ReactNode }>;
 }
 
 export interface PluginPopoverProps extends PluginHostProps {
