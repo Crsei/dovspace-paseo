@@ -132,6 +132,57 @@ describe("notification open", () => {
     stop();
   });
 
+  it("opens the originating installation once after startup, without forwarding notification params", async () => {
+    let ready = () => {};
+    const pending = new Promise<void>((resolve) => {
+      ready = resolve;
+    });
+    const { source, routes, router } = setup(() => pending);
+    const stop = router.start();
+    const tap = {
+      id: "watch",
+      data: {
+        reason: "plugin",
+        serverId: "host/2",
+        pluginId: "dovspace-bots-dev",
+        screenId: "risk-inbox",
+        url: "https://example.org/",
+        params: { projectId: "untrusted" },
+      },
+    };
+    source.tap(tap);
+    source.tap(tap);
+    await flush();
+    expect(routes).toEqual([]);
+    ready();
+    await flush();
+    expect(routes).toEqual(["/h/host%2F2/plugin/dovspace-bots-dev/surface/risk-inbox"]);
+    expect(source.acknowledged.filter((id) => id === tap.id)).toEqual([tap.id]);
+    stop();
+  });
+
+  it("acknowledges invalid plugin targets without opening a host or a different resource", async () => {
+    const { source, routes, agents, router } = setup();
+    const stop = router.start();
+    for (const screenId of ["", "..", "inbox?param.a=b", "../other"]) {
+      source.tap({
+        id: `invalid:${screenId}`,
+        data: {
+          reason: "plugin",
+          serverId: "host",
+          pluginId: "bots",
+          screenId,
+          agentId: "wrong",
+        },
+      });
+    }
+    await flush();
+    expect(routes).toEqual([]);
+    expect(agents).toEqual([{ serverId: "host", agentId: "agent" }]);
+    expect(source.acknowledged).toContain("invalid:../other");
+    stop();
+  });
+
   it("dispatches terminals and hosts through their navigation capabilities", async () => {
     const { source, routes, terminals, router } = setup();
     const stop = router.start();

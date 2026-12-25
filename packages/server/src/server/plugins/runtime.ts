@@ -42,10 +42,11 @@ import {
   type ProviderEvent,
   type ProviderInput,
 } from "@getpaseo/plugin/server/provider";
-import type { PluginLogEntry } from "@getpaseo/protocol/messages";
+import { PluginIdSchema, type PluginLogEntry } from "@getpaseo/protocol/messages";
 import { compileDirectoryPlugin } from "./compiler.js";
 import type { PluginRequirements } from "@getpaseo/protocol/messages";
 import type {
+  PluginNotification,
   PluginProcessMessage,
   PluginProcessRequest,
   PluginProviderMetadata,
@@ -274,6 +275,7 @@ class PluginOutputCapture {
 }
 
 export interface PluginPaseoSessionHost {
+  sendPluginNotification?(pluginId: string, input: PluginNotification): void;
   attachPluginSocket(
     pluginId: string,
     socket: PluginSessionSocket,
@@ -1111,6 +1113,7 @@ export class PluginRuntime {
     }
     return this.launchPlugin({
       pluginId,
+      canPublish,
       pluginDirectory: directory,
       requirements: manifest.requirements,
       child: this.spawnChild(),
@@ -1121,13 +1124,14 @@ export class PluginRuntime {
 
   private async launchPlugin(input: {
     pluginId: string;
+    canPublish?: () => boolean;
     pluginDirectory: string;
     requirements: PluginRequirements | undefined;
     child: PluginChild;
     bundle: string;
     clientBundle: string;
   }): Promise<LoadedPlugin> {
-    const { pluginId, requirements, child, bundle, clientBundle } = input;
+    const { pluginId, requirements, child, bundle, clientBundle, canPublish } = input;
     const sessionHost = this.sessionHost;
     if (!sessionHost) throw new Error("Plugin Paseo session host is not attached");
     const outputCapture = new PluginOutputCapture(child, (stream, message) => {
@@ -1145,6 +1149,28 @@ export class PluginRuntime {
         terminatePluginChild(child);
         throw error;
       });
+    const submitNotification = (
+      message: Extract<PluginProcessMessage, { type: "notification.send" }>,
+    ): void => {
+      let error: string | undefined;
+      try {
+        // A stale child can still write to its pipe while its replacement is running.
+        const published = this.plugins.get(pluginId)?.child === child && child.connected;
+        if (!published || canPublish?.() === false) throw new Error("Plugin is not running");
+        if (!sessionHost.sendPluginNotification)
+          throw new Error("Plugin notifications unavailable");
+        sessionHost.sendPluginNotification(PluginIdSchema.parse(pluginId), message.input);
+      } catch (cause) {
+        error = describeError(cause);
+      }
+      void send(child, {
+        type: "notification.result",
+        notificationId: message.notificationId,
+        error,
+      }).catch((err) => {
+        this.logger.warn({ pluginId, err }, "Failed to acknowledge plugin notification");
+      });
+    };
     let loaded: LoadedPlugin | null = null;
     let ready: Extract<PluginProcessMessage, { type: "ready" }>;
     try {
@@ -1172,7 +1198,9 @@ export class PluginRuntime {
               return;
             }
             const message = parsed.data;
-            if (message.type === "paseo_frame") {
+            if (message.type === "notification.send") {
+              submitNotification(message);
+            } else if (message.type === "paseo_frame") {
               this.routePluginFrame({
                 session,
                 pluginId,
@@ -1207,6 +1235,7 @@ export class PluginRuntime {
             pluginId,
             pluginDirectory: input.pluginDirectory,
             appVersion: this.daemonVersion,
+            notifications: Boolean(sessionHost.sendPluginNotification),
             bundle,
             settingsDirectory: this.dependencies.settingsDirectory
               ? path.join(this.dependencies.settingsDirectory, pluginId)

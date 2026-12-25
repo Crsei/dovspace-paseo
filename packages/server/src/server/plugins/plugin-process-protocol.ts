@@ -52,6 +52,15 @@ export interface PluginWorktreeManagerCapabilities {
   hasRestore: boolean;
 }
 
+export const PluginNotificationSchema = z
+  .object({
+    screenId: z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$/),
+    title: z.string().max(120).trim().min(1),
+    body: z.string().max(500).trim().min(1),
+  })
+  .strict();
+export type PluginNotification = z.infer<typeof PluginNotificationSchema>;
+
 export type PluginProcessRequest =
   | { type: "tool.call"; requestId: string; agent: PluginHookAgent; name: string; input: unknown }
   | { type: "tool.cancel"; requestId: string }
@@ -82,7 +91,9 @@ export type PluginProcessRequest =
       appVersion: string;
       pluginDirectory: string;
       settingsDirectory?: string;
+      notifications?: boolean;
     }
+  | { type: "notification.result"; notificationId: number; error?: string }
   | {
       type: "provider.catalog_key";
       requestId: string;
@@ -124,6 +135,7 @@ export type PluginProcessRequest =
   | { type: "paseo_close" };
 
 export type PluginProcessMessage =
+  | { type: "notification.send"; notificationId: number; input: PluginNotification }
   | { type: "settings.changed"; settingsId: string }
   | { type: "hooks.changed"; hooks: string[] }
   | {
@@ -283,6 +295,14 @@ export const PluginProcessRequestSchema: z.ZodType<PluginProcessRequest> = z.dis
         appVersion: z.string(),
         pluginDirectory: z.string(),
         settingsDirectory: z.string().optional(),
+        notifications: z.boolean().optional(),
+      })
+      .strict(),
+    z
+      .object({
+        type: z.literal("notification.result"),
+        notificationId: z.number().int().positive(),
+        error: z.string().optional(),
       })
       .strict(),
     z
@@ -386,6 +406,13 @@ export const PluginProcessRequestSchema: z.ZodType<PluginProcessRequest> = z.dis
 export const PluginProcessMessageSchema: z.ZodType<PluginProcessMessage> = z.discriminatedUnion(
   "type",
   [
+    z
+      .object({
+        type: z.literal("notification.send"),
+        notificationId: z.number().int().positive(),
+        input: PluginNotificationSchema,
+      })
+      .strict(),
     z.object({ type: z.literal("settings.changed"), settingsId: z.string() }).strict(),
     z.object({ type: z.literal("hooks.changed"), hooks: hooksSchema }).strict(),
     z

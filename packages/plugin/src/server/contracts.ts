@@ -41,6 +41,13 @@ export interface PluginSettings<Schema extends ZodType> {
 }
 
 export interface PluginServerContext extends PluginLifecycleRegistration {
+  /** Local installation key assigned by the daemon. May differ from the manifest ID. */
+  readonly installationId?: string;
+  /**
+   * Submit a push to this host's registered devices, opening a screen of this installation.
+   * Resolves on daemon acceptance, not delivery. Do not include private data in lock-screen text.
+   */
+  sendNotification?(input: { screenId: string; title: string; body: string }): Promise<void>;
   registerSettings<Schema extends ZodType>(
     definition: import("../settings.js").SettingsDefinition<Schema>,
   ): PluginSettings<Schema>;

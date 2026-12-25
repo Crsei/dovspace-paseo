@@ -2,7 +2,9 @@ import { PluginAgentTools } from "./agent-tools.js";
 import { PluginHookHandlers } from "./lifecycle/index.js";
 import { evaluateBundle } from "./bundle-evaluator.js";
 import {
+  PluginNotificationSchema,
   PluginProcessRequestSchema,
+  type PluginNotification,
   type PluginProcessMessage,
   type PluginProcessRequest,
 } from "./plugin-process-protocol.js";
@@ -80,7 +82,7 @@ function validateProviderInstallation(
 }
 
 export interface PluginWorkerChannel {
-  send(message: PluginProcessMessage, callback?: () => void): void;
+  send(message: PluginProcessMessage, callback?: (error?: Error | null) => void): void;
   onMessage(handler: (message: PluginProcessRequest) => void): () => void;
   disconnect(): void;
 }
@@ -127,6 +129,8 @@ export function createPluginWorker(options: {
   >();
   const pendingProviderConnections = new Map<string, { tombstoned: boolean }>();
   const installationRequests = new Map<string, AbortController>();
+  const notifications = new Map<number, (error?: Error) => void>();
+  let nextNotificationId = 0;
   let cleanup: (() => void | Promise<void>) | null = null;
   let daemonClient: DaemonClient | null = null;
   let paseo: PaseoApi | null = null;
@@ -139,6 +143,31 @@ export function createPluginWorker(options: {
     return new Promise((resolve) => {
       channel.send(message, () => resolve());
     });
+  }
+
+  async function sendNotification(input: PluginNotification): Promise<void> {
+    if (stopping) throw new Error("Plugin is stopping");
+    const parsed = PluginNotificationSchema.safeParse(input);
+    if (!parsed.success) throw new Error("Invalid plugin notification");
+    const notificationId = ++nextNotificationId;
+    const timeout = setTimeout(() => {
+      notifications.get(notificationId)?.(new Error("Plugin notification submission timed out"));
+    }, 30_000);
+    try {
+      await new Promise<void>((resolve, reject) => {
+        notifications.set(notificationId, (error) => {
+          notifications.delete(notificationId);
+          if (error) reject(error);
+          else resolve();
+        });
+        channel.send({ type: "notification.send", notificationId, input: parsed.data }, (error) => {
+          if (error) notifications.get(notificationId)?.(error);
+        });
+      });
+    } finally {
+      clearTimeout(timeout);
+      notifications.delete(notificationId);
+    }
   }
 
   function jsonTransportValue<Value>(value: Value): Value {
@@ -478,7 +507,9 @@ export function createPluginWorker(options: {
         )
       : null;
     const contributedCleanup = contribute({
+      installationId: message.pluginId,
       handle,
+      ...(message.notifications ? { sendNotification } : {}),
       registerProvider,
       registerUsageSource,
       registerWorktreeManager,
@@ -520,6 +551,7 @@ export function createPluginWorker(options: {
   async function shutdown(): Promise<void> {
     if (stopping) return;
     stopping = true;
+    for (const finish of notifications.values()) finish(new Error("Plugin is stopping"));
     const releaseApi = paseo
       ?.dispose()
       .catch((error) => console.error("Plugin API cleanup failed", error));
@@ -681,28 +713,25 @@ export function createPluginWorker(options: {
     return handleInstallationMessage(message);
   }
 
-  function handleMessage(rawMessage: unknown): void {
-    const parsed = PluginProcessRequestSchema.safeParse(rawMessage);
-    if (!parsed.success) {
-      const value = rawMessage as { connectionId?: unknown; acceptanceId?: unknown } | null;
-      if (
-        value &&
-        typeof value.connectionId === "string" &&
-        typeof value.acceptanceId === "string"
-      ) {
-        send({
-          type: "provider.rejected",
-          connectionId: value.connectionId,
-          acceptanceId: value.acceptanceId,
-          error: `Invalid provider input: ${parsed.error.message}`,
-        });
-        void closeProviderConnection(value.connectionId);
-        return;
-      }
-      send({ type: "fatal", error: `Invalid plugin process request: ${parsed.error.message}` });
-      void shutdown();
+  function rejectInvalidRequest(rawMessage: unknown, reason: string) {
+    const value = rawMessage as { connectionId?: unknown; acceptanceId?: unknown } | null;
+    if (value && typeof value.connectionId === "string" && typeof value.acceptanceId === "string") {
+      send({
+        type: "provider.rejected",
+        connectionId: value.connectionId,
+        acceptanceId: value.acceptanceId,
+        error: `Invalid provider input: ${reason}`,
+      });
+      void closeProviderConnection(value.connectionId);
       return;
     }
+    send({ type: "fatal", error: `Invalid plugin process request: ${reason}` });
+    void shutdown();
+  }
+
+  function handleMessage(rawMessage: unknown): void {
+    const parsed = PluginProcessRequestSchema.safeParse(rawMessage);
+    if (!parsed.success) return rejectInvalidRequest(rawMessage, parsed.error.message);
     const message = parsed.data;
     if (message.type === "initialize") {
       void initialize(message).catch(async (error) => {
@@ -716,6 +745,11 @@ export function createPluginWorker(options: {
     }
     if (message.type === "shutdown") {
       void shutdown();
+      return;
+    }
+    if (message.type === "notification.result") {
+      const error = message.error === undefined ? undefined : new Error(message.error);
+      notifications.get(message.notificationId)?.(error);
       return;
     }
     if (stopping) {
@@ -920,7 +954,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const handlers = new Set<(message: PluginProcessRequest) => void>();
   const channel: PluginWorkerChannel = {
     send(message, callback) {
-      if (callback) process.send?.(message, () => callback());
+      if (callback) process.send?.(message, callback);
       else process.send?.(message);
     },
     onMessage(handler) {

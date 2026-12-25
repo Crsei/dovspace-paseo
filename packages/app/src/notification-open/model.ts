@@ -1,3 +1,4 @@
+import { buildPluginSurfaceRoute } from "@/plugins/routes";
 import { buildHostRootRoute } from "@/utils/host-routes";
 import type { NotificationOpenSource, NotificationTap } from "./source";
 
@@ -6,6 +7,7 @@ export const WEB_NOTIFICATION_CLICK_EVENT = "paseo:web-notification-click";
 export type NotificationOpenTarget =
   | { kind: "agent"; serverId: string; agentId: string }
   | { kind: "terminal"; serverId: string; workspaceId: string; terminalId: string }
+  | { kind: "plugin"; serverId: string; pluginId: string; screenId: string }
   | { kind: "host"; serverId: string };
 
 function readId(data: object, key: string): string {
@@ -17,6 +19,14 @@ export function parseNotificationOpenTarget(data: unknown): NotificationOpenTarg
   if (typeof data !== "object" || data === null || Array.isArray(data)) return null;
   const serverId = readId(data, "serverId");
   if (!serverId) return null;
+  if (readId(data, "reason") === "plugin") {
+    const pluginId = readId(data, "pluginId");
+    const screenId = readId(data, "screenId");
+    // Only accept identity fields. Never open a URL, arbitrary params or a different target from push data.
+    if (!/^[a-z][a-z0-9-]*$/.test(pluginId) || !/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$/.test(screenId))
+      return null;
+    return { kind: "plugin", serverId, pluginId, screenId };
+  }
   const workspaceId = readId(data, "workspaceId");
   const terminalId = readId(data, "terminalId");
   if (workspaceId && terminalId) return { kind: "terminal", serverId, workspaceId, terminalId };
@@ -45,6 +55,13 @@ export function createNotificationOpenRouter(deps: NotificationOpenRouterDeps) {
       deps.openAgent({ serverId: target.serverId, agentId: target.agentId });
     } else if (target?.kind === "terminal") {
       deps.openTerminal(target);
+    } else if (target?.kind === "plugin") {
+      deps.openRoute(
+        buildPluginSurfaceRoute(target.serverId, target.pluginId, {
+          kind: "surface",
+          id: target.screenId,
+        }),
+      );
     } else if (target?.kind === "host") {
       deps.openRoute(buildHostRootRoute(target.serverId));
     }

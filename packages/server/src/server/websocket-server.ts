@@ -89,6 +89,7 @@ import type {
 import type { GitCommandRuntimeMetricsSnapshot } from "../utils/git-command-runtime-metrics.js";
 import { snapshotGitCommandRuntimeMetrics } from "../utils/run-git-command.js";
 import { createPluginClientId, isPluginClientId } from "./plugins/plugin-session-identity.js";
+import type { PluginNotification } from "./plugins/plugin-process-protocol.js";
 import type { WorkspaceAutoName } from "./workspace-auto-name.js";
 import { deriveProjectSlug } from "./workspace-git-metadata.js";
 import {
@@ -1148,6 +1149,19 @@ export class VoiceAssistantWebSocketServer {
       this.incrementRuntimeCounter("relayExternalSocketAttached");
     }
     await this.attachSocket(ws, undefined, metadata, false, admission, initialHello);
+  }
+
+  public sendPluginNotification(pluginId: string, input: PluginNotification): void {
+    if (this.connectionLifecycle === "stopping") throw new Error("Daemon is shutting down");
+    void this.pushNotificationSender
+      .send({
+        title: input.title,
+        body: input.body,
+        data: { reason: "plugin", serverId: this.serverId, pluginId, screenId: input.screenId },
+      })
+      .catch((err) => {
+        this.logger.warn({ err, pluginId }, "Failed to send plugin notification");
+      });
   }
 
   public async attachPluginSocket(

@@ -3,6 +3,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import pino from "pino";
 import { createPaseoDaemon } from "../bootstrap.js";
+import type { PushPayload } from "../push/index.js";
 import { BuiltinPluginLoader } from "./builtin/index.js";
 import { loadConfig } from "../config.js";
 import { createRequire } from "node:module";
@@ -78,6 +79,87 @@ test.each(["React Native", "native"])(
     }
   },
 );
+
+test("plugin notifications bind to the live installation and acknowledge before delivery", async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), "paseo-notification-plugin-"));
+  roots.push(directory);
+  await writeFile(
+    path.join(directory, "paseo-plugin.json"),
+    JSON.stringify({
+      id: "notify",
+      requirements: { paseo: `>=${resolveDaemonVersion(import.meta.url)}` },
+    }),
+  );
+  await writeFile(
+    path.join(directory, "index.server.ts"),
+    `import { defineRpc } from "@getpaseo/plugin";
+import { z } from "zod";
+
+const notify = defineRpc({ name: "notify", input: z.unknown(), output: z.string() });
+
+export default function contribute(server) {
+  const startup = server.sendNotification({ screenId: "home", title: "Loading", body: "Starting" })
+    .then(() => "accepted", error => error.message);
+  server.handle(notify, async input => {
+    await server.sendNotification(input);
+    return startup;
+  });
+  return () => {};
+}`,
+  );
+
+  const sent: PushPayload[] = [];
+  const delivery = Promise.withResolvers<void>();
+  const daemon = await createTestPaseoDaemon({
+    mcpEnabled: false,
+    pushNotificationSender: {
+      send(payload) {
+        sent.push(payload);
+        return delivery.promise;
+      },
+    },
+  });
+  const client = new DaemonClient({ url: `ws://127.0.0.1:${daemon.port}/ws` });
+  try {
+    await client.connect();
+    await client.patchDaemonConfig({ pluginsEnabled: true });
+    await client.installDirectoryPlugin(directory);
+    await client.installDirectoryPlugin(directory, "other-notify");
+    const input = { screenId: "risk-inbox", title: "Updates", body: "Check your inbox" };
+    for (const invalid of [
+      { pluginId: "notify", serverId: "foreign" },
+      { params: { projectId: "private" } },
+      { screenId: "https://example.org" },
+      { screenId: "../other" },
+      { screenId: "a".repeat(129) },
+      { title: " " },
+      { title: "a".repeat(121) },
+      { body: "a".repeat(501) },
+    ]) {
+      await expect(
+        client.invokePluginRpc("other-notify", "notify", { ...input, ...invalid }),
+      ).rejects.toThrow("Invalid plugin notification");
+    }
+    const installations = ["other-notify", "notify"];
+    for (const pluginId of installations) {
+      await expect(client.invokePluginRpc(pluginId, "notify", input)).resolves.toBe(
+        "Plugin is not running",
+      );
+    }
+    const serverId = daemon.daemon.getServerId();
+    expect(sent).toEqual(
+      installations.map((pluginId) => ({
+        title: input.title,
+        body: input.body,
+        data: { reason: "plugin", serverId, pluginId, screenId: input.screenId },
+      })),
+    );
+  } finally {
+    delivery.resolve();
+    await client.close();
+    await daemon.close();
+  }
+}, 60_000);
 
 test("plugin handlers create workspaces and agents through their Paseo API", async () => {
   const pluginDirectory = await mkdtemp(path.join(tmpdir(), "paseo-api-plugin-"));
