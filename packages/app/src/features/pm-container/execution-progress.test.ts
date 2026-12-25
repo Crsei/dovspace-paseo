@@ -163,6 +163,32 @@ describe("Agent execution projection", () => {
       { workspaceId: "full", projectId: null },
     ]);
   });
+  it("does not adopt a conflicting ledger entry or default project for a team execution", () => {
+    const scope = { workspaceId: "W", projectIds: ["P"], defaultProjectId: "P" };
+    const metadata = { "dovspace-bots.pm": scope };
+    const labels = {
+      "dovspace-bots.bot": "qa",
+      "dovspace.team-room": "team",
+      "dovspace.team-dispatch": "run",
+      role: "verify",
+    };
+    const revision = "a".repeat(64);
+    const ledger = { workspaceId: "W", projectId: "P", taskId: "T", revision };
+    expect(botLink({ metadata, labels })).toBeNull();
+    const project = { ...labels, "dovspace-bots.project": "P" };
+    expect(botLink({ metadata, labels: project })).toMatchObject({ projectId: "P", taskId: null });
+    expect(botLink({ metadata, labels: project }, ledger)).toBeNull();
+    const task = { ...project, "dovspace-bots.task": "T" };
+    expect(botLink({ metadata, labels: task })).toBeNull();
+    const run = { metadata, labels: { ...task, "dovspace-bots.task-revision": revision } };
+    expect(botLink(run)).toEqual(ledger);
+    expect(botLink(run, ledger)).toEqual(ledger);
+    expect(botLink(run, { ...ledger, taskId: "other" })).toBeNull();
+    expect(botLink(run, { ...ledger, revision: "b".repeat(64) })).toBeNull();
+    expect(
+      botLink({ ...run, metadata: { "dovspace-bots.pm": { ...scope, projectIds: ["P", "Q"] } } }),
+    ).toBeNull();
+  });
   it("requires explicit bot metadata, project and account authorization, excluding arbitrary background chats", () => {
     const hidden = { ...agent, background: true };
     expect(visibleExecution(hidden)).toBe(false);

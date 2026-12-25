@@ -43,8 +43,17 @@ export interface ExecutionLink {
   workspaceId: string;
   projectId: string;
   taskId: string | null;
+  revision?: string;
 }
-export function botLink(agent: Pick<Agent, "labels" | "metadata">): ExecutionLink | null {
+
+export function isTeamExecution(agent: Pick<Agent, "labels">) {
+  return "dovspace.team-room" in agent.labels || "dovspace.team-dispatch" in agent.labels;
+}
+
+export function botLink(
+  agent: Pick<Agent, "labels" | "metadata">,
+  ledger?: ExecutionLink,
+): ExecutionLink | null {
   const scope = agent.metadata?.["dovspace-bots.pm"];
   if (
     !agent.labels["dovspace-bots.bot"] ||
@@ -58,11 +67,37 @@ export function botLink(agent: Pick<Agent, "labels" | "metadata">): ExecutionLin
   const projectId = agent.labels["dovspace-bots.project"];
   if (!projectId || !Array.isArray(scope.projectIds) || !scope.projectIds.includes(projectId))
     return null;
-  return {
-    workspaceId: scope.workspaceId,
-    projectId,
-    taskId: agent.labels["dovspace-bots.task"] ?? null,
-  };
+  const taskId = agent.labels["dovspace-bots.task"] ?? null;
+  const link = { workspaceId: scope.workspaceId, projectId, taskId };
+  if (!isTeamExecution(agent)) return link;
+  if (!scope.workspaceId || scope.projectIds.length !== 1) return null;
+  return teamBinding(agent.labels, link, ledger);
+}
+
+function teamBinding(
+  labels: Agent["labels"],
+  link: ExecutionLink,
+  ledger?: ExecutionLink,
+): ExecutionLink | null {
+  const { workspaceId, projectId, taskId } = link;
+
+  // A team run has one project, and either one pinned task or no task binding.
+  // Never let another ledger narrow an ambiguous run or replace a pinned revision.
+  const revision = labels["dovspace-bots.task-revision"];
+  if (
+    !labels["dovspace.team-room"] ||
+    !labels["dovspace.team-dispatch"] ||
+    (taskId === null
+      ? revision !== undefined
+      : !taskId || !revision || !/^[a-f0-9]{64}$/.test(revision)) ||
+    (ledger &&
+      (ledger.workspaceId !== workspaceId ||
+        ledger.projectId !== projectId ||
+        ledger.taskId !== taskId ||
+        ledger.revision !== revision))
+  )
+    return null;
+  return { workspaceId, projectId, taskId, revision };
 }
 // A project grant never authorizes the unqualified workspace session directory.
 export function* connectorTargets(memberships: readonly PmMembership[]) {

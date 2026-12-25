@@ -13,6 +13,7 @@ import { navigateToAgent } from "@/utils/navigate-to-agent";
 import {
   botLink,
   currentProgress,
+  isTeamExecution,
   liveExecution,
   readableMembership,
   visibleExecution,
@@ -35,6 +36,7 @@ const linkBatch = z.object({
         workspaceId: z.uuid(),
         projectId: z.string().regex(/^[A-Z][A-Z0-9]*-\d+$/),
         taskId: z.string().regex(/^[A-Z][A-Z0-9]*-\d+$/),
+        revision: z.string().regex(/^[a-f0-9]{64}$/),
       }),
     }),
   ),
@@ -149,8 +151,10 @@ function Directory({ binding }: { binding: Binding }) {
     function scopeFor(hostId: string, agent: ExecutionAgent, sessionId: string) {
       const link = links.get(hostId)?.get(agent.id);
       if (link && link.paseoWorkspaceId !== agent.workspaceId) return null;
-      const task = link?.task ?? botLink(agent);
+      const team = isTeamExecution(agent);
+      const task = team ? botLink(agent, link?.task) : (link?.task ?? botLink(agent));
       if (!task) {
+        if (team) return null;
         if (!binding.global && !binding.readable.has(sessionId)) return null;
         return {
           workspaceId: null,
@@ -173,6 +177,7 @@ function Directory({ binding }: { binding: Binding }) {
         workspaceName: member.name,
         projectId: task.projectId,
         taskId: task.taskId,
+        revision: task.revision,
         evidence: link?.evidence ?? null,
       };
     }
@@ -263,10 +268,17 @@ function Directory({ binding }: { binding: Binding }) {
               const scope = scopeFor(id, agent, sessionId);
               if (!scope) continue;
               const turnId = agent.turn.phase === "open" ? agent.turn.turnId : null;
-              const progress = progressFor(id, agent.id, sessionId, turnId);
+              const team = isTeamExecution(agent);
+              const progress = team ? undefined : progressFor(id, agent.id, sessionId, turnId);
               const { files: _files, ...row } = liveExecution(id, agent, online, progress);
+              // Team titles contain the original request. Share status, not room text or plans.
+              if (team) {
+                row.title = scope.taskId ?? agent.provider;
+                row.operation = null;
+              }
               const actions = agentCommands(id, agent.id, row.state === "running" ? turnId : null);
-              if (online && turnId) turns.set(sessionId, { hostId: id, agentId: agent.id, turnId });
+              if (!team && online && turnId)
+                turns.set(sessionId, { hostId: id, agentId: agent.id, turnId });
               rows.push({ ...row, ...scope, sessionId, hostName: name, canStop: !!actions.stop });
               commands.set(sessionId, actions);
             }

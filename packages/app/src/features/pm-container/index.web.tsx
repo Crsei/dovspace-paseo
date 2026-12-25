@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { type Href, useRoute, useRouter } from "expo-router";
 import { useIsFocused, type RouteProp } from "expo-router/react-navigation";
 import { useTranslation } from "react-i18next";
@@ -13,11 +13,18 @@ import { pluginRegistry } from "@/plugins/registry";
 import { isWorkbenchChatRoute, parsePluginSurfaceRoute } from "@/plugins/routes";
 import type { Theme } from "@/styles/theme";
 import {
+  buildSettingsHostRoute,
   buildSettingsSectionRoute,
   isPmSettingsSection,
   PM_SETTINGS_SECTIONS,
   type PmSettingsSection,
 } from "@/utils/host-routes";
+import { useHostChooser } from "@/hosts/host-chooser";
+import {
+  useHosts,
+  useHostRegistryStatus,
+  useHostRuntimeConnectionStatuses,
+} from "@/runtime/host-runtime";
 import { ProjectAgentHost } from "./project-agent-host.web";
 import { PresentationLauncher } from "./presentation/launcher.web";
 import { pmGatewayOrigin } from "./gateway";
@@ -131,6 +138,7 @@ const ThemedPmThemeSync = withUnistyles(PmThemeSync, (theme) => ({
 
 type PmEmbedMessage =
   | { type: "pm:ready" }
+  | { type: "pm:host-setup" }
   | {
       type: "pm:route";
       path: string;
@@ -175,7 +183,8 @@ function readMessage(event: MessageEvent, frame: HTMLIFrameElement | null): PmEm
   const data = parsed.data;
   switch (data.type) {
     case "pm:ready":
-      return { type: "pm:ready" };
+    case "pm:host-setup":
+      return { type: data.type };
     case "pm:route":
       return data.path !== undefined
         ? {
@@ -224,6 +233,32 @@ function routeSettingsPage(
   }
 }
 
+function usePmHostConnection(focused: boolean, settingsSection?: PmSettingsSection) {
+  const chooseHost = useHostChooser();
+  const router = useRouter();
+  const { t } = useTranslation();
+  const hosts = useHosts();
+  const registry = useHostRegistryStatus();
+  const ids = useMemo(() => hosts.map((host) => host.serverId), [hosts]);
+  const statuses = useHostRuntimeConnectionStatuses(ids);
+  const unpaired = registry === "ready" && ids.length === 0;
+  const offline =
+    ids.length > 0 &&
+    ids.every((id) => {
+      const status = statuses.get(id);
+      return status === "offline" || status === "error";
+    });
+  const openHostSetup = useCallback(() => {
+    if (!focused || settingsSection || (!unpaired && !offline)) return;
+    chooseHost({
+      title: t("importSession.chooseHostTitle"),
+      onChooseHost: (serverId) => router.push(buildSettingsHostRoute(serverId)),
+    });
+  }, [chooseHost, focused, offline, router, settingsSection, t, unpaired]);
+  if (unpaired) return { hostState: "unpaired", openHostSetup };
+  return { hostState: offline ? "offline" : undefined, openHostSetup };
+}
+
 /**
  * Same-origin PM embed for Web and Electron. PM keeps its own session; this frame
  * only hosts it and mirrors route/auth announcements into Paseo state. The
@@ -246,6 +281,7 @@ export function PmContainer() {
   const pmPath = params?.pmPath;
   const focused = useIsFocused();
   const integrated = useWorkbenchNavigation();
+  const { hostState, openHostSetup } = usePmHostConnection(focused, settingsSection);
   const lastPage = useRef<ReturnType<typeof pmPage>>(null);
   const resumePath = useRef<string | null>(null);
   const [attempt, setAttempt] = useState(() => ({ key: 0, src: safePmPath(pmPath) }));
@@ -343,6 +379,9 @@ export function PmContainer() {
           }
           return;
         }
+        case "pm:host-setup":
+          openHostSetup();
+          return;
         case "pm:settings": {
           if (!focused) return;
           const target = buildSettingsSectionRoute(message.section);
@@ -381,7 +420,7 @@ export function PmContainer() {
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [backToPaseo, router, loadError, focused, integrated, settingsSection, t]);
+  }, [backToPaseo, router, loadError, focused, integrated, settingsSection, t, openHostSetup]);
 
   // A keyboard event cannot bubble out of an iframe. Run the user's host
   // bindings before PM's local palette, leaving unmatched keys to PM.
@@ -479,6 +518,7 @@ export function PmContainer() {
       {/* eslint-disable eslint-plugin-react/iframe-missing-sandbox -- PM must keep its HttpOnly session and run its own bundle; the frame is same-origin and trusted. */}
       <iframe
         data-pm-theme="paseo"
+        data-pm-host={hostState}
         data-pm-studio-origin={pmGatewayOrigin ?? process.env.EXPO_PUBLIC_PM_URL?.trim()}
         data-pm-locale={i18n.language === "zh-CN" ? "zh-CN" : "en"}
         data-pm-settings={settingsSection}
