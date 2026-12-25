@@ -117,8 +117,12 @@ function edge(roots, getApi) {
   return createServer((req, res) => {
     const url = new URL(req.url, "http://127.0.0.1");
     if (url.pathname.startsWith("/pm-api/")) {
+      // Optional loopback Agent API owned by the same disposable fixture.
+      const agent = roots.agent && url.pathname.startsWith("/pm-api/agent/api/");
       const upstream = request(
-        getApi() + url.pathname.slice(7) + url.search,
+        (agent
+          ? roots.agent + url.pathname.slice("/pm-api/agent".length)
+          : getApi() + url.pathname.slice(7)) + url.search,
         {
           method: req.method,
           headers: req.headers,
