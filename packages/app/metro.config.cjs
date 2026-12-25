@@ -20,7 +20,15 @@ const customWebPlatform = (process.env.PASEO_WEB_PLATFORM ?? "")
 
 const config = getDefaultConfig(projectRoot);
 config.resolver.assetExts.push("woff2");
-config.cacheVersion = isWatchdogBuild ? "watchdog" : "standard";
+// Expo inlines the public manifest into expo-constants. A cached transform
+// from another dev server must not send PM links to a different deployment.
+const pmDevOrigin = new URL(process.env.PASEO_PM_DEV_ORIGIN ?? require("./pm-dev-origin.cjs"))
+  .origin;
+config.cacheVersion = [
+  isWatchdogBuild ? "watchdog" : "standard",
+  process.env.APP_VARIANT ?? "production",
+  pmDevOrigin,
+].join(":");
 const defaultResolveRequest = config.resolver.resolveRequest ?? resolve;
 
 // Keep app exports deterministic across dev machines and CI. Metro's Watchman
@@ -167,9 +175,7 @@ function createPmDevProxy(targetValue) {
 }
 
 {
-  const pmDevProxy = createPmDevProxy(
-    process.env.PASEO_PM_DEV_ORIGIN ?? require("./pm-dev-origin.cjs"),
-  );
+  const pmDevProxy = createPmDevProxy(pmDevOrigin);
   const previousEnhanceMiddleware = config.server?.enhanceMiddleware;
   config.server = config.server ?? {};
   config.server.enhanceMiddleware = (metroMiddleware, server) => {
