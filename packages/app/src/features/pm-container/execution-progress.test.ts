@@ -8,6 +8,7 @@ import {
   currentProgress,
   executionState,
   liveExecution,
+  sameExecution,
   readableMembership,
   visibleExecution,
   type ExecutionAgent,
@@ -38,6 +39,39 @@ const todo: StreamItem = {
 };
 
 describe("Agent execution projection", () => {
+  it("rejects late samples across hosts, connections, revoked scopes and new turns", () => {
+    const pending = { hostId: "a", agentId: "one", turnId: "first" },
+      client = {};
+    expect(sameExecution(pending, { ...pending }, client, client)).toBe(true);
+    for (const next of [
+      undefined,
+      { ...pending, hostId: "b" },
+      { ...pending, agentId: "two" },
+      { ...pending, turnId: "later" },
+    ]) {
+      expect(sameExecution(pending, next, client, client)).toBe(false);
+    }
+    for (const next of [null, {}, undefined])
+      expect(sameExecution(pending, pending, client, next)).toBe(false);
+    const offline = liveExecution(
+      "a",
+      { ...agent, title: "private prompt", labels: { role: "private role" } },
+      false,
+      {
+        operation: "private step",
+        files: ["private.ts"],
+        plan: [{ text: "private plan", status: "pending" }],
+      },
+    );
+    expect(JSON.stringify(offline)).not.toContain("private");
+    expect(offline).toMatchObject({
+      state: "offline",
+      turnId: null,
+      operation: null,
+      files: [],
+      plan: [],
+    });
+  });
   it("shares only online context occupancy, not raw usage or stale counters", () => {
     const metered = {
       ...agent,

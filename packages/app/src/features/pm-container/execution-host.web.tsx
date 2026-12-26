@@ -16,6 +16,7 @@ import {
   isTeamExecution,
   liveExecution,
   readableMembership,
+  sameExecution,
   visibleExecution,
   type Progress,
   type ExecutionAgent,
@@ -97,11 +98,20 @@ export function ExecutionHost({ frameDocument }: { frameDocument: Document }) {
 function Directory({ binding }: { binding: Binding }) {
   const hosts = useHosts();
   const ids = useMemo(() => hosts.map((h) => h.serverId), [hosts]);
-  useAllDirectoryDemand({ serverIds: ids, enabled: true });
+
   const statuses = useHostRuntimeConnectionStatuses(ids);
   const plugins = useInstalledPlugins();
   const memberships = useWorkbenchPages((s) => s.memberships);
+  const [visible, setVisible] = useState(() => !document.hidden);
+  useAllDirectoryDemand({ serverIds: ids, enabled: visible });
+  useLayoutEffect(() => {
+    const update = () => setVisible(!document.hidden);
+    document.addEventListener("visibilitychange", update);
+    update();
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
   useEffect(() => {
+    if (!visible) return;
     const runtime = getHostRuntimeStore();
     const sessionIds = new Map<string, Promise<string>>();
     const links = new Map<string, Map<string, Link>>();
@@ -115,10 +125,11 @@ function Directory({ binding }: { binding: Binding }) {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const valid = () =>
       alive &&
+      !document.hidden &&
       useWorkbenchPages.getState().actorId === binding.actorId &&
       useWorkbenchPages.getState().memberships === memberships;
     const schedule = () => {
-      if (!alive) return;
+      if (!valid()) return;
       if (inFlight) {
         dirty = true;
         return;
@@ -299,15 +310,24 @@ function Directory({ binding }: { binding: Binding }) {
     // The host directory is live but an unopened chat has no mounted timeline. Read only
     // a bounded projected tail for running turns, never every transcript on a board.
     let sampling = false;
+    function stillRunning(turn: ActiveTurn) {
+      const agent = useSessionStore.getState().sessions[turn.hostId]?.agents.get(turn.agentId);
+      return (
+        !!agent &&
+        visibleExecution(agent) &&
+        agent.turn.phase === "open" &&
+        agent.turn.turnId === turn.turnId
+      );
+    }
     async function sample() {
-      if (sampling || !valid() || document.hidden) return;
+      if (sampling || !valid()) return;
       sampling = true;
       try {
         for (const [key, turn] of visibleTurns) {
           if (!valid()) return;
           const { hostId, agentId, turnId } = turn;
           const client = runtime.getClient(hostId);
-          if (!client || visibleTurns.get(key)?.turnId !== turnId) continue;
+          if (!client || !stillRunning(turn)) continue;
           try {
             const page = await fetchAgentTimelineOnce(client, agentId, {
               direction: "tail",
@@ -316,7 +336,14 @@ function Directory({ binding }: { binding: Binding }) {
               wholeTurns: false,
               timeout: 5000,
             });
-            if (page.agentId !== agentId || page.gap || !valid()) continue;
+            if (
+              page.agentId !== agentId ||
+              page.gap ||
+              !valid() ||
+              !sameExecution(turn, visibleTurns.get(key), client, runtime.getClient(hostId))
+            )
+              continue;
+            if (!stillRunning(turn)) continue;
             const progress = currentProgress(turnId, page.entries);
             const previous = activity.get(key);
             if (previous?.turnId === turnId && !progress.plan.length)
@@ -360,6 +387,6 @@ function Directory({ binding }: { binding: Binding }) {
       window.removeEventListener("paseo:execution-links-changed", refresh);
       binding.publish(null);
     };
-  }, [binding, ids, hosts, statuses, plugins, memberships]);
+  }, [binding, ids, hosts, statuses, plugins, memberships, visible]);
   return null;
 }

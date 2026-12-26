@@ -206,6 +206,29 @@ function contextOccupancy(usage: ExecutionAgent["lastUsage"], online: boolean) {
   return Number.isFinite(percent) ? Math.min(100, Math.round(percent)) : undefined;
 }
 
+// A delayed tail belongs to the exact connection and turn that requested it.
+// Another host may legitimately use the same agent and turn identifiers.
+export function sameExecution(
+  requested: { hostId: string; agentId: string; turnId: string },
+  current: { hostId: string; agentId: string; turnId: string } | undefined,
+  connection: unknown,
+  activeConnection: unknown,
+) {
+  return (
+    !!connection &&
+    connection === activeConnection &&
+    current?.hostId === requested.hostId &&
+    current.agentId === requested.agentId &&
+    current.turnId === requested.turnId
+  );
+}
+
+function executionIdentity(agent: ExecutionAgent, online: boolean) {
+  return online
+    ? { title: agent.title || agent.provider, role: agent.labels.role ?? null }
+    : { title: agent.provider, role: null };
+}
+
 export function liveExecution(
   hostId: string,
   agent: ExecutionAgent,
@@ -221,11 +244,10 @@ export function liveExecution(
   return {
     hostId,
     agentId: agent.id,
-    title: agent.title || agent.provider,
+    ...executionIdentity(agent, online),
     provider: agent.provider,
     model: agent.model,
     contextPercent: contextOccupancy(agent.lastUsage, online),
-    role: agent.labels.role ?? null,
     state,
     source: agentSource(agent),
     needsMe: waiting ? agent.pendingPermissions.length : 0,
