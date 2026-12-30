@@ -16,136 +16,9 @@ for (const dir of [original, current, process.env.WB_PASEO]) {
 const out = path.resolve(process.env.WB_OUT ?? "artifacts/wb-delivery-p0");
 mkdirSync(out, { recursive: true });
 const roots = { pm: "", paseo: "" };
-const projectId = "PRJ-001",
-  taskId = "TASK-001";
-const criteria = [
-  "日期区间包含首尾两天",
-  "CSV 记录与页面一致",
-  "不包含次日记录",
-  "清空筛选可恢复全部记录",
-];
-const action = "选择 2 月 29 日至 3 月 1 日，导出周报";
-const expected = "包含 2 月 29 日、3 月 1 日，排除 3 月 2 日";
-const target = { projectId, targetId: taskId };
-const dates = ["2024-02-29", "2024-03-01", "2024-03-02"];
-function report(fixed) {
-  return `<!DOCTYPE html><html lang="zh"><meta charset="utf-8">
-<style>body{background:#f5f9fa;color:#21333b;margin:0;padding:clamp(12px,3vw,28px);font:14px/1.6 system-ui}h2{margin:0 0 12px;font-size:20px}strong{color:#0b7963;font-size:12px}section{display:flex;flex-wrap:wrap;gap:8px;align-items:center}input,button{border:1px solid #d8e1e2;background:white;border-radius:6px;padding:7px;font:inherit;min-width:0}button{background:#086e61;color:white;padding-inline:14px}table{width:100%;border-collapse:collapse;margin-top:16px}td,th{text-align:left;padding:10px;border-bottom:1px solid #dae4e6}th{font-size:12px;color:#59707b}td{background:#fff}pre{white-space:pre-wrap}</style>
-<strong>项目周报　/　研发</strong><h2>周报明细</h2><section><input type="date" id="from" value="2024-02-29" aria-label="开始"><span>至</span><input id="to" type="date" value="2024-03-01" aria-label="结束"><button>导出 CSV</button></section>
-<table><thead><tr><th>日期</th><th>工作</th><th>工时</th></tr></thead><tbody></tbody></table><pre></pre>
-<script>
-const rows=${JSON.stringify(dates)}.map((d,i)=>[d,['设计评审','跨月验证','下周计划'][i],[4,6,2][i]]);
-const start=document.querySelector('#from'), end=document.querySelector('#to');
-function render(){document.querySelector('tbody').innerHTML=rows.filter(([d])=>d>=start.value&&(!end.value||d<=end.value)).map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('')}
-start.oninput=end.oninput=render;render();
-document.querySelector('button').onclick=()=>{document.querySelector('pre').textContent=rows.filter(([d])=>d>=start.value&&(!end.value||d${fixed ? "<=" : "<"}end.value)).map(r=>r.join(',')).join('\\n')};
-</script></html>`;
-}
-async function publish(f, browser, revision, fixed) {
-  const html = report(fixed);
-  const runner = await browser.newPage();
-  await runner.setContent(html);
-  await runner.locator("button").click();
-  const csv = await runner.locator("pre").innerText();
-  const shown = await runner.locator("tbody tr td:first-child").allTextContents();
-  await runner.locator("#from").fill("");
-  await runner.locator("#to").fill("");
-  assert.equal(await runner.locator("tbody tr").count(), 3);
-  await runner.close();
-  assert.deepEqual(shown, dates.slice(0, 2));
-  const actual = csv.split("\n").map((r) => r.split(",")[0]);
-  assert.deepEqual(actual, dates.slice(0, fixed ? 2 : 1));
-  const passed = JSON.stringify(shown) === JSON.stringify(actual);
-  const file = async (fileName, mediaType, content) => {
-    const { upload } = await f.command(
-      "StageUpload",
-      { contentBase64: Buffer.from(content).toString("base64"), fileName, mediaType },
-      { extra: { projectId } },
-    );
-    const { artifactVersion } = await f.command(
-      "RegisterArtifact",
-      { uploadId: upload.id, title: fileName, kind: "document" },
-      { extra: { projectId, expectedVersions: { [upload.id]: upload.version } } },
-    );
-    return artifactVersion.id;
-  };
-  const buildId = await file("weekly.html", "text/html", html);
-  const outputId = await file("weekly.csv", "text/csv", csv);
-  const scope = {
-    taskRevision: revision,
-    criterion: 2,
-    buildId,
-    outputId,
-    environment: "Chrome · Asia/Shanghai",
-    screen: shown.join("、"),
-    actual: actual.join("、"),
-    screenResult: "pass",
-  };
-  const { evidence } = await f.command(
-    "RecordEvidence",
-    {
-      subjectRefs: [taskId],
-      artifactVersionRefs: [buildId, outputId],
-      method: "dovspace.check.v1",
-      scope: JSON.stringify(scope),
-      result: passed ? "pass" : "fail",
-      observedAt: new Date().toISOString(),
-    },
-    { extra: { projectId } },
-  );
-  const layout = {
-    primary: { type: "LivePreview" },
-    secondary: [{ type: "FlowReplay", steps: [{ action, expected, evidence: evidence.id }] }],
-  };
-  const content = [
-    "```pm-display markdown 跨月周报 · " + (fixed ? "复验版" : "首次交付"),
-    "<!--pm-layout " + JSON.stringify(layout) + "-->",
-    "[周报应用](pm-attachment:" + buildId + ") · [导出明细](pm-attachment:" + outputId + ")",
-    "",
-    "选择起止日期，导出周报后核对首尾两天的明细。",
-    "```",
-  ].join("\n");
-  const cmd = {
-    commandType: "CreateTaskComment",
-    commandId: randomUUID(),
-    ...target,
-    payload: { content },
-  };
-  const post = await f.send(cmd);
-  assert.equal(post.body.status, "committed", JSON.stringify(post.body));
-  const duplicate = await f.send(cmd);
-  assert.equal(duplicate.body.result.id, post.body.result.id);
-  return { post: post.body.result.id, buildId, outputId, evidence: evidence.id, passed };
-}
-async function story({ fixture: f, workspace }, first) {
-  const { emptyKnowledgeDraft } = await import(
-    pathToFileURL(pm + "packages/agent-contracts/src/project-knowledge.ts")
-  );
-  const draft = {
-    ...emptyKnowledgeDraft(),
-    title: "跨月周报的日期约定",
-    tags: ["gallery"],
-    status: "active",
-    references: ["task:" + taskId, "display:" + first.post + ":v1:" + taskId],
-    body: "跨月周报必须按上海时区包含结束日。",
-  };
-  const saved = await f.request(
-    "/api/v1/workspaces/" + workspace + "/projects/" + projectId + "/knowledge",
-    {
-      method: "POST",
-      body: {
-        action: "save",
-        operationId: randomUUID(),
-        id: null,
-        version: 0,
-        sourceRevision: null,
-        draft,
-      },
-    },
-  );
-  assert.equal(saved.status, 200, JSON.stringify(saved.body.error));
-  return saved.body.entries[0].id;
-}
+const verifyReading = process.env.WB_WEEKLY === "1" && process.env.WB_READING === "1";
+const weekly = process.env.WB_WEEKLY === "1" ? await import("./weekly-pages.mjs") : null;
+import { projectId, taskId, target, criteria, action, publish, story } from "./weekly-fixture.mjs";
 async function compare(browser, state, link, build, side, width) {
   roots.pm = path.resolve(build);
   const context = await browser.newContext({
@@ -181,13 +54,15 @@ async function compare(browser, state, link, build, side, width) {
     const host = p.locator('dialog iframe[title="weekly.html"]:visible');
     const app = host.contentFrame().frameLocator("iframe");
     assert.equal(await host.getAttribute("sandbox"), "");
-    for (let n = 0; n < 5; n++) {
+    for (let n = 0; n < 8; n++) {
       await play.click();
       await host.contentFrame().locator('iframe[sandbox="allow-scripts"]').waitFor();
       await p.waitForTimeout(600);
       const frame = await (await host.elementHandle()).contentFrame();
-      if (frame.childFrames().length) break;
+      if (frame.childFrames().length || n === 7) break;
+      console.log("Chrome did not attach the inner frame", width, n + 1);
       await button("停止并重置").click();
+      await play.waitFor();
     }
     await app.locator("tbody tr").first().waitFor();
     await shot("experience");
@@ -296,7 +171,7 @@ async function checkRework(page, see, capture, fix, first) {
   }
   await page.setViewportSize({ width: 1440, height: 900 });
   await page
-    .getByRole("link", { name: /首次交付 · v1/ })
+    .getByRole("link", { name: /首次交付\s*(?:·\s*)?v1\b/ })
     .first()
     .click();
   await see("历史资料 · 只读");
@@ -313,6 +188,10 @@ async function checkRework(page, see, capture, fix, first) {
   );
   await page.getByRole("button", { name: "信任并运行此文件", exact: true }).first().waitFor();
   assert.equal(await page.locator('dialog iframe[sandbox="allow-scripts"]').count(), 0);
+}
+
+function usesWeeklyReleaseForm() {
+  return weekly && process.env.WB_RELEASE_FORM === "1";
 }
 
 async function signOff(f, task, page, button, capture, next, fix, base) {
@@ -333,7 +212,10 @@ async function signOff(f, task, page, button, capture, next, fix, base) {
   const fields = page
     .locator("fieldset:has(> legend)")
     .filter({ has: page.getByLabel("标准结果", { exact: true }) });
-  await button("核对正式审核").waitFor();
+  // The installed release has a single review form. Both versions require
+  // an explicit final action and a verified RecordReview receipt.
+  const direct = usesWeeklyReleaseForm();
+  await button(direct ? "记录不可变审核" : "核对正式审核").waitFor();
   for (let i = 0; i < scope.acceptanceCriteria.length; i++) {
     const field = fields.nth(i);
     await field.getByLabel("标准结果", { exact: true }).click();
@@ -344,7 +226,7 @@ async function signOff(f, task, page, button, capture, next, fix, base) {
       .check();
   }
   await page.getByLabel("审核理由").last().fill("上海时区导出的两行包含结束日，并排除 3 月 2 日。");
-  await button("核对正式审核").click();
+  if (!direct) await button("核对正式审核").click();
   await button("记录不可变审核").waitFor();
   await capture("review-confirm");
   const result = page.waitForResponse(
@@ -391,7 +273,7 @@ async function checkEmbedded(owner, origin, fix, capture) {
     await frame.getByRole("button", { name: "核对结果", exact: true }).click();
     await frame.getByText("本任务的补测请求", { exact: true }).waitFor();
     await capture("embedded", host);
-    await frame.getByRole("link", { name: /首次交付 · v1/ }).click();
+    await frame.getByRole("link", { name: /首次交付\s*(?:·\s*)?v1\b/ }).click();
     await frame.getByText("历史资料 · 只读", { exact: true }).waitFor();
     await frame.getByText("证据冲突", { exact: true }).waitFor();
     await capture("embedded-first", host);
@@ -399,7 +281,21 @@ async function checkEmbedded(owner, origin, fix, capture) {
   }
 }
 
-async function runFlow(state, browser, task, revision, project, base) {
+async function compareFirstDelivery({ browser, state, board, first, link }) {
+  if (weekly)
+    await weekly.compareWeekly({ browser, state, roots, board, first, original, current });
+  else
+    for (const [side, build] of [
+      ["before", original],
+      ["after", current],
+    ]) {
+      if (!build) continue;
+      for (const width of process.env.WB_QUICK ? [1440] : [390, 1440])
+        await compare(browser, state, link, build, side, width);
+    }
+}
+
+async function runFlow(state, browser, task, revision, project, base, board) {
   const { fixture: f, workspace, origin } = state;
   const { deliveryRoom } = await import("./delivery-bots-fixture.mjs");
   const ref = { workspaceId: workspace, projectId, taskId, revision };
@@ -419,7 +315,7 @@ async function runFlow(state, browser, task, revision, project, base) {
   // cached HTML document could otherwise present the old bundle twice.
   const devtools = await owner.newCDPSession(page);
   await devtools.send("Network.enable");
-  await devtools.send("Network.setCacheDisabled", { cacheDisabled: true });
+  await devtools.send("Network.setCacheDisabled", { cacheDisabled: !weekly });
   page.setDefaultTimeout(45000);
   const button = (name) => page.getByRole("button", { name, exact: true }).first();
   const see = (txt) => page.getByText(txt, { exact: false }).first().waitFor();
@@ -464,10 +360,13 @@ async function runFlow(state, browser, task, revision, project, base) {
     }
     assert.equal(notice?.target.taskId, taskId);
     await inbox.goto(origin + "/pm/" + workspace + "/notifications");
-    await inbox.getByRole("button").filter({ hasText: taskId }).first().click();
-    await inbox.getByText("打开关联对象", { exact: true }).first().waitFor();
+    await inbox.locator(`[data-notification-id="${notice.event.eventId}"]`).click();
+    const source = inbox
+      .getByRole("button", { name: /在任务中看原评论|原任务|打开关联对象/ })
+      .first();
+    await source.waitFor();
     await capture("inbox", inbox);
-    await inbox.getByText("打开关联对象", { exact: true }).first().click();
+    await source.click();
     await inbox.getByText("跨月导出采用哪个时区").first().waitFor();
     assert.equal(new URL(inbox.url()).hash, "#comment-" + question.id);
     const answer = "确认采用 Asia/Shanghai，包含 3 月 1 日。";
@@ -482,14 +381,7 @@ async function runFlow(state, browser, task, revision, project, base) {
     const first = await publish(f, browser, revision, false);
     firstRun.ack();
     const link = pin(first);
-    for (const [side, build] of [
-      ["before", original],
-      ["after", current],
-    ]) {
-      if (build)
-        for (const width of process.env.WB_QUICK ? [1440] : [390, 1440])
-          await compare(browser, state, link, build, side, width);
-    }
+    await compareFirstDelivery({ browser, state, board, first, link });
     const requests = (await records()).filter((c) => c.content?.includes("**补测请求**"));
     assert.equal(requests.length, 1);
     const request = requests[0];
@@ -506,23 +398,59 @@ async function runFlow(state, browser, task, revision, project, base) {
     await room.finish("周报复验完成，首版失败和修复版均已留存。");
     console.log("Two reports", first.passed, next.passed);
     const fix = pin(next);
-    await checkRework(page, see, capture, fix, first);
+    if (weekly) await weekly.recheckWeekly(page, project, first, next);
+    else await checkRework(page, see, capture, fix, first);
     const { submission, review } = await signOff(f, task, page, button, capture, next, fix, base);
     const note = await story(state, first);
     await page.goto(project + "/story?entry=note:" + note);
     await see("跨月周报的日期约定");
-    const cited = page.getByRole("button").filter({ hasText: "查看依据" }).first();
+    const standaloneStory = usesWeeklyReleaseForm();
+    const cited = standaloneStory
+      ? page.getByRole("link", { name: /跨月周报 · 首次交付/ }).first()
+      : page.getByRole("button").filter({ hasText: "查看依据" }).first();
     await cited.scrollIntoViewIfNeeded();
     await capture("story");
     await cited.click();
     await see("历史资料 · 只读");
     assert.equal(new URL(page.url()).searchParams.get("display"), first.post);
-    await button("返回上一处").click();
+    if (standaloneStory) await page.goBack();
+    else await button("返回上一处").click();
     await see("跨月周报的日期约定");
     assert.equal(new URL(page.url()).searchParams.get("entry"), "note:" + note);
     await capture("story-return");
-    await checkEmbedded(owner, origin, fix, capture);
+    if (weekly && process.env.WB_PASEO) {
+      roots.paseo = path.resolve(process.env.WB_PASEO);
+      await weekly.readPages({
+        browser,
+        state,
+        roots,
+        build: current,
+        side: "after",
+        width: 1440,
+        board,
+        embedded: true,
+      });
+    } else await checkEmbedded(owner, origin, fix, capture);
+    if (weekly && process.env.WB_PLANNING) {
+      await page.goto(link.replace("/workbench?", "/displays?"));
+      await see("历史资料 · 只读");
+      const restored = new URL(page.url()).searchParams;
+      assert.equal(restored.get("display"), first.post);
+      assert.equal(restored.get("task"), taskId);
+      await capture("legacy-display");
+    }
     await checkDisplay(owner, project, link, capture);
+    if (verifyReading) {
+      const { addReading, checkReading } = await import("./weekly-reading.mjs");
+      const data = await addReading(state, { revision, first, second: next, note });
+      await checkReading({
+        browser,
+        state,
+        roots,
+        data,
+        job: { side: "after", widths: process.env.WB_QUICK ? [1440] : [390, 1440] },
+      });
+    }
     await f.command(
       "SetWorkspaceMember",
       { userId: user.id, capabilities: ["domain.read"], projectIds: ["PRJ-002"] },
@@ -537,6 +465,21 @@ async function runFlow(state, browser, task, revision, project, base) {
       ),
     );
     await capture("revoked", inbox);
+    if (verifyReading) {
+      for (const tail of [
+        "/files?file=" + first.outputId,
+        "/documents?knowledge=" + note,
+        "/activity",
+      ]) {
+        await inbox.goto(project + tail);
+        await inbox.getByText("项目不存在或不可访问", { exact: false }).first().waitFor();
+        assert.doesNotMatch(
+          await inbox.locator("body").innerText(),
+          /跨月周报的日期约定|跨月日期范围|weekly\.csv|首次交付/,
+        );
+      }
+      console.log("revocation checked on all three routes");
+    }
     writeFileSync(
       path.join(out, "journey.json"),
       JSON.stringify(
@@ -572,60 +515,87 @@ async function runFlow(state, browser, task, revision, project, base) {
   }
 }
 await withDatabase(pm, (create) =>
-  withWorkspace(create, pm, roots, { projects: 2, tasksPerProject: 1 }, async (state) => {
-    const { fixture: f, workspace, origin } = state;
-    const file = path.join(f.coreRoot, workspace, "work-items", taskId + ".md");
-    writeFileSync(
-      file,
-      readFileSync(file, "utf8").split("# ")[0] +
-        "# 周报导出支持跨月日期范围\n\n## 验收标准\n\n" +
-        criteria.map((x) => "- [ ] " + x).join("\n") +
-        "\n",
-    );
-    const base = "/api/v1/workspaces/" + workspace;
-    const task = async () => (await f.request(base + "/entities/" + taskId)).body;
-    const revision = (await task()).data.sourceRevision;
-    assert.ok(revision);
-    assert.deepEqual(
-      (await task()).data.acceptanceCriteria.map((c) => c.text),
-      criteria,
-    );
-    const project = origin + "/pm/" + workspace + "/projects/" + projectId;
-    const browser = await chromium.launch({ channel: "chrome" });
-    try {
-      if (current && !process.env.WB_READER_ONLY)
-        return await runFlow(state, browser, task, revision, project, base);
-      const first = await publish(f, browser, revision, false);
-      const link = project + "/workbench?task=" + taskId + "&display=" + first.post + "&version=1";
-      for (const [side, build] of [
-        ["before", original],
-        ["after", current],
-      ]) {
-        if (build)
-          for (const width of [390, 1440]) await compare(browser, state, link, build, side, width);
-      }
-      if (current) {
-        const next = await publish(f, browser, revision, true);
-        const context = await browser.newContext({
-          locale: "zh-CN",
-          timezoneId: "Asia/Shanghai",
-          colorScheme: "light",
-        });
-        await context.addCookies([state.cookie]);
-        const page = await context.newPage();
-        page.setDefaultTimeout(30000);
-        await context.route("**/*", (route) => route.continue());
-        await checkRework(
-          page,
-          (text) => page.getByText(text).first().waitFor(),
-          (name) => capturePage(page, name),
-          link.replace(first.post, next.post),
-          first,
+  withWorkspace(
+    create,
+    pm,
+    roots,
+    { projects: weekly && process.env.WB_PLANNING ? 6 : 2, tasksPerProject: weekly ? 0 : 1 },
+    async (state) => {
+      const { fixture: f, workspace, origin } = state;
+      const browser = await chromium.launch({ channel: "chrome", args: ["--no-proxy-server"] });
+      const board = await weekly?.weeklyBoard(state, roots);
+      try {
+        if (weekly) {
+          if (!process.env.WB_QUICK)
+            await weekly.createWeekly({
+              browser,
+              state,
+              roots,
+              build: current,
+              width: 390,
+              confirm: false,
+            });
+          await weekly.createWeekly({ browser, state, roots, build: current });
+        } else {
+          const file = path.join(f.coreRoot, workspace, "work-items", taskId + ".md");
+          writeFileSync(
+            file,
+            readFileSync(file, "utf8").split("# ")[0] +
+              "# 周报导出支持跨月日期范围\n\n## 验收标准\n\n" +
+              criteria.map((x) => "- [ ] " + x).join("\n") +
+              "\n",
+          );
+        }
+        if (weekly && process.env.WB_PLANNING) {
+          const { prepareDelivery } = await import("./weekly-planning.mjs");
+          await prepareDelivery(browser, state, roots);
+        }
+        const base = "/api/v1/workspaces/" + workspace;
+        const task = async () => (await f.request(base + "/entities/" + taskId)).body;
+        const revision = (await task()).data.sourceRevision;
+        assert.ok(revision);
+        assert.deepEqual(
+          (await task()).data.acceptanceCriteria.map((c) => c.text),
+          criteria,
         );
-        await context.close();
+        const project = origin + "/pm/" + workspace + "/projects/" + projectId;
+        if (current && !process.env.WB_READER_ONLY)
+          return await runFlow(state, browser, task, revision, project, base, board);
+        const first = await publish(f, browser, revision, false);
+        const link =
+          project + "/workbench?task=" + taskId + "&display=" + first.post + "&version=1";
+        for (const [side, build] of [
+          ["before", original],
+          ["after", current],
+        ]) {
+          if (build)
+            for (const width of [390, 1440])
+              await compare(browser, state, link, build, side, width);
+        }
+        if (current) {
+          const next = await publish(f, browser, revision, true);
+          const context = await browser.newContext({
+            locale: "zh-CN",
+            timezoneId: "Asia/Shanghai",
+            colorScheme: "light",
+          });
+          await context.addCookies([state.cookie]);
+          const page = await context.newPage();
+          page.setDefaultTimeout(30000);
+          await context.route("**/*", (route) => route.continue());
+          await checkRework(
+            page,
+            (text) => page.getByText(text).first().waitFor(),
+            (name) => capturePage(page, name),
+            link.replace(first.post, next.post),
+            first,
+          );
+          await context.close();
+        }
+      } finally {
+        board?.close();
+        await browser.close();
       }
-    } finally {
-      await browser.close();
-    }
-  }),
+    },
+  ),
 );

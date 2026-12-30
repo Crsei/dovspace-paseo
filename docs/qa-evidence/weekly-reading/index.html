@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dovspace · 资料、文件、动态与跨月周报</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        font-family: Inter, "Noto Sans SC", system-ui, sans-serif;
+        color: #202321;
+        background: #f4f5f3;
+        font-size: 15px;
+        line-height: 1.6;
+        --ink: #252a27;
+        --muted: #606662;
+        --accent: #176451;
+        --border: #d7dcd8;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 1780px;
+        padding: 26px clamp(16px, 3vw, 52px) 42px;
+        margin: auto;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      header,
+      nav,
+      .bar,
+      figcaption,
+      .tail,
+      .group {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      header,
+      .bar,
+      figcaption,
+      .tail {
+        justify-content: space-between;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 20px;
+      }
+      .brand {
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        font-size: 21px;
+      }
+      .group {
+        color: #666e68;
+        font-size: 13px;
+        gap: 14px;
+      }
+      h1 {
+        letter-spacing: -0.035em;
+        line-height: 1.35;
+        font-size: clamp(24px, 2.1vw, 37px);
+        font-weight: 650;
+        margin: 24px 0 8px;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+      }
+      nav {
+        margin: 22px 0;
+        gap: 6px;
+      }
+      button {
+        appearance: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font: inherit;
+        font-size: 14px;
+        padding: 8px 14px;
+        color: #555f5a;
+        background: transparent;
+        border-radius: 7px;
+      }
+      button:hover {
+        background: #e6eae6;
+        color: #17241f;
+      }
+      button[aria-pressed="true"] {
+        background: var(--ink);
+        color: #fff;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #6486d3;
+        outline-offset: 3px;
+      }
+      .device {
+        display: flex;
+        gap: 4px;
+      }
+      .device button {
+        border: 1px solid var(--border);
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+      .device button[aria-pressed="true"] {
+        background: white;
+        color: var(--accent);
+        border-color: #689988;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .caption {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        margin: 8px auto 24px;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      figcaption {
+        font-size: 14px;
+        gap: 6px;
+        justify-content: flex-start;
+        margin: 8px 0 12px;
+        color: var(--ink);
+      }
+      figcaption b {
+        font-size: 12px;
+        border-radius: 4px;
+        color: #494f4b;
+        background: #e3e6e3;
+        padding: 2px 8px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      figure + figure b {
+        background: #dcebe4;
+        color: var(--accent);
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid #d2d6d2;
+        border-radius: 9px;
+        box-shadow: 0 2px 6px #1b36240a;
+      }
+      img:hover {
+        border-color: #6e8c7e;
+        cursor: zoom-in;
+      }
+      .phone {
+        max-width: 858px;
+      }
+      .tail {
+        border-top: 1px solid var(--border);
+        padding-top: 16px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #snapshot {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 12px;
+        display: none;
+      }
+      .print main {
+        padding: 26px 32px 32px;
+        max-width: none;
+      }
+      .print header,
+      .print nav,
+      .print .bar,
+      .print .tail,
+      .print #intro {
+        display: none;
+      }
+      .print h1 {
+        margin: 0 0 10px;
+        font-size: 28px;
+      }
+      .print #snapshot {
+        display: block;
+      }
+      .print section {
+        margin: 0;
+        max-width: none;
+      }
+      .print figcaption {
+        font-size: 17px;
+      }
+      .print figcaption b {
+        font-size: 15px;
+      }
+      @media (max-width: 760px) {
+        section {
+          grid-template-columns: 1fr;
+        }
+        button {
+          padding: 8px 10px;
+          min-height: 44px;
+        }
+        .phone {
+          max-width: 390px;
+        }
+        .group {
+          gap: 8px;
+        }
+        .caption {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="group"><span class="brand">Dovspace</span><span>跨月周报 / A25–A27</span></div>
+        <div class="group">
+          <span>2026-12-27 · 隔离 Web</span><a href="README.md">验证记录 ↗</a>
+        </div>
+      </header>
+      <nav id="steps" aria-label="选择场景"></nav>
+      <h1 id="title"></h1>
+      <div id="snapshot"></div>
+      <p id="intro" aria-live="polite"></p>
+      <div class="bar" style="margin: 22px 0 14px">
+        <div class="device" aria-label="视口">
+          <button data-width="1440">桌面 · 1440 × 900</button
+          ><button data-width="390">手机 · 390 × 844</button>
+        </div>
+        <span class="caption">点图打开原尺寸　·　左右方向键切换场景</span>
+      </div>
+      <section aria-label="页面对照" id="pair"></section>
+      <div class="tail">
+        <span>前十组对照同一份数据，后六组展示操作与独立交付复验。手机图来自浏览器视口。</span
+        ><a href="journey.json">查看隔离任务记录 ↗</a>
+      </div>
+    </main>
+    <script>
+      const scenes = [
+        [
+          "search",
+          "查询结果",
+          "搜「结束日」，哪些资料可以直接用？",
+          "4 条命中包括一份 PM 文档、一项生效决定、一份草稿和一则明确共享的纪要。决定标记为必读，草稿显示非必读。",
+          "search-W-before",
+          "search-W-after",
+          "共享纪要显示为笔记和 gallery 标签",
+          "一行读出来源、生效状态与必读要求",
+        ],
+        [
+          "documents",
+          "文档",
+          "打开文档，先找已有内容",
+          "同一项目、同一文档集合。现在可检索已获授权的 PM 文档正文，外部目录仍从「文档来源设置」管理。",
+          "documents-W-before",
+          "documents-W-after",
+          "关联文件夹的提示排在检索之前",
+          "先搜索正文、标题或编号，按需管理来源",
+        ],
+        [
+          "library",
+          "知识库",
+          "进入知识库，先读最近更新",
+          "同一批项目知识。目录仍可单独打开，标题下直接说明检索范围和阅读边界。",
+          "library-W-before",
+          "library-W-after",
+          "默认按全部知识浏览",
+          "默认按最近更新排，保留筛选与目录",
+        ],
+        [
+          "notes",
+          "共享纪要",
+          "带着关键词打开共享纪要",
+          "两侧均为搜索「结束日」后的结果。改造前在纪要页重新输入，改造后沿用知识库查询。看完故事再返回，仍定位到同一条纪要。",
+          "notes-W-before",
+          "notes-W-after",
+          "在纪要页重新输入关键词",
+          "沿用知识库关键词，返回后继续查找",
+        ],
+        [
+          "files",
+          "文件卡片",
+          "两份 weekly.csv，哪一份来自首次交付？",
+          "左边的文件另有一个未发布的 v2。文件卡片标明被交付引用的是 v1。右边同名的 CSV 属于复验版。",
+          "files-W-before",
+          "files-W-after",
+          "文件名和上传者各出现两次",
+          "文件版本与对应交付分开显示",
+        ],
+        [
+          "rows",
+          "文件列表",
+          "从引用打开当时的文件版本",
+          "只有交付正文明确引用了这个版本，才显示对应的交付入口。切到列表仍可从历史版本进入。",
+          "rows-W-before",
+          "rows-W-after",
+          "第二行重复文件名",
+          "按交付名称打开指定文件版本",
+        ],
+        [
+          "preview",
+          "旧版预览",
+          "从首版 CSV 直接回查任务和证据",
+          "文件 v1 只有 2 月 29 日一行。点击「核对此版证据」进入对应发布的第 2 条验收标准，回来仍是这个文件版本。",
+          "preview-W-before",
+          "preview-W-after",
+          "只显示文件属性和历史版本",
+          "可打开原任务、首版交付与核对依据",
+        ],
+        [
+          "activity",
+          "项目动态",
+          "谁采纳了哪一个方案？",
+          "项目活动把事件和可读取的对象放在一起。可以用「采纳了方案」搜索，或打开原记录核对命令。采纳方案与正式验收分别记录。",
+          "activity-W-before",
+          "activity-W-after",
+          "首行显示事件代码，对象是长编号",
+          "直接读出提议、采纳和评论对象",
+        ],
+        [
+          "record",
+          "原始记录",
+          "展开采纳记录，核对原事件与命令",
+          "两侧打开同一条活动，右侧先按中文动作过滤。按 Enter 打开后，检查原事件名、完整时间、对象标识和命令编号。返回列表后焦点落回原行。",
+          "record-W-before",
+          "record-W-after",
+          "需凭对象编号查找相关活动",
+          "原事件、时间与命令编号可直接核对",
+        ],
+        [
+          "feed",
+          "工作区动态",
+          "项目与工作区使用同一套动作名称",
+          "切换到工作区动态。提议和采纳使用与项目活动相同的名称，保留操作者、项目和时间。",
+          "feed-W-before",
+          "feed-W-after",
+          "变更只显示为一条普通动态",
+          "读出动作与获准查看的变更标题",
+        ],
+        [
+          "restore",
+          "故事返回",
+          "带着「结束日」阅读故事，再回到搜索",
+          "从共享纪要进入指定故事，再返回原查询。阅读不触发分享、派发或选取 Agent 上下文。",
+          "flow-story-W",
+          "flow-restored-W",
+          "打开共享纪要对应的故事",
+          "返回同一主题与关键词",
+        ],
+        [
+          "proof",
+          "从证据返回",
+          "为什么少一天？回到生成它的 CSV",
+          "在交付读者中核对首版证据，页面 2 天、CSV 1 天。返回文件预览，选择和内容不变。",
+          "evidence-W-after",
+          "file-return-W-after",
+          "原任务下的证据冲突",
+          "回到首次交付的文件 v1",
+        ],
+        [
+          "versions",
+          "分辨同名版本",
+          "没有发布引用的 v2，不能冒充修复版",
+          "同名的第三个文件版本没有发布记录。它不能借用同一文件的 v1，也不能借用同名文件的证据。另一个文件的 v1 是实际复验版。",
+          "unlinked-W-after",
+          "second-W-after",
+          "无引用时仅能核对文件",
+          "真正的复验版含两天明细",
+        ],
+        [
+          "raw",
+          "追溯命令",
+          "从工作区动态核对采纳命令",
+          "同一条产品变更，两处按原始命令编号核对。工作区展开的原始记录与项目活动相符。",
+          "raw-W-after",
+          "record-W-after",
+          "工作区原始记录",
+          "项目活动详情",
+        ],
+        [
+          "audit",
+          "发起补测",
+          "第 2 条不符，先核对再提交补测",
+          "以下为独立交付演练。按上海时区核对首版 CSV，确认少了 3 月 1 日。手机查看草稿，桌面仅提交一次。",
+          "check-W-after",
+          "retest-W-after",
+          "首版漏掉 3 月 1 日",
+          "核对补测草稿",
+        ],
+        [
+          "close",
+          "审核与故事",
+          "复验版通过后，故事仍可追到首版",
+          "同一任务的两次发布均为 v1。按发布和证据标识逐项回查，审核通过后从故事找回首版，再回原章节。",
+          "review-confirm",
+          "story-return",
+          "审核复验版",
+          "回到故事原章节",
+        ],
+      ];
+      const el = (id) => document.getElementById(id);
+      function render() {
+        const [id, sz] = location.hash.slice(1).split("/");
+        const step = scenes.find((x) => x[0] === id) || scenes[0];
+        const desktop = step[0] === "close";
+        const width = sz || (matchMedia("(max-width: 760px)").matches ? "390" : "1440");
+        const w = desktop ? "1440" : width === "390" ? "390" : "1440";
+        const compare = step[4].endsWith("-before");
+        el("title").textContent = step[2];
+        el("intro").textContent = step[3];
+        el("snapshot").textContent =
+          "Dovspace   /   跨月周报　·　" +
+          (w === "390" ? "手机视口 390 × 844" : "桌面视口 1440 × 900") +
+          "　·　隔离环境　·　2026-12-27";
+        const go = (s, size) => {
+          location.hash = s[0] + "/" + size;
+        };
+        const controls = el("steps");
+        const restoreFocus = controls.contains(document.activeElement);
+        controls.replaceChildren();
+        for (const s of scenes) {
+          const b = document.createElement("button");
+          b.textContent = s[1];
+          b.setAttribute("aria-pressed", s === step);
+          b.onclick = () => go(s, sz || w);
+          controls.appendChild(b);
+        }
+        if (restoreFocus)
+          controls.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+        for (const b of document.querySelectorAll("[data-width]")) {
+          b.hidden = desktop && b.dataset.width === "390";
+          b.setAttribute("aria-pressed", b.dataset.width === w);
+          b.onclick = () => go(step, b.dataset.width);
+        }
+        const pair = el("pair");
+        pair.className = w === "390" ? "phone" : "";
+        pair.replaceChildren();
+        for (let i = 0; i < 2; i++) {
+          const fig = document.createElement("figure"),
+            label = document.createElement("figcaption"),
+            b = document.createElement("b"),
+            a = document.createElement("a"),
+            im = new Image();
+          b.textContent = compare ? ["改造前", "改造后"][i] : ["01", "02"][i];
+          label.append(b, step[6 + i]);
+          im.alt = step[1] + " · " + label.textContent;
+          im.src = step[4 + i].replace("-W", "-" + w) + ".png";
+          a.href = im.src;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.appendChild(im);
+          fig.append(label, a);
+          pair.append(fig);
+        }
+        document.onkeydown = (e) => {
+          if (!["ArrowLeft", "ArrowRight"].includes(e.key) || e.altKey || e.metaKey || e.ctrlKey)
+            return;
+          e.preventDefault();
+          go(
+            scenes[
+              (scenes.indexOf(step) + (e.key === "ArrowRight" ? 1 : -1) + scenes.length) %
+                scenes.length
+            ],
+            sz || w,
+          );
+        };
+      }
+      window.addEventListener("hashchange", render);
+      render();
+    </script>
+  </body>
+</html>

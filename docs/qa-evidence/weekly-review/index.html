@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>跨月周报 · Dovspace 界面对照</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        font-family: Inter, "Noto Sans SC", system-ui, sans-serif;
+        color: #202321;
+        background: #f4f5f3;
+        font-size: 15px;
+        line-height: 1.6;
+        --ink: #252a27;
+        --muted: #606662;
+        --accent: #176451;
+        --border: #d7dcd8;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 1780px;
+        padding: 26px clamp(16px, 3vw, 52px) 42px;
+        margin: auto;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      header,
+      nav,
+      .bar,
+      figcaption,
+      .tail,
+      .group {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      header,
+      .bar,
+      figcaption,
+      .tail {
+        justify-content: space-between;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 20px;
+      }
+      .brand {
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        font-size: 21px;
+      }
+      .group {
+        color: #666e68;
+        font-size: 13px;
+        gap: 14px;
+      }
+      h1 {
+        letter-spacing: -0.035em;
+        line-height: 1.35;
+        font-size: clamp(24px, 2.1vw, 37px);
+        font-weight: 650;
+        margin: 24px 0 8px;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+      }
+      nav {
+        margin: 22px 0;
+        gap: 6px;
+      }
+      button {
+        appearance: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font: inherit;
+        font-size: 14px;
+        padding: 8px 14px;
+        color: #555f5a;
+        background: transparent;
+        border-radius: 7px;
+      }
+      button:hover {
+        background: #e6eae6;
+        color: #17241f;
+      }
+      button[aria-pressed="true"] {
+        background: var(--ink);
+        color: #fff;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #6486d3;
+        outline-offset: 3px;
+      }
+      .device {
+        display: flex;
+        gap: 4px;
+      }
+      .device button {
+        border: 1px solid var(--border);
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+      .device button[aria-pressed="true"] {
+        background: white;
+        color: var(--accent);
+        border-color: #689988;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .caption {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        margin: 8px auto 24px;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      figcaption {
+        font-size: 14px;
+        gap: 6px;
+        justify-content: flex-start;
+        margin: 8px 0 12px;
+        color: var(--ink);
+      }
+      figcaption b {
+        font-size: 12px;
+        border-radius: 4px;
+        color: #494f4b;
+        background: #e3e6e3;
+        padding: 2px 8px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      figure + figure b {
+        background: #dcebe4;
+        color: var(--accent);
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid #d2d6d2;
+        border-radius: 9px;
+        box-shadow: 0 2px 6px #1b36240a;
+      }
+      img:hover {
+        border-color: #6e8c7e;
+        cursor: zoom-in;
+      }
+      .phone {
+        max-width: 858px;
+      }
+      .tail {
+        border-top: 1px solid var(--border);
+        padding-top: 16px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #snapshot {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 12px;
+        display: none;
+      }
+      .print main {
+        padding: 26px 32px 32px;
+        max-width: none;
+      }
+      .print header,
+      .print nav,
+      .print .bar,
+      .print .tail,
+      .print #intro {
+        display: none;
+      }
+      .print h1 {
+        margin: 0 0 10px;
+        font-size: 28px;
+      }
+      .print #snapshot {
+        display: block;
+      }
+      .print section {
+        margin: 0;
+        max-width: none;
+      }
+      .print figcaption {
+        font-size: 17px;
+      }
+      .print figcaption b {
+        font-size: 15px;
+      }
+      @media (max-width: 760px) {
+        section {
+          grid-template-columns: 1fr;
+        }
+        button {
+          padding: 8px 10px;
+          min-height: 44px;
+        }
+        .phone {
+          max-width: 390px;
+        }
+        .group {
+          gap: 8px;
+        }
+        .caption {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="group"><span class="brand">Dovspace</span><span>产品走查 / 跨月周报</span></div>
+        <div class="group">
+          <span>2026-12-26 · 隔离 Web</span><a href="README.md">验证记录 ↗</a>
+        </div>
+      </header>
+      <nav id="steps" aria-label="选择场景"></nav>
+      <h1 id="title"></h1>
+      <div id="snapshot"></div>
+      <p id="intro" aria-live="polite"></p>
+      <div class="bar" style="margin: 22px 0 14px">
+        <div class="device" aria-label="视口">
+          <button data-width="1440">桌面 · 1440 × 900</button
+          ><button data-width="390">手机 · 390 × 844</button>
+        </div>
+        <span class="caption">点图打开原尺寸　·　左右方向键切换场景</span>
+      </div>
+      <section aria-label="页面对照" id="pair"></section>
+      <div class="tail">
+        <span>两个版本都标为 v1，按各自的发布 ID 核对。手机图来自浏览器窄视口。</span
+        ><a href="journey.json">查看隔离任务记录 ↗</a>
+      </div>
+    </main>
+    <script>
+      const scenes = [
+        [
+          "home",
+          "首页",
+          "从一个问题开始，按任务处理提醒",
+          "同一任务有待答和执行失败两件事。先回答时区，再展开核查失败。另一条授权不属于本人的待办。",
+          "home-W-before",
+          "home-W-after",
+          "直接新建，两条会话分别占一行",
+          "先写草稿，同一任务保留两个处理入口",
+        ],
+        [
+          "detail",
+          "任务详情",
+          "第 2 条标准出了什么问题？",
+          "首次交付的页面有两天，导出明细只有 2 月 29 日。点击「核对原件」可查看这次发布引用的文件和观察记录。",
+          "detail-W-before",
+          "detail-W-after",
+          "只有标准编号，需逐项展开",
+          "直接标出 CSV 冲突，保留其余标准",
+        ],
+        [
+          "draft",
+          "起草",
+          "决定分享哪些内容",
+          "先保留私人问题，只将选中的文字整理成任务草稿。确认创建前可修改项目、标题和验收标准。",
+          "draft-home-W",
+          "draft-review-W",
+          "选中准备共享的片段",
+          "核对任务与共享范围",
+        ],
+        [
+          "respond",
+          "待办",
+          "同一任务下的两种请求",
+          "在首页展开来源，分别查看时区问题和核查失败。Inbox 的提及回到原任务评论。",
+          "home-W-after",
+          "expanded-W-after",
+          "折叠待办",
+          "展开原请求",
+        ],
+        [
+          "verify",
+          "补测",
+          "从输出冲突到补测单",
+          "从同一份首次交付打开原始输出，再起草补测。确认发布只新增任务评论。",
+          "check-W-after",
+          "retest-W-after",
+          "对照实际导出",
+          "核对补测草稿",
+        ],
+        [
+          "close",
+          "复验与审核",
+          "修复以后，按原要求复核",
+          "隔离测试账号在正式提交上逐条审核。故事中明确引用首版，能从依据返回原章节。",
+          "review-confirm",
+          "story-return",
+          "核对四项标准",
+          "回到原故事章节",
+        ],
+        [
+          "host",
+          "内嵌接续",
+          "从宿主查看两次交付",
+          "在 Paseo 宿主里复核同一任务。两张图分别来自首页与修复版详情。",
+          "embedded-home-1440-after",
+          "embedded-detail-1440-after",
+          "从内嵌首页进入",
+          "核对第二份 v1",
+        ],
+      ];
+      const el = (id) => document.getElementById(id);
+      function render() {
+        const [id, sz] = location.hash.slice(1).split("/");
+        const step = scenes.find((x) => x[0] === id) || scenes[0];
+        const desktop = ["close", "host"].includes(step[0]);
+        const w = desktop ? "1440" : sz === "390" ? "390" : "1440";
+        const compare = step[0] === "home" || step[0] === "detail";
+        el("title").textContent = step[2];
+        el("intro").textContent = step[3];
+        el("snapshot").textContent =
+          "Dovspace   /   跨月周报　·　" +
+          (w === "390" ? "手机视口 390 × 844" : "桌面视口 1440 × 900") +
+          "　·　同一任务与发布　·　2026-12-26";
+        const go = (s, size) => {
+          location.hash = s[0] + "/" + size;
+        };
+        const controls = el("steps");
+        controls.replaceChildren();
+        for (const s of scenes) {
+          const b = document.createElement("button");
+          b.textContent = s[1];
+          b.setAttribute("aria-pressed", s === step);
+          b.onclick = () => go(s, sz || w);
+          controls.appendChild(b);
+        }
+        for (const b of document.querySelectorAll("[data-width]")) {
+          b.hidden = desktop && b.dataset.width === "390";
+          b.setAttribute("aria-pressed", b.dataset.width === w);
+          b.onclick = () => go(step, b.dataset.width);
+        }
+        const pair = el("pair");
+        pair.className = w === "390" ? "phone" : "";
+        pair.replaceChildren();
+        for (let i = 0; i < 2; i++) {
+          const fig = document.createElement("figure"),
+            label = document.createElement("figcaption"),
+            b = document.createElement("b"),
+            a = document.createElement("a"),
+            im = new Image();
+          b.textContent = compare ? ["改造前", "改造后"][i] : ["01", "02"][i];
+          label.append(b, step[6 + i]);
+          im.alt = step[1] + " · " + label.textContent;
+          im.src = step[4 + i].replace("-W", "-" + w) + ".png";
+          a.href = im.src;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.appendChild(im);
+          fig.append(label, a);
+          pair.append(fig);
+        }
+        document.onkeydown = (e) => {
+          if (!["ArrowLeft", "ArrowRight"].includes(e.key) || e.altKey || e.metaKey || e.ctrlKey)
+            return;
+          e.preventDefault();
+          go(
+            scenes[
+              (scenes.indexOf(step) + (e.key === "ArrowRight" ? 1 : -1) + scenes.length) %
+                scenes.length
+            ],
+            sz || w,
+          );
+        };
+      }
+      window.addEventListener("hashchange", render);
+      render();
+    </script>
+  </body>
+</html>

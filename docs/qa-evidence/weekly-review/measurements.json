@@ -1,0 +1,332 @@
+{
+  "date": "2026-12-26",
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "Linux",
+    "browser": "Chrome 138.0.7204.92",
+    "locale": "zh-CN",
+    "timezone": "Asia/Shanghai",
+    "desktop": [1440, 900],
+    "phone": [390, 844]
+  },
+  "baseline": {
+    "paseoHead": "e878fcc221fb9bc1266f9f57d870acee1a1d8b80",
+    "pmHead": "6b8cb61e3dbaa5b8fd8d98f24e90e1974269dd19",
+    "inputs": {
+      "before": "6ded995985c9e27e0d3e02b75aaaea3f27f1d72c16e529753ff236f3e8d1b79e",
+      "after2": "5ecf2a36a3340e74b2fab6c0c68d116c5d9594e60eb17e03215e653b77dbd74c",
+      "paseo": "8dd866e68e3a5853fc0e04dc8529733b60adf1322cff83a03124f2c3e0e3b02f"
+    },
+    "workingTrees": {
+      "dovspace-paseo": {
+        "entries": 1241,
+        "porcelainSha256": "266c888e6d1022a1af1777cd78ce6d7ba30c7907b111741d440d8c38e2e742b8"
+      },
+      "project-management-agent-v4": {
+        "entries": 436,
+        "porcelainSha256": "6197e9dd4213967212441d87553eb5d5a8a06c0084ec10aa0b326703cfce6b3e"
+      },
+      "dovspace-bots": {
+        "entries": 283,
+        "porcelainSha256": "5ba97956352eada6662556c2954666de8ba809cf39fef441cc96205d63f3aee1"
+      },
+      "dovspace-workbench": {
+        "entries": 58,
+        "porcelainSha256": "193e73c7b95ebf12b8fd4732b985bcf8f16381dc26a5ab542e00ee02b9a89b9e"
+      }
+    },
+    "files": {
+      "service/home-question.tsx": {
+        "before": null,
+        "after": "0dc8ee730b1d8a83311bbfab2837b9aacc7e30f4eb0bd510afc6c299fe23c5e6"
+      },
+      "service/service-workspace-home.tsx": {
+        "before": "655dc3b6354362d711252caa95e332bfd258704beced8511df9880bc40c63896",
+        "after": "9b8d7ef2f9b4ece7e18452dd9c16d14d8865b2775922ca99152342a21752996e"
+      },
+      "service/service-workspace-home.module.css": {
+        "before": "fe83e7f4dcab7cff397d54b0693afd635dcf3035612d3e90a90d062d807118d8",
+        "after": "134a2cd436db9599838aa0fd508cd7101289b31cfc9cfa81fc747f75a8dda3ac"
+      },
+      "service/service-dashboard-1.tsx": {
+        "before": "93c71c94b01b8470edd4861214f7684eef18dc8097b1e6e9932f20bd3bd1579a",
+        "after": "b9065025507bc54d3e289934a378adb20120d4aa9df8651c681fc612bab510e4"
+      },
+      "service/workspace-home-focus.tsx": {
+        "before": "45df50b7dad520cfb01656413521f52e65870d7916d50724f0ae3386f9a4d730",
+        "after": "dfd344f34085f1bbcb98e547d1677d1378ac246f3174bc89ed16fd6c869b9804"
+      },
+      "service/workspace-home-today.ts": {
+        "before": "089923bf966c7e36710f464e348e56377d993e4b20b0b27a4b2a53731308cd92",
+        "after": "c6c60ba842f10045773cceee9a227228b8d966aa13ac148be32d74735819536d"
+      },
+      "service/workspace-home-today.test.ts": {
+        "before": "da0c9950954bf02a48cf3354e8287168f7765f3e7a8a7469879ead9f5501c716",
+        "after": "66325c77fb0cecf96409e40ac6b61a6d6e00f19f817427597f6dadf229734287"
+      },
+      "markdown/TaskCreationSurface.tsx": {
+        "before": "d4f5177c3ac4ebc25733a1c49e37f1cc85adbe5798d11267313d58d6ae50e2a2",
+        "after": "d95a7a2b94b02c67cefa827894a32ca4cb639731b86ba8b23d127d878a9ff873"
+      },
+      "markdown/TaskReviewDesk.tsx": {
+        "before": "8b2520701ab2c20d6ff0e6a17387d88e76e28d605014d6679a9e68e67710d72f",
+        "after": "e7d1a23b2cd9cba1005b68e483484c95d4b3b9a1ad7f86cc7d6d072007fb100b"
+      },
+      "markdown/TaskDetailSurface.tsx": {
+        "before": "e252bd9183e296829cef90cfe9e31cd74f849c7e19a286b1eef611af5de9c999",
+        "after": "e6df40ec35bdde42f18fa50848afd027f159ead81eb4e8b32639d56aec7e461e"
+      },
+      "markdown/TaskEvidenceSummary.tsx": {
+        "before": null,
+        "after": "2d1d04d45bffba525230c498c1911b1f032d2bccf10ad96e4fa4e3e6a6e74c77"
+      },
+      "markdown/task-evidence-summary.module.css": {
+        "before": null,
+        "after": "80c1588676f2b66b950aee5c89ce4fb1eb03fcfc2a815ef19fecb416bd62fc4b"
+      },
+      "markdown/task-detail.css": {
+        "before": "fc84306cb55c7f2ec78ad0149c9468e17ff132efd4cecfd557113664a0cdee00",
+        "after": "188b480d8295944af820770ea65d1ef719aefffa10efbb3dabaa5264ba934f8a"
+      }
+    }
+  },
+  "pages": [
+    {
+      "key": "embedded-home-1440-after",
+      "ms": 8677,
+      "requests": 210,
+      "scroll": 0,
+      "focus": "BODY",
+      "overflow": 0
+    },
+    {
+      "key": "embedded-detail-1440-after",
+      "ms": 3107,
+      "requests": 411,
+      "scroll": 0,
+      "focus": "BODY",
+      "overflow": 0
+    },
+    {
+      "key": "home-1440-after",
+      "ms": 6315,
+      "requests": 204,
+      "scroll": 0,
+      "focus": "BODY",
+      "overflow": 0
+    },
+    {
+      "key": "expanded-1440-after",
+      "ms": 34,
+      "requests": 206,
+      "scroll": 0,
+      "focus": "SUMMARY",
+      "overflow": 0
+    },
+    {
+      "key": "detail-1440-after",
+      "ms": 2750,
+      "requests": 403,
+      "scroll": 0,
+      "focus": "BODY",
+      "overflow": 0
+    },
+    {
+      "key": "check-1440-after",
+      "ms": 4790,
+      "requests": 435,
+      "scroll": 0,
+      "focus": "H1",
+      "overflow": 0
+    },
+    {
+      "key": "retest-1440-after",
+      "ms": 5540,
+      "requests": 437,
+      "scroll": 0,
+      "focus": "TEXTAREA",
+      "overflow": 0
+    },
+    {
+      "key": "home-1440-before",
+      "ms": 6204,
+      "requests": 201,
+      "scroll": 0,
+      "focus": "BODY",
+      "overflow": 0
+    },
+    {
+      "key": "detail-1440-before",
+      "ms": 2710,
+      "requests": 390,
+      "scroll": 0,
+      "focus": "BODY",
+      "overflow": 0
+    },
+    {
+      "key": "home-390-after",
+      "ms": 6321,
+      "requests": 203,
+      "scroll": 0,
+      "focus": "BODY",
+      "overflow": 0
+    },
+    {
+      "key": "expanded-390-after",
+      "ms": 42,
+      "requests": 204,
+      "scroll": 0,
+      "focus": "SUMMARY",
+      "overflow": 0
+    },
+    {
+      "key": "detail-390-after",
+      "ms": 2544,
+      "requests": 400,
+      "scroll": 0,
+      "focus": "BODY",
+      "overflow": 0
+    },
+    {
+      "key": "check-390-after",
+      "ms": 4029,
+      "requests": 432,
+      "scroll": 0,
+      "focus": "H1",
+      "overflow": 0
+    },
+    {
+      "key": "retest-390-after",
+      "ms": 4662,
+      "requests": 434,
+      "scroll": 0,
+      "focus": "TEXTAREA",
+      "overflow": 0
+    },
+    {
+      "key": "home-390-before",
+      "ms": 6250,
+      "requests": 192,
+      "scroll": 0,
+      "focus": "BODY",
+      "overflow": 0
+    },
+    {
+      "key": "detail-390-before",
+      "ms": 2395,
+      "requests": 379,
+      "scroll": 0,
+      "focus": "BODY",
+      "overflow": 0
+    },
+    {
+      "key": "embedded-home-1440-before",
+      "ms": 9686,
+      "requests": 207,
+      "scroll": 0,
+      "focus": "BODY",
+      "overflow": 0
+    },
+    {
+      "key": "embedded-detail-1440-before",
+      "ms": 2990,
+      "requests": 401,
+      "scroll": 0,
+      "focus": "BODY",
+      "overflow": 0
+    }
+  ],
+  "board": {
+    "cold": [
+      {
+        "ms": 5824,
+        "requests": 185
+      },
+      {
+        "ms": 5566,
+        "requests": 185
+      },
+      {
+        "ms": 5909,
+        "requests": 186
+      },
+      {
+        "ms": 5233,
+        "requests": 185
+      },
+      {
+        "ms": 5567,
+        "requests": 188
+      }
+    ],
+    "search": [
+      126, 91, 95, 95, 110, 91, 93, 107, 93, 90, 96, 91, 94, 98, 108, 98, 101, 91, 111, 95, 78, 142,
+      83, 95, 96, 99, 98, 100, 81, 79
+    ],
+    "coldMedianMs": 5567,
+    "searchP95Ms": 126,
+    "hidden": {
+      "start": "visible",
+      "background": "hidden",
+      "seconds": 60,
+      "requests": 0,
+      "returned": "visible"
+    }
+  },
+  "chat": {
+    "samples": [
+      {
+        "label": "chat-questions",
+        "ms": 4703,
+        "mainThreadMs": 2704,
+        "requests": 14,
+        "scroll": 0,
+        "focus": "TEXTAREA",
+        "cls": 0.22245878772290809,
+        "resources": 14
+      },
+      {
+        "label": "chat-third",
+        "ms": 5398,
+        "mainThreadMs": 404,
+        "requests": 14,
+        "scroll": 0,
+        "focus": "INPUT",
+        "cls": 0.22365106738683127,
+        "resources": 14
+      },
+      {
+        "label": "chat-report",
+        "ms": 2508,
+        "mainThreadMs": 1865,
+        "requests": 30,
+        "scroll": 3577,
+        "focus": "TEXTAREA",
+        "cls": 0.22238283607681755,
+        "resources": 14
+      },
+      {
+        "label": "chat-replay",
+        "ms": 2245,
+        "mainThreadMs": 1513,
+        "requests": 42,
+        "scroll": 3577,
+        "focus": "TEXTAREA",
+        "cls": 0.22243282321673524,
+        "resources": 12
+      }
+    ],
+    "tick": {
+      "historyItems": 2000,
+      "deltas": 200,
+      "recentMeanMs": 8.3547,
+      "allMeanMs": 3.9561
+    }
+  },
+  "checks": {
+    "chatClipboard": true,
+    "personalDashboard": true,
+    "unsentDraftRetained": true,
+    "incompleteRead": true
+  }
+}

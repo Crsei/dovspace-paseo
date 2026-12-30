@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "node": "v24.21.0",
+  "gitHeadsWithLocalChanges": {
+    "dovspace-paseo": "105d53142575b55b4e73b6a7da56fc928700e45d",
+    "project-management-agent-v4": "6b8cb61e3dbaa5b8fd8d98f24e90e1974269dd19"
+  },
+  "entrySha256": {
+    "before": "68d89f08284445e9e8dea067166ba69a9d45a7905dae01ab6a0ce5a4d5fe9e35",
+    "after": "399534aa1e97c99835715cb23684b98aa24e6ff1e597ec9349cebae2c1fcb804",
+    "publicBefore": "79775dec12324a82ed2c40e7a6e4187a11edbecedc79e9530ed321f753401108",
+    "publicAfter": "442c10050c6b71c665b8840181cea211787351a6f5df7e88153b23254b1bcf75"
+  },
+  "sourceFiles": {
+    "knowledge/Library.tsx": {
+      "before": "c3d4d69469da0184f315be1fbd4317192406d126967caf3c09d807e346f33b1b",
+      "after": "edafc9a1dcc6a55b1405a2a506d7caa84e3c7988190ae6c7418de29491a2b0ea",
+      "public": "90334d60ef264c8c7bf89eafb633f7a0d56d3f53cfbef7c969c40a4b35d2ffe9"
+    },
+    "knowledge/SessionShelf.tsx": {
+      "before": "c59cb826d68f1d701ce83bb51b9b6cd597f1c2ee6420ec7db7c2d4553f7f79e2",
+      "after": "194f00a26d1cc9e15cb7f21d3baf3793d28b4df235c6c5a9208926ebcd4e2558",
+      "public": "339f286db2457c2d40b74a076f4bcc48c536eb7c36ac3d77df096ffb70ff5caa"
+    },
+    "knowledge/library.css": {
+      "before": "de1b76df26286423819c063b0e970e0ec546f8d7c42467ecf59f4b3d31a783d1",
+      "after": "b57beb564c5ecf41ec3c906fbb0ff981201bb730b0d4ff37c1368ffc2a57dadd",
+      "public": "09133256c9f95350a2e01e26e4c703f54f59ef2948a62a47f4e5913a2225f930"
+    },
+    "markdown/DocumentSources.tsx": {
+      "before": "94f67cddf07d4c3535f1a72190d451eafe51b84b5e19fa3e3972d756cff79509",
+      "after": "a276575e9a5e2a224f682576b8740be99791e50b40862aacdaa74ad985777096",
+      "public": "a276575e9a5e2a224f682576b8740be99791e50b40862aacdaa74ad985777096"
+    },
+    "markdown/DocumentCollection.tsx": {
+      "before": "8e7a434a8b1f9134d5eda9e0bdf2c73e1aaa6746d5366817c7eb043be550a9a7",
+      "after": "1995ccd6ba1be4d89c9c2ac08946b92d8dce434bee66d8c5c6c535135da3ca2a",
+      "public": "6b80e7ffa04b88b058065620b48e8f2894d5806e2a44b754b9e5221bc2a3e259"
+    },
+    "markdown/document-collection-model.ts": {
+      "before": "5b122ec9ac34f689ba1e4304a1d0c25ca1c411e4e4ca603fa63248f0ec05a39d",
+      "after": "35e41b2cfcd596f442ca1143e2da95192081d4d41edef406116646d28f7eee7f",
+      "public": "35e41b2cfcd596f442ca1143e2da95192081d4d41edef406116646d28f7eee7f"
+    },
+    "markdown/document-scope.css": {
+      "before": "d4fa4a2d22bad55dfd7545e6b7db8449b885515b5dcb9b8e04bca75795e8b50e",
+      "after": "b13ceb6ba32961a19dcd364ae1e197bf2a4cce74223f0f9ac8cc2d3a118868e1",
+      "public": "b13ceb6ba32961a19dcd364ae1e197bf2a4cce74223f0f9ac8cc2d3a118868e1"
+    },
+    "markdown/workspace.tsx": {
+      "before": "227b6172b8e36fdbf84ef52679c6d7b47755310f7c8546bc5435ffc8cdf2c884",
+      "after": "d602b1e3a8aeab05bccba4c27e3dccf8aef26bef7ea528e96a4f3c880cce34d3",
+      "public": "856c265da6d1ca6736dc0f53cc6d730dab1ee3de5001d8ea48b553e32dbc9f0e"
+    },
+    "service/project-files/index.tsx": {
+      "before": "3b2fd1817e57bef04a54015f54144a21b0ee483d475ee315fc6b82254e29b999",
+      "after": "c60a72a79cfb4f8c796457641875afd5fb6d138e504170d20d3899e8fe9514e0",
+      "public": "e6e28784d029640033b8820883dd18d94ac6a4cbf070cbece68c30a4b775741a"
+    },
+    "service/project-files/FilePreviewDialog.tsx": {
+      "before": "c4b71593d52c8405714cd6adaa6dde6e5ea915933c964b1b5011c49b0e1c893a",
+      "after": "c4f1dc8bbb7957a8499c632a86a4a96c0be757e2fa6f0fd8d29d9ee6f63c9563",
+      "public": "c4f1dc8bbb7957a8499c632a86a4a96c0be757e2fa6f0fd8d29d9ee6f63c9563"
+    },
+    "service/project-files/project-files.module.css": {
+      "before": "e361cc9ffe5c19457d1445053507b7f01edc2fe58d1c00ca963c7c2a1c591114",
+      "after": "4acb518785a82485ee507295d99995c036f2067a689b18e68c9a8a93345d16de",
+      "public": "a79e1a06344299167a198877d97585b45ce0d6a6812df6d139dc9f3089ba9d68"
+    },
+    "service/project-audit.tsx": {
+      "before": "7062c4fb4507f2c1ad7c8080a0eff453d53266114138b284707d4b657bd1cd31",
+      "after": "fd233b14a93398a6a5e730d6a45af4d5888b99561776ebff48dccbda83d11b08",
+      "public": "be9326319c2b08780c00a6beea4d7f19bd11ce9da8468c43c9c78d453c0f8cd5"
+    },
+    "service/project-activity.module.css": {
+      "before": "ed9c42bc1e60a1d82bac19e1c733847b6c1f21a21b9bbf1503e8fbc20697d0b6",
+      "after": "7d4f3e5e162da7a24f210d0e65507e46f348d021913ef0e746f20525a4a0fb75",
+      "public": "2dd3204bfe28a4c9105f0a79ff6335441dd9f59147133918e67dc60e320f942f"
+    },
+    "service/activity-action-labels.ts": {
+      "before": "dc2a9e70de25bdd9ebf351ddd77f437648b65cd64e54aef9c491d7a9eb20e538",
+      "after": "37a7583945a4b6217ae29befe166f8ecc75af82a688bc96d508493dcfe96bd90",
+      "public": "892f77aeeb222f10b4009f3aac09ee77d3643e58fb38ae3512bdfc3da5959f15"
+    },
+    "service/workspace-activity-model.ts": {
+      "before": "c30a97a003f19f0297a5fa5592e77759d79b7fc2adbac6a6a32be335d429bfa5",
+      "after": "af6ce89029a41fdbd58d1a5c4df9a3d53333e2ebac06c22e8b0cd0cf3c31abe0",
+      "public": "af6ce89029a41fdbd58d1a5c4df9a3d53333e2ebac06c22e8b0cd0cf3c31abe0"
+    },
+    "service/pm-activity-hooks.ts": {
+      "before": "0fda33d4f5e6110dc5c21687f6f0bb9634c6a1659acadb604e62c57320ca7294",
+      "after": "2d67aee8df4040c2564e3f9c4bb5344246e58c2a65d1a40f6d94aac17970bbc8",
+      "public": "2d67aee8df4040c2564e3f9c4bb5344246e58c2a65d1a40f6d94aac17970bbc8"
+    },
+    "service/service-workspace-activity.tsx": {
+      "before": "3f85d9ccad95ea0a7ce9da0c7cf1236d8d571d5f09da470f31aca04f98034a4c",
+      "after": "43de92830ca922cc387ed0aedd0b318bfee6d90590d05f4118018ab37aaba796",
+      "public": "720ffa11236796395165e67a6db00a3d0f8c1883bb5bb021183a930215c1b194"
+    },
+    "service/service-workspace-activity.module.css": {
+      "before": "5b1941827f94bb15be4d6c5b3884302bb730a834fb1553cb23a5e96500fd2655",
+      "after": "4108473bbd6998b0ccd7f9477f8c8c0a2bdadc9c1eddf8b3742c425ee6bcf022",
+      "public": "c1724a2c885a320f5a27e78c545217a61da36f504695d41127f78941e79c9ac5"
+    },
+    "service/project-files/FileDelivery.tsx": {
+      "before": null,
+      "after": "4b72233557a03be6d3cfd4acd237ac18d3ab019b41465b8e4e78660ef75f5e9e",
+      "public": "716a8e56e88489d5c21cf43d8ecc67efae1361270bbadc4ed2466813628e3b36"
+    },
+    "service/project-files/file-publications.ts": {
+      "before": null,
+      "after": "6ca6b1656eb921b34a6b588ceb00edb43d2615cf5efc1128255e7903b09f681a",
+      "public": "6ca6b1656eb921b34a6b588ceb00edb43d2615cf5efc1128255e7903b09f681a"
+    }
+  },
+  "chrome": "138.0.7204.92"
+}

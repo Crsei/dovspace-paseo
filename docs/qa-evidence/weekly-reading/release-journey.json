@@ -1,0 +1,39 @@
+{
+  "scope": {
+    "workspaceId": "0a1902f2-0a9e-4e19-aa50-b5c898c860a1",
+    "projectId": "PRJ-001",
+    "taskId": "TASK-001",
+    "revision": "e340f4c426f3725cb3ad33a4ff24706a4230f33498b4a440ad6e72e2bd0fbfdb"
+  },
+  "adapter": "deterministic test host",
+  "bots": {
+    "discussion": "bb391b8917177e891f8b15d5be13482ec16fd46c954f26163dd21edb2ae0842a.1",
+    "dispatch": "bb391b8917177e891f8b15d5be13482ec16fd46c954f26163dd21edb2ae0842a.2",
+    "agent": "ca1d9363-24c5-4c17-ad95-daf3f7070ce5"
+  },
+  "session": "c5633f10-49a7-4b40-ac95-42d472903cf9",
+  "question": "c0e3df71-f4d6-4e9d-b683-24f849571f32",
+  "answer": "151b783c-49fc-4736-91df-d3adeb33617f",
+  "first": {
+    "run": "9a8263b3-ed54-47c1-9afa-36410004c756",
+    "post": "fc04ceb7-a87a-4cc5-b254-c6e52378412e",
+    "buildId": "09818d13-3ea5-48ed-adc0-fc1ab65fbd38",
+    "outputId": "eda1e367-11f7-4765-91e7-aaef27130e7c",
+    "evidence": "8d9d8cd9-9974-4b31-ab40-549438b3df61",
+    "passed": false
+  },
+  "request": "23a3a64e-d1d7-4779-ab50-8f805a659912",
+  "second": {
+    "run": "bb86986e-b920-49b0-92a5-26d352382271",
+    "post": "6ebd1389-6724-411c-ad17-f4b347c6ea25",
+    "buildId": "7fbcc24d-665c-4a9e-bf88-3703fbc46b3d",
+    "outputId": "2860cb13-682e-4c05-808d-dfe6f044db36",
+    "evidence": "5c336141-2340-4d88-91ce-929841407eba",
+    "passed": true
+  },
+  "submission": "1e3287be-469d-41ba-922a-524268a46ab7",
+  "review": "4b94851d-9084-4c3e-8440-416476c989e5",
+  "verdict": "passed",
+  "note": "71762944-5a9c-4521-8251-08ff6e8e535e",
+  "accessRevoked": true
+}

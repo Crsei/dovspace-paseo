@@ -1,0 +1,26 @@
+[
+  {
+    "key": "overview",
+    "path": "/pm/9e6b72aa-f62d-4cb7-82ab-ccf8eecb9f38/projects/PRJ-001/overview"
+  },
+  {
+    "key": "workbench",
+    "path": "/pm/9e6b72aa-f62d-4cb7-82ab-ccf8eecb9f38/projects/PRJ-001/workbench"
+  },
+  {
+    "key": "list",
+    "path": "/pm/9e6b72aa-f62d-4cb7-82ab-ccf8eecb9f38/projects/PRJ-001/issues?view=list"
+  },
+  {
+    "key": "knowledge",
+    "path": "/pm/9e6b72aa-f62d-4cb7-82ab-ccf8eecb9f38/projects/PRJ-001/documents"
+  },
+  {
+    "key": "workbench",
+    "path": "/pm/9e6b72aa-f62d-4cb7-82ab-ccf8eecb9f38/projects/PRJ-001/story?task=TASK-001"
+  },
+  {
+    "key": "workbench",
+    "path": "/pm/9e6b72aa-f62d-4cb7-82ab-ccf8eecb9f38/projects/PRJ-001/displays?task=TASK-001"
+  }
+]

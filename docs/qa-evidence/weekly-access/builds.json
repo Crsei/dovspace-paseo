@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-26",
+  "browser": "Linux Chrome 138.0.7204.92",
+  "node": "24.21.0",
+  "timezone": "Asia/Shanghai",
+  "viewports": [
+    [1440, 900],
+    [390, 844]
+  ],
+  "paseoStart": "e878fcc221fb9bc1266f9f57d870acee1a1d8b80",
+  "pmStart": "6b8cb61e3dbaa5b8fd8d98f24e90e1974269dd19",
+  "uncommittedChanges": true,
+  "indexSha256": {
+    "webBefore": "29ac1562007c38d5c6d8f5e185cfb7eafb6b148a474cea88d5f455526e1c2500",
+    "webAfter": "7607a6a6924e62c71023bfee0510fa8acb3641a8d4155f84c5e3fbda8846e417",
+    "agentBefore": "d7d738b1d3b83c5343b5586c86f062cc1be23e92ab8f29c100242dbce8f83eac",
+    "agentAfter": "2936ca51b76681745fa97495e516db061c7e083da3d4e051400c6ec474dddd79",
+    "paseo": "8dd866e68e3a5853fc0e04dc8529733b60adf1322cff83a03124f2c3e0e3b02f"
+  },
+  "sourceSha256": {
+    "apps/web/src/features/pm/service/account-recovery-pages.tsx": {
+      "before": "89ca8d14c322e43eca04a40defd0c39ac9eb1d73673e2f24314e217f5ec61701",
+      "after": "aab6154695a0d512b50bb01c8c74d2a990f6de8dc5ab325dcc0bdcc53f178bce"
+    },
+    "apps/web/src/features/pm/service/pm-invitation-accept.tsx": {
+      "before": "6766ca7483eacb5232a2e21ba6cf118fa5b341bb21ea52085f4bd80b2e348c0b",
+      "after": "810f5f90645640095b519c9ae078c1f5f9e7501b6967913a2a49a3e79947148f"
+    },
+    "apps/web/src/features/pm/service/pm-last-workspace.ts": {
+      "before": "6965398cecd4df50cb58e2760c93823b319c829974943cf06ba822235e9d6b92",
+      "after": "e7ea7e82ff9185570cbc87584ff144af6f1169f2b5d758cb235ec2d11f2ab7cb"
+    },
+    "apps/web/src/features/pm/service/pm-onboarding-ai.tsx": {
+      "before": "63a91162a655ebbff370797fca4646b47fc52dcde93458ac7f3a0b861e1438bd",
+      "after": "88b139a4a9da4f337473e82080138599acc2f1ad24ca814793319372dd7296d3"
+    },
+    "apps/web/src/features/pm/service/pm-onboarding.tsx": {
+      "before": "58f747253e385499cfb929b0f581d325b2333b4d49dc8d270b59f764b6bc47fa",
+      "after": "2e9cc76ca42da0d1dc19f301797b449b7705319d9e6645cdaf4246f4590267d2"
+    },
+    "apps/web/src/features/pm/service/pm-onboarding.module.css": {
+      "before": "0d61315c3fae7216e00f48b35cc88920ed85d102914d409d6c76c5a2a1038754",
+      "after": "6e5f94065249b2cbf193679b84711fd4408025d8f2c01f5f4bd92bc9bd502054"
+    },
+    "apps/web/src/features/pm/service/pm-register-page.tsx": {
+      "before": "c49396192c07d548a30a81d009b6d6161985ac57696f06eb074f5a9652f3ce67",
+      "after": "b1290ec3497d891fc85437187e486728579823646a2508e04805a9e256dcb668"
+    },
+    "apps/web/src/features/pm/service/pm-first-use-model.test.ts": {
+      "before": "d0f4bd8bfc8fc156e51730155749f9fbc38e314af03b1b1645ed728f82dff919",
+      "after": "4faed9a945a34a06a12a788051b1bdf5d5ab6077d90580e84e72c34602eca0d9"
+    },
+    "apps/agent-web/src/features/agent/src/access-gate.tsx": {
+      "before": "2880c516b5207eb2e8e472ee05049be5bb7d6bdedac1ae39f044dc08840efc99",
+      "after": "147919c0d7597a0e27a2feae7d4bb8c1759dbfb55b1f0a32234a072829c6f4d0"
+    },
+    "apps/agent-web/src/features/agent/src/mcp/connect-agent.tsx": {
+      "before": "21d393d5a24ba1a5526ed4ded096a79baa517c99a5e090e256c05a5b076893b6",
+      "after": "6bdb4d71bdf96a47bb0a044d9b5497e33db679c12c43e9d896dc0d01a3d95fb6"
+    },
+    "apps/agent-web/src/features/agent/src/mcp/connect-agent.css": {
+      "before": "b8aaf445c1894d7550860ae17ab261114c6cc49406e76c29bbc58e4179c38eb8",
+      "after": "7e1ed545a2c54011af0bbe87cd7bf87a7fbd01d86b370c6bd08c98bea7f0a7d2"
+    }
+  },
+  "verificationSha256": {
+    "projects-fixture.mjs": "d89f167961c62714f09e01a7f8b95fb0cbb196a2f6215c1cc0404e37f7a4f7c1",
+    "weekly-access.mjs": "3697d5082bc33e16b58f22a2755b901d1919387c136de5f8ff45d770451e2818",
+    "weekly-pages.mjs": "e1c867ad4be110bc918f21d42706d5e436f6ce0c168c3ab1a634ded9d2c4d18c",
+    "verify-delivery.mjs": "f19cd774f76e09d5de78198e03dd64c9c7a559a8f1a4ffdf521ff9c717d38679"
+  }
+}

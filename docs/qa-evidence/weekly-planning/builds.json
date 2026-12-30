@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-26",
+  "timezone": "Asia/Shanghai",
+  "node": "v24.21.0",
+  "chrome": "138.0.7204.92",
+  "gitHeadsWithLocalChanges": {
+    "dovspace-paseo": "105d53142575b55b4e73b6a7da56fc928700e45d",
+    "project-management-agent-v4": "6b8cb61e3dbaa5b8fd8d98f24e90e1974269dd19"
+  },
+  "entrySha256": {
+    "before": "d5be3122f378ce8b16595441b552e19c49c7377dbb5673cb485212c88bb22e4b",
+    "after": "d312281c85dd26ae860d604b400312644e9a580b7dbd3134e7c141dd4a70957d",
+    "additionalWorkspaceCheck": "80549e33a1b9d7ad75a17de5b28e7f1218605a160a6a11f554bdcd2f87105510",
+    "publishedBefore": "3d18a306401cc64d08a49a8d8e8b55a90a938525bf44e289d65b286f703d646d",
+    "publishedAfter": "e5c4e52ddc52b5b260bdf168ae88b50fed177941a375b3e3661f067b24aa9ad4"
+  },
+  "beforeAndAfterSourceFiles": {
+    "apps/web/src/features/pm/service/service-project-list.tsx": {
+      "beforeSnapshot": "81bb32e39296b65721ffef304dbcbda9c05b4fd929a8d244e8e043e785436a7a",
+      "workspaceAtRecheck": "432755e815806a391f33959f6e36c10fbe55713d3cdbd369c602ba7fcd55516e",
+      "published": "566d6caedd49a998bda1337c1858e4683d09b1bae0a68462f1fe62426b685f5a"
+    },
+    "apps/web/src/views/pm/project-list-1.module.css": {
+      "beforeSnapshot": "b8150bf8a30bc0628f2b7ff2e3eb643a676595185a39f963614741c011a63f28",
+      "workspaceAtRecheck": "170a67cd2039e353386a97d22a11f396505e350b0782334a39f923c5e54e145b",
+      "published": "fb37c24837de301ff417fd3a1c8a8488aa87513e8aa297bd0bd0627ef11681e1"
+    },
+    "apps/web/src/views/pm/project-list-metrics.tsx": {
+      "beforeSnapshot": "972123c4c1baec81858af3d4593aa2f48cd18ac771e0e842723e70945db6034d",
+      "workspaceAtRecheck": "763c3e87d8b1a8f10cd53e842d1b0e244d9e05d1f761cc262d649b551684ce7b",
+      "published": "d9ff30f58684790ab3ed38d7ed15e9b406aff81a66e49af8ceafc12e3c96d65a"
+    },
+    "apps/web/src/features/pm/service/service-project-layout.tsx": {
+      "beforeSnapshot": "c1ea8df17f8b914d56d894edecd2d69f49f87c60418daa08aff8145668380e9f",
+      "workspaceAtRecheck": "63c153a111a0860c9c0bf8dbdf0147893fcac8c6ff760408b013f94204fc9147",
+      "published": "2eaac1f6a6e16f3ce8e810c1cb0812f393ee07da31d101f0daa1ee06d4439c46"
+    },
+    "apps/web/src/features/pm/service/service-project-layout.module.css": {
+      "beforeSnapshot": "c032f4981cc26d51a1b26c55683d36b6d55082c27681a151e4c98be2cb2a186a",
+      "workspaceAtRecheck": "0ebb1fc8b024f1ad526da0959cf4c68244b7d363b7432ef4afbc468c67f1cd35",
+      "published": "1d51a73f1e7ade56e701bfb375f8462027e031901bd76ff1d5702f98e00a211e"
+    },
+    "apps/web/src/routes.tsx": {
+      "beforeSnapshot": "6bb49cc70874fe32dcf645888496fc7664ed05ab8cc181bc5c28f6d05524fc89",
+      "workspaceAtRecheck": "afd8cc6d6011bb9e07144626605e313db6b859ce2b924f58e5459c3cfab42c69",
+      "published": "91eeec061b86f761a6d10e53416ec8d4ad8805f2587ce55e48959f5595c50fea"
+    },
+    "apps/web/src/features/pm/service/project-experience.tsx": {
+      "beforeSnapshot": "6d8e990ed02d924c71fe6c63df926be54995621478d5f455565ab39e29fd4f28",
+      "workspaceAtRecheck": "548f46711209546aea36679b9c07d940647f4a8a3a7eb737e85133afc7504962",
+      "published": "548f46711209546aea36679b9c07d940647f4a8a3a7eb737e85133afc7504962"
+    },
+    "apps/web/src/features/pm/markdown/CollectionGuide.tsx": {
+      "beforeSnapshot": null,
+      "workspaceAtRecheck": "ee4f884853afc1a493f29d0cb82782792aa7e52ae9282b1df222f55fd9e4a71e",
+      "published": "ee4f884853afc1a493f29d0cb82782792aa7e52ae9282b1df222f55fd9e4a71e"
+    },
+    "apps/web/src/features/pm/markdown/TaskCollectionView.tsx": {
+      "beforeSnapshot": "634bf47565325831a172098bd14f9589a96d4bbe11228b54da1f9887ea52aab9",
+      "workspaceAtRecheck": "a80f261c289f69905af1178b91697371696182fe379f9c7f15f4426339ddb5c4",
+      "published": "d6c4d0a1d720cb3cc6194a3f344f70709d88dea29b59607df9f0ba97fe108593"
+    },
+    "apps/web/src/features/pm/markdown/task-status-label.ts": {
+      "beforeSnapshot": "e13de51d6dcdf9e281c1a31e5ebd05af70df43a2a0f424fa35690bba7b13ff66",
+      "workspaceAtRecheck": "3321dad9d100a5067562e9bf541fcaf4f6e72cc4b2fb29ef7888ba9b60e23317",
+      "published": "3321dad9d100a5067562e9bf541fcaf4f6e72cc4b2fb29ef7888ba9b60e23317"
+    },
+    "apps/web/src/features/pm/markdown/views-scope.css": {
+      "beforeSnapshot": "ed8ef1a3daaf6308cba10d0e5dabe16c102dd5d62b61d550cbbde5fe98637e09",
+      "workspaceAtRecheck": "8f79c6adeea660a6332ff0c676fb412b88bc4473677ab358ea6a1cf18fb7538f",
+      "published": "8f79c6adeea660a6332ff0c676fb412b88bc4473677ab358ea6a1cf18fb7538f"
+    },
+    "apps/web/src/features/pm/markdown/workspace.tsx": {
+      "beforeSnapshot": "c6f021f35b9679000950c13de07f302ad40de580a292dea13d600a6aa86d7532",
+      "workspaceAtRecheck": "227b6172b8e36fdbf84ef52679c6d7b47755310f7c8546bc5435ffc8cdf2c884",
+      "published": "85f779cabd6dabe0325444c6103772cd23f3646bdc81e84a3845307eb73b3c4b"
+    },
+    "apps/web/src/features/pm/components/service-gantt.tsx": {
+      "beforeSnapshot": "5b948d97d2ca8bf0152d046e0133fb753f5c23bc7d2766cd02ad863ab5ab7d66",
+      "workspaceAtRecheck": "9cba3ebf8df4506b677f94fe6a2e85b87f93a0a44288f9b2d4fd278318e60fdf",
+      "published": "9cba3ebf8df4506b677f94fe6a2e85b87f93a0a44288f9b2d4fd278318e60fdf"
+    },
+    "apps/web/src/features/pm/components/service-calendar.tsx": {
+      "beforeSnapshot": "f7237956587f8745dc0e0fbc757429c3e8e4f26be60a4b5d7f3c07dcc5c21fa7",
+      "workspaceAtRecheck": "a3ea787a95398235d94a65a7c122e98a807493fbed31215db3e35121f874278d",
+      "published": "a3ea787a95398235d94a65a7c122e98a807493fbed31215db3e35121f874278d"
+    },
+    "apps/web/src/features/pm/components/service-collection-shared.tsx": {
+      "beforeSnapshot": "064eeccedce12f89a82b07cf05209267c44eadb144e950fad7b63d3605b68e3c",
+      "workspaceAtRecheck": "cbfc7c55143060eddde3f28f5271318beca15021c1ad00369f20fef521755eed",
+      "published": "cbfc7c55143060eddde3f28f5271318beca15021c1ad00369f20fef521755eed"
+    },
+    "apps/web/src/features/pm/components/schedule-overview.tsx": {
+      "beforeSnapshot": null,
+      "workspaceAtRecheck": "ee2f28c95fcb2ef7ad07f56c28a7646e66131498ff9c550819a4b6b7aa31b9b2",
+      "published": "ee2f28c95fcb2ef7ad07f56c28a7646e66131498ff9c550819a4b6b7aa31b9b2"
+    },
+    "apps/web/src/features/pm/components/schedule-overview.module.css": {
+      "beforeSnapshot": null,
+      "workspaceAtRecheck": "f930059b1488f5d4479e2be999acb4477350c2e237fb8af078ed1be38c065b72",
+      "published": "f930059b1488f5d4479e2be999acb4477350c2e237fb8af078ed1be38c065b72"
+    },
+    "apps/web/src/features/pm/components/calendar-shell.module.css": {
+      "beforeSnapshot": "c684bfa011f30139e159b6ba96467554c67f5b69dfa44a43c9f5f0eb387d8d63",
+      "workspaceAtRecheck": "d7b3c697d0482d581b2004bd4f5636c84652340511363b7aeeb5a47af512f077",
+      "published": "d7b3c697d0482d581b2004bd4f5636c84652340511363b7aeeb5a47af512f077"
+    },
+    "apps/web/src/features/pm/service/pm-core-schedule.tsx": {
+      "beforeSnapshot": "60c36e380947b994ba18c3966ffb576920f686eed65d28097bc4bdad2f81d218",
+      "workspaceAtRecheck": "6474e19a794dc1da3c0f334988636c8059cd2930ed87be9df7506ef7ecf0c00d",
+      "published": "6474e19a794dc1da3c0f334988636c8059cd2930ed87be9df7506ef7ecf0c00d"
+    },
+    "packages/pm-views/index.tsx": {
+      "beforeSnapshot": "0392832f16941217f3814ba75f5e198de3b32dcb1b39fe2d499d94684f2e0f9e",
+      "workspaceAtRecheck": "df6f9b070b957bbd1c75defe353f50d03bb23c029a0946d3a25b43fdc3db5202",
+      "published": "27f83a16c9ecaff389001797a95977336b805ee686ddf61324cb45709efe032d"
+    },
+    "packages/pm-views/status-label.ts": {
+      "beforeSnapshot": null,
+      "workspaceAtRecheck": "e13de51d6dcdf9e281c1a31e5ebd05af70df43a2a0f424fa35690bba7b13ff66",
+      "published": "e13de51d6dcdf9e281c1a31e5ebd05af70df43a2a0f424fa35690bba7b13ff66"
+    },
+    "packages/pm-views/KnowledgeGraph.tsx": {
+      "beforeSnapshot": "aebbc5627ad72c8221215a0ad67f0e2d006cf4749a6277330757526c0fde2e8d",
+      "workspaceAtRecheck": "759bb9a42f31e2352140f828963975049c46254e39225dd6a2d761027686704d",
+      "published": "759bb9a42f31e2352140f828963975049c46254e39225dd6a2d761027686704d"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "workspace": "18a43300-5d29-44b3-8984-7e7054a10226",
+  "checks": [
+    {
+      "file": "recovery-1440-after",
+      "overflow": 0
+    },
+    {
+      "file": "unknown-1440-after",
+      "overflow": 0
+    },
+    {
+      "file": "verify-1440-after",
+      "overflow": 0
+    },
+    {
+      "file": "agent-1440-after",
+      "overflow": 0
+    },
+    {
+      "file": "required-1440-after",
+      "overflow": 0
+    },
+    {
+      "file": "rejected-1440-after",
+      "overflow": 0
+    },
+    {
+      "file": "connect-1440-after",
+      "overflow": 0
+    },
+    {
+      "file": "scope-1440-after",
+      "overflow": 0
+    },
+    {
+      "file": "expired-1440-after",
+      "overflow": 0
+    },
+    {
+      "file": "consent-1440-after",
+      "overflow": 0
+    },
+    {
+      "file": "invite-1440-after",
+      "overflow": 0
+    },
+    {
+      "file": "guide-1440-after",
+      "overflow": 0
+    },
+    {
+      "verified": 1,
+      "invitation": 1,
+      "registration": 1,
+      "workspaceReturned": true
+    },
+    {
+      "width": 1440,
+      "connectionRestored": true,
+      "denialNotRetried": true,
+      "mail": 0,
+      "draftRestored": true
+    }
+  ]
+}

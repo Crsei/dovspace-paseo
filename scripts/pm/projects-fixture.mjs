@@ -103,6 +103,7 @@ async function seed(fixture, { projects, tasksPerProject }) {
 const types = {
   ".html": "text/html",
   ".js": "application/javascript",
+  ".mjs": "text/javascript",
   ".css": "text/css",
   ".json": "application/json",
   ".svg": "image/svg+xml",
@@ -112,17 +113,42 @@ const types = {
   ".wasm": "application/wasm",
 };
 
+function webAsset(roots, pathname, destination) {
+  const pm = pathname === "/pm" || pathname.startsWith("/pm/");
+  const agent = roots.agentWeb && pathname.startsWith("/agent/");
+  let root = roots.paseo;
+  let prefix = "/";
+  if (pm) {
+    root = roots.pm;
+    prefix = "/pm/";
+  } else if (agent) {
+    root = roots.agentWeb;
+    prefix = "/agent/";
+  }
+  if (!root) return null;
+  const asset =
+    destination === "document" || destination === "iframe"
+      ? "index.html"
+      : pathname.slice(prefix.length);
+  const file = path.resolve(root, asset);
+  return file.startsWith(root + path.sep) ? file : null;
+}
+
 // Same production files, API, cache policy and loopback link for both entry points.
 function edge(roots, getApi) {
   return createServer((req, res) => {
     const url = new URL(req.url, "http://127.0.0.1");
-    if (url.pathname.startsWith("/pm-api/")) {
+    if (roots.intercept?.(url, req, res)) return;
+    if (
+      url.pathname.startsWith("/pm-api/") ||
+      (roots.agentWeb && url.pathname.startsWith("/api/v1/"))
+    ) {
       // Optional loopback Agent API owned by the same disposable fixture.
       const agent = roots.agent && url.pathname.startsWith("/pm-api/agent/api/");
       const upstream = request(
         (agent
           ? roots.agent + url.pathname.slice("/pm-api/agent".length)
-          : getApi() + url.pathname.slice(7)) + url.search,
+          : getApi() + url.pathname.replace(/^\/pm-api\//, "/")) + url.search,
         {
           method: req.method,
           headers: req.headers,
@@ -137,14 +163,12 @@ function edge(roots, getApi) {
       req.pipe(upstream);
       return;
     }
-    const pm = url.pathname.startsWith("/pm/");
-    const root = pm ? roots.pm : roots.paseo;
-    const asset =
-      req.headers["sec-fetch-dest"] === "document" || req.headers["sec-fetch-dest"] === "iframe"
-        ? "index.html"
-        : url.pathname.slice(pm ? 4 : 1);
-    const file = path.resolve(root, asset);
-    if (!file.startsWith(root + path.sep)) return res.writeHead(404).end();
+    if (roots.agentWeb && url.pathname === "/pm/connect-agent") {
+      res.writeHead(302, { Location: "/agent/connect-agent" + url.search }).end();
+      return;
+    }
+    const file = webAsset(roots, url.pathname, req.headers["sec-fetch-dest"]);
+    if (!file) return res.writeHead(404).end();
     res.setHeader("Content-Type", types[path.extname(file)] ?? "application/octet-stream");
     res.setHeader("Cache-Control", "public, max-age=3600");
     createReadStream(file)
@@ -183,9 +207,16 @@ export async function withDatabase(repo, run) {
   try {
     const address = docker("port", container, "5432");
     process.env.TEST_DATABASE_URL = `postgresql://postgres:${password}@${address}/postgres`;
-    for (let i = 0; i < 60; i++) {
-      if (docker("logs", container).includes("PostgreSQL init process complete")) break;
-      await delay(250);
+    // initdb starts a temporary socket-only server. Wait for the final TCP
+    // listener, especially when concurrent browser fixtures slow down startup.
+    for (let i = 0; ; i++) {
+      try {
+        docker("exec", container, "pg_isready", "-q", "-h", "127.0.0.1", "-U", "postgres");
+        break;
+      } catch (error) {
+        if (i >= 119) throw error;
+        await delay(500);
+      }
     }
     const { createDashboardFixture } = await import(
       pathToFileURL(path.join(repo, "tests/dashboard-fixture.ts"))

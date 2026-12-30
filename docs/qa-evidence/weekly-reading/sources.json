@@ -1,0 +1,218 @@
+{
+  "workspace": "063b4967-1af6-4623-b2a8-dae9caf20fdb",
+  "projectId": "PRJ-001",
+  "taskId": "TASK-001",
+  "revision": "0086e8e42d43ec55233346cea5ec69254f6e382c28f6c3aab727eb2934b65f9b",
+  "first": {
+    "post": "908670e7-8309-4b4c-b6da-662e84fe6616",
+    "buildId": "6de8f595-04fb-4cf5-b5ca-f1766aa2a48d",
+    "outputId": "058dd165-2177-4685-8204-27a724db0971",
+    "evidence": "728607e9-cda4-4f5a-b694-7c99ac11f94c",
+    "passed": false
+  },
+  "second": {
+    "post": "790e8ec7-0ac9-4353-ac62-b69edc4b2878",
+    "buildId": "52db6455-cda3-4410-9928-463f2c4d2adf",
+    "outputId": "c8cbc535-0d2d-483c-910c-876789ac1ec5",
+    "evidence": "f762d977-45e7-4399-ae89-fbd2bced1f64",
+    "passed": true
+  },
+  "note": "107e9a00-3a33-42b4-bafe-545d60997049",
+  "spec": "DOC-001",
+  "decision": "31149f56-e9a7-4313-bdc8-8b31985964c4",
+  "other": "76776f42-74d8-41ce-b559-7a064d2e5e77",
+  "change": "340766b4-f231-4e37-9ed5-e0943476f34d",
+  "proposalTaskRevision": "0086e8e42d43ec55233346cea5ec69254f6e382c28f6c3aab727eb2934b65f9b",
+  "phase": "running",
+  "actions": [
+    {
+      "id": "27",
+      "action": "CreateTaskComment",
+      "commandId": "f92bbfd4-7d19-4548-bf1e-a5dca7c814e4",
+      "targetId": "3bef6984-b6ba-4307-a87f-71fa443a8261",
+      "occurredAt": "2026-12-26T23:20:32.470Z"
+    },
+    {
+      "id": "26",
+      "action": "ProductChange:approved",
+      "commandId": "5432440b-6df7-4f53-a415-7fe41114313a",
+      "targetId": "340766b4-f231-4e37-9ed5-e0943476f34d",
+      "occurredAt": "2026-12-26T23:20:32.420Z"
+    },
+    {
+      "id": "25",
+      "action": "ProductChange:proposed",
+      "commandId": "340766b4-f231-4e37-9ed5-e0943476f34d",
+      "targetId": "340766b4-f231-4e37-9ed5-e0943476f34d",
+      "occurredAt": "2026-12-26T23:20:32.385Z"
+    },
+    {
+      "id": "24",
+      "action": "AddArtifactVersion",
+      "commandId": "23ba46cb-aacb-4106-a884-215229deb893",
+      "targetId": "3c4dfd76-77b5-4e75-838a-ccfb1bf7f53f",
+      "occurredAt": "2026-12-26T23:20:32.324Z"
+    },
+    {
+      "id": "23",
+      "action": "AddArtifactVersion",
+      "commandId": "23ba46cb-aacb-4106-a884-215229deb893",
+      "targetId": "cff7fd8e-87a7-47ab-8c35-6b7a7d050f3c",
+      "occurredAt": "2026-12-26T23:20:32.320Z"
+    },
+    {
+      "id": "22",
+      "action": "AddArtifactVersion",
+      "commandId": "23ba46cb-aacb-4106-a884-215229deb893",
+      "targetId": "76776f42-74d8-41ce-b559-7a064d2e5e77",
+      "occurredAt": "2026-12-26T23:20:32.318Z"
+    },
+    {
+      "id": "21",
+      "action": "StageUpload",
+      "commandId": "cf47989c-20c1-48c4-80d5-a63f77fd19bd",
+      "targetId": "cff7fd8e-87a7-47ab-8c35-6b7a7d050f3c",
+      "occurredAt": "2026-12-26T23:20:32.270Z"
+    },
+    {
+      "id": "20",
+      "action": "CreateTaskComment",
+      "commandId": "2e75c85c-e58a-4484-bbd9-8f9a57cdd52c",
+      "targetId": "790e8ec7-0ac9-4353-ac62-b69edc4b2878",
+      "occurredAt": "2026-12-26T23:20:32.039Z"
+    },
+    {
+      "id": "19",
+      "action": "RecordEvidence",
+      "commandId": "d74c236a-52f7-4883-bb7f-113d49d9600f",
+      "targetId": "f762d977-45e7-4399-ae89-fbd2bced1f64",
+      "occurredAt": "2026-12-26T23:20:32.003Z"
+    },
+    {
+      "id": "18",
+      "action": "RegisterArtifact",
+      "commandId": "2b605823-b9a6-40ce-9cec-7a08459aa81a",
+      "targetId": "4a1c743e-a1d5-4a34-8901-cf0a2283aa19",
+      "occurredAt": "2026-12-26T23:20:31.951Z"
+    },
+    {
+      "id": "17",
+      "action": "RegisterArtifact",
+      "commandId": "2b605823-b9a6-40ce-9cec-7a08459aa81a",
+      "targetId": "c8cbc535-0d2d-483c-910c-876789ac1ec5",
+      "occurredAt": "2026-12-26T23:20:31.949Z"
+    },
+    {
+      "id": "16",
+      "action": "RegisterArtifact",
+      "commandId": "2b605823-b9a6-40ce-9cec-7a08459aa81a",
+      "targetId": "796a5b69-e53b-4821-8c98-39a988779b72",
+      "occurredAt": "2026-12-26T23:20:31.947Z"
+    },
+    {
+      "id": "15",
+      "action": "StageUpload",
+      "commandId": "652ce5bb-de4d-4abc-afe5-5f2177e6c645",
+      "targetId": "4a1c743e-a1d5-4a34-8901-cf0a2283aa19",
+      "occurredAt": "2026-12-26T23:20:31.905Z"
+    },
+    {
+      "id": "14",
+      "action": "RegisterArtifact",
+      "commandId": "a6b36b19-20c0-4871-b3a7-b72dacdafa33",
+      "targetId": "7f4e7627-4f97-499c-8232-7bb1be6419f4",
+      "occurredAt": "2026-12-26T23:20:31.859Z"
+    },
+    {
+      "id": "13",
+      "action": "RegisterArtifact",
+      "commandId": "a6b36b19-20c0-4871-b3a7-b72dacdafa33",
+      "targetId": "52db6455-cda3-4410-9928-463f2c4d2adf",
+      "occurredAt": "2026-12-26T23:20:31.857Z"
+    },
+    {
+      "id": "12",
+      "action": "RegisterArtifact",
+      "commandId": "a6b36b19-20c0-4871-b3a7-b72dacdafa33",
+      "targetId": "686764c0-0b81-44d5-a745-a3f277737ab2",
+      "occurredAt": "2026-12-26T23:20:31.855Z"
+    },
+    {
+      "id": "11",
+      "action": "StageUpload",
+      "commandId": "46d409d5-4c04-4c1e-b161-6b1e87a01b8f",
+      "targetId": "7f4e7627-4f97-499c-8232-7bb1be6419f4",
+      "occurredAt": "2026-12-26T23:20:31.808Z"
+    },
+    {
+      "id": "10",
+      "action": "CreateTaskComment",
+      "commandId": "1e35dd30-6e0f-4fc6-8372-403c84b98576",
+      "targetId": "908670e7-8309-4b4c-b6da-662e84fe6616",
+      "occurredAt": "2026-12-26T23:20:31.291Z"
+    },
+    {
+      "id": "9",
+      "action": "RecordEvidence",
+      "commandId": "5e8dce5b-892a-4897-8d48-c5d6176b6826",
+      "targetId": "728607e9-cda4-4f5a-b694-7c99ac11f94c",
+      "occurredAt": "2026-12-26T23:20:31.244Z"
+    },
+    {
+      "id": "8",
+      "action": "RegisterArtifact",
+      "commandId": "d0688656-d828-418d-b779-ddb2d1b8774a",
+      "targetId": "2a5b5229-d4a4-4e37-a897-24d8a00d90ec",
+      "occurredAt": "2026-12-26T23:20:31.181Z"
+    },
+    {
+      "id": "7",
+      "action": "RegisterArtifact",
+      "commandId": "d0688656-d828-418d-b779-ddb2d1b8774a",
+      "targetId": "058dd165-2177-4685-8204-27a724db0971",
+      "occurredAt": "2026-12-26T23:20:31.179Z"
+    },
+    {
+      "id": "6",
+      "action": "RegisterArtifact",
+      "commandId": "d0688656-d828-418d-b779-ddb2d1b8774a",
+      "targetId": "3c4dfd76-77b5-4e75-838a-ccfb1bf7f53f",
+      "occurredAt": "2026-12-26T23:20:31.176Z"
+    },
+    {
+      "id": "5",
+      "action": "StageUpload",
+      "commandId": "f0e79716-8c83-44dc-9748-f43da6f472a5",
+      "targetId": "2a5b5229-d4a4-4e37-a897-24d8a00d90ec",
+      "occurredAt": "2026-12-26T23:20:31.117Z"
+    },
+    {
+      "id": "4",
+      "action": "RegisterArtifact",
+      "commandId": "5ef1460c-d7f3-401f-84cc-54631a55377b",
+      "targetId": "634bbb90-c46d-4848-88b4-2f71dc21e173",
+      "occurredAt": "2026-12-26T23:20:31.036Z"
+    },
+    {
+      "id": "3",
+      "action": "RegisterArtifact",
+      "commandId": "5ef1460c-d7f3-401f-84cc-54631a55377b",
+      "targetId": "6de8f595-04fb-4cf5-b5ca-f1766aa2a48d",
+      "occurredAt": "2026-12-26T23:20:31.030Z"
+    },
+    {
+      "id": "2",
+      "action": "RegisterArtifact",
+      "commandId": "5ef1460c-d7f3-401f-84cc-54631a55377b",
+      "targetId": "d00a250c-5107-42f2-a251-eb07dd361a2f",
+      "occurredAt": "2026-12-26T23:20:31.027Z"
+    },
+    {
+      "id": "1",
+      "action": "StageUpload",
+      "commandId": "fcb7dcd2-9266-4919-9c0e-5f6d088ec9fa",
+      "targetId": "634bbb90-c46d-4848-88b4-2f71dc21e173",
+      "occurredAt": "2026-12-26T23:20:30.965Z"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "entry": "http://127.0.0.1:3224/pm/",
+  "base": "settings-43-20261226-223112",
+  "before": "3d18a306401cc64d08a49a8d8e8b55a90a938525bf44e289d65b286f703d646d",
+  "after": "e5c4e52ddc52b5b260bdf168ae88b50fed177941a375b3e3661f067b24aa9ad4",
+  "time": "2026-12-26T23:05:59+08:00",
+  "filesVerified": 964,
+  "added": 119,
+  "entryResourcesFetched": 6,
+  "previousEntryAssetFetched": true,
+  "backendRestarted": false,
+  "pm3225UpdatedByThisRun": false,
+  "publicPage": [
+    {
+      "width": 1440,
+      "title": "Dovspace",
+      "loginLanding": true,
+      "overflow": 0,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "title": "Dovspace",
+      "loginLanding": true,
+      "overflow": 0,
+      "pageErrors": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "legacy": ["tree", "dependencies"],
+  "selected": "TASK-002",
+  "languageSwitch": true,
+  "modeSwitch": true,
+  "queryPreserved": true,
+  "noDependency": true,
+  "partialRead": true,
+  "viewingKeptRevisions": true,
+  "archivedAndRestored": "PRJ-006"
+}

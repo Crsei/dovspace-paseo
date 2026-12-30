@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dovspace · 连接、账号与跨月周报</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        font-family: Inter, "Noto Sans SC", system-ui, sans-serif;
+        color: #202321;
+        background: #f4f5f3;
+        font-size: 15px;
+        line-height: 1.6;
+        --ink: #252a27;
+        --muted: #606662;
+        --accent: #176451;
+        --border: #d7dcd8;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 1780px;
+        padding: 26px clamp(16px, 3vw, 52px) 42px;
+        margin: auto;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      header,
+      nav,
+      .bar,
+      figcaption,
+      .tail,
+      .group {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      header,
+      .bar,
+      figcaption,
+      .tail {
+        justify-content: space-between;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 20px;
+      }
+      .brand {
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        font-size: 21px;
+      }
+      .group {
+        color: #666e68;
+        font-size: 13px;
+        gap: 14px;
+      }
+      h1 {
+        letter-spacing: -0.035em;
+        line-height: 1.35;
+        font-size: clamp(24px, 2.1vw, 37px);
+        font-weight: 650;
+        margin: 24px 0 8px;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+      }
+      nav {
+        margin: 22px 0;
+        gap: 6px;
+      }
+      button {
+        appearance: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font: inherit;
+        font-size: 14px;
+        padding: 8px 14px;
+        color: #555f5a;
+        background: transparent;
+        border-radius: 7px;
+      }
+      button:hover {
+        background: #e6eae6;
+        color: #17241f;
+      }
+      button[aria-pressed="true"] {
+        background: var(--ink);
+        color: #fff;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #6486d3;
+        outline-offset: 3px;
+      }
+      .device {
+        display: flex;
+        gap: 4px;
+      }
+      .device button {
+        border: 1px solid var(--border);
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+      .device button[aria-pressed="true"] {
+        background: white;
+        color: var(--accent);
+        border-color: #689988;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .caption {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        margin: 8px auto 24px;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      figcaption {
+        font-size: 14px;
+        gap: 6px;
+        justify-content: flex-start;
+        margin: 8px 0 12px;
+        color: var(--ink);
+      }
+      figcaption b {
+        font-size: 12px;
+        border-radius: 4px;
+        color: #494f4b;
+        background: #e3e6e3;
+        padding: 2px 8px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      figure + figure b {
+        background: #dcebe4;
+        color: var(--accent);
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid #d2d6d2;
+        border-radius: 9px;
+        box-shadow: 0 2px 6px #1b36240a;
+      }
+      img:hover {
+        border-color: #6e8c7e;
+        cursor: zoom-in;
+      }
+      .phone {
+        max-width: 858px;
+      }
+      .tail {
+        border-top: 1px solid var(--border);
+        padding-top: 16px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #snapshot {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 12px;
+        display: none;
+      }
+      .print main {
+        padding: 26px 32px 32px;
+        max-width: none;
+      }
+      .print header,
+      .print nav,
+      .print .bar,
+      .print .tail,
+      .print #intro {
+        display: none;
+      }
+      .print h1 {
+        margin: 0 0 10px;
+        font-size: 28px;
+      }
+      .print #snapshot {
+        display: block;
+      }
+      .print section {
+        margin: 0;
+        max-width: none;
+      }
+      .print figcaption {
+        font-size: 17px;
+      }
+      .print figcaption b {
+        font-size: 15px;
+      }
+      @media (max-width: 760px) {
+        section {
+          grid-template-columns: 1fr;
+        }
+        button {
+          padding: 8px 10px;
+          min-height: 44px;
+        }
+        .phone {
+          max-width: 390px;
+        }
+        .group {
+          gap: 8px;
+        }
+        .caption {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="group"><span class="brand">Dovspace</span><span>跨月周报 / A18、A19</span></div>
+        <div class="group">
+          <span>2026-12-26 · 隔离 Web</span><a href="README.md">验证记录 ↗</a>
+        </div>
+      </header>
+      <nav id="steps" aria-label="选择场景"></nav>
+      <h1 id="title"></h1>
+      <div id="snapshot"></div>
+      <p id="intro" aria-live="polite"></p>
+      <div class="bar" style="margin: 22px 0 14px">
+        <div class="device" aria-label="视口">
+          <button data-width="1440">桌面 · 1440 × 900</button
+          ><button data-width="390">手机 · 390 × 844</button>
+        </div>
+        <span class="caption">点图打开原尺寸　·　左右方向键切换场景</span>
+      </div>
+      <section aria-label="页面对照" id="pair"></section>
+      <div class="tail">
+        <span>前九组为同条件对比，后四组展示操作过程。手机图来自浏览器视口。</span
+        ><a href="journey.json">查看隔离任务记录 ↗</a>
+      </div>
+    </main>
+    <script>
+      const scenes = [
+        [
+          "agent",
+          "Agent 断连",
+          "服务断开时，先让用户恢复工作",
+          "用旧工作区入口打开 Agent，服务返回 503。重连独立检查主机访问权限，返回项目管理仍在原工作区。",
+          "agent-W-before",
+          "agent-W-after",
+          "同时要求输入令牌和重连",
+          "只显示重连与返回",
+        ],
+        [
+          "connect",
+          "外部连接",
+          "只重查发起过的连接",
+          "模拟外部客户端请求。网络恢复后重新读取同一请求，没有批准、拒绝或重新发起授权。",
+          "connect-W-before",
+          "connect-W-after",
+          "显示服务错误与撤销入口",
+          "说明重新核验不会批准连接",
+        ],
+        [
+          "expired",
+          "失效链接",
+          "新链接从发起连接的客户端获取",
+          "服务拒绝了过期或无效的请求。已失效的链接不能继续批准，页面也不向未经验证的地址跳转。",
+          "expired-W-before",
+          "expired-W-after",
+          "失效后还可反复重查",
+          "提示回原客户端发起新连接",
+        ],
+        [
+          "consent",
+          "授权范围",
+          "提交前看清给谁、给什么权限",
+          "默认只读，明确选择工作区和项目。可直接拒绝。完整访问仍要求额外确认。",
+          "consent-W-before",
+          "consent-W-after",
+          "身份和权限散落在表单中",
+          "操作旁汇总客户端、目标和范围",
+        ],
+        [
+          "recovery",
+          "邮件关闭",
+          "不能发信时，先说明恢复方式",
+          "关闭邮件找回后直接返回登录，或联系管理员确认其他方式。无需填写邮箱。",
+          "recovery-W-before",
+          "recovery-W-after",
+          "先承诺发信，再说明限制",
+          "先说明未开放，再给可用出口",
+        ],
+        [
+          "unknown",
+          "检查失败",
+          "查不到状态时，可以只重查",
+          "服务恢复后，确认邮件找回可用才显示输入框。检查过程中发送邮件的请求数为零。",
+          "unknown-W-before",
+          "unknown-W-after",
+          "禁用表单，没有重查按钮",
+          "重查状态，不发邮件",
+        ],
+        [
+          "verify",
+          "验证链接",
+          "验证地址不完整时，先找原邮件",
+          "未提供完整验证链接，直接给出重新申请或返回登录的入口。不会要求为无效链接填写密码。",
+          "verify-W-before",
+          "verify-W-after",
+          "先要求登录",
+          "先说明缺少完整链接",
+        ],
+        [
+          "invite",
+          "邀请账号",
+          "当前账号和受邀账号不同",
+          "同一位周报操作者打开其他人的测试邀请。未提交接受请求。原账号可以从账号安全退出。",
+          "invite-W-before",
+          "invite-W-after",
+          "表单仍占据操作区",
+          "收起接受表单，给出切换账号的路径",
+        ],
+        [
+          "guide",
+          "首次引导",
+          "先决定是否要修改个人资料",
+          "从首页草稿进入设置。可展开编辑并保存，也可仅查看、跳过或继续原工作。设置 AI 是可选步骤。",
+          "guide-W-before",
+          "guide-W-after",
+          "首屏先呈现整张表单",
+          "先看当前姓名和可选操作",
+        ],
+        [
+          "token",
+          "令牌核对",
+          "只有主机要求验证才显示令牌框",
+          "使用模拟响应检查服务恢复和凭据被拒。两张截图都不包含填写值。",
+          "required-W-after",
+          "rejected-W-after",
+          "服务明确要求验证",
+          "拒绝后清空输入，允许重试",
+        ],
+        [
+          "return",
+          "回到周报",
+          "返回后，刚写的问题仍在",
+          "两次使用同一账号。手机跳过个人资料，桌面保存一次并确认已查看。两次都没有写入 AI 配置。",
+          "optional-W",
+          "resumed-W",
+          "允许稍后配置 AI",
+          "恢复未共享的跨月周报问题",
+        ],
+        [
+          "check",
+          "首版核对",
+          "从冲突到补测",
+          "首版漏了 3 月 1 日。首次发布标为 v1，补测单保留发布和原件标识。",
+          "check-W-after",
+          "retest-W-after",
+          "对照页面与 CSV",
+          "核对补测草稿",
+        ],
+        [
+          "close",
+          "审核回查",
+          "第二份 v1 恢复了 3 月 1 日",
+          "隔离账号提交审核后回到故事，打开引用的首版再返回原章节。该步骤在桌面完成。",
+          "review-confirm",
+          "story-return",
+          "逐条复核修复版",
+          "从原版依据返回故事",
+        ],
+      ];
+      const el = (id) => document.getElementById(id);
+      function render() {
+        const [id, sz] = location.hash.slice(1).split("/");
+        const step = scenes.find((x) => x[0] === id) || scenes[0];
+        const desktop = step[0] === "close";
+        const w = desktop ? "1440" : sz === "390" ? "390" : "1440";
+        const compare = step[4].endsWith("-before");
+        el("title").textContent = step[2];
+        el("intro").textContent = step[3];
+        el("snapshot").textContent =
+          "Dovspace   /   跨月周报　·　" +
+          (w === "390" ? "手机视口 390 × 844" : "桌面视口 1440 × 900") +
+          "　·　隔离环境　·　2026-12-26";
+        const go = (s, size) => {
+          location.hash = s[0] + "/" + size;
+        };
+        const controls = el("steps");
+        controls.replaceChildren();
+        for (const s of scenes) {
+          const b = document.createElement("button");
+          b.textContent = s[1];
+          b.setAttribute("aria-pressed", s === step);
+          b.onclick = () => go(s, sz || w);
+          controls.appendChild(b);
+        }
+        for (const b of document.querySelectorAll("[data-width]")) {
+          b.hidden = desktop && b.dataset.width === "390";
+          b.setAttribute("aria-pressed", b.dataset.width === w);
+          b.onclick = () => go(step, b.dataset.width);
+        }
+        const pair = el("pair");
+        pair.className = w === "390" ? "phone" : "";
+        pair.replaceChildren();
+        for (let i = 0; i < 2; i++) {
+          const fig = document.createElement("figure"),
+            label = document.createElement("figcaption"),
+            b = document.createElement("b"),
+            a = document.createElement("a"),
+            im = new Image();
+          b.textContent = compare ? ["改造前", "改造后"][i] : ["01", "02"][i];
+          label.append(b, step[6 + i]);
+          im.alt = step[1] + " · " + label.textContent;
+          im.src = step[4 + i].replace("-W", "-" + w) + ".png";
+          a.href = im.src;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.appendChild(im);
+          fig.append(label, a);
+          pair.append(fig);
+        }
+        document.onkeydown = (e) => {
+          if (!["ArrowLeft", "ArrowRight"].includes(e.key) || e.altKey || e.metaKey || e.ctrlKey)
+            return;
+          e.preventDefault();
+          go(
+            scenes[
+              (scenes.indexOf(step) + (e.key === "ArrowRight" ? 1 : -1) + scenes.length) %
+                scenes.length
+            ],
+            sz || w,
+          );
+        };
+      }
+      window.addEventListener("hashchange", render);
+      render();
+    </script>
+  </body>
+</html>

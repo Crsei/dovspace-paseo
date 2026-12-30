@@ -1,0 +1,56 @@
+{
+  "web": {
+    "path": "3224/pm/",
+    "previous": "c86c91f1eb456056361c06cbbfdacb22b664f3a1d503f9c86f84259a0849bdb5",
+    "current": "3341d4a9a0f5bc9a9940837c3a5a1ce562df6db86ababa71f32e3be5d61bc8c0",
+    "checked": 928,
+    "added": 91
+  },
+  "agent-web": {
+    "path": "3224/agent/",
+    "previous": "6c984f93cdade6719d40e2ad96dc91550b2335565dc47bc6c5499bc08401f220",
+    "current": "14e795c9ef2cd467c5aff3df0759cc771ffc2b9dacce909ef0766d1f3b08f487",
+    "checked": 791,
+    "added": 34
+  },
+  "3225/pm/": "d4c3eed80f3e8fc1f61e1613d3e2e1cbaed425c20d1585ce71c4ae948a905781",
+  "8081/pm/": "d4c3eed80f3e8fc1f61e1613d3e2e1cbaed425c20d1585ce71c4ae948a905781",
+  "sharedAgentWeb": true,
+  "oldFilesRetained": true,
+  "smoke": {
+    "recovery": {
+      "width": 390,
+      "status": 200,
+      "ui": true,
+      "writes": 0,
+      "pageErrors": 0
+    },
+    "verification": {
+      "width": 1440,
+      "status": 200,
+      "ui": true,
+      "writes": 0,
+      "pageErrors": 0
+    },
+    "invalidConnection": {
+      "width": 390,
+      "status": 200,
+      "ui": true,
+      "writes": 0,
+      "pageErrors": 0
+    },
+    "login": {
+      "width": 1440,
+      "status": 200,
+      "ui": true,
+      "writes": 0,
+      "pageErrors": 0
+    }
+  },
+  "provenance": {
+    "files": 788,
+    "modules": 141,
+    "notices": 58,
+    "manifest": "463971e67dc4cdfe9630befdedb8fd2aeba9d16e5e8542a46a59549d34386d10"
+  }
+}

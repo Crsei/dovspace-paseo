@@ -1,0 +1,11 @@
+{
+  "incomplete": true,
+  "recovered": true,
+  "missing": true,
+  "wrong-project": true,
+  "loading": true,
+  "unknown": true,
+  "object-unavailable": true,
+  "offline": true,
+  "back-online": true
+}
