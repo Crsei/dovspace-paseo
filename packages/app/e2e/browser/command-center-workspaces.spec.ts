@@ -304,8 +304,9 @@ test.describe("Compact sidebar inspection", () => {
     await openSidebar(page);
     await page
       .getByTestId("sidebar-project-empty-state")
-      .getByRole("button", { name: "Import session", exact: true })
+      .getByTestId("sidebar-import-conversations")
       .click();
+    await page.getByTestId("sidebar-import-resume").click();
     await expect(page.getByTestId("import-session-sheet")).toBeVisible();
     await page.getByRole("button", { name: "Close", exact: true }).click();
     await expect(page.getByTestId("import-session-sheet")).not.toBeVisible();

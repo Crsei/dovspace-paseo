@@ -354,6 +354,16 @@ test("captures the desktop import sheet and command-center entry", async ({ page
   });
 });
 
+test("the workspace menu restores a conversation without the Bots plugin", async ({ page }) => {
+  const flow = new ImportSessionFlow(page);
+  await flow.openWorkspace(scenario.project.workspaceId, { width: 1280, height: 800 });
+  await expect(page.getByTestId("sidebar-import-conversations")).toHaveCount(0);
+  await flow.openFromWorkspaceHeader();
+  await page.getByTestId("import-session-search").fill("Root session 13");
+  await flow.importSession("fixture-root-13");
+  await expect(page.getByText("Review fixture item 13", { exact: true }).first()).toBeVisible();
+});
+
 test("large import lists keep mounted rows bounded and remain scrollable", async ({
   page,
 }, testInfo) => {

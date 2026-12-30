@@ -1,5 +1,5 @@
 import { SidebarViewSlot } from "@/plugins/sidebar-view";
-import { useWorkbenchNavigation } from "@/features/pm-container/page-store";
+import { useWorkbenchSidebar } from "@/features/pm-container/workbench-sidebar";
 import { useAddHost } from "@/hosts/add-host";
 import {
   CircleGauge,
@@ -55,9 +55,10 @@ import {
 } from "@/components/sidebar-resize-handle-layout";
 import { HostPicker } from "@/components/hosts/host-picker";
 import { SidebarDisplayPreferencesMenu } from "@/components/sidebar/display-preferences/menu";
+import { ProjectImportHost } from "@/components/project-import/sheet";
 import { SidebarSeparator } from "@/components/sidebar/sidebar-separator";
 import { SidebarToastRegion } from "@/components/sidebar/sidebar-toast-region";
-import { SidebarNavRows, useVisibleSidebarNavItems } from "@/components/sidebar/sidebar-nav-rows";
+import { SidebarNavRows } from "@/components/sidebar/sidebar-nav-rows";
 import { SidebarFooterIconHighlight } from "@/components/sidebar/sidebar-footer-icon-highlight";
 import { SidebarHelpMenu } from "@/components/sidebar/sidebar-help-menu";
 import { SidebarFooterOverflowMenu } from "@/components/sidebar/sidebar-footer-overflow-menu";
@@ -137,6 +138,7 @@ interface SidebarSharedProps {
   handleRefresh: () => void;
   handleOpenProject: () => void;
   handleImportSession: () => void;
+  workspacesSectionHeader: React.ReactElement;
   handleSettings: () => void;
   labels: SidebarLabels;
   handleAddHost: () => void;
@@ -212,6 +214,10 @@ export const LeftSidebar = memo(function LeftSidebar({
 
   const openProjectPicker = useOpenAddProject();
   const { open: openImportSession, sheet: importSessionSheet } = useImportSession();
+  const workspacesSectionHeader = useMemo(
+    () => <WorkspacesSectionHeader groupMode={groupMode} />,
+    [groupMode],
+  );
 
   // Workspace destinations close the overlay; Settings retains it for the return journey.
   const handleOpenProject = useCallback(() => {
@@ -270,6 +276,7 @@ export const LeftSidebar = memo(function LeftSidebar({
   const handlers = {
     handleOpenProject,
     handleImportSession: openImportSession,
+    workspacesSectionHeader,
     handleSettings,
     handleAddHost,
     handleOpenHostSettings,
@@ -298,6 +305,7 @@ export const LeftSidebar = memo(function LeftSidebar({
         )}
       </RetainedPanelActivity>
       {importSessionSheet}
+      <ProjectImportHost projects={projects} />
     </>
   );
 });
@@ -587,6 +595,7 @@ function MobileSidebar({
   handleRefresh,
   handleOpenProject,
   handleImportSession,
+  workspacesSectionHeader,
   handleSettings,
   labels,
   handleAddHost,
@@ -598,10 +607,7 @@ function MobileSidebar({
   const insets = useSafeAreaInsets();
   const hasActiveHostFilter = useSidebarViewStore((state) => state.hostFilters.length > 0);
   const { gesture: closeGesture, gestureRef: closeGestureRef } = useCloseAgentListGesture();
-  const integrated = useWorkbenchNavigation();
-  const { visibleItems, setHeaderOverrideId, workbenchActive } =
-    useVisibleSidebarNavItems(integrated);
-  const showingWorkbench = integrated && workbenchActive;
+  const { visibleItems, setHeaderOverrideId, showingWorkbench } = useWorkbenchSidebar();
   const agentActive = active && !showingWorkbench;
 
   const handleWorkspacePress = useCallback(() => {
@@ -687,7 +693,7 @@ function MobileSidebar({
                 onImportSession={handleImportSession}
                 parentGestureRef={closeGestureRef}
                 dragGestureHostActive={agentActive}
-                listHeaderComponent={workspacesSectionHeaderElement}
+                listHeaderComponent={workspacesSectionHeader}
               />
             )}
           </SidebarToastRegion>
@@ -769,6 +775,8 @@ function useWorkbenchIconDock(active: boolean, overlay: boolean, divided: boolea
   return enabled && icons;
 }
 
+const dockedSidebar = { dockedSidebar: "" };
+
 function DesktopSidebar({
   theme,
   workspaceGroups,
@@ -788,6 +796,7 @@ function DesktopSidebar({
   handleRefresh,
   handleOpenProject,
   handleImportSession,
+  workspacesSectionHeader,
   handleSettings,
   labels,
   handleAddHost,
@@ -867,10 +876,8 @@ function DesktopSidebar({
     ],
   );
 
-  const integrated = useWorkbenchNavigation();
-  const { visibleItems, setHeaderOverrideId, workbenchActive } =
-    useVisibleSidebarNavItems(integrated);
-  const showingWorkbench = integrated && workbenchActive;
+  const { visibleItems, setHeaderOverrideId, showingWorkbench, workbenchActive } =
+    useWorkbenchSidebar();
   const agentActive = active && !showingWorkbench;
   const iconDock = useWorkbenchIconDock(showingWorkbench, overlay, divisionLayout !== null);
   const resizeAnimatedStyle = useAnimatedStyle(() => ({
@@ -927,7 +934,10 @@ function DesktopSidebar({
       closeGesture={closeGesture}
     >
       <Animated.View style={desktopSidebarStyle}>
-        <View style={desktopSidebarBorderStyle}>
+        <View
+          style={desktopSidebarBorderStyle}
+          dataSet={isWeb && !overlay ? dockedSidebar : undefined}
+        >
           <View style={styles.sidebarDragArea}>
             {showsChromeRow && !iconDock ? (
               <View style={styles.desktopChromeRow}>
@@ -976,7 +986,7 @@ function DesktopSidebar({
                   onWorkspacePress={closeSidebar}
                   parentGestureRef={closeGestureRef}
                   dragGestureHostActive={agentActive}
-                  listHeaderComponent={workspacesSectionHeaderElement}
+                  listHeaderComponent={workspacesSectionHeader}
                 />
               )}
             </SidebarToastRegion>
@@ -1021,9 +1031,12 @@ function DesktopSidebar({
   );
 }
 
-function WorkspacesSectionHeader() {
+function WorkspacesSectionHeader({ groupMode }: { groupMode: SidebarGroupMode }) {
+  const { t } = useTranslation();
   return (
-    <SidebarSectionHeader title="Workspaces">
+    <SidebarSectionHeader
+      title={groupMode === "project" ? t("settings.projects") : t("shell.commandCenter.workspaces")}
+    >
       <Tooltip delayDuration={300}>
         <TooltipTrigger asChild>
           <View>
@@ -1031,16 +1044,12 @@ function WorkspacesSectionHeader() {
           </View>
         </TooltipTrigger>
         <TooltipContent side="bottom" align="center" offset={8}>
-          <IconTooltipContent label="Display preferences" />
+          <IconTooltipContent label={t("sidebar.display.trigger")} />
         </TooltipContent>
       </Tooltip>
     </SidebarSectionHeader>
   );
 }
-
-// Stable element so the sidebar list's listHeaderComponent prop keeps identity across
-// renders (WorkspacesSectionHeader takes no props).
-const workspacesSectionHeaderElement = <WorkspacesSectionHeader />;
 
 // Static styles for Animated.Views — must NOT use Unistyles dynamic theme to
 // avoid the "Unable to find node on an unmounted component" crash when Unistyles

@@ -19,6 +19,7 @@ interface UseImportSessionResult {
 
 interface ImportedAgentTarget {
   id: string;
+  provider?: string;
   cwd: string;
 }
 
@@ -38,7 +39,11 @@ export function useNavigateToImportedAgent(
       if (!normalizedServerId) return;
       const project = await openProject(agent.cwd);
       if (project.ok) {
-        navigateToAgent({ serverId: normalizedServerId, agentId: agent.id });
+        navigateToAgent({
+          serverId: normalizedServerId,
+          agentId: agent.id,
+          asTab: agent.provider === "codex",
+        });
       }
     },
     [normalizedServerId, openProject],

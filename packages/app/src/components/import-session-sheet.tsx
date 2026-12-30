@@ -8,6 +8,7 @@ import type {
 } from "@getpaseo/client/internal/daemon-client";
 import type { AgentProvider } from "@getpaseo/protocol/agent-types";
 import { ChevronDown, Inbox, Layers, RotateCw } from "lucide-react-native";
+import { isWriterConflict } from "./project-import/model";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import {
   AdaptiveModalSheet,
@@ -162,6 +163,7 @@ interface SheetStatusMessagesProps {
   isLoadingSessions: boolean;
   hasRows: boolean;
   importErrored: boolean;
+  writerConflict?: boolean;
 }
 
 function SheetStatusMessages({
@@ -171,6 +173,7 @@ function SheetStatusMessages({
   isLoadingSessions,
   hasRows,
   importErrored,
+  writerConflict,
 }: SheetStatusMessagesProps) {
   const { theme } = useUnistyles();
   const { t } = useTranslation();
@@ -192,7 +195,13 @@ function SheetStatusMessages({
         </View>
       ) : null}
       {importErrored ? (
-        <Text style={styles.statusText}>{t("importSession.status.failedImport")}</Text>
+        <Text style={styles.statusText}>
+          {t(
+            writerConflict
+              ? "importSession.project.writerHint"
+              : "importSession.status.failedImport",
+          )}
+        </Text>
       ) : null}
     </>
   );
@@ -310,12 +319,14 @@ function ImportSessionSheetRow({
 }) {
   const { theme } = useUnistyles();
   const { t } = useTranslation();
+  const blocked =
+    disabled || (entry.providerId !== "codex" && entry.details?.writerLocked === true);
   const title = getSessionTitle(entry);
   const promptPreview = getPromptPreview(entry);
   const ProviderIcon = useProviderIcon(entry.providerId, serverId);
   const accessibilityState = useMemo(
-    () => (disabled ? DISABLED_ACCESSIBILITY_STATE : undefined),
-    [disabled],
+    () => (blocked ? DISABLED_ACCESSIBILITY_STATE : undefined),
+    [blocked],
   );
   const handlePress = useCallback(() => {
     onImportSession(entry);
@@ -331,7 +342,7 @@ function ImportSessionSheetRow({
 
   return (
     <Pressable
-      disabled={disabled}
+      disabled={blocked}
       onPress={handlePress}
       accessibilityRole="button"
       accessibilityState={accessibilityState}
@@ -353,7 +364,7 @@ function ImportSessionSheetRow({
           )}
         </View>
         <Text style={styles.rowPreview} numberOfLines={2}>
-          {promptPreview}
+          {entry.details?.writerLocked ? t("importSession.project.writerHint") : promptPreview}
         </Text>
         {folder ? (
           <Text
@@ -698,6 +709,7 @@ export function ImportSessionSheet({
       });
       const agent = await client.importAgent({
         providerId: entry.providerId,
+        linkCodex: entry.providerId === "codex",
         providerHandleId: entry.providerHandleId,
         cwd: entry.cwd,
         ...(target.workspaceId ? { workspaceId: target.workspaceId } : {}),
@@ -881,6 +893,7 @@ export function ImportSessionSheet({
             isLoadingSessions={isLoadingSessions}
             hasRows={visibleEntries.length > 0}
             importErrored={importMutation.isError}
+            writerConflict={isWriterConflict(importMutation.error?.message)}
           />
           {providerErrorRows.length > 0 ? (
             <ProviderErrorBanner rows={providerErrorRows} onRetry={handleRetryProvider} />
@@ -906,6 +919,7 @@ export function ImportSessionSheet({
       isLoadingSessions,
       visibleEntries.length,
       importMutation.isError,
+      importMutation.error,
       providerErrorRows,
       handleRetryProvider,
     ],

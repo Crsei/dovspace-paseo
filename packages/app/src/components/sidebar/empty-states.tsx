@@ -1,10 +1,11 @@
 import { type ReactNode, useCallback } from "react";
-import { Import, Plus } from "lucide-react-native";
+import { Plus } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 import { Button } from "@/components/ui/button";
 import { useSidebarViewStore } from "@/stores/sidebar-view-store";
+import { ConversationImportMenu } from "./conversation-import-menu";
 
 function SidebarEmptyStateCard({
   testID,
@@ -92,16 +93,7 @@ export function SidebarProjectEmptyState({
       >
         {t("sidebar.actions.addProject")}
       </Button>
-      <Button
-        variant="outline"
-        size="sm"
-        leftIcon={Import}
-        style={styles.action}
-        textStyle={styles.actionText}
-        onPress={onImportSession}
-      >
-        {t("importSession.title")}
-      </Button>
+      <ConversationImportMenu onRestore={onImportSession} />
     </SidebarEmptyStateCard>
   );
 }

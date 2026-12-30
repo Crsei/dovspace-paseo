@@ -39,7 +39,9 @@ import { getSidebarRowBackdrop } from "@/components/sidebar/sidebar-row-backdrop
 import { type GestureType } from "react-native-gesture-handler";
 import { useSidebarWorkspaceRename } from "@/workspace-rename";
 import { useWorkspaceClipboardActions } from "@/hooks/use-workspace-clipboard-actions";
-import { ExternalLink, Settings, MoreVertical, Plus, Trash2 } from "lucide-react-native";
+import { ExternalLink, Settings, MoreVertical, Plus, Trash2, Import } from "lucide-react-native";
+import { useProjectPicker } from "@/components/project-import/store";
+import { ProjectSessionWatches } from "@/components/project-import/sidebar";
 import { NestableScrollContainer } from "react-native-draggable-flatlist";
 import { DraggableList, type DraggableRenderItemInfo } from "./draggable-list";
 import type { DraggableListDragHandleProps } from "./draggable-list.types";
@@ -463,6 +465,7 @@ function ProjectRowTrailingActions({
 
 const trash2LeadingIcon = <ThemedTrash2 size={14} uniProps={foregroundMutedColorMapping} />;
 const settingsLeadingIcon = <ThemedSettings size={14} uniProps={foregroundMutedColorMapping} />;
+const importLeadingIcon = <DensityIcon icon={Import} size="xs" color="foregroundMuted" />;
 const openInNewWindowLeadingIcon = (
   <ThemedExternalLink size={14} uniProps={foregroundMutedColorMapping} />
 );
@@ -547,6 +550,11 @@ function ProjectMenuItems({
 }) {
   const { t } = useTranslation();
   const toast = useToast();
+  const openPicker = useProjectPicker((state) => state.open);
+  const openImport = useCallback(
+    () => openPicker({ viewKey: projectViewKey }),
+    [openPicker, projectViewKey],
+  );
   const handleOpenProjectSettings = useCallback(() => {
     if (!settingsTarget) return;
     router.navigate(buildProjectSettingsRoute(settingsTarget.serverId, settingsTarget.projectId));
@@ -565,6 +573,14 @@ function ProjectMenuItems({
 
   return (
     <>
+      <ProjectMenuItem
+        surface={surface}
+        testID={`sidebar-project-menu-import-${projectViewKey}`}
+        leading={importLeadingIcon}
+        onSelect={openImport}
+      >
+        {t("importSession.title")}
+      </ProjectMenuItem>
       {settingsTarget ? (
         <ProjectMenuItem
           surface={surface}
@@ -1825,6 +1841,7 @@ function ProjectBlock({
         dragHandleProps={dragHandleProps}
       />
 
+      {!collapsed ? <ProjectSessionWatches project={project} /> : null}
       {projectChildren}
     </View>
   );
@@ -2529,16 +2546,9 @@ function ProjectModeList({
           )}
         </View>
       ) : null}
-      {/* The header carries the display menu, which is the only way back out of a filter, so it
-        stays for as long as a filter is what emptied the list. It is absent only when the
-        sidebar is genuinely empty, where a section heading would sit over nothing.
-        Every filter that can empty this branch needs a term here: a project filter pinned to a
-        project whose chats are all pinned leaves `unpinnedProjects` empty, and without its term
-        the header would go with it, taking the only route back to the filter page. */}
-      {unpinnedProjects.length > 0 ||
-      hasActiveHostFilter ||
-      hasActiveProjectFilter ||
-      sidebarFilterEmpty
+      {/* Keep import and display preferences reachable even if every chat is pinned.
+        A genuinely empty sidebar has its own import button in the project card. */}
+      {projects.length > 0 || hasActiveHostFilter || hasActiveProjectFilter || sidebarFilterEmpty
         ? listHeaderComponent
         : null}
       {sidebarFilterEmpty ? <SidebarFilterEmptyState /> : projectBody}

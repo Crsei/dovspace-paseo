@@ -35,7 +35,7 @@ export function SidebarSectionHeader({
           testID={testID}
         />
       ) : (
-        <Text style={styles.title} testID={testID}>
+        <Text style={styles.title} testID={testID} numberOfLines={1}>
           {title}
         </Text>
       )}
@@ -106,6 +106,7 @@ const styles = StyleSheet.create((theme) => ({
     paddingHorizontal: theme.spacing[2],
   },
   title: {
+    flexShrink: 1,
     color: theme.colors.foregroundMuted,
     fontSize: theme.fontSize.sm,
     fontWeight: theme.fontWeight.medium,

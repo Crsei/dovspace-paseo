@@ -1,3 +1,4 @@
+import { ChatDisplayMenu } from "@/features/chat-view";
 import { getHostRuntimeStore } from "@/runtime/host-runtime";
 import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
@@ -26,6 +27,7 @@ import { useAgentStreamTail } from "@/agent-stream/use-agent-stream-tail";
 import { AgentStreamView, type AgentStreamViewHandle } from "@/agent-stream/view";
 import { CHAT_COLUMN_RAIL_DATASET, ChatColumnRailSurface } from "@/chat-rail";
 import { ArchivedAgentCallout } from "@/components/archived-agent-callout";
+import { LinkedCodexBar, useCodexLink } from "@/components/project-import/linked-codex";
 import { ComposerDock } from "@/composer/dock";
 import { FileDropZone } from "@/components/file-drop/file-drop-zone";
 import { useRetainedPanelActive } from "@/components/retained-panel";
@@ -136,6 +138,7 @@ interface ChatAgentStateShape {
 }
 
 interface ChatAgentSelectedState extends ChatAgentStateShape {
+  codexLink?: boolean;
   archivedAt: Date | null;
   requiresAttention: boolean;
   attentionReason: Agent["attentionReason"] | null;
@@ -193,6 +196,7 @@ function selectChatAgentState(
     options: agent.options,
     controls: agent.controls,
     lastError: agent.lastError ?? null,
+    codexLink: agent.provider === "codex" && agent.persistence?.metadata?.codexProjectLink === true,
     archivedAt: agent.archivedAt ?? null,
     requiresAttention: agent.requiresAttention ?? false,
     attentionReason: agent.attentionReason ?? null,
@@ -1101,6 +1105,34 @@ function showsWorkspaceTracks(
   return active && !draft && host !== "standalone";
 }
 
+function useAgentComposerMode({
+  serverId,
+  agentId,
+  agentState,
+  isArchivingCurrentAgent,
+  draft,
+  showsComposer,
+  timelineSync,
+}: {
+  serverId: string;
+  agentId: string;
+  agentState: ChatAgentSelectedState;
+  isArchivingCurrentAgent: boolean;
+  draft: DraftConversation | null;
+  showsComposer: boolean;
+  timelineSync: AgentScreenReadySyncState | null;
+}) {
+  const active = !agentState.archivedAt && !isArchivingCurrentAgent;
+  const linked = !draft && active && agentState.codexLink === true;
+  const link = useCodexLink(serverId, agentId, linked && timelineSync !== null);
+  const reading = linked && link.state !== "interactive";
+  return {
+    hasActiveComposer: active && !reading,
+    showAgentComposer: showsComposer && !reading,
+    readerBar: reading ? <LinkedCodexBar link={link} allowContinue={showsComposer} /> : null,
+  };
+}
+
 const ChatAgentReadyContent = memo(function ChatAgentReadyContent({
   serverId,
   workspaceId,
@@ -1165,7 +1197,15 @@ const ChatAgentReadyContent = memo(function ChatAgentReadyContent({
   // The dock lays out fullscreen for the same session the composer edits in.
   const composerEditingSession = useComposerEditingSession("chat", conversationHost.editingSession);
   const isComposerFullscreen = useComposerFullscreen(composerEditingSession);
-  const hasActiveComposer = !agentState.archivedAt && !isArchivingCurrentAgent;
+  const { hasActiveComposer, showAgentComposer, readerBar } = useAgentComposerMode({
+    serverId,
+    agentId,
+    agentState,
+    isArchivingCurrentAgent,
+    draft,
+    showsComposer,
+    timelineSync,
+  });
   const focusRestoredComposer = useStableEvent(() => {
     if (isPaneFocused && showsComposer && hasActiveComposer) {
       composerEditingSession.focus();
@@ -1233,7 +1273,7 @@ const ChatAgentReadyContent = memo(function ChatAgentReadyContent({
   const parentCallout = parentAgentId ? (
     <ParentAgentCallout serverId={serverId} parentAgentId={parentAgentId} />
   ) : null;
-  const agentComposerSection = showsComposer ? (
+  const agentComposerSection = showAgentComposer ? (
     <RenderProfile id={`AgentComposerSection:${agentId}`}>
       <AgentComposerSection
         agentId={agentId}
@@ -1252,7 +1292,7 @@ const ChatAgentReadyContent = memo(function ChatAgentReadyContent({
       />
     </RenderProfile>
   ) : (
-    parentCallout
+    (readerBar ?? parentCallout)
   );
   const composerSection = draft ? (
     <DraftComposerSection
@@ -1306,6 +1346,7 @@ const ChatAgentReadyContent = memo(function ChatAgentReadyContent({
   const dockContent = (
     <View style={styles.contentContainer}>
       {streamContent}
+      {hasAgentComposer ? <ChatDisplayMenu /> : null}
 
       {showHistorySyncError ? (
         <TimelineSyncErrorCallout isRetrying={isRetryingHistorySync} onRetry={retryTimelineSync} />
@@ -1605,12 +1646,9 @@ function DraftComposerSection({
     useConversationHost();
   const handleCreated = useCallback(
     (agentSnapshot: Parameters<typeof normalizeAgentSnapshot>[0]) => {
-      const normalized = normalizeAgentSnapshot(agentSnapshot, serverId);
-      const agent = applyLegacyDaemonWorkspaceOwnership({ serverId, agent: normalized });
-      getHostRuntimeStore().acceptAgentSnapshot(serverId, agent);
       retargetCurrentTab({ kind: "agent", agentId: agentSnapshot.id });
     },
-    [retargetCurrentTab, serverId],
+    [retargetCurrentTab],
   );
 
   return (
