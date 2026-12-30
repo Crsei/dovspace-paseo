@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bots 主页面改造前后 · Dovspace</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f7f9;
+      color: #202331;
+      font:
+        14px/1.6 system-ui,
+        "Noto Sans SC",
+        sans-serif;
+    }
+    main {
+      width: min(1760px, 95%);
+      margin: 26px auto;
+    }
+    h1 {
+      font-size: 24px;
+      letter-spacing: -0.5px;
+      margin: 0;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 0;
+      font-weight: 600;
+    }
+    header,
+    nav,
+    footer,
+    .row,
+    figcaption {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .row {
+      justify-content: flex-start;
+      gap: 6px;
+    }
+    nav {
+      margin: 20px 0 16px;
+      border-bottom: 1px solid #dfe2e9;
+      padding-bottom: 16px;
+    }
+    button,
+    a {
+      font: inherit;
+      color: inherit;
+      padding: 7px 13px;
+      cursor: pointer;
+      border: 1px solid #dfe2e9;
+      border-radius: 8px;
+      background: white;
+      text-decoration: none;
+    }
+    button[aria-pressed="true"] {
+      background: #444ed6;
+      border-color: #444ed6;
+      color: white;
+    }
+    button:hover,
+    a:hover {
+      border-color: #4753cc;
+    }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #929af3;
+      outline-offset: 3px;
+    }
+    .screens {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .phone {
+      max-width: 882px;
+      margin: auto;
+    }
+    figure {
+      margin: 0;
+    }
+    figcaption {
+      padding: 0 1px 10px;
+      min-height: 52px;
+    }
+    figcaption a,
+    figcaption button {
+      font-size: 13px;
+      padding: 5px 10px;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: white;
+      border: 1px solid #dfe2e9;
+      border-radius: 10px;
+    }
+    .open {
+      display: block;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: zoom-in;
+    }
+    footer,
+    header span {
+      color: #595e70;
+      font-size: 13px;
+    }
+    footer {
+      margin-top: 18px;
+    }
+    #note {
+      margin: 0 0 18px;
+      color: #383e55;
+      line-height: 1.8;
+    }
+    @media (max-width: 840px) {
+      .screens {
+        grid-template-columns: 1fr;
+      }
+      .phone {
+        max-width: 410px;
+      }
+      main {
+        width: 93%;
+        margin: 16px auto;
+      }
+      button {
+        min-height: 44px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <h1>Bots 主页面改造前后</h1>
+      <span>Dovspace · 周报跨月导出 · 隔离 Web 走查</span>
+    </header>
+    <nav aria-label="切换场景和屏幕宽度">
+      <div class="row" id="scenes"></div>
+      <div class="row">
+        <button class="form" data-prefix="" aria-pressed="true">桌面</button>
+        <button class="form" data-prefix="phone-" aria-pressed="false">窄屏</button>
+      </div>
+    </nav>
+    <p id="note" aria-live="polite"></p>
+    <section class="screens" aria-label="同一场景的两次截图">
+      <figure>
+        <figcaption>
+          <h2>改造前</h2>
+          <a target="_blank" rel="noopener">看原图 ↗</a>
+        </figcaption>
+        <a class="open" target="_blank" rel="noopener"><img alt="改造前截图" /></a>
+      </figure>
+      <figure>
+        <figcaption>
+          <h2>改造后</h2>
+          <div class="row">
+            <button id="extra" hidden></button><a target="_blank" rel="noopener">看原图 ↗</a>
+          </div>
+        </figcaption>
+        <a class="open" target="_blank" rel="noopener"><img alt="改造后截图" /></a>
+      </figure>
+    </section>
+    <footer>
+      <span
+        >Chrome · <span id="size"></span> · 相同的测试助手与房间，使用模拟模型、PM
+        和编程回执。</span
+      >
+      <a href="./README.md">验收记录 ↗</a>
+    </footer>
+  </main>
+  <script>
+    const examples = [
+      [
+        "start",
+        "R1 新会话",
+        "快捷提问会填入可编辑的草稿。首条消息发出后，输入框移到聊天底部。",
+        "sent",
+        "看发送后",
+      ],
+      [
+        "receipt",
+        "R2 执行回执",
+        "默认显示结论、状态和下一步。展开执行详情，可以核对模型、目录、文件版本和两条检查记录。",
+        "receipt-full",
+        "展开执行详情",
+      ],
+      [
+        "team",
+        "R3 群聊分工",
+        "查看明远的日期筛选工作。桌面并排展示群聊与分工，窄屏单独显示详情。点成员状态也能打开相应的步骤。",
+      ],
+      [
+        "permission",
+        "R4 授权请求",
+        "消息旁显示主机和授权影响。顶部提醒和消息卡打开同一个确认窗口。",
+        "permission-review",
+        "看确认窗口",
+      ],
+      [
+        "answer",
+        "R5 待答问题",
+        "在周报交付组选择 UTC 后，答案仍可编辑。确认答复才会更新指定目标，普通群聊草稿保持独立。",
+      ],
+    ];
+    const scenes = document.getElementById("scenes");
+    const extra = document.getElementById("extra");
+    const variants = document.querySelectorAll(".form");
+    let index = Math.max(
+      0,
+      examples.findIndex((item) => item[0] === location.hash.slice(1)),
+    );
+    let prefix = "",
+      expanded = false;
+    function draw() {
+      const [name, label, note, other, action] = examples[index];
+      document.getElementById("note").textContent = note;
+      document.querySelector(".screens").classList.toggle("phone", !!prefix);
+      document.getElementById("size").textContent = prefix ? "390 × 844 触控模拟" : "1440 × 900";
+      Array.from(scenes.children).forEach((b, i) =>
+        b.setAttribute("aria-pressed", String(i === index)),
+      );
+      variants.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.prefix === prefix)));
+      extra.hidden = !other;
+      extra.textContent = expanded ? "返回对照" : action || "";
+      document.querySelectorAll("figure").forEach((figure, i) => {
+        const key = i && expanded ? other : name;
+        const src = (i ? "after/" : "before/") + prefix + key + ".png";
+        const pic = figure.querySelector("img");
+        pic.src = src;
+        pic.alt = [label, i ? "改造后" : "改造前", i && expanded ? action : ""].join(" ");
+        figure.querySelectorAll("a").forEach((link) => (link.href = src));
+      });
+    }
+    examples.forEach(([, label], i) => {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.onclick = () => {
+        index = i;
+        expanded = false;
+        draw();
+      };
+      scenes.appendChild(b);
+    });
+    variants.forEach(
+      (b) =>
+        (b.onclick = () => {
+          prefix = b.dataset.prefix;
+          draw();
+        }),
+    );
+    extra.onclick = () => {
+      expanded = !expanded;
+      draw();
+    };
+    draw();
+  </script>
+</html>

@@ -1,0 +1,27 @@
+{
+  "version": "138.0.7204.92",
+  "sha256": "c80672b876cecad0e2909b4e4a0cc87e2e6c5f973692edc2d0c28726b0647f42",
+  "checks": [
+    {
+      "width": 1280,
+      "first": 1,
+      "fixed": 2,
+      "clear": 3,
+      "mutation": [0, 1, 0]
+    },
+    {
+      "width": 390,
+      "first": 1,
+      "fixed": 2,
+      "clear": 3,
+      "mutation": [0, 1, 0]
+    },
+    {
+      "width": 320,
+      "first": 1,
+      "fixed": 2,
+      "clear": 3,
+      "mutation": [0, 1, 0]
+    }
+  ]
+}

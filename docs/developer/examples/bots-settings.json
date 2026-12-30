@@ -1,0 +1,104 @@
+{
+  "version": 3,
+  "values": {
+    "pmBaseUrl": "http://127.0.0.1:3225",
+    "defaults": {
+      "provider": "codex",
+      "model": null,
+      "modeId": null,
+      "thinkingOptionId": null,
+      "writeMode": "propose"
+    },
+    "bots": [
+      {
+        "id": "weekly-dev",
+        "name": "周报开发",
+        "mentionName": "dev",
+        "title": "导出功能开发",
+        "description": "修复周报筛选与 CSV 导出。",
+        "soul": "先复现漏行，再做最小修改。交出文件路径和测试回执。不要提交或发布。",
+        "provider": "codex",
+        "model": null,
+        "modeId": null,
+        "thinkingOptionId": null,
+        "execution": { "mode": "local", "directory": "/demo/weekly-export" },
+        "pm": {
+          "workspaceId": "ws-demo",
+          "projectIds": ["PRJ-DEMO"],
+          "defaultProjectId": "PRJ-DEMO",
+          "snapshotAt": "2026-12-29T00:00:00Z"
+        },
+        "writeMode": "propose",
+        "contactBots": "ask",
+        "codingSuggestions": true,
+        "dailyBudgetUsd": null,
+        "skillIds": [],
+        "playbooks": [],
+        "routines": [],
+        "createdAt": "2026-12-29T00:00:00Z",
+        "updatedAt": "2026-12-29T00:00:00Z"
+      },
+      {
+        "id": "weekly-qa",
+        "name": "周报核查",
+        "mentionName": "qa",
+        "title": "独立核查",
+        "description": "比较筛选结果与 CSV 原件。",
+        "soul": "独立核查同一版文件。保留失败输入、命令和退出码。不修改实现或测试。",
+        "provider": "opencode",
+        "model": "ollama/qwen3:8b",
+        "execution": { "mode": "local", "directory": "/demo/weekly-export" },
+        "pm": {
+          "workspaceId": "ws-demo",
+          "projectIds": ["PRJ-DEMO"],
+          "defaultProjectId": "PRJ-DEMO",
+          "snapshotAt": "2026-12-29T00:00:00Z"
+        },
+        "writeMode": "read",
+        "contactBots": "off",
+        "codingSuggestions": false,
+        "createdAt": "2026-12-29T00:00:00Z",
+        "updatedAt": "2026-12-29T00:00:00Z"
+      }
+    ],
+    "teams": [
+      {
+        "id": "weekly-team",
+        "name": "周报交付组",
+        "leadBotId": "weekly-dev",
+        "memberIds": ["weekly-dev", "weekly-qa"],
+        "seats": [
+          { "botId": "weekly-dev", "duty": "实现修复并说明影响范围", "active": false },
+          { "botId": "weekly-qa", "duty": "复验结束日和跨月边界", "active": false }
+        ],
+        "sharedInstructions": "日期按 Asia/Shanghai 解释，包含起止两天。用相同输入复验。",
+        "workflow": {
+          "name": "修复后独立核查",
+          "version": 1,
+          "steps": [
+            {
+              "id": "fix",
+              "kind": "implement",
+              "title": "修复漏行",
+              "botRef": "weekly-dev",
+              "instruction": "修复包含结束日的日期筛选。",
+              "output": "候选文件路径",
+              "dependsOn": []
+            },
+            {
+              "id": "check",
+              "kind": "verify",
+              "title": "核查同一候选",
+              "botRef": "weekly-qa",
+              "instruction": "运行已有测试并核对跨月结果，失败时给出反例。",
+              "output": "原命令、退出码和核查结论",
+              "dependsOn": ["fix"]
+            }
+          ]
+        },
+        "createdAt": "2026-12-29T00:00:00Z",
+        "updatedAt": "2026-12-29T00:00:00Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+// Dates are already calendar days in Asia/Shanghai.
+export function exportRows(rows, start, end) {
+  return rows.filter((row) => (!start || row.day >= start) && (!end || row.day <= end));
+}

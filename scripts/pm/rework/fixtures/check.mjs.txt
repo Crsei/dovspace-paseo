@@ -1,0 +1,21 @@
+// The failure is intentional in the seed. Run only against an isolated candidate.
+import {exportRows} from './report.mjs';
+import {deepStrictEqual} from 'node:assert/strict';
+const days = ['2024-02-29','2024-03-01','2024-03-02'];
+const data = days.map((day, i) => ({day, task:['设计评审','跨月验证','下周计划'][i], hours:[4,6,2][i]}));
+const [start,end,next] = days;
+export const sheet = (a,b) => data.filter(r => (!a || a<=r.day) && (!b || r.day<=b));
+export const csv = rows => rows.map(r=>[r.day,r.task,r.hours].join(',')).join('\n');
+export const output = (a,b) => exportRows(data,a,b);
+const page = sheet(start,end);
+const rows = output(start,end);
+const checks = [
+  [page,data.slice(0,2)], [csv(rows),csv(page)],
+  [[page,rows].some(list=>list.some(r=>r.day===next)),false],
+  [sheet('',''),data], [output(end,end),data.slice(1,2)]
+];
+export const cases = checks.map(([actual,expected])=>{
+  try {deepStrictEqual(actual,expected);return true;} catch {return false;}
+});
+console.log(JSON.stringify({expected:page.map(r=>r.day),actual:rows.map(r=>r.day),checks:cases}));
+if(cases.includes(false))process.exitCode=1;

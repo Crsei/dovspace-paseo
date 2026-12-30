@@ -1,0 +1,126 @@
+{
+  "card": "87c4d696-b780-46b6-88b7-dd8c4574299a",
+  "revision": "95387df95798",
+  "runs": [
+    {
+      "role": "plan",
+      "id": "cac60a8f-1b1f-49e5-af31-5b54116108de",
+      "model": "qwen3:8b",
+      "startedAt": "2026-12-27T21:36:11.434Z",
+      "finishedAt": "2026-12-27T21:36:15.998Z",
+      "initial": "157132e1a3e3f5875d2b4938f78a445b9d6a8b62c907581784a66583483ae1d0",
+      "final": "157132e1a3e3f5875d2b4938f78a445b9d6a8b62c907581784a66583483ae1d0"
+    },
+    {
+      "role": "implement",
+      "id": "e64bdceb-19d5-43e9-91bf-d81701b2e7e0",
+      "model": "qwen3:8b",
+      "startedAt": "2026-12-27T21:36:16.970Z",
+      "finishedAt": "2026-12-27T21:36:45.261Z",
+      "initial": "157132e1a3e3f5875d2b4938f78a445b9d6a8b62c907581784a66583483ae1d0",
+      "final": "157132e1a3e3f5875d2b4938f78a445b9d6a8b62c907581784a66583483ae1d0"
+    },
+    {
+      "role": "verify",
+      "id": "17b98d41-8cf0-4f8b-aff6-e3f5015ac6c0",
+      "model": "Codex CLI",
+      "startedAt": "2026-12-27T21:36:46.193Z",
+      "finishedAt": "2026-12-27T21:37:00.396Z",
+      "initial": "157132e1a3e3f5875d2b4938f78a445b9d6a8b62c907581784a66583483ae1d0",
+      "final": "157132e1a3e3f5875d2b4938f78a445b9d6a8b62c907581784a66583483ae1d0",
+      "actual": {
+        "exitCode": 1,
+        "observation": {
+          "expected": ["2024-02-29", "2024-03-01"],
+          "actual": ["2024-02-29"],
+          "checks": [true, false, true, true, false]
+        }
+      }
+    },
+    {
+      "role": "implement",
+      "id": "93139699-c6f0-4c39-ac64-7b0a4e1c4787",
+      "model": "qwen3:8b",
+      "startedAt": "2026-12-27T21:37:01.532Z",
+      "finishedAt": "2026-12-27T21:37:15.343Z",
+      "initial": "157132e1a3e3f5875d2b4938f78a445b9d6a8b62c907581784a66583483ae1d0",
+      "final": "e17be3590183db2ae48eff8f824416c0428394ae31b2b2c1d64477e2be380a78"
+    },
+    {
+      "role": "verify",
+      "id": "93f8fef8-10e7-4fcf-a4db-25c506213a22",
+      "model": "Codex CLI",
+      "startedAt": "2026-12-27T21:37:16.171Z",
+      "finishedAt": "2026-12-27T21:37:28.462Z",
+      "initial": "e17be3590183db2ae48eff8f824416c0428394ae31b2b2c1d64477e2be380a78",
+      "final": "e17be3590183db2ae48eff8f824416c0428394ae31b2b2c1d64477e2be380a78",
+      "actual": {
+        "exitCode": 0,
+        "observation": {
+          "expected": ["2024-02-29", "2024-03-01"],
+          "actual": ["2024-02-29", "2024-03-01"],
+          "checks": [true, true, true, true, true]
+        }
+      }
+    },
+    {
+      "role": "report",
+      "id": "fcf3748b-2cf2-4a7a-bef6-79828c22c2a8",
+      "model": "qwen3:8b",
+      "startedAt": "2026-12-27T21:37:29.845Z",
+      "finishedAt": "2026-12-27T21:37:42.925Z",
+      "initial": "e17be3590183db2ae48eff8f824416c0428394ae31b2b2c1d64477e2be380a78",
+      "final": "e17be3590183db2ae48eff8f824416c0428394ae31b2b2c1d64477e2be380a78"
+    }
+  ],
+  "test": "bbb81e5b1611ee2e5863d36800c5870dd27405f930ec2569cc6fde0324077f17",
+  "events": [
+    "started",
+    "offered",
+    "running",
+    "planned",
+    "offered",
+    "running",
+    "completed",
+    "offered",
+    "running",
+    "failed",
+    "rework",
+    "offered",
+    "running",
+    "completed",
+    "offered",
+    "running",
+    "completed",
+    "offered",
+    "running",
+    "completed"
+  ],
+  "mutation": [
+    {
+      "exitCode": 0,
+      "observation": {
+        "expected": ["2024-02-29", "2024-03-01"],
+        "actual": ["2024-02-29", "2024-03-01"],
+        "checks": [true, true, true, true, true]
+      }
+    },
+    {
+      "exitCode": 1,
+      "observation": {
+        "expected": ["2024-02-29", "2024-03-01"],
+        "actual": ["2024-02-29"],
+        "checks": [true, false, true, true, false]
+      }
+    },
+    {
+      "exitCode": 0,
+      "observation": {
+        "expected": ["2024-02-29", "2024-03-01"],
+        "actual": ["2024-02-29", "2024-03-01"],
+        "checks": [true, true, true, true, true]
+      }
+    }
+  ],
+  "html": "c80672b876cecad0e2909b4e4a0cc87e2e6c5f973692edc2d0c28726b0647f42"
+}

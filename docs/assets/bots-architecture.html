@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dovspace Bots 技术架构路线图</title>
+    <style>
+      /* Default Dovspace palettes from packages/app/src/styles/pm-tokens.gen.ts */
+      :root {
+        color-scheme: light dark;
+        --paper: #f7f7f8;
+        --surface: #ffffff;
+        --ink: #202124;
+        --muted: #50535b;
+        --soft: #686c75;
+        --rule: #e5e5e8;
+        --accent: #4b5bd6;
+        --tint: rgba(75, 91, 214, 0.06);
+        --sans:
+          Inter, "Noto Sans SC Variable", system-ui, "PingFang SC", "Microsoft YaHei",
+          "Noto Sans CJK SC", sans-serif;
+        --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+      @media screen and (prefers-color-scheme: dark) {
+        :root {
+          --paper: #181817;
+          --surface: #222220;
+          --ink: #ecece8;
+          --muted: #b0b0a8;
+          --soft: #a0a099;
+          --rule: #363632;
+          --accent: #a8b2ff;
+          --tint: rgba(168, 178, 255, 0.08);
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 15px/1.7 var(--sans);
+      }
+      main {
+        max-width: 1120px;
+        padding: 36px 40px;
+        margin: auto;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure,
+      dl,
+      dd,
+      ol {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(26px, 3.5vw, 36px);
+        letter-spacing: -0.03em;
+        line-height: 1.3;
+        margin: 16px 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        margin-bottom: 12px;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 4px 0;
+      }
+      p,
+      dd,
+      footer {
+        color: var(--muted);
+      }
+      strong {
+        color: var(--ink);
+      }
+      code {
+        font: 0.92em var(--mono);
+      }
+      .mast,
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 16px;
+        font-size: 13px;
+      }
+      .mast {
+        color: var(--muted);
+      }
+      .mast strong {
+        color: var(--accent);
+      }
+      nav {
+        display: flex;
+        gap: 8px 20px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+        font-size: 14px;
+      }
+      nav a {
+        color: var(--accent);
+        text-underline-offset: 4px;
+      }
+      .config dl {
+        margin-top: 16px;
+      }
+      .config dd {
+        overflow-wrap: anywhere;
+      }
+      figure,
+      section,
+      footer {
+        border-top: 1px solid var(--rule);
+        margin-top: 24px;
+      }
+      section,
+      footer {
+        padding-top: 20px;
+      }
+      .diagram-container {
+        width: 100%;
+        overflow-x: auto;
+      }
+      .diagram-container:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        min-width: 960px;
+        font: 12px var(--sans);
+      }
+      svg text {
+        fill: var(--muted);
+      }
+      .paper,
+      .labels rect {
+        fill: var(--paper);
+      }
+      .edge {
+        fill: none;
+        stroke: var(--muted);
+        stroke-width: 1.4;
+        marker-end: url(#arrow);
+      }
+      .return {
+        stroke-width: 1.2;
+        stroke-dasharray: 4 3;
+      }
+      .api {
+        stroke: var(--accent);
+        marker-end: url(#arrow-link);
+      }
+      .labels {
+        text-anchor: middle;
+      }
+      .node {
+        fill: var(--surface);
+        stroke: var(--soft);
+        stroke-width: 1;
+      }
+      .focus {
+        fill: var(--tint);
+        stroke: var(--accent);
+        stroke-width: 1.6;
+      }
+      .name {
+        fill: var(--ink);
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .symbol {
+        font: 12px var(--mono);
+      }
+      .highlight {
+        fill: var(--accent);
+      }
+      .kicker {
+        fill: var(--soft);
+        font-weight: 500;
+      }
+      .hint {
+        display: none;
+      }
+      figcaption {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .modes {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 12px;
+      }
+      .modes article {
+        padding: 12px 16px 16px;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+      }
+      .modes code {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .modes p {
+        font-size: 14px;
+      }
+      .route {
+        display: grid;
+        grid-template-columns: 10em 1fr;
+        gap: 12px 24px;
+      }
+      dt {
+        font-weight: 600;
+      }
+      dt span {
+        display: inline-block;
+        width: 2.8em;
+        color: var(--accent);
+        font-size: 13px;
+      }
+      .sample {
+        border-left: 3px solid var(--accent);
+        margin-top: 20px;
+        padding: 0 16px;
+      }
+      @media (max-width: 1040px) {
+        main {
+          padding: 24px 16px;
+        }
+      }
+      @media (max-width: 991px) {
+        .hint {
+          display: block;
+          color: var(--muted);
+          font-size: 13px;
+          padding-top: 8px;
+        }
+      }
+      @media (max-width: 700px) {
+        .modes,
+        .route {
+          grid-template-columns: 1fr;
+        }
+        .route {
+          gap: 4px;
+        }
+        dd {
+          margin-bottom: 12px;
+        }
+      }
+      @media print {
+        :root {
+          color-scheme: light;
+        }
+        main {
+          padding: 0;
+        }
+        .hint,
+        nav {
+          display: none;
+        }
+        .diagram-container {
+          overflow-x: visible;
+        }
+        svg {
+          min-width: 0;
+        }
+        figure,
+        section,
+        article {
+          break-inside: avoid;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="mast">
+          <strong>Dovspace / 开发者手册</strong>
+          <span>2026.12.29　·　Bots <code>5095363</code> 含本地改动</span>
+        </div>
+        <h1>Bots 技术架构路线图</h1>
+        <p>
+          以团队派工为例，看 Bots 如何拆解目标、调用 Paseo Agent，并把每次执行的结果送回原工作卡。
+        </p>
+        <nav aria-label="页内导航">
+          <a href="#configuration">配置一个 Bot</a>
+          <a href="#architecture">团队派工架构</a>
+          <a href="#modes">四种编排方式</a>
+          <a href="#next">后续路线</a>
+        </nav>
+      </header>
+      <section id="configuration" class="config">
+        <h2>怎样配置一个周报核查助手</h2>
+        <p>
+          在「助手 →
+          新建助手」创建普通助手，点头像进入「助手档案」。以下是示例值，项目和目录需换成主机上实际可用的选项。
+        </p>
+        <dl class="route">
+          <dt>编辑档案与长期指令</dt>
+          <dd>
+            名称填“周报核查”，群聊短名填 <code>qa</code>。长期指令写“逐行比对页面和
+            CSV，报告缺失日期、命令和退出码，不修改文件”。
+          </dd>
+          <dt>模型</dt>
+          <dd>
+            例如选择 OpenCode 和
+            <code>ollama/qwen3:8b</code>。模型留空时由提供方选默认可用模型。改完新开私聊验证。
+          </dd>
+          <dt>PM 工作区</dt>
+          <dd>
+            选 <code>ws-demo</code> 下的
+            <code>PRJ-DEMO</code>，设为默认项目。负责人和核查助手都要有此项目范围。单独私聊可跳过。
+          </dd>
+          <dt>执行主机和目录</dt>
+          <dd>
+            两人都选插件所在主机上已登记的
+            <code>/demo/weekly-export</code
+            >。留空时团队成员各用自己的目录，核查人可能找不到开发者交出的文件。
+          </dd>
+          <dt>写入策略与权限</dt>
+          <dd>
+            远程 PM
+            选只读，主动委派选关闭。本机同用户连接按本机策略写入。另在提供方核对文件编辑和命令权限，长期指令无法代替工具限制。
+          </dd>
+          <dt>团队与自动任务</dt>
+          <dd>
+            加入“周报交付组”，由周报开发担任负责人。核查助手关闭主动参与，点名或指派时再接手。若要定时检查，另配时间、输入与结果去向。
+          </dd>
+        </dl>
+        <p class="sample">
+          <strong>配置自检</strong>　在这个双人组里，发普通新话题只有负责人收到，点名
+          <code>@qa</code> 只交给核查人。勾选「仅讨论」后，两人都不启动。
+        </p>
+      </section>
+      <figure id="architecture">
+        <p class="hint">横向滑动查看完整调用关系。下方可直接阅读四种编排方式与演进顺序。</p>
+        <div
+          class="diagram-container"
+          tabindex="0"
+          role="region"
+          aria-label="团队派工架构，可横向滚动"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 960 600"
+            role="img"
+            aria-labelledby="bots-architecture-title bots-architecture-desc"
+          >
+            <title id="bots-architecture-title">Bots 团队派工架构</title>
+            <desc id="bots-architecture-desc">
+              客户端提交目标，Bots 复查项目范围并保存工作卡，调度器通过 Paseo
+              运行各步骤，按工具回执推进、退回或等待处理。
+            </desc>
+            <defs>
+              <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                <polygon points="0 0, 8 3, 0 6" fill="var(--muted)" />
+              </marker>
+              <marker
+                id="arrow-accent"
+                markerWidth="8"
+                markerHeight="6"
+                refX="7"
+                refY="3"
+                orient="auto"
+              >
+                <polygon points="0 0, 8 3, 0 6" fill="var(--accent)" />
+              </marker>
+              <marker
+                id="arrow-link"
+                markerWidth="8"
+                markerHeight="6"
+                refX="7"
+                refY="3"
+                orient="auto"
+              >
+                <polygon points="0 0, 8 3, 0 6" fill="var(--accent)" />
+              </marker>
+            </defs>
+            <rect class="paper" width="960" height="600" />
+            <text class="kicker" x="32" y="32">Paseo 应用</text>
+            <text class="kicker" x="360" y="32">Bots 插件进程</text>
+            <path d="M 464 28 H 928" stroke="var(--rule)" />
+            <!-- Client RPC and room version notifications -->
+            <path class="edge" d="M 256 96 H 360" />
+            <path class="edge return" d="M 360 144 H 256" />
+            <!-- TeamRooms and TeamDispatch -->
+            <path class="edge" d="M 600 96 H 704" />
+            <path class="edge return" d="M 704 144 H 600" />
+            <path
+              class="edge"
+              d="M 440 192 V 216 Q 440 224 432 224 H 152 Q 144 224 144 232 V 256"
+            />
+            <path class="edge" d="M 520 192 V 256" />
+            <path class="edge" d="M 760 192 V 296 Q 760 304 752 304 H 600" />
+            <!-- Agent creation, projected timeline and project tools -->
+            <path class="edge" d="M 816 192 V 416" />
+            <path class="edge return" d="M 872 416 V 192" />
+            <path class="edge" d="M 480 352 V 416" />
+            <path class="edge return" d="M 760 468 H 600" />
+            <path class="edge api" d="M 360 468 H 256" />
+            <g class="labels">
+              <rect x="272" y="68" width="72" height="20" />
+              <text x="308" y="83">插件 RPC</text>
+              <rect x="272" y="116" width="72" height="20" />
+              <text x="308" y="131">版本通知</text>
+              <rect x="616" y="68" width="72" height="20" />
+              <text x="652" y="83">唤醒调度</text>
+              <rect x="616" y="116" width="72" height="20" />
+              <text x="652" y="131">结算步骤</text>
+              <rect x="244" y="196" width="96" height="20" />
+              <text x="292" y="211">原子写入</text>
+              <rect x="528" y="212" width="80" height="24" />
+              <text x="568" y="228">核对任务</text>
+              <rect x="612" y="276" width="112" height="20" />
+              <text x="668" y="291">派工前复查</text>
+              <rect x="744" y="348" width="64" height="24" />
+              <text x="776" y="364">创建会话</text>
+              <rect x="880" y="292" width="64" height="24" />
+              <text x="912" y="308">运行回执</text>
+              <rect x="488" y="372" width="80" height="24" />
+              <text x="528" y="388">读取项目</text>
+              <rect x="628" y="440" width="104" height="20" />
+              <text x="680" y="455">按需调用 MCP</text>
+              <rect x="264" y="440" width="88" height="20" />
+              <text x="308" y="455" class="highlight">调用与查回执</text>
+            </g>
+            <g>
+              <rect class="node" x="32" y="48" width="224" height="144" rx="6" />
+              <text class="name" x="48" y="80">Bots 客户端</text>
+              <text class="symbol" x="48" y="104">index.client.tsx</text>
+              <text x="48" y="140">选中原消息，核对目标与人选</text>
+              <text x="48" y="164">收到版本变化后重读工作卡</text>
+            </g>
+            <g>
+              <rect class="node focus" x="360" y="48" width="240" height="144" rx="6" />
+              <text class="name highlight" x="376" y="80">房间与工作编排</text>
+              <text class="symbol" x="376" y="104">TeamRooms · Autonomy</text>
+              <text x="376" y="140">保存来源，生成有依赖的步骤</text>
+              <text x="376" y="164">按证据推进、退回或等待处理</text>
+            </g>
+            <g>
+              <rect class="node" x="704" y="48" width="224" height="144" rx="6" />
+              <text class="name" x="720" y="80">派工与恢复</text>
+              <text class="symbol" x="720" y="104">TeamDispatch</text>
+              <text x="720" y="140">检查成员占用、目录与预算</text>
+              <text x="720" y="164">按原派工 ID 查找已启动的运行</text>
+            </g>
+            <g>
+              <rect class="node" x="32" y="256" width="224" height="96" rx="6" />
+              <text class="name" x="48" y="284">主机房间记录</text>
+              <text class="symbol" x="48" y="308">rooms/</text>
+              <text x="48" y="332">分段消息、工作卡、队列与事件</text>
+            </g>
+            <g>
+              <rect class="node" x="360" y="256" width="240" height="96" rx="6" />
+              <text class="name" x="376" y="284">项目访问检查</text>
+              <text class="symbol" x="376" y="308">WorkAccess</text>
+              <text x="376" y="332">团队范围、项目可读性与任务修订</text>
+            </g>
+            <g>
+              <rect class="node" x="32" y="416" width="224" height="104" rx="6" />
+              <text class="name" x="48" y="444">PM 项目服务</text>
+              <text class="symbol" x="48" y="468">agent-tools/call · result</text>
+              <text x="48" y="496">权限、任务修订与业务操作回执</text>
+            </g>
+            <g>
+              <rect class="node" x="360" y="416" width="240" height="104" rx="6" />
+              <text class="name" x="376" y="444">项目工具桥</text>
+              <text class="symbol" x="376" y="468">Relay · PmBridge</text>
+              <text x="376" y="496">筛选可用工具，按操作号核对写入</text>
+            </g>
+            <g>
+              <rect class="node" x="760" y="416" width="168" height="104" rx="6" />
+              <text class="name" x="776" y="444">Paseo Agent 会话</text>
+              <text class="symbol" x="776" y="468">agentId · turnId</text>
+              <text x="776" y="496">模型、工具与时间线</text>
+            </g>
+            <path d="M 32 548 H 928" stroke="var(--rule)" />
+            <path d="M 32 576 H 64" stroke="var(--muted)" stroke-width="1.4" />
+            <text x="76" y="580">主机调用或写入</text>
+            <path
+              d="M 256 576 H 288"
+              stroke="var(--muted)"
+              stroke-width="1.2"
+              stroke-dasharray="4 3"
+            />
+            <text x="300" y="580">通知、结果或可选调用</text>
+            <path d="M 536 576 H 568" stroke="var(--accent)" stroke-width="1.4" />
+            <text x="580" y="580">PM 接口</text>
+            <text x="928" y="580" text-anchor="end" class="kicker">团队目标 · 当前实现</text>
+          </svg>
+        </div>
+        <figcaption>
+          主机按房间保存工作。Paseo 持有会话与工具记录。工作卡完成、成果发布与 PM 正式审核分别记录。
+        </figcaption>
+      </figure>
+      <section>
+        <h2>哪些入口会启动工作</h2>
+        <dl class="route">
+          <dt>私聊与编程交接</dt>
+          <dd>
+            普通私聊可独立运行。编程建议先进入预览，确认后才交给执行会话。关联正式任务时从 PM
+            核对修订与执行目录。
+          </dd>
+          <dt>群聊与自主目标</dt>
+          <dd>
+            仅讨论只存消息，点名让指定助手回复。要跟踪步骤、核查和返工，从原讨论开始工作或另建目标。
+          </dd>
+          <dt>自动任务与外部渠道</dt>
+          <dd>
+            定时计划和匹配的事件可触发例行会话。Telegram 来信交给助手拟稿和向外发送，分别需要确认。
+          </dd>
+        </dl>
+      </section>
+      <section id="modes">
+        <h2>主机操作者可以选择四种编排方式</h2>
+        <div class="modes">
+          <article>
+            <code>direct</code>
+            <h3>单人分析</h3>
+            <p>一人回答已有材料能解释的问题。主机直接返回回答，分析结果不作为实施交付。</p>
+          </article>
+          <article>
+            <code>pair</code>
+            <h3>双人交付</h3>
+            <p>
+              指定实施人和独立核查人。一次通过需要两次角色派工。一次退回再复验共四次，主机根据回执汇报。
+            </p>
+          </article>
+          <article>
+            <code>workflow</code>
+            <h3>固定工作流</h3>
+            <p>复用已保存的步骤与依赖。工作卡保留启动时的版本，负责人在最后汇报。</p>
+          </article>
+          <article>
+            <code>team</code>
+            <h3>团队规划 · 默认</h3>
+            <p>
+              负责人先判断是否需要澄清或拆解。主机校验计划并调度。涉及实施时，独立核查通过后再汇报。
+            </p>
+          </article>
+        </div>
+        <p class="sample">
+          <strong>跨月周报的六次派工</strong>　规划 → 首版漏掉 3 月 1 日 → 核查退出 1 → 原作者返工 →
+          同一测试退出 0 → 负责人汇报。主线 R12.1
+          使用真实模型和隔离主机适配器，已另行发布展示，未正式签核。
+        </p>
+      </section>
+      <section id="next">
+        <h2>接下来优先验证什么</h2>
+        <dl class="route">
+          <dt><span>先做</span>派工与恢复</dt>
+          <dd>核对四条原始标准，切换收件人后重连。相同请求只保留一张卡，未知结果先找原会话。</dd>
+          <dt><span>再做</span>从返工到审核</dt>
+          <dd>用常驻主机和不同模型复验两个版本。发布失败只重传原记录，旧证据不能推进新版签核。</dd>
+          <dt><span>对照</span>编排效果</dt>
+          <dd>同一题面和预算下比较完整交付率、误报、耗时与费用。中断和缺失计价单列。</dd>
+          <dt><span>并行</span>跨端与渠道</dt>
+          <dd>真机核对冷启动回跳、离线补读、撤订和撤权。外部发送另行验证收件人和确认流程。</dd>
+        </dl>
+      </section>
+      <footer>
+        <span>本地工作树　Paseo <code>105d53142</code>　PM <code>6b8cb61e</code></span>
+        <span>实现与复验说明　<code>docs/developer/bots-architecture.md</code></span>
+      </footer>
+    </main>
+  </body>
+</html>

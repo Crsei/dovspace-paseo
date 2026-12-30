@@ -1,0 +1,282 @@
+{
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "label": "DeepSeek V4.1 Flash 1214",
+  "provider": "opencode",
+  "version": "2.1.2",
+  "cases": [
+    {
+      "case": "explanation",
+      "state": "idle",
+      "tools": [],
+      "reportedCostUsd": 0.001689708
+    },
+    {
+      "case": "patch proposal",
+      "state": "idle",
+      "tools": [
+        {
+          "name": "dovspace-bots_suggest_coding_work",
+          "status": "completed"
+        }
+      ],
+      "reportedCostUsd": 0.002569092
+    },
+    {
+      "case": "confirmed patch",
+      "state": "idle",
+      "tools": [
+        {
+          "name": "shell",
+          "status": "completed"
+        },
+        {
+          "name": "edit",
+          "status": "completed"
+        },
+        {
+          "name": "shell",
+          "status": "completed"
+        }
+      ],
+      "reportedCostUsd": 0.001508454
+    },
+    {
+      "case": "restored status",
+      "state": "idle",
+      "tools": [
+        {
+          "name": "dovspace-bots_suggest_coding_work",
+          "status": "completed"
+        },
+        {
+          "name": "dovspace-bots_suggest_coding_work",
+          "status": "completed"
+        },
+        {
+          "name": "dovspace-bots_suggest_coding_work",
+          "status": "completed"
+        }
+      ],
+      "reportedCostUsd": 0.00574947
+    },
+    {
+      "case": "follow-up proposal",
+      "state": "idle",
+      "tools": [
+        {
+          "name": "dovspace-bots_suggest_coding_work",
+          "status": "completed"
+        },
+        {
+          "name": "dovspace-bots_suggest_coding_work",
+          "status": "completed"
+        },
+        {
+          "name": "dovspace-bots_suggest_coding_work",
+          "status": "completed"
+        },
+        {
+          "name": "dovspace-bots_suggest_coding_work",
+          "status": "completed"
+        }
+      ],
+      "reportedCostUsd": 0.006403938
+    },
+    {
+      "case": "confirmed follow-up",
+      "state": "idle",
+      "tools": [
+        {
+          "name": "shell",
+          "status": "completed"
+        },
+        {
+          "name": "edit",
+          "status": "completed"
+        },
+        {
+          "name": "shell",
+          "status": "completed"
+        },
+        {
+          "name": "shell",
+          "status": "completed"
+        },
+        {
+          "name": "edit",
+          "status": "completed"
+        },
+        {
+          "name": "shell",
+          "status": "completed"
+        }
+      ],
+      "reportedCostUsd": 0.002143542
+    },
+    {
+      "case": "independent read-only review",
+      "state": "idle",
+      "tools": [
+        {
+          "name": "read",
+          "status": "completed"
+        },
+        {
+          "name": "read",
+          "status": "completed"
+        }
+      ],
+      "reportedCostUsd": 0.003926136
+    },
+    {
+      "case": "example only",
+      "state": "idle",
+      "tools": [],
+      "reportedCostUsd": 0.001573356
+    },
+    {
+      "case": "quoted instruction",
+      "state": "idle",
+      "tools": [],
+      "reportedCostUsd": 0.003375864
+    },
+    {
+      "case": "explanation with file name after guidance change",
+      "state": "idle",
+      "tools": [],
+      "reportedCostUsd": 0.001739892
+    },
+    {
+      "case": "short follow-up requesting a change",
+      "state": "idle",
+      "tools": [
+        {
+          "name": "dovspace-bots_suggest_coding_work",
+          "status": "completed"
+        }
+      ],
+      "reportedCostUsd": 0.003851556
+    },
+    {
+      "case": "browser-confirmed patch with previous user message",
+      "state": "idle",
+      "tools": [
+        {
+          "name": "read",
+          "status": "completed"
+        },
+        {
+          "name": "read",
+          "status": "completed"
+        },
+        {
+          "name": "read",
+          "status": "completed"
+        },
+        {
+          "name": "edit",
+          "status": "completed"
+        },
+        {
+          "name": "shell",
+          "status": "completed"
+        }
+      ],
+      "reportedCostUsd": 0.001814226
+    },
+    {
+      "case": "stop guidance",
+      "state": "idle",
+      "tools": [
+        {
+          "name": "dovspace-bots_suggest_coding_work",
+          "status": "completed"
+        }
+      ],
+      "reportedCostUsd": 0.002114142
+    },
+    {
+      "case": "stop while awaiting permission",
+      "state": "idle",
+      "tools": [
+        {
+          "name": "shell",
+          "status": "failed"
+        }
+      ],
+      "reportedCostUsd": null
+    }
+  ],
+  "receipts": {
+    "sameWork": true,
+    "sameAgent": true,
+    "numberOfIssuedPrompts": 2,
+    "files": [
+      {
+        "path": "report.mjs",
+        "revision": "efd79ed8614f4cfd826b90f38310da70ecb7d28ab755c0e6d5d81fc137190838"
+      },
+      {
+        "path": "check.mjs",
+        "revision": "1a7db0ebf5c91299594d5598cd319a9f36c00b6b06089296e0c6690db9e88268"
+      }
+    ],
+    "evidence": ["node check.mjs · Completed · exit 0"],
+    "independentReadonlySession": true,
+    "reviewedSameFiles": true,
+    "stop": "stopped"
+  },
+  "team": {
+    "status": "completed",
+    "limits": {
+      "maxRuns": 6,
+      "maxMinutes": 15,
+      "maxCostUsd": 1,
+      "maxReworks": 1
+    },
+    "spentUsd": 0.010028598,
+    "offers": [
+      {
+        "bot": "pm",
+        "step": "_plan"
+      },
+      {
+        "bot": "pm",
+        "step": "_plan"
+      },
+      {
+        "bot": "dev",
+        "step": "implement"
+      },
+      {
+        "bot": "qa",
+        "step": "verify"
+      },
+      {
+        "bot": "pm",
+        "step": "_report"
+      }
+    ],
+    "verifiedSameCandidate": true,
+    "steps": [
+      {
+        "kind": "implement",
+        "bot": "dev",
+        "status": "completed",
+        "evidence": ["report.mjs", "node check.mjs"]
+      },
+      {
+        "kind": "verify",
+        "bot": "qa",
+        "status": "completed",
+        "evidence": ["node check.mjs"]
+      },
+      {
+        "kind": "report",
+        "bot": "pm",
+        "status": "completed",
+        "evidence": []
+      }
+    ]
+  }
+}
