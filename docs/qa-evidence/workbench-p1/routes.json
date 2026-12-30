@@ -1,0 +1,32 @@
+[
+  {
+    "name": "project-workbench",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "name": "project-entity",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "name": "workspace-notifications",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "name": "workspace-delivery-alerts",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "name": "project-delivery-alerts",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  }
+]

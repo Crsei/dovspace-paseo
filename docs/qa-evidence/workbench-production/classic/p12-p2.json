@@ -1,0 +1,19 @@
+{
+  "chrome": "138.0.7204.92",
+  "results": [
+    "p12-pm-light-1440-after",
+    "p12-pm-dark-1440-after",
+    "p12-pm-light-390-after",
+    "p12-pm-dark-390-after",
+    "p12-embedded-light-1440-after",
+    "p12-embedded-dark-1440-after",
+    "p12-embedded-light-390-after",
+    "p12-embedded-dark-390-after",
+    "p2-metrics-1440-after",
+    "p2-disable-1440-after",
+    "p2-fallback-1440-after",
+    "p2-metrics-390-after",
+    "p2-disable-390-after",
+    "p2-fallback-390-after"
+  ]
+}

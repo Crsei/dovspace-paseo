@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dovspace P2 · 从反馈到独立复验</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        max-width: 2100px;
+        padding: 30px clamp(14px, 4.5vw, 76px) 60px;
+        font:
+          15px/1.65 system-ui,
+          sans-serif;
+        background: #f6f8f7;
+        color: #192e2c;
+      }
+      header {
+        padding: 18px 0;
+      }
+      strong,
+      h2 span {
+        color: #146953;
+        font:
+          600 14px ui-monospace,
+          monospace;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(24px, 3.1vw, 40px);
+        letter-spacing: -0.04em;
+      }
+      p {
+        color: #536463;
+        max-width: 800px;
+      }
+      a {
+        color: #146953;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      nav,
+      aside {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      nav {
+        background: #f6f8f7f5;
+        border-block: 1px solid #dae1de;
+        padding: 10px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+      aside {
+        margin-top: 12px;
+      }
+      aside a,
+      button {
+        padding: 7px 11px;
+        border-radius: 7px;
+        cursor: pointer;
+        background: none;
+        border: 0;
+        font: inherit;
+      }
+      aside a:hover,
+      button:hover {
+        background: #e4ede8;
+      }
+      button[aria-pressed="true"] {
+        background: #183e35;
+        color: #fff;
+      }
+      nav a {
+        margin-left: auto;
+      }
+      section {
+        scroll-margin-top: 84px;
+        margin: 30px 0 42px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      h2 span {
+        display: inline-block;
+        background: #dfefe8;
+        padding: 5px 10px;
+        border-radius: 6px;
+        margin-right: 9px;
+        vertical-align: middle;
+      }
+      .pair,
+      .more {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .pair a,
+      .more a {
+        background: white;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid #dae3df;
+      }
+      b {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+      .pair a:first-child {
+        color: #616d69;
+      }
+      img {
+        height: auto;
+        max-width: 100%;
+        display: block;
+        border-radius: 6px;
+        margin: auto;
+      }
+      .pair[data-size="390"] {
+        max-width: 865px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 740px) {
+        .pair,
+        .more {
+          grid-template-columns: 1fr;
+        }
+        body {
+          padding-top: 8px;
+        }
+        button {
+          padding: 6px;
+          font-size: 13px;
+        }
+        nav a {
+          font-size: 13px;
+        }
+        aside {
+          gap: 2px;
+        }
+        aside a {
+          padding: 6px 7px;
+          font-size: 14px;
+        }
+      }
+
+      details {
+        margin: 12px 0;
+      }
+      summary {
+        font-weight: 500;
+        color: #146953;
+        cursor: pointer;
+      }
+      .pair img {
+        background: #f6f8f7;
+      }
+      small {
+        color: #536463;
+      }
+    </style>
+  </head>
+  <body id="top">
+    <header>
+      <strong>Dovspace　/　P2　·　R10 – R12</strong>
+      <h1>从反馈到独立复验</h1>
+      <p>5 个界面，10 组桌面与手机视口对照。左侧或上方为修改前，点击图片放大。</p>
+      <p>主图使用当前工作树。展开 PM 页面下方的「3224 发布版」可查看在用版本对应的 8 组对照。</p>
+    </header>
+    <nav aria-label="视口">
+      <button data-mode="1440" aria-pressed="true">桌面 1440 × 900</button>
+      <button data-mode="390" aria-pressed="false">手机 390 × 844</button><a href="#top">目录 ↑</a>
+    </nav>
+    <aside>
+      <a href="#bots">群聊消息</a><a href="#feedback">归并任务反馈</a
+      ><a href="#rules">观察分流规则</a><a href="#repair">修正静态文案</a
+      ><a href="#review">独立复验</a><a href="#flow">复验结果</a>
+    </aside>
+    <section id="bots">
+      <h2><span>R10</span>群聊消息</h2>
+      <p>在仅讨论消息的菜单中复制反馈引用。复制到剪贴板后，仍由成员选择是否发到 PM。</p>
+      <div class="pair" data-size="1440">
+        <a href="bots-1440-before.png"
+          ><b>改前 · 群聊消息</b
+          ><img loading="lazy" src="bots-1440-before.png" alt="改前 · 群聊消息" /></a
+        ><a href="bots-1440-after.png"
+          ><b>改后 · 群聊消息</b
+          ><img loading="lazy" src="bots-1440-after.png" alt="改后 · 群聊消息"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="bots-390-before.png"
+          ><b>改前 · 群聊消息</b
+          ><img loading="lazy" src="bots-390-before.png" alt="改前 · 群聊消息" /></a
+        ><a href="bots-390-after.png"
+          ><b>改后 · 群聊消息</b><img loading="lazy" src="bots-390-after.png" alt="改后 · 群聊消息"
+        /></a>
+      </div>
+      <small>使用实际消息组件，外层窗口和宿主接口由隔离夹具提供。</small>
+    </section>
+    <section id="feedback">
+      <h2><span>R10</span>归并任务反馈</h2>
+      <p>两次转发同一条讨论，加上一条独立评论。项目内有两条独立来源，可以拆分或关联已有任务。</p>
+      <div class="pair" data-size="1440">
+        <a href="feedback-1440-before.png"
+          ><b>改前 · 归并任务反馈</b
+          ><img loading="lazy" src="feedback-1440-before.png" alt="改前 · 归并任务反馈" /></a
+        ><a href="feedback-1440-after.png"
+          ><b>改后 · 归并任务反馈</b
+          ><img loading="lazy" src="feedback-1440-after.png" alt="改后 · 归并任务反馈"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="feedback-390-before.png"
+          ><b>改前 · 归并任务反馈</b
+          ><img loading="lazy" src="feedback-390-before.png" alt="改前 · 归并任务反馈" /></a
+        ><a href="feedback-390-after.png"
+          ><b>改后 · 归并任务反馈</b
+          ><img loading="lazy" src="feedback-390-after.png" alt="改后 · 归并任务反馈"
+        /></a>
+      </div>
+      <details>
+        <summary>3224 发布版 · 归并任务反馈</summary>
+        <div class="pair" data-size="1440">
+          <a href="3224/feedback-1440-before.png"
+            ><b>改前 · 归并任务反馈</b
+            ><img loading="lazy" src="3224/feedback-1440-before.png" alt="改前 · 归并任务反馈" /></a
+          ><a href="3224/feedback-1440-after.png"
+            ><b>改后 · 归并任务反馈</b
+            ><img loading="lazy" src="3224/feedback-1440-after.png" alt="改后 · 归并任务反馈"
+          /></a>
+        </div>
+        <div class="pair" data-size="390" hidden>
+          <a href="3224/feedback-390-before.png"
+            ><b>改前 · 归并任务反馈</b
+            ><img loading="lazy" src="3224/feedback-390-before.png" alt="改前 · 归并任务反馈" /></a
+          ><a href="3224/feedback-390-after.png"
+            ><b>改后 · 归并任务反馈</b
+            ><img loading="lazy" src="3224/feedback-390-after.png" alt="改后 · 归并任务反馈"
+          /></a>
+        </div>
+      </details>
+    </section>
+    <section id="rules">
+      <h2><span>R11</span>观察分流规则</h2>
+      <p>把五个脱敏事件的建议和人工判断并排比较。阈值为两条来源时有一项分歧。</p>
+      <div class="pair" data-size="1440">
+        <a href="rules-1440-before.png"
+          ><b>改前 · 观察分流规则</b
+          ><img loading="lazy" src="rules-1440-before.png" alt="改前 · 观察分流规则" /></a
+        ><a href="rules-1440-after.png"
+          ><b>改后 · 观察分流规则</b
+          ><img loading="lazy" src="rules-1440-after.png" alt="改后 · 观察分流规则"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="rules-390-before.png"
+          ><b>改前 · 观察分流规则</b
+          ><img loading="lazy" src="rules-390-before.png" alt="改前 · 观察分流规则" /></a
+        ><a href="rules-390-after.png"
+          ><b>改后 · 观察分流规则</b
+          ><img loading="lazy" src="rules-390-after.png" alt="改后 · 观察分流规则"
+        /></a>
+      </div>
+      <details>
+        <summary>3224 发布版 · 观察分流规则</summary>
+        <div class="pair" data-size="1440">
+          <a href="3224/rules-1440-before.png"
+            ><b>改前 · 观察分流规则</b
+            ><img loading="lazy" src="3224/rules-1440-before.png" alt="改前 · 观察分流规则" /></a
+          ><a href="3224/rules-1440-after.png"
+            ><b>改后 · 观察分流规则</b
+            ><img loading="lazy" src="3224/rules-1440-after.png" alt="改后 · 观察分流规则"
+          /></a>
+        </div>
+        <div class="pair" data-size="390" hidden>
+          <a href="3224/rules-390-before.png"
+            ><b>改前 · 观察分流规则</b
+            ><img loading="lazy" src="3224/rules-390-before.png" alt="改前 · 观察分流规则" /></a
+          ><a href="3224/rules-390-after.png"
+            ><b>改后 · 观察分流规则</b
+            ><img loading="lazy" src="3224/rules-390-after.png" alt="改后 · 观察分流规则"
+          /></a>
+        </div>
+      </details>
+    </section>
+    <section id="repair">
+      <h2><span>R12</span>修正静态文案</h2>
+      <p>原件「导出周抱」与修正版「导出周报」。确认后登记新文件及两份同尺寸预览，原文件不变。</p>
+      <div class="pair" data-size="1440">
+        <a href="repair-1440-before.png"
+          ><b>改前 · 修正静态文案</b
+          ><img loading="lazy" src="repair-1440-before.png" alt="改前 · 修正静态文案" /></a
+        ><a href="repair-1440-after.png"
+          ><b>改后 · 修正静态文案</b
+          ><img loading="lazy" src="repair-1440-after.png" alt="改后 · 修正静态文案"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="repair-390-before.png"
+          ><b>改前 · 修正静态文案</b
+          ><img loading="lazy" src="repair-390-before.png" alt="改前 · 修正静态文案" /></a
+        ><a href="repair-390-after.png"
+          ><b>改后 · 修正静态文案</b
+          ><img loading="lazy" src="repair-390-after.png" alt="改后 · 修正静态文案"
+        /></a>
+      </div>
+      <details>
+        <summary>3224 发布版 · 修正静态文案</summary>
+        <div class="pair" data-size="1440">
+          <a href="3224/repair-1440-before.png"
+            ><b>改前 · 修正静态文案</b
+            ><img loading="lazy" src="3224/repair-1440-before.png" alt="改前 · 修正静态文案" /></a
+          ><a href="3224/repair-1440-after.png"
+            ><b>改后 · 修正静态文案</b
+            ><img loading="lazy" src="3224/repair-1440-after.png" alt="改后 · 修正静态文案"
+          /></a>
+        </div>
+        <div class="pair" data-size="390" hidden>
+          <a href="3224/repair-390-before.png"
+            ><b>改前 · 修正静态文案</b
+            ><img loading="lazy" src="3224/repair-390-before.png" alt="改前 · 修正静态文案" /></a
+          ><a href="3224/repair-390-after.png"
+            ><b>改后 · 修正静态文案</b
+            ><img loading="lazy" src="3224/repair-390-after.png" alt="改后 · 修正静态文案"
+          /></a>
+        </div>
+      </details>
+    </section>
+    <section id="review">
+      <h2><span>R12</span>独立复验</h2>
+      <p>另一名成员在原任务核对同一版本与两张图，记录复验通过或退回原因。</p>
+      <div class="pair" data-size="1440">
+        <a href="review-1440-before.png"
+          ><b>改前 · 独立复验</b
+          ><img loading="lazy" src="review-1440-before.png" alt="改前 · 独立复验" /></a
+        ><a href="review-1440-after.png"
+          ><b>改后 · 独立复验</b
+          ><img loading="lazy" src="review-1440-after.png" alt="改后 · 独立复验"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="review-390-before.png"
+          ><b>改前 · 独立复验</b
+          ><img loading="lazy" src="review-390-before.png" alt="改前 · 独立复验" /></a
+        ><a href="review-390-after.png"
+          ><b>改后 · 独立复验</b
+          ><img loading="lazy" src="review-390-after.png" alt="改后 · 独立复验"
+        /></a>
+      </div>
+      <details>
+        <summary>3224 发布版 · 独立复验</summary>
+        <div class="pair" data-size="1440">
+          <a href="3224/review-1440-before.png"
+            ><b>改前 · 独立复验</b
+            ><img loading="lazy" src="3224/review-1440-before.png" alt="改前 · 独立复验" /></a
+          ><a href="3224/review-1440-after.png"
+            ><b>改后 · 独立复验</b
+            ><img loading="lazy" src="3224/review-1440-after.png" alt="改后 · 独立复验"
+          /></a>
+        </div>
+        <div class="pair" data-size="390" hidden>
+          <a href="3224/review-390-before.png"
+            ><b>改前 · 独立复验</b
+            ><img loading="lazy" src="3224/review-390-before.png" alt="改前 · 独立复验" /></a
+          ><a href="3224/review-390-after.png"
+            ><b>改后 · 独立复验</b
+            ><img loading="lazy" src="3224/review-390-after.png" alt="改后 · 独立复验"
+          /></a>
+        </div>
+      </details>
+    </section>
+    <section id="flow">
+      <h2>复验与撤权</h2>
+      <div class="more">
+        <a href="replay-1440-after.png"
+          ><b>独立来源门槛改为一条，再次试跑</b
+          ><img
+            loading="lazy"
+            src="replay-1440-after.png"
+            alt="独立来源门槛改为一条，再次试跑" /></a
+        ><a href="candidate-390-after.png"
+          ><b>回传恢复后，实施者等待独立复验</b
+          ><img
+            loading="lazy"
+            src="candidate-390-after.png"
+            alt="回传恢复后，实施者等待独立复验" /></a
+        ><a href="verified-390-after.png"
+          ><b>通过复验，等待正式验收</b
+          ><img loading="lazy" src="verified-390-after.png" alt="通过复验，等待正式验收" /></a
+        ><a href="3224/returned-390-after.png"
+          ><b>退回原作者，说明文案仍有误</b
+          ><img
+            loading="lazy"
+            src="3224/returned-390-after.png"
+            alt="退回原作者，说明文案仍有误" /></a
+        ><a href="revoked.png"
+          ><b>撤权后打开原任务</b><img loading="lazy" src="revoked.png" alt="撤权后打开原任务"
+        /></a>
+      </div>
+    </section>
+    <footer><a href="README.md">验证说明与复现步骤</a>　·　<a href="#top">返回目录</a></footer>
+    <script>
+      const choices = document.querySelectorAll("button[data-mode]");
+      function select(size) {
+        for (const el of document.querySelectorAll(".pair")) el.hidden = el.dataset.size !== size;
+        for (const b of choices) b.setAttribute("aria-pressed", String(b.dataset.mode === size));
+      }
+      for (const b of choices) b.onclick = () => select(b.dataset.mode);
+      if (matchMedia("(max-width:740px)").matches) select("390");
+    </script>
+  </body>
+</html>

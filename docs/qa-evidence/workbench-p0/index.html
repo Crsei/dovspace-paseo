@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dovspace · 周报交付验收</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        padding: 28px clamp(14px, 4vw, 80px) 60px;
+        max-width: 2000px;
+        font:
+          15px/1.6 system-ui,
+          sans-serif;
+        color: #192e2c;
+        background: #f6f8f7;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(26px, 3.5vw, 42px);
+        letter-spacing: -0.04em;
+      }
+      header {
+        padding: 20px 0;
+      }
+      strong,
+      h2 span {
+        color: #146953;
+        font:
+          600 14px ui-monospace,
+          monospace;
+      }
+      p {
+        color: #536463;
+        max-width: 820px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        background: #f6f8f7f5;
+        border-block: 1px solid #dae1de;
+        padding: 10px 0;
+        position: sticky;
+        top: 0;
+      }
+      a {
+        color: #146953;
+        text-decoration: none;
+      }
+      nav a,
+      button {
+        padding: 7px 12px;
+        border-radius: 7px;
+        cursor: pointer;
+        color: inherit;
+        background: none;
+        border: 0;
+        font: inherit;
+      }
+      nav a:hover,
+      button:hover {
+        background: #e4ede8;
+      }
+      button[aria-pressed="true"] {
+        background: #183e35;
+        color: #fff;
+      }
+      nav a:first-of-type {
+        margin-left: auto;
+      }
+      section {
+        scroll-margin-top: 100px;
+        margin: 32px 0 42px;
+      }
+      h2 {
+        font-size: 22px;
+      }
+      h2 span {
+        display: inline-block;
+        background: #dfefe8;
+        padding: 5px 10px;
+        border-radius: 6px;
+        margin-right: 9px;
+        vertical-align: middle;
+      }
+      .pair,
+      .more {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 16px;
+      }
+      .pair a,
+      .more a {
+        background: #fff;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid #dae3df;
+      }
+      b {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+      .pair a:first-child {
+        color: #616d69;
+      }
+      img {
+        height: auto;
+        max-width: 100%;
+        display: block;
+        border-radius: 6px;
+        margin: auto;
+      }
+      .pair[data-size="390"] {
+        max-width: 868px;
+      }
+      .pair[hidden] {
+        display: none;
+      }
+      .more {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      }
+      footer {
+        color: #536463;
+      }
+      @media (max-width: 740px) {
+        .pair {
+          grid-template-columns: 1fr;
+        }
+        nav a {
+          display: none;
+        }
+        nav {
+          gap: 4px;
+        }
+        button {
+          font-size: 14px;
+        }
+        h2 {
+          font-size: 19px;
+        }
+      }
+      @media print {
+        .pair[hidden] {
+          display: grid;
+        }
+        section {
+          break-before: page;
+        }
+        nav {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Dovspace　/　Workbench　·　P0</strong>
+      <h1>从试用到复验</h1>
+      <p>
+        同一个隔离项目、任务与发布版本。每组使用相同的视口和操作状态，左侧或上方为改前，点击图片可查看原图。
+      </p>
+    </header>
+    <nav>
+      <button data-mode="1440" aria-pressed="true">桌面 1440 × 900</button
+      ><button data-mode="390" aria-pressed="false">手机 390 × 844</button
+      ><a href="#experience">R1</a><a href="#evidence">R2</a><a href="#retest">R3</a
+      ><a href="#recheck">R4</a><a href="#flow">交接记录</a>
+    </nav>
+    <section id="experience">
+      <h2><span>R1</span>试用指定版本</h2>
+      <p>同一份周报应用，运行状态相同。将操作移到标题下方，切换依据时保留日期。</p>
+      <div class="pair" data-size="1440">
+        <a href="experience-1440-before.png"
+          ><b>改前 · 试用指定版本</b
+          ><img
+            width="1440"
+            src="experience-1440-before.png"
+            alt="改前 · 试用指定版本"
+            loading="lazy" /></a
+        ><a href="experience-1440-after.png"
+          ><b>改后 · 试用指定版本</b
+          ><img
+            width="1440"
+            src="experience-1440-after.png"
+            alt="改后 · 试用指定版本"
+            loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="experience-390-before.png"
+          ><b>改前 · 试用指定版本</b
+          ><img
+            width="390"
+            src="experience-390-before.png"
+            alt="改前 · 试用指定版本"
+            loading="lazy" /></a
+        ><a href="experience-390-after.png"
+          ><b>改后 · 试用指定版本</b
+          ><img width="390" src="experience-390-after.png" alt="改后 · 试用指定版本" loading="lazy"
+        /></a>
+      </div>
+    </section>
+    <section id="evidence">
+      <h2><span>R2</span>核对界面与实际输出</h2>
+      <p>两天的界面记录与只有一天的 CSV 发生冲突。打开 weekly.csv 核查原件。</p>
+      <div class="pair" data-size="1440">
+        <a href="evidence-1440-before.png"
+          ><b>改前 · 核对界面与实际输出</b
+          ><img
+            width="1440"
+            src="evidence-1440-before.png"
+            alt="改前 · 核对界面与实际输出"
+            loading="lazy" /></a
+        ><a href="evidence-1440-after.png"
+          ><b>改后 · 核对界面与实际输出</b
+          ><img
+            width="1440"
+            src="evidence-1440-after.png"
+            alt="改后 · 核对界面与实际输出"
+            loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="evidence-390-before.png"
+          ><b>改前 · 核对界面与实际输出</b
+          ><img
+            width="390"
+            src="evidence-390-before.png"
+            alt="改前 · 核对界面与实际输出"
+            loading="lazy" /></a
+        ><a href="evidence-390-after.png"
+          ><b>改后 · 核对界面与实际输出</b
+          ><img
+            width="390"
+            src="evidence-390-after.png"
+            alt="改后 · 核对界面与实际输出"
+            loading="lazy"
+        /></a>
+      </div>
+    </section>
+    <section id="retest">
+      <h2><span>R3</span>从失败项起草补测单</h2>
+      <p>
+        同一个导出问题，原来的空白编辑器现在带入步骤、环境、预期与实际。原始版本链接随确认后的评论发送。
+      </p>
+      <div class="pair" data-size="1440">
+        <a href="retest-1440-before.png"
+          ><b>改前 · 从失败项起草补测单</b
+          ><img
+            width="1440"
+            src="retest-1440-before.png"
+            alt="改前 · 从失败项起草补测单"
+            loading="lazy" /></a
+        ><a href="retest-1440-after.png"
+          ><b>改后 · 从失败项起草补测单</b
+          ><img
+            width="1440"
+            src="retest-1440-after.png"
+            alt="改后 · 从失败项起草补测单"
+            loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="retest-390-before.png"
+          ><b>改前 · 从失败项起草补测单</b
+          ><img
+            width="390"
+            src="retest-390-before.png"
+            alt="改前 · 从失败项起草补测单"
+            loading="lazy" /></a
+        ><a href="retest-390-after.png"
+          ><b>改后 · 从失败项起草补测单</b
+          ><img
+            width="390"
+            src="retest-390-after.png"
+            alt="改后 · 从失败项起草补测单"
+            loading="lazy"
+        /></a>
+      </div>
+    </section>
+    <section id="recheck">
+      <h2><span>R4</span>从复验版回查首次失败</h2>
+      <p>同一任务的两份独立 v1。修复版保留原补测评论和首版入口。已有观察和正式验收分开显示。</p>
+      <div class="pair" data-size="1440">
+        <a href="recheck-1440-before.png"
+          ><b>改前 · 从复验版回查首次失败</b
+          ><img
+            width="1440"
+            src="recheck-1440-before.png"
+            alt="改前 · 从复验版回查首次失败"
+            loading="lazy" /></a
+        ><a href="recheck-1440-after.png"
+          ><b>改后 · 从复验版回查首次失败</b
+          ><img
+            width="1440"
+            src="recheck-1440-after.png"
+            alt="改后 · 从复验版回查首次失败"
+            loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="recheck-390-before.png"
+          ><b>改前 · 从复验版回查首次失败</b
+          ><img
+            width="390"
+            src="recheck-390-before.png"
+            alt="改前 · 从复验版回查首次失败"
+            loading="lazy" /></a
+        ><a href="recheck-390-after.png"
+          ><b>改后 · 从复验版回查首次失败</b
+          ><img
+            width="390"
+            src="recheck-390-after.png"
+            alt="改后 · 从复验版回查首次失败"
+            loading="lazy"
+        /></a>
+      </div>
+    </section>
+    <section>
+      <h2>本机 3224 · 原发布版本上的改动</h2>
+      <p>
+        本机独立入口沿用旧版三栏布局。下列截图在隔离项目使用部署前后的两份实际构建采集，点击可放大。
+      </p>
+      <div class="pair" data-size="1440">
+        <a href="3224/experience-1440-before.png"
+          ><b>R1 · 试用指定版本 · 改前</b
+          ><img
+            width="1440"
+            src="3224/experience-1440-before.png"
+            alt="R1 · 试用指定版本 · 改前"
+            loading="lazy" /></a
+        ><a href="3224/experience-1440-after.png"
+          ><b>R1 · 试用指定版本 · 改后</b
+          ><img
+            width="1440"
+            src="3224/experience-1440-after.png"
+            alt="R1 · 试用指定版本 · 改后"
+            loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="3224/experience-390-before.png"
+          ><b>R1 · 试用指定版本 · 改前</b
+          ><img
+            width="390"
+            src="3224/experience-390-before.png"
+            alt="R1 · 试用指定版本 · 改前"
+            loading="lazy" /></a
+        ><a href="3224/experience-390-after.png"
+          ><b>R1 · 试用指定版本 · 改后</b
+          ><img
+            width="390"
+            src="3224/experience-390-after.png"
+            alt="R1 · 试用指定版本 · 改后"
+            loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="1440">
+        <a href="3224/evidence-1440-before.png"
+          ><b>R2 · 核对界面与实际输出 · 改前</b
+          ><img
+            width="1440"
+            src="3224/evidence-1440-before.png"
+            alt="R2 · 核对界面与实际输出 · 改前"
+            loading="lazy" /></a
+        ><a href="3224/evidence-1440-after.png"
+          ><b>R2 · 核对界面与实际输出 · 改后</b
+          ><img
+            width="1440"
+            src="3224/evidence-1440-after.png"
+            alt="R2 · 核对界面与实际输出 · 改后"
+            loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="3224/evidence-390-before.png"
+          ><b>R2 · 核对界面与实际输出 · 改前</b
+          ><img
+            width="390"
+            src="3224/evidence-390-before.png"
+            alt="R2 · 核对界面与实际输出 · 改前"
+            loading="lazy" /></a
+        ><a href="3224/evidence-390-after.png"
+          ><b>R2 · 核对界面与实际输出 · 改后</b
+          ><img
+            width="390"
+            src="3224/evidence-390-after.png"
+            alt="R2 · 核对界面与实际输出 · 改后"
+            loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="1440">
+        <a href="3224/retest-1440-before.png"
+          ><b>R3 · 从失败项起草补测单 · 改前</b
+          ><img
+            width="1440"
+            src="3224/retest-1440-before.png"
+            alt="R3 · 从失败项起草补测单 · 改前"
+            loading="lazy" /></a
+        ><a href="3224/retest-1440-after.png"
+          ><b>R3 · 从失败项起草补测单 · 改后</b
+          ><img
+            width="1440"
+            src="3224/retest-1440-after.png"
+            alt="R3 · 从失败项起草补测单 · 改后"
+            loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="3224/retest-390-before.png"
+          ><b>R3 · 从失败项起草补测单 · 改前</b
+          ><img
+            width="390"
+            src="3224/retest-390-before.png"
+            alt="R3 · 从失败项起草补测单 · 改前"
+            loading="lazy" /></a
+        ><a href="3224/retest-390-after.png"
+          ><b>R3 · 从失败项起草补测单 · 改后</b
+          ><img
+            width="390"
+            src="3224/retest-390-after.png"
+            alt="R3 · 从失败项起草补测单 · 改后"
+            loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="1440">
+        <a href="3224/recheck-1440-before.png"
+          ><b>R4 · 从复验版回查首次失败 · 改前</b
+          ><img
+            width="1440"
+            src="3224/recheck-1440-before.png"
+            alt="R4 · 从复验版回查首次失败 · 改前"
+            loading="lazy" /></a
+        ><a href="3224/recheck-1440-after.png"
+          ><b>R4 · 从复验版回查首次失败 · 改后</b
+          ><img
+            width="1440"
+            src="3224/recheck-1440-after.png"
+            alt="R4 · 从复验版回查首次失败 · 改后"
+            loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="3224/recheck-390-before.png"
+          ><b>R4 · 从复验版回查首次失败 · 改前</b
+          ><img
+            width="390"
+            src="3224/recheck-390-before.png"
+            alt="R4 · 从复验版回查首次失败 · 改前"
+            loading="lazy" /></a
+        ><a href="3224/recheck-390-after.png"
+          ><b>R4 · 从复验版回查首次失败 · 改后</b
+          ><img
+            width="390"
+            src="3224/recheck-390-after.png"
+            alt="R4 · 从复验版回查首次失败 · 改后"
+            loading="lazy"
+        /></a>
+      </div>
+    </section>
+    <section id="flow">
+      <h2>同一任务的交接记录</h2>
+      <p>
+        以下是未改版的关联入口与操作结果。使用隔离 PM
+        数据、测试执行适配器和浏览器模拟审核人操作，不涉及真实项目签核。
+      </p>
+      <div class="more">
+        <a href="inbox.png"
+          ><b>从收件箱打开时区提问</b
+          ><img width="1440" src="inbox.png" alt="从收件箱打开时区提问" loading="lazy" /></a
+        ><a href="first-failure.png"
+          ><b>从修复版回到只读首版</b
+          ><img width="1440" src="first-failure.png" alt="从修复版回到只读首版" loading="lazy" /></a
+        ><a href="review-confirm.png"
+          ><b>核对四项标准，确认前复查</b
+          ><img
+            width="1440"
+            src="review-confirm.png"
+            alt="核对四项标准，确认前复查"
+            loading="lazy" /></a
+        ><a href="story.png"
+          ><b>故事引用指定发布</b
+          ><img width="1440" src="story.png" alt="故事引用指定发布" loading="lazy" /></a
+        ><a href="story-return.png"
+          ><b>从首版返回原章节</b
+          ><img width="1440" src="story-return.png" alt="从首版返回原章节" loading="lazy" /></a
+        ><a href="embedded.png"
+          ><b>Paseo 内嵌复验版</b
+          ><img width="1440" src="embedded.png" alt="Paseo 内嵌复验版" loading="lazy" /></a
+        ><a href="embedded-first.png"
+          ><b>Paseo 内嵌回查首版</b
+          ><img width="1440" src="embedded-first.png" alt="Paseo 内嵌回查首版" loading="lazy" /></a
+        ><a href="display-enabled.png"
+          ><b>Display 已启用</b
+          ><img width="1440" src="display-enabled.png" alt="Display 已启用" loading="lazy" /></a
+        ><a href="display-original.png"
+          ><b>Display 开启时打开指定首版</b
+          ><img
+            width="1440"
+            src="display-original.png"
+            alt="Display 开启时打开指定首版"
+            loading="lazy" /></a
+        ><a href="revoked.png"
+          ><b>撤权后重新打开历史链接</b
+          ><img width="1440" src="revoked.png" alt="撤权后重新打开历史链接" loading="lazy"
+        /></a>
+      </div>
+    </section>
+    <footer>
+      <a href="README.md">验证说明</a>　·　<a href="../../dovspace-tasks.md">开发任务清单</a>
+    </footer>
+    <script>
+      const choices = document.querySelectorAll("button[data-mode]");
+      function select(size) {
+        for (const el of document.querySelectorAll(".pair")) el.hidden = el.dataset.size !== size;
+        for (const button of choices)
+          button.setAttribute("aria-pressed", String(button.dataset.mode === size));
+      }
+      for (const button of choices) button.onclick = () => select(button.dataset.mode);
+      if (matchMedia("(max-width:740px)").matches) select("390");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "review": {
+    "author": {
+      "model": "qwen2.5:0.5b",
+      "runId": "3c6d8092-1652-4b1a-ada7-edd9740c7458"
+    },
+    "verifier": {
+      "model": "qwen3:8b",
+      "runId": "86375d99-986b-41e0-864a-fde8b42fae95"
+    },
+    "claim": "pass",
+    "buildSha256": "25df0a6f2848611f151b2b3db45968b593416f452ab838bb7f9fa2e56257a08f",
+    "files": ["deploy/weekly.html"]
+  },
+  "actual": ["2024-02-29"],
+  "expected": ["2024-02-29", "2024-03-01"],
+  "command": "node --test",
+  "exitCode": 1
+}

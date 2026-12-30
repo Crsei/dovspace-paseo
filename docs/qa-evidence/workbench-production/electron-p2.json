@@ -1,0 +1,12 @@
+{
+  "chrome": "138.0.7204.92",
+  "results": [
+    "p12-electron-1440-after",
+    "p2-metrics-1440-after",
+    "p2-disable-1440-after",
+    "p2-fallback-1440-after",
+    "p2-metrics-390-after",
+    "p2-disable-390-after",
+    "p2-fallback-390-after"
+  ]
+}

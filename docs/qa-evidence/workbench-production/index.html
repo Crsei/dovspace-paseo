@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Workbench · 六阶段验收</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: light-dark(#fff, #1a1b20);
+      --bg: light-dark(#f6f7f9, #101116);
+      --muted: light-dark(#5c6677, #b8becd);
+      --line: light-dark(#e2e6ec, #383a44);
+      --accent: light-dark(#4149b0, #bec1ff);
+      font:
+        14px/1.65 Inter,
+        system-ui,
+        sans-serif;
+      background: var(--bg);
+      color: light-dark(#191f2a, #ebeff5);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+    }
+    main {
+      width: min(1580px, 96%);
+      margin: auto;
+      padding: 28px 16px 60px;
+    }
+    h1,
+    h2,
+    p,
+    figure {
+      margin: 0;
+    }
+    h1 {
+      font-size: 24px;
+      letter-spacing: -0.6px;
+    }
+    h2 {
+      font-size: 19px;
+    }
+    header,
+    .line,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    nav {
+      justify-content: start;
+      border-block: 1px solid var(--line);
+      padding: 14px 0;
+      margin: 20px auto;
+    }
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 12px;
+      cursor: pointer;
+      max-width: 100%;
+    }
+    button[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--paper);
+      border-color: transparent;
+    }
+    button:hover,
+    select:hover {
+      border-color: var(--accent);
+    }
+    p,
+    a,
+    figcaption {
+      color: var(--muted);
+    }
+    #details {
+      max-width: 88ch;
+      margin: 7px 0 18px;
+    }
+    #tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+      gap: 18px;
+    }
+    #tiles.phone {
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 390px));
+      justify-content: center;
+    }
+    figcaption {
+      font-size: 13px;
+      margin: 0 0 7px;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    #tiles a {
+      cursor: zoom-in;
+      display: block;
+    }
+    small {
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+    .switch {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    #status {
+      color: var(--accent);
+      font-size: 13px;
+    }
+    .line strong {
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 24px;
+    }
+    #tiles:has(figure:only-child):not(.phone) {
+      grid-template-columns: minmax(0, 1120px);
+      justify-content: center;
+    }
+    @media (max-width: 560px) {
+      main {
+        padding: 18px 8px;
+      }
+      nav {
+        gap: 6px;
+      }
+      button,
+      select {
+        min-height: 42px;
+        padding: 6px 10px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <h1>Workbench · 六阶段验收</h1>
+      <small>2026-12-27　/　Linux Chrome 138 · Electron 45</small>
+    </header>
+    <nav aria-label="阶段" id="stages"></nav>
+    <div class="line">
+      <div>
+        <h2 id="heading"></h2>
+        <span id="status"></span>
+      </div>
+      <div class="switch">
+        <select id="focus" aria-label="操作"></select
+        ><button id="desktop">桌面</button><button id="phone">窄屏</button>
+      </div>
+    </div>
+    <p id="details"></p>
+    <div id="tiles" aria-live="polite"></div>
+    <footer>
+      <p>
+        点击截图查看原图。改前与改后使用同一隔离任务和视口。首次发布与修复版是交付版本，均保留实际结果。仅有新增界面的阶段按操作顺序展示。
+      </p>
+      <a href="README.md">版本、适用范围与复验方法</a>　<a href="../../workbench-experience.md"
+        >原计划</a
+      >
+    </footer>
+  </main>
+  <script>
+    const stages = [
+      [
+        "P0.1",
+        "阅读器与任务卡片",
+        "可见编号、任务标题和状态。悬停、键盘聚焦或点按可展开，箭头打开原任务。图库预览保持静态。",
+        [
+          ["成果阅读器", ["改前", "p01-reader-@-before"], ["改后", "p01-reader-@-after"]],
+          ["最近发布", ["改前", "p01-gallery-@-before"], ["改后", "p01-gallery-@-after"]],
+          ["悬停与点按", ["任务概要", "p01-task-@-after"], ["展开预览", "p01-preview-@-after"]],
+        ],
+      ],
+      [
+        "P0.2",
+        "让材料决定主操作",
+        "从同一任务修订识别离线应用。缺少配对截图时停止。替换为数据表后直接生成可筛选图表。",
+        [
+          [
+            "匹配与缺件",
+            ["自动找到本版应用", "p02-match-@-after"],
+            ["没有可比截图", "p02-missing-@-after"],
+          ],
+          ["可交互草稿", ["未发布的工时分析", "p02-draft-@-after"]],
+        ],
+      ],
+      [
+        "P0.3",
+        "确认发布与返工复验",
+        "桌面中断响应后用原回执恢复，窄屏上传新网页。另用同一隔离任务复现跨月漏日、请求补测、修复与人工决定。",
+        [
+          ["确认与回读", ["确认前", "p03-confirm-@-after"], ["服务端回读", "p03-readback-@-after"]],
+          ["查看新发布", ["本版原件", "p03-posted-@-after"]],
+          [
+            "收件箱和历史",
+            ["澄清时区", "journey/inbox"],
+            ["回查初版失败项", "journey/first-failure"],
+          ],
+          ["原件试用", ["跨月周报", "journey/experience-@-after"]],
+          [
+            "回执恢复",
+            ["响应丢失", "p03-unknown-1440-after"],
+            ["恢复原件", "p03-readback-1440-after"],
+          ],
+          [
+            "复测",
+            ["首版与界面冲突", "journey/evidence-@-after"],
+            ["修复版复核", "journey/recheck-@-after"],
+          ],
+          ["补测", ["补测草稿", "journey/retest-@-after"]],
+          [
+            "审核与撤权",
+            ["隔离审核表单", "journey/review-confirm"],
+            ["撤权后重新访问", "journey/revoked"],
+          ],
+          ["故事返回", ["指定版本", "journey/story"], ["回到原章节", "journey/story-return"]],
+          ["嵌入后切版", ["修复版", "journey/embedded"], ["首次交付", "journey/embedded-first"]],
+        ],
+      ],
+      [
+        "P1.1",
+        "专用展示",
+        "接口在本地匹配已知样本。性能视图可查两组原始值，交接与架构使用有来源的事件或关系。图中数字为隔离用例。",
+        [
+          [
+            "接口",
+            ["错误输入 · 400", "p11-api-@-after"],
+            ["发布后重放 · 200", "p11-experience-@-after"],
+          ],
+          ["协作与架构", ["交接事件", "p11-timeline-@-after"], ["模块调用", "p11-graph-@-after"]],
+          ["性能", ["中位数与原始样本", "p11-perf-@-after"]],
+        ],
+      ],
+      [
+        "P1.2",
+        "多入口与可访问性",
+        "按相同任务、相同版本检查键盘、触屏和全屏。Electron 使用独立窗口。390 像素为浏览器窄屏，尚缺移动真机验证。",
+        [
+          [
+            "独立 PM",
+            ["中文 · 浅色", "p12-pm-light-@-after"],
+            ["英文 · 深色", "p12-pm-dark-@-after"],
+          ],
+          [
+            "嵌入 Paseo",
+            ["中文 · 浅色", "p12-embedded-light-@-after"],
+            ["英文 · 深色", "p12-embedded-dark-@-after"],
+          ],
+          [
+            "经典入口",
+            ["中文 · 浅色", "classic/p12-pm-light-@-after"],
+            ["英文 · 深色", "classic/p12-pm-dark-@-after"],
+          ],
+          [
+            "经典入口嵌入 Paseo",
+            ["中文 · 浅色", "classic/p12-embedded-light-@-after"],
+            ["英文 · 深色", "classic/p12-embedded-dark-@-after"],
+          ],
+          ["Electron", ["独立 Electron 窗口 · 任务预览", "p12-electron-1440-after"]],
+        ],
+      ],
+      [
+        "P2",
+        "项目试点与回退",
+        "本地按账号、工作区和选择的项目计数。展示优先和生成器可分别关闭。没有替真实项目开启统计。",
+        [
+          [
+            "试点与开关",
+            ["统计与未采纳原因", "p2-metrics-@-after"],
+            ["停止生成", "p2-disable-@-after"],
+          ],
+          ["回退", ["说明优先，仍可回到原件", "p2-fallback-@-after"]],
+          [
+            "经典入口试点",
+            ["统计与未采纳原因", "classic/p2-metrics-@-after"],
+            ["停止生成", "classic/p2-disable-@-after"],
+          ],
+          ["经典入口回退", ["说明优先，仍可回到原件", "classic/p2-fallback-@-after"]],
+        ],
+      ],
+    ];
+    const $ = (id) => document.getElementById(id);
+    let stage = Math.max(
+        0,
+        stages.findIndex((row) => row[0] === location.hash.slice(1)),
+      ),
+      phone = false;
+    function show() {
+      const [title, ...pics] = stages[stage][3][+$("focus").value];
+      const fixed = !pics.some(([, p]) => p.includes("@"));
+      $("phone").disabled = fixed;
+      $("phone").setAttribute("aria-pressed", phone && !fixed);
+      $("desktop").setAttribute("aria-pressed", !phone || fixed);
+      $("tiles").classList.toggle("phone", phone && !fixed);
+      $("tiles").replaceChildren(
+        ...pics.map(([caption, src]) => {
+          const figure = document.createElement("figure"),
+            cap = document.createElement("figcaption"),
+            a = document.createElement("a"),
+            img = new Image();
+          cap.textContent = caption;
+          img.alt = title + " · " + caption;
+          img.src = src.replace("@", phone ? "390" : "1440") + ".png";
+          a.href = img.src;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.append(img);
+          figure.append(cap, a);
+          return figure;
+        }),
+      );
+    }
+    function select(i) {
+      stage = i;
+      const [id, name, copy, items] = stages[i];
+      $("heading").textContent = name;
+      $("details").textContent = copy;
+      $("status").textContent =
+        i === 4 ? "Web 与 Electron 已验证 · 移动真机待验" : "已验证 · 见记录中的测试范围";
+      [...$("stages").children].forEach((button, j) =>
+        button.setAttribute("aria-pressed", j === i),
+      );
+      $("focus").replaceChildren(...items.map(([label], j) => new Option(label, String(j))));
+      show();
+    }
+    stages.forEach(([id, title], i) => {
+      const button = document.createElement("button");
+      button.textContent = id + "　" + title;
+      button.onclick = () => {
+        location.hash = id;
+        select(i);
+      };
+      $("stages").append(button);
+    });
+    $("desktop").onclick = () => {
+      phone = false;
+      show();
+    };
+    $("phone").onclick = () => {
+      phone = true;
+      show();
+    };
+    $("focus").onchange = show;
+    window.onhashchange = () => {
+      const i = stages.findIndex((s) => s[0] === location.hash.slice(1));
+      if (i >= 0) select(i);
+    };
+    select(stage);
+  </script>
+</html>

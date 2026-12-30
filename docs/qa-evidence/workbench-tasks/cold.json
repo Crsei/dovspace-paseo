@@ -1,0 +1,712 @@
+{
+  "initial": [
+    {
+      "mode": "timing1440",
+      "side": "after",
+      "visible": 3484,
+      "ready": 3514,
+      "comments": 1,
+      "requests": 132
+    },
+    {
+      "mode": "timing1440",
+      "side": "before",
+      "visible": 2957,
+      "ready": 2989,
+      "comments": 1,
+      "requests": 119
+    },
+    {
+      "mode": "timing1440",
+      "side": "before",
+      "visible": 3458,
+      "ready": 3488,
+      "comments": 1,
+      "requests": 119
+    },
+    {
+      "mode": "timing1440",
+      "side": "after",
+      "visible": 3414,
+      "ready": 3449,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "timing1440",
+      "side": "after",
+      "visible": 2972,
+      "ready": 3078,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "timing1440",
+      "side": "before",
+      "visible": 2950,
+      "ready": 2988,
+      "comments": 1,
+      "requests": 119
+    },
+    {
+      "mode": "timing1440",
+      "side": "before",
+      "visible": 2892,
+      "ready": 2938,
+      "comments": 1,
+      "requests": 119
+    },
+    {
+      "mode": "timing1440",
+      "side": "after",
+      "visible": 3367,
+      "ready": 3399,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "timing1440",
+      "side": "after",
+      "visible": 2945,
+      "ready": 3052,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "timing1440",
+      "side": "before",
+      "visible": 2977,
+      "ready": 3008,
+      "comments": 1,
+      "requests": 119
+    },
+    {
+      "mode": "timing390",
+      "side": "after",
+      "error": "TimeoutError"
+    },
+    {
+      "mode": "timing390",
+      "side": "before",
+      "visible": 3488,
+      "ready": 3508,
+      "comments": 1,
+      "requests": 119
+    },
+    {
+      "mode": "timing390",
+      "side": "before",
+      "visible": 2934,
+      "ready": 2960,
+      "comments": 1,
+      "requests": 119
+    },
+    {
+      "mode": "timing390",
+      "side": "after",
+      "error": "TimeoutError"
+    },
+    {
+      "mode": "timing390",
+      "side": "after",
+      "visible": 5242,
+      "ready": 5362,
+      "comments": 1,
+      "requests": 132
+    },
+    {
+      "mode": "timing390",
+      "side": "before",
+      "visible": 4326,
+      "ready": 4353,
+      "comments": 1,
+      "requests": 121
+    },
+    {
+      "mode": "timing390",
+      "side": "before",
+      "visible": 3553,
+      "ready": 3581,
+      "comments": 1,
+      "requests": 120
+    },
+    {
+      "mode": "timing390",
+      "side": "after",
+      "visible": 9034,
+      "ready": 9193,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "timing390",
+      "side": "after",
+      "visible": 11112,
+      "ready": 11357,
+      "comments": 1,
+      "requests": 132
+    },
+    {
+      "mode": "timing390",
+      "side": "before",
+      "visible": 3834,
+      "ready": 3861,
+      "comments": 1,
+      "requests": 121
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "after",
+      "visible": 5929,
+      "ready": 6057,
+      "comments": 1,
+      "requests": 140
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "before",
+      "visible": 7258,
+      "ready": 7320,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "before",
+      "visible": 5816,
+      "ready": 5872,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "after",
+      "visible": 8313,
+      "ready": 8436,
+      "comments": 1,
+      "requests": 140
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "after",
+      "visible": 6359,
+      "ready": 6542,
+      "comments": 1,
+      "requests": 140
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "before",
+      "visible": 6706,
+      "ready": 6777,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "before",
+      "visible": 5941,
+      "ready": 6076,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "after",
+      "error": "TimeoutError"
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "after",
+      "visible": 5695,
+      "ready": 5757,
+      "comments": 1,
+      "requests": 140
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "before",
+      "visible": 6648,
+      "ready": 6719,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "after",
+      "visible": 5829,
+      "ready": 5892,
+      "comments": 1,
+      "requests": 139
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "before",
+      "visible": 6371,
+      "ready": 6430,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "before",
+      "visible": 5644,
+      "ready": 5764,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "after",
+      "visible": 5782,
+      "ready": 5845,
+      "comments": 1,
+      "requests": 139
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "after",
+      "visible": 5833,
+      "ready": 5890,
+      "comments": 1,
+      "requests": 139
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "before",
+      "visible": 5915,
+      "ready": 5968,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "before",
+      "visible": 5037,
+      "ready": 5192,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "after",
+      "visible": 7771,
+      "ready": 7835,
+      "comments": 1,
+      "requests": 140
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "after",
+      "visible": 6389,
+      "ready": 6533,
+      "comments": 1,
+      "requests": 139
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "before",
+      "visible": 5764,
+      "ready": 5820,
+      "comments": 1,
+      "requests": 130
+    }
+  ],
+  "standalone390Repeat": [
+    {
+      "mode": "timing390",
+      "side": "after",
+      "visible": 4159,
+      "ready": 4198,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "timing390",
+      "side": "before",
+      "visible": 2904,
+      "ready": 2942,
+      "comments": 1,
+      "requests": 121
+    },
+    {
+      "mode": "timing390",
+      "side": "before",
+      "visible": 2924,
+      "ready": 2947,
+      "comments": 1,
+      "requests": 121
+    },
+    {
+      "mode": "timing390",
+      "side": "after",
+      "visible": 3424,
+      "ready": 3444,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "timing390",
+      "side": "after",
+      "visible": 3390,
+      "ready": 3428,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "timing390",
+      "side": "before",
+      "visible": 3098,
+      "ready": 3185,
+      "comments": 1,
+      "requests": 121
+    },
+    {
+      "mode": "timing390",
+      "side": "before",
+      "visible": 2817,
+      "ready": 2845,
+      "comments": 1,
+      "requests": 120
+    },
+    {
+      "mode": "timing390",
+      "side": "after",
+      "visible": 3442,
+      "ready": 3475,
+      "comments": 1,
+      "requests": 132
+    },
+    {
+      "mode": "timing390",
+      "side": "after",
+      "visible": 2965,
+      "ready": 3017,
+      "comments": 1,
+      "requests": 132
+    },
+    {
+      "mode": "timing390",
+      "side": "before",
+      "visible": 2924,
+      "ready": 2945,
+      "comments": 1,
+      "requests": 121
+    }
+  ],
+  "repeat": [
+    {
+      "mode": "embedtiming1440",
+      "side": "after",
+      "visible": 5748,
+      "ready": 5827,
+      "comments": 1,
+      "requests": 140
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "before",
+      "visible": 5283,
+      "ready": 5397,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "before",
+      "visible": 5330,
+      "ready": 5442,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "after",
+      "error": "TimeoutError"
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "after",
+      "visible": 8118,
+      "ready": 8282,
+      "comments": 1,
+      "requests": 140
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "before",
+      "visible": 5554,
+      "ready": 5722,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "before",
+      "visible": 5765,
+      "ready": 5844,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "after",
+      "visible": 8821,
+      "ready": 8895,
+      "comments": 1,
+      "requests": 140
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "after",
+      "visible": 7910,
+      "ready": 7971,
+      "comments": 1,
+      "requests": 140
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "before",
+      "error": "TimeoutError"
+    },
+    {
+      "mode": "timing1440",
+      "side": "after",
+      "visible": 3436,
+      "ready": 3457,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "timing1440",
+      "side": "before",
+      "visible": 2889,
+      "ready": 2972,
+      "comments": 1,
+      "requests": 119
+    },
+    {
+      "mode": "timing1440",
+      "side": "before",
+      "visible": 2917,
+      "ready": 2944,
+      "comments": 1,
+      "requests": 119
+    },
+    {
+      "mode": "timing1440",
+      "side": "after",
+      "visible": 3034,
+      "ready": 3162,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "timing1440",
+      "side": "after",
+      "visible": 2959,
+      "ready": 3014,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "timing1440",
+      "side": "before",
+      "visible": 2903,
+      "ready": 2946,
+      "comments": 1,
+      "requests": 119
+    },
+    {
+      "mode": "timing1440",
+      "side": "before",
+      "visible": 2978,
+      "ready": 3002,
+      "comments": 1,
+      "requests": 119
+    },
+    {
+      "mode": "timing1440",
+      "side": "after",
+      "visible": 3551,
+      "ready": 3580,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "timing1440",
+      "side": "after",
+      "visible": 3385,
+      "ready": 3492,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "timing1440",
+      "side": "before",
+      "visible": 3293,
+      "ready": 3320,
+      "comments": 1,
+      "requests": 119
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "after",
+      "visible": 5169,
+      "ready": 5299,
+      "comments": 1,
+      "requests": 139
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "before",
+      "visible": 5294,
+      "ready": 5410,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "before",
+      "visible": 5264,
+      "ready": 5443,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "after",
+      "visible": 5782,
+      "ready": 5849,
+      "comments": 1,
+      "requests": 139
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "after",
+      "visible": 5605,
+      "ready": 5682,
+      "comments": 1,
+      "requests": 139
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "before",
+      "visible": 4864,
+      "ready": 4976,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "before",
+      "visible": 5608,
+      "ready": 5675,
+      "comments": 1,
+      "requests": 130
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "after",
+      "visible": 5288,
+      "ready": 5426,
+      "comments": 1,
+      "requests": 139
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "after",
+      "visible": 5651,
+      "ready": 5715,
+      "comments": 1,
+      "requests": 139
+    },
+    {
+      "mode": "embedtiming390",
+      "side": "before",
+      "visible": 4970,
+      "ready": 5106,
+      "comments": 1,
+      "requests": 130
+    }
+  ],
+  "embedded1440Repeat": [
+    {
+      "mode": "embedtiming1440",
+      "side": "after",
+      "error": "TimeoutError"
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "before",
+      "visible": 5247,
+      "ready": 5333,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "before",
+      "visible": 5715,
+      "ready": 5770,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "after",
+      "visible": 5268,
+      "ready": 5410,
+      "comments": 1,
+      "requests": 140
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "after",
+      "visible": 5732,
+      "ready": 5815,
+      "comments": 1,
+      "requests": 140
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "before",
+      "visible": 5758,
+      "ready": 5819,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "before",
+      "visible": 5896,
+      "ready": 5962,
+      "comments": 1,
+      "requests": 131
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "after",
+      "visible": 5872,
+      "ready": 5946,
+      "comments": 1,
+      "requests": 140
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "after",
+      "visible": 5782,
+      "ready": 5848,
+      "comments": 1,
+      "requests": 140
+    },
+    {
+      "mode": "embedtiming1440",
+      "side": "before",
+      "visible": 6061,
+      "ready": 6132,
+      "comments": 1,
+      "requests": 131
+    }
+  ]
+}

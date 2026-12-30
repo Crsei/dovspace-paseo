@@ -1,0 +1,13 @@
+{
+  "entry": "3224",
+  "before": "a318ec93356e33e99a9f0237ba9e03d806b666a9c5fed61d94fa3f19ba9548e9",
+  "after": "ecb0b3cc423715306bec9fdbb7b26bbd7fc63c3ac73d94fff62fd14287a89fdb",
+  "previousRetained": true,
+  "newAssets": 78,
+  "script": "assets/index-DuO-STFe.js",
+  "style": "assets/index-D_qMCxZc.css",
+  "otherEntrypoints": {
+    "3225": "bb83e922b10b26cbb2d055e4ef621cb7dd5ff597c304606e5279bb2d3e3bae1c",
+    "8081": "bb83e922b10b26cbb2d055e4ef621cb7dd5ff597c304606e5279bb2d3e3bae1c"
+  }
+}

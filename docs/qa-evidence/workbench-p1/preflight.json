@@ -1,0 +1,21 @@
+{
+  "candidate": "f1eab641e5d74edc2910a958327994e89af2cd519f613662183211d220ca1db6",
+  "3224": "a318ec93356e33e99a9f0237ba9e03d806b666a9c5fed61d94fa3f19ba9548e9",
+  "3225": "bb83e922b10b26cbb2d055e4ef621cb7dd5ff597c304606e5279bb2d3e3bae1c",
+  "checkedIndexAsset": "assets/index-C4Hali1L.js",
+  "missingInReleaseSource": [
+    "workbench/Scenarios.tsx",
+    "workbench/UnifiedWorkbench.tsx",
+    "workbench/Deliveries.tsx",
+    "workbench/unified.module.css",
+    "service/inbox-delivery.tsx",
+    "service/inbox-delivery-model.ts",
+    "service/inbox-delivery-model.test.ts"
+  ],
+  "divergedFromBaseline": [
+    "delivery/ResultChecks.tsx",
+    "delivery/ResultArticle.tsx",
+    "delivery/model.test.ts",
+    "service/service-notifications.tsx"
+  ]
+}

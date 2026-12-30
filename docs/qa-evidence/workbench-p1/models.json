@@ -1,0 +1,11 @@
+{
+  "dev": {
+    "model": "qwen2.5:0.5b",
+    "revised": "<=",
+    "claim": "pass"
+  },
+  "qa": {
+    "model": "qwen3:8b",
+    "expected": ["2024-02-29", "2024-03-01"]
+  }
+}

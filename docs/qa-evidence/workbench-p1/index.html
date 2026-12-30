@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>从交付提醒到跨端补测 · Dovspace P1</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        max-width: 2100px;
+        padding: 30px clamp(14px, 4.5vw, 76px) 60px;
+        font:
+          15px/1.65 system-ui,
+          sans-serif;
+        background: #f6f8f7;
+        color: #192e2c;
+      }
+      header {
+        padding: 18px 0;
+      }
+      strong,
+      h2 span {
+        color: #146953;
+        font:
+          600 14px ui-monospace,
+          monospace;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(24px, 3.1vw, 40px);
+        letter-spacing: -0.04em;
+      }
+      p {
+        color: #536463;
+        max-width: 800px;
+      }
+      a {
+        color: #146953;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      nav,
+      aside {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      nav {
+        background: #f6f8f7f5;
+        border-block: 1px solid #dae1de;
+        padding: 10px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+      aside {
+        margin-top: 12px;
+      }
+      aside a,
+      button {
+        padding: 7px 11px;
+        border-radius: 7px;
+        cursor: pointer;
+        background: none;
+        border: 0;
+        font: inherit;
+      }
+      aside a:hover,
+      button:hover {
+        background: #e4ede8;
+      }
+      button[aria-pressed="true"] {
+        background: #183e35;
+        color: #fff;
+      }
+      nav a {
+        margin-left: auto;
+      }
+      section {
+        scroll-margin-top: 84px;
+        margin: 30px 0 42px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      h2 span {
+        display: inline-block;
+        background: #dfefe8;
+        padding: 5px 10px;
+        border-radius: 6px;
+        margin-right: 9px;
+        vertical-align: middle;
+      }
+      .pair,
+      .more {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .pair a,
+      .more a {
+        background: white;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid #dae3df;
+      }
+      b {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+      .pair a:first-child {
+        color: #616d69;
+      }
+      img {
+        height: auto;
+        max-width: 100%;
+        display: block;
+        border-radius: 6px;
+        margin: auto;
+      }
+      .pair[data-size="390"] {
+        max-width: 865px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 740px) {
+        .pair,
+        .more {
+          grid-template-columns: 1fr;
+        }
+        body {
+          padding-top: 8px;
+        }
+        button {
+          padding: 6px;
+          font-size: 13px;
+        }
+        nav a {
+          font-size: 13px;
+        }
+        aside {
+          gap: 2px;
+        }
+        aside a {
+          padding: 6px 7px;
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <header>
+      <strong>Dovspace　/　Workbench　·　P1</strong>
+      <h1>从交付提醒到跨端补测</h1>
+      <p>同一项跨月周报任务，7 个页面，14 组前后对照。改前在左侧或上方，点击图片查看原图。</p>
+      <p>隔离项目使用 Chrome 网页。手机尺寸模拟窄屏，尚未验证原生推送。</p>
+    </header>
+    <nav aria-label="视口">
+      <button data-mode="1440" aria-pressed="true">桌面 1440 × 900</button>
+      <button data-mode="390" aria-pressed="false">手机 390 × 844</button><a href="#top">目录 ↑</a>
+    </nav>
+    <aside>
+      <a href="#queue">工作台交付队列</a><a href="#alerts">收件箱交付提醒</a
+      ><a href="#background">成果侧栏的产品背景</a><a href="#assignment">任务派发预览</a
+      ><a href="#checks">交付核对结果</a><a href="#notification">通知详情</a
+      ><a href="#phone">单项核查与补测</a><a href="#flow">交接与撤权</a>
+    </aside>
+    <section id="queue">
+      <h2><span>R5</span>工作台交付队列</h2>
+      <p>三条会话和两条拉取请求关联同一任务。先看谁在等你，再展开来源处理。</p>
+      <div class="pair" data-size="1440">
+        <a href="queue-1440-before.png"
+          ><b>改前 · 工作台交付队列</b
+          ><img src="queue-1440-before.png" alt="改前 · 工作台交付队列" loading="lazy" /></a
+        ><a href="queue-1440-after.png"
+          ><b>改后 · 工作台交付队列</b
+          ><img src="queue-1440-after.png" alt="改后 · 工作台交付队列" loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="queue-390-before.png"
+          ><b>改前 · 工作台交付队列</b
+          ><img src="queue-390-before.png" alt="改前 · 工作台交付队列" loading="lazy" /></a
+        ><a href="queue-390-after.png"
+          ><b>改后 · 工作台交付队列</b
+          ><img src="queue-390-after.png" alt="改后 · 工作台交付队列" loading="lazy"
+        /></a>
+      </div>
+    </section>
+    <section id="alerts">
+      <h2><span>R5</span>收件箱交付提醒</h2>
+      <p>同一条任务提醒可暂缓一小时。新的请求或检查结果会再次提醒。</p>
+      <div class="pair" data-size="1440">
+        <a href="alerts-1440-before.png"
+          ><b>改前 · 收件箱交付提醒</b
+          ><img src="alerts-1440-before.png" alt="改前 · 收件箱交付提醒" loading="lazy" /></a
+        ><a href="alerts-1440-after.png"
+          ><b>改后 · 收件箱交付提醒</b
+          ><img src="alerts-1440-after.png" alt="改后 · 收件箱交付提醒" loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="alerts-390-before.png"
+          ><b>改前 · 收件箱交付提醒</b
+          ><img src="alerts-390-before.png" alt="改前 · 收件箱交付提醒" loading="lazy" /></a
+        ><a href="alerts-390-after.png"
+          ><b>改后 · 收件箱交付提醒</b
+          ><img src="alerts-390-after.png" alt="改后 · 收件箱交付提醒" loading="lazy"
+        /></a>
+      </div>
+    </section>
+    <section id="background">
+      <h2><span>R6</span>成果侧栏的产品背景</h2>
+      <p>先读漏掉结束日的原因和已采纳决定，再从第 2 项对照周报应用与 CSV。</p>
+      <div class="pair" data-size="1440">
+        <a href="background-1440-before.png"
+          ><b>改前 · 成果侧栏的产品背景</b
+          ><img
+            src="background-1440-before.png"
+            alt="改前 · 成果侧栏的产品背景"
+            loading="lazy" /></a
+        ><a href="background-1440-after.png"
+          ><b>改后 · 成果侧栏的产品背景</b
+          ><img src="background-1440-after.png" alt="改后 · 成果侧栏的产品背景" loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="background-390-before.png"
+          ><b>改前 · 成果侧栏的产品背景</b
+          ><img src="background-390-before.png" alt="改前 · 成果侧栏的产品背景" loading="lazy" /></a
+        ><a href="background-390-after.png"
+          ><b>改后 · 成果侧栏的产品背景</b
+          ><img src="background-390-after.png" alt="改后 · 成果侧栏的产品背景" loading="lazy"
+        /></a>
+      </div>
+    </section>
+    <section id="assignment">
+      <h2><span>R7</span>任务派发预览</h2>
+      <p>团队规则从 v1 更新到 v2。先核对变化与目标主机，到 Paseo 确认实际模型。</p>
+      <div class="pair" data-size="1440">
+        <a href="assignment-1440-before.png"
+          ><b>改前 · 任务派发预览</b
+          ><img src="assignment-1440-before.png" alt="改前 · 任务派发预览" loading="lazy" /></a
+        ><a href="assignment-1440-after.png"
+          ><b>改后 · 任务派发预览</b
+          ><img src="assignment-1440-after.png" alt="改后 · 任务派发预览" loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="assignment-390-before.png"
+          ><b>改前 · 任务派发预览</b
+          ><img src="assignment-390-before.png" alt="改前 · 任务派发预览" loading="lazy" /></a
+        ><a href="assignment-390-after.png"
+          ><b>改后 · 任务派发预览</b
+          ><img src="assignment-390-after.png" alt="改后 · 任务派发预览" loading="lazy"
+        /></a>
+      </div>
+    </section>
+    <section id="checks">
+      <h2><span>R8</span>交付核对结果</h2>
+      <p>实施方预期通过，故障样本的核查命令退出码为 1。展开来源可查构建和两次执行。</p>
+      <div class="pair" data-size="1440">
+        <a href="checks-1440-before.png"
+          ><b>改前 · 交付核对结果</b
+          ><img src="checks-1440-before.png" alt="改前 · 交付核对结果" loading="lazy" /></a
+        ><a href="checks-1440-after.png"
+          ><b>改后 · 交付核对结果</b
+          ><img src="checks-1440-after.png" alt="改后 · 交付核对结果" loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="checks-390-before.png"
+          ><b>改前 · 交付核对结果</b
+          ><img src="checks-390-before.png" alt="改前 · 交付核对结果" loading="lazy" /></a
+        ><a href="checks-390-after.png"
+          ><b>改后 · 交付核对结果</b
+          ><img src="checks-390-after.png" alt="改后 · 交付核对结果" loading="lazy"
+        /></a>
+      </div>
+    </section>
+    <section id="notification">
+      <h2><span>R9</span>通知详情</h2>
+      <p>新发布出现后，仍可按旧通知中的明确引用打开首次交付。</p>
+      <div class="pair" data-size="1440">
+        <a href="notification-1440-before.png"
+          ><b>改前 · 通知详情</b
+          ><img src="notification-1440-before.png" alt="改前 · 通知详情" loading="lazy" /></a
+        ><a href="notification-1440-after.png"
+          ><b>改后 · 通知详情</b
+          ><img src="notification-1440-after.png" alt="改后 · 通知详情" loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="notification-390-before.png"
+          ><b>改前 · 通知详情</b
+          ><img src="notification-390-before.png" alt="改前 · 通知详情" loading="lazy" /></a
+        ><a href="notification-390-after.png"
+          ><b>改后 · 通知详情</b
+          ><img src="notification-390-after.png" alt="改后 · 通知详情" loading="lazy"
+        /></a>
+      </div>
+    </section>
+    <section id="phone">
+      <h2><span>R9</span>单项核查与补测</h2>
+      <p>改前从相同地址打开原版。改后聚焦一个问题，可请求补测并把同一个位置带到桌面。</p>
+      <div class="pair" data-size="1440">
+        <a href="phone-1440-before.png"
+          ><b>改前 · 单项核查与补测</b
+          ><img src="phone-1440-before.png" alt="改前 · 单项核查与补测" loading="lazy" /></a
+        ><a href="phone-1440-after.png"
+          ><b>改后 · 单项核查与补测</b
+          ><img src="phone-1440-after.png" alt="改后 · 单项核查与补测" loading="lazy"
+        /></a>
+      </div>
+      <div class="pair" data-size="390" hidden>
+        <a href="phone-390-before.png"
+          ><b>改前 · 单项核查与补测</b
+          ><img src="phone-390-before.png" alt="改前 · 单项核查与补测" loading="lazy" /></a
+        ><a href="phone-390-after.png"
+          ><b>改后 · 单项核查与补测</b
+          ><img src="phone-390-after.png" alt="改后 · 单项核查与补测" loading="lazy"
+        /></a>
+      </div>
+    </section>
+    <section id="flow">
+      <h2>交接与撤权</h2>
+      <div class="more">
+        <a href="queue-open-1440-after.png"
+          ><b>工作台展开会话和交付来源</b
+          ><img src="queue-open-1440-after.png" alt="工作台展开会话和交付来源" loading="lazy" /></a
+        ><a href="alerts-open-390-after.png"
+          ><b>收件箱展开原请求</b
+          ><img src="alerts-open-390-after.png" alt="收件箱展开原请求" loading="lazy" /></a
+        ><a href="phone-draft-390-after.png"
+          ><b>手机核对补测内容</b
+          ><img src="phone-draft-390-after.png" alt="手机核对补测内容" loading="lazy" /></a
+        ><a href="resumed.png"
+          ><b>桌面按链接接续审核</b
+          ><img src="resumed.png" alt="桌面按链接接续审核" loading="lazy" /></a
+        ><a href="revoked.png"
+          ><b>撤销项目授权后访问同一链接</b
+          ><img src="revoked.png" alt="撤销项目授权后访问同一链接" loading="lazy"
+        /></a>
+      </div>
+    </section>
+    <footer><a href="README.md">验证说明与复现步骤</a>　·　<a href="#top">返回目录</a></footer>
+    <script>
+      const choices = document.querySelectorAll("button[data-mode]");
+      function select(size) {
+        for (const el of document.querySelectorAll(".pair")) el.hidden = el.dataset.size !== size;
+        for (const b of choices) b.setAttribute("aria-pressed", String(b.dataset.mode === size));
+      }
+      for (const b of choices) b.onclick = () => select(b.dataset.mode);
+      if (matchMedia("(max-width:740px)").matches) select("390");
+    </script>
+  </body>
+</html>
