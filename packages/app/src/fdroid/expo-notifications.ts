@@ -35,8 +35,12 @@ export function addNotificationResponseReceivedListener() {
   return { remove() {} };
 }
 
-export async function getLastNotificationResponseAsync() {
+export function getLastNotificationResponse() {
   return null;
+}
+
+export async function getLastNotificationResponseAsync() {
+  return getLastNotificationResponse();
 }
 
 export function clearLastNotificationResponse(): void {}

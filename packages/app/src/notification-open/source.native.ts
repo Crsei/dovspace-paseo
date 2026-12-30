@@ -26,11 +26,15 @@ export function createNotificationOpenSource(): NotificationOpenSource {
       return () => subscription.remove();
     },
     async takeLaunchTap() {
-      const response = await Notifications.getLastNotificationResponseAsync();
+      const response = Notifications.getLastNotificationResponse();
       return response ? toTap(response) : null;
     },
-    acknowledge() {
-      Notifications.clearLastNotificationResponse();
+    acknowledge(tap) {
+      // The navigator may have waited for host restore while a newer tap arrived.
+      const current = Notifications.getLastNotificationResponse();
+      if (current?.notification.request.identifier === tap.id) {
+        Notifications.clearLastNotificationResponse();
+      }
     },
   };
 }

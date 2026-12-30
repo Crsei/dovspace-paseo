@@ -11,6 +11,12 @@ the agent can move after a notification is sent. Use `navigateToAgent`, which
 uses the current store record or the agent route to resolve the workspace from
 the host. Terminal payloads name their workspace and use `navigateToWorkspace`.
 
+A [plugin notification](../public-docs/plugins/reference.md#send-a-device-notification)
+opens the originating host's installation and screen. Its `reason` is `plugin`.
+The router accepts only `serverId`, `pluginId` and `screenId` as target fields;
+a payload cannot select a project, supply query params or replace the route with
+a URL. A malformed plugin target is acknowledged without navigating.
+
 See [agent targets and deferred opens](expo-router.md#agent-targets) for route
 ownership and workspace recovery. Notification generation, presence, and push
 eligibility remain daemon concerns.
@@ -21,7 +27,7 @@ Keep the router instance at module scope. Android's `singleTask` Activity can
 finish on Back while its JS context remains alive. A React ref is lost when the
 root remounts; process-local handled IDs must survive that remount.
 
-Clear `lastNotificationResponse` after dispatch. Reading a launch response does
+Clear `lastNotificationResponse` after dispatch only if its identifier still matches the tap. A newer tap can arrive while the host is restoring. Reading a launch response does
 not acknowledge it. Without clearing it, a later Activity launch can reopen the
 old agent.
 
