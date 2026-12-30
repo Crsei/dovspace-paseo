@@ -26,6 +26,7 @@ import {
   useHostRuntimeConnectionStatuses,
 } from "@/runtime/host-runtime";
 import { ProjectAgentHost } from "./project-agent-host.web";
+import { PageComposer } from "./page-composer.web";
 import { PresentationLauncher } from "./presentation/launcher.web";
 import { pmGatewayOrigin } from "./gateway";
 import { isPmPagePath } from "./links";
@@ -99,16 +100,20 @@ function pmThemeVars(theme: Theme): Record<string, string> {
 function PmThemeSync({
   documentElement,
   scheme,
+  palette,
   vars,
 }: {
   documentElement: HTMLElement;
   scheme: "light" | "dark";
+  palette: Theme["pmPalette"];
   vars: Record<string, string>;
 }) {
   useLayoutEffect(() => {
     let frame = 0;
     const apply = () => {
       documentElement.classList.toggle("dark", scheme === "dark");
+      if (palette) documentElement.dataset.pmPalette = palette;
+      else delete documentElement.dataset.pmPalette;
       documentElement.style.colorScheme = scheme;
       for (const [name, value] of Object.entries(vars)) {
         if (documentElement.style.getPropertyValue(name) !== value) {
@@ -129,12 +134,13 @@ function PmThemeSync({
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [documentElement, scheme, vars]);
+  }, [documentElement, scheme, palette, vars]);
   return null;
 }
 
-const ThemedPmThemeSync = withUnistyles(PmThemeSync, (theme) => ({
+export const ThemedPmThemeSync = withUnistyles(PmThemeSync, (theme) => ({
   scheme: theme.colorScheme,
+  palette: theme.pmPalette,
   vars: pmThemeVars(theme),
 }));
 
@@ -566,6 +572,7 @@ function PmConnections({
     <>
       <ThemedPmThemeSync documentElement={frameDocument.documentElement} />
       {active && <ProjectAgentHost frameDocument={frameDocument} />}
+      {active && integrated && focused && <PageComposer path={path} />}
       {active && focused && (
         <PresentationLauncher
           key={path}

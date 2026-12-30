@@ -13,6 +13,7 @@ import { useTranslation } from "react-i18next";
 import { View, type StyleProp, type ViewStyle } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 import { SidebarHeaderRow } from "@/components/sidebar/sidebar-header-row";
+import { PageChatLinks } from "@/features/pm-container/page-chat-links";
 import { useShortcutKeys } from "@/hooks/use-shortcut-keys";
 import { PluginSidebarItem } from "@/plugins/sidebar-items";
 import { WORKBENCH_VIEW_ID } from "@/plugins/sidebar-view/catalog";
@@ -102,6 +103,7 @@ export function SidebarNavRows({
         firstRow
       )}
       {restRows}
+      <PageChatLinks onBeforeNavigate={onBeforeNavigate} />
     </View>
   );
 }

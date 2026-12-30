@@ -10,32 +10,17 @@
   opacity: 1;
 }
 
-/* Cut a quarter circle out of each foot, leaving the neighboring tab visible. */
-[data-workbench-tab-surface]::before,
-[data-workbench-tab-surface]::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  width: 8px;
-  height: 8px;
-  background-color: inherit;
-  mask-image: radial-gradient(circle at 0 0, transparent 7.5px, black 8px);
-}
-
-[data-workbench-tab-surface]::before {
-  right: 100%;
-}
-
-[data-workbench-tab-surface]::after {
-  left: 100%;
-  transform: scaleX(-1);
+[data-workbench-tab-surface] {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--colors-foreground) 5%, transparent),
+    0 1px 2px rgb(0 0 0 / 8%);
 }
 
 [data-workbench-tab]::before {
   content: "";
   position: absolute;
-  inset: 6px 2px 4px;
-  border-radius: 8px;
+  inset: 4px 2px;
+  border-radius: 10px;
   background: var(--colors-interaction-highlight);
 }
 
@@ -49,7 +34,7 @@
   content: "";
   position: absolute;
   left: 0;
-  top: calc(50% - 7px);
+  top: calc(50% - 8px);
   width: 1px;
   height: 16px;
   background: var(--colors-border-accent);

@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 import { create } from "zustand";
 import type { PmMembership } from "./session";
+import { canAskFromPage, rememberPageChat, type PageChat } from "./page-chat";
 import {
   closedGroup,
   removePage,
@@ -29,6 +30,8 @@ interface Navigation extends PageTabs {
   reorder(ordered: WorkbenchPage[]): void;
   actorId: string | null;
   memberships: PmMembership[];
+  pageChats: PageChat[];
+  rememberChat(actorId: string, chat: PageChat): boolean;
   identify(actorId: string): void;
   clearPm(): void;
 }
@@ -92,6 +95,14 @@ export const useWorkbenchPages = create<Navigation>((set, get) => ({
   },
   actorId: null,
   memberships: [],
+  pageChats: [],
+  rememberChat(actorId, chat) {
+    const state = get();
+    if (actorId !== state.actorId || !canAskFromPage(chat.source.path, state.memberships))
+      return false;
+    set({ pageChats: rememberPageChat(state.pageChats, chat) });
+    return true;
+  },
   identify(actorId) {
     const state = get();
     if (state.actorId && state.actorId !== actorId) state.clearPm();
@@ -111,6 +122,7 @@ export const useWorkbenchPages = create<Navigation>((set, get) => ({
       browsing: false,
       actorId: null,
       memberships: [],
+      pageChats: [],
     });
   },
 }));

@@ -34,3 +34,13 @@ export function pmPathForUrl(url: URL, appOrigin: string, gatewayOrigin?: string
   if (!isPmPagePath(url.pathname)) return null;
   return url.pathname + url.search + url.hash;
 }
+
+// Never retain OAuth, invitation or signed-download material in a page history.
+export function safeLocation(path: string) {
+  return (
+    !/[\\\p{Cc}]/u.test(path) &&
+    !/(?:[?#&]|%26|%3[fF])(?:[\w-]*token|code|secret|password|signature|invitation|key)(?:=|%3d)/i.test(
+      path,
+    )
+  );
+}

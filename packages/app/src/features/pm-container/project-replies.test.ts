@@ -184,3 +184,13 @@ describe("project replies", () => {
     ).toEqual([["Draft ready", "draft-first"]]);
   });
 });
+
+it("replaying a mixed assistant reply does not execute or duplicate its card", () => {
+  const { publish } = collect();
+  const mixed = "Review output\n```dovspace-ui\n{}\n```\nDone";
+  const rows = [prompt("card"), reply("card", mixed)];
+  const original = structuredClone(rows);
+  expect(publish(rows)).toEqual([[mixed, "draft-card"]]);
+  expect(publish(structuredClone(rows))).toEqual([[mixed, "draft-card"]]);
+  expect(rows).toEqual(original);
+});

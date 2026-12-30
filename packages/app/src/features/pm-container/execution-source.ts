@@ -1,3 +1,10 @@
+import { selectWorkspaceDirectory } from "@/stores/session-store-hooks/selectors";
+import { useWorkspaceLayoutStore } from "@/stores/workspace-layout-store";
+import { buildWorkspaceTabPersistenceKey } from "@/workspace-tabs/model";
+import { revealWorkspaceTab } from "@/workspace-tabs/navigation";
+import { openWorkspaceFileFromExplorer } from "@/screens/workspace/workspace-file-open-command";
+import { isFocusedExecution } from "./host-navigation";
+import { executionFile } from "./execution-file";
 import { CryptoDigestAlgorithm, digestStringAsync } from "expo-crypto";
 import { z } from "zod";
 import { isWeb } from "@/constants/platform";
@@ -19,6 +26,7 @@ export async function connectorId(hostId: string, agentId: string) {
   return `paseo:${await digestStringAsync(CryptoDigestAlgorithm.SHA256, JSON.stringify([hostId, agentId]))}`;
 }
 const boardShape = z.object({
+  viewerId: z.string().optional(),
   unavailable: z.array(z.string()),
   sessions: z.array(
     z.object({
@@ -41,10 +49,16 @@ export async function readConnectorLink(
   agentId: string,
   actorId: string,
   memberships: readonly PmMembership[],
+  lifetime: AbortSignal,
 ) {
   if (!isWeb) return null;
+  const current = () => {
+    const state = useWorkbenchPages.getState();
+    return !lifetime.aborted && state.actorId === actorId && state.memberships === memberships;
+  };
   const id = await connectorId(serverId, agentId);
-  const signal = AbortSignal.timeout(12000);
+  if (!current()) return null;
+  const signal = AbortSignal.any([lifetime, AbortSignal.timeout(12000)]);
   for (const { workspaceId, projectId } of connectorTargets(memberships)) {
     const params = new URLSearchParams({ workspaceId });
     if (projectId !== null) params.set("projectId", projectId);
@@ -55,8 +69,9 @@ export async function readConnectorLink(
       redirect: "error",
       signal,
     });
-    if (!response.ok || useWorkbenchPages.getState().actorId !== actorId) return null;
+    if (!response.ok || !current()) return null;
     const board = boardShape.parse(await response.json());
+    if (!current() || (board.viewerId !== undefined && board.viewerId !== actorId)) return null;
     if (board.unavailable.includes("paseo")) continue;
     const row = board.sessions.find(
       (s) => s.source === "paseo" && s.id === id && s.agentId === agentId && s.canRead,
@@ -71,12 +86,7 @@ export async function readConnectorLink(
         signal,
       ),
     );
-    if (
-      file.stale ||
-      file.id !== row.taskId ||
-      file.entity.project !== row.projectId ||
-      useWorkbenchPages.getState().actorId !== actorId
-    )
+    if (file.stale || file.id !== row.taskId || file.entity.project !== row.projectId || !current())
       return null;
     return {
       task,
@@ -85,6 +95,38 @@ export async function readConnectorLink(
     };
   }
   return null;
+}
+
+export function openVisibleExecution(serverId: string, agentId: string, asTab = false) {
+  const session = useSessionStore.getState().sessions[serverId];
+  const agent = session?.agents.get(agentId) ?? session?.agentDetails.get(agentId);
+  if (agent && visibleExecution(agent))
+    navigateToAgent({ serverId, agentId, pin: true, ...(asTab ? { asTab: true } : {}) });
+}
+
+/** Re-subscribe only when a host directory changes. Token deltas belong to the active conversation. */
+export function watchHostDirectories(
+  ids: readonly string[],
+  schedule: (membershipChanged: boolean) => void,
+) {
+  return useSessionStore.subscribe((next, previous) => {
+    let changed = false;
+    for (const id of ids) {
+      const a = next.sessions[id],
+        b = previous.sessions[id];
+      if (a?.agents === b?.agents && a?.hasHydratedAgents === b?.hasHydratedAgents) continue;
+      if (
+        a?.hasHydratedAgents !== b?.hasHydratedAgents ||
+        a?.agents.size !== b?.agents.size ||
+        (a && b && Array.from(a.agents.keys()).some((key) => !b.agents.has(key)))
+      ) {
+        schedule(true);
+        return;
+      }
+      changed = true;
+    }
+    if (changed) schedule(false);
+  });
 }
 
 interface Subscription {
@@ -126,7 +168,12 @@ export function watchAgentExecution() {
       )
         schedule();
     });
-    const stop = runtime.subscribe(hostId, schedule);
+    const stop = runtime.subscribe(hostId, () => {
+      // A disconnect invalidates the visible plan immediately. Only coalesce
+      // normal stream traffic, never the transition to an offline host.
+      clearTimeout(timer);
+      if (!signal.aborted) update();
+    });
     const dispose = () => {
       clearTimeout(timer);
       stop();
@@ -140,14 +187,48 @@ export function watchAgentExecution() {
   }
   function open(event: Event) {
     const { hostId, agentId } = (event as CustomEvent<{ hostId: string; agentId: string }>).detail;
-    const session = useSessionStore.getState().sessions[hostId];
-    const agent = session?.agents.get(agentId) ?? session?.agentDetails.get(agentId);
-    if (agent && visibleExecution(agent)) navigateToAgent({ serverId: hostId, agentId, pin: true });
+    openVisibleExecution(hostId, agentId);
   }
+  function preview(event: Event) {
+    const detail = (
+      event as CustomEvent<{ hostId: string; agentId: string; workspaceId: string; path: string }>
+    ).detail;
+    if (!detail || typeof detail.path !== "string") return;
+    const { hostId, agentId, workspaceId, path } = detail;
+    if (
+      !isFocusedExecution(hostId, agentId) ||
+      runtime.getSnapshot(hostId)?.connectionStatus !== "online"
+    )
+      return;
+    const state = useSessionStore.getState();
+    const session = state.sessions[hostId];
+    const agent = session?.agents.get(agentId) ?? session?.agentDetails.get(agentId);
+    if (!agent || !visibleExecution(agent) || agent.workspaceId !== workspaceId) return;
+    const root = selectWorkspaceDirectory(state, hostId, workspaceId);
+    if (!root) return;
+    const filePath = executionFile(
+      path,
+      root,
+      chatProgress(agent, session?.agentStreamTail.get(agentId) ?? []).files,
+    );
+    if (!filePath) return;
+    openWorkspaceFileFromExplorer({
+      filePath,
+      persistenceKey: buildWorkspaceTabPersistenceKey({ serverId: hostId, workspaceId }),
+      openWorkspaceTabInFocusedPane: (workspaceKey, target, placement) =>
+        useWorkspaceLayoutStore
+          .getState()
+          .openTab({ workspaceKey, target, intent: "reveal", placement }),
+      revealWorkspaceTab,
+    });
+    event.preventDefault();
+  }
+  window.addEventListener("workbench:preview-execution-file", preview);
   window.addEventListener("workbench:watch-execution", watch);
   window.addEventListener("workbench:open-execution", open);
   window.dispatchEvent(new Event("paseo:execution-source:ready"));
   return () => {
+    window.removeEventListener("workbench:preview-execution-file", preview);
     window.removeEventListener("workbench:watch-execution", watch);
     window.removeEventListener("workbench:open-execution", open);
     for (const dispose of listeners) dispose();

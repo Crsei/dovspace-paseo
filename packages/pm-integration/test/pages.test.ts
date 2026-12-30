@@ -36,6 +36,20 @@ describe("PM page registry", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it("opens acceptance next to the overview within the same project", () => {
+    const overview = PM_PAGES.findIndex((page) => page.id === "project-overview");
+    expect(PM_PAGES[overview + 1]).toMatchObject({ id: "project-acceptance", auth: "project" });
+    expect(pmPagePath("project-acceptance", { workspaceSlug: "w 1", projectId: "PRJ-1" })).toBe(
+      "/pm/w%201/projects/PRJ-1/acceptance",
+    );
+  });
+
+  it("keeps the project desk separate from the workbench and workspace dashboard", () => {
+    expect(pmPagePath("project-desk", { workspaceSlug: "w", projectId: "PRJ-1" })).toBe(
+      "/pm/w/projects/PRJ-1?desk=focus",
+    );
+  });
+
   it("builds encoded deep links", () => {
     expect(pmPagePath("workspace-home", { workspaceSlug: "w 1" })).toBe("/pm/w%201/home");
     expect(

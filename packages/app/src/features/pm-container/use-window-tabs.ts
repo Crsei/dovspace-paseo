@@ -53,6 +53,7 @@ export function useWindowTabs(serverId: string) {
       }
       if (
         next.pages !== prev.pages ||
+        next.pageChats !== prev.pageChats ||
         next.actorId !== prev.actorId ||
         next.activeId !== prev.activeId
       )

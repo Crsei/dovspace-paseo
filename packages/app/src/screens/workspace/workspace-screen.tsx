@@ -17,6 +17,7 @@ import { ExplorerSidebarDock } from "@/screens/workspace/explorer-sidebar";
 import { ForgeShorthandProvider } from "@/git/forge-shorthand";
 import { ExplorerFrame } from "./explorer-sidebar/frame";
 import { WorkspaceTabDragScope } from "@/components/workspace-tab-drag-scope";
+import { PageAside } from "@/features/pm-container/page-aside";
 import {
   WorkspaceComposerEditingSessionsProvider,
   useComposerTabFullscreen,
@@ -3770,6 +3771,16 @@ function WorkspaceScreenContent({
     },
   );
 
+  const pageAside = (
+    <PageAside
+      serverId={normalizedServerId}
+      tab={activeTabDescriptor}
+      focused={isRouteFocused}
+      compact={isMobile}
+      focusMode={desktopFocusModeEnabled}
+      explorerOpen={isExplorerSidebarShowing}
+    />
+  );
   const renderedWorkspaceScreen = (
     <RenderProfile id="WorkspaceScreenContent">
       <View style={containerStyle}>
@@ -3798,6 +3809,7 @@ function WorkspaceScreenContent({
             >
               {explorerControls.titlebarAction}
               {workspaceCenterColumn}
+              {pageAside}
               {sharedExplorer}
             </WorkspaceTabDragScope>
           </FloatingPanelPortalHostNameProvider>

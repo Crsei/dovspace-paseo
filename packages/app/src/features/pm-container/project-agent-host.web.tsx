@@ -16,6 +16,7 @@ const HOST_READY = "paseo:project-draft-agent:ready";
 interface DraftBinding {
   signal: AbortSignal;
   productChange?: boolean;
+  homeLayout?: boolean;
   en: boolean;
   getDraftContext: () => string;
   onReply: (text: string, turn: string) => void;
@@ -188,7 +189,9 @@ function AnchoredConversation({ slot: { element, binding } }: { slot: BoundSlot 
     [box],
   );
   const roleLabel = binding.en ? "Project drafting Agent" : "项目起草 Agent";
+  const layoutLabel = binding.en ? "Home layout Agent" : "首页排版 Agent";
   const partnerLabel = binding.en ? "Product partner" : "产品伙伴";
+  const draftLabel = binding.productChange ? partnerLabel : roleLabel;
   return (
     <div ref={overlay} style={overlayStyle}>
       {box && (
@@ -197,12 +200,13 @@ function AnchoredConversation({ slot: { element, binding } }: { slot: BoundSlot 
           <div
             ref={surface}
             role="region"
-            aria-label={binding.productChange ? partnerLabel : roleLabel}
+            aria-label={binding.homeLayout ? layoutLabel : draftLabel}
             style={surfaceStyle}
           >
             <ProjectAgentConversation
               visible={box.visible}
               productChange={binding.productChange === true}
+              homeLayout={binding.homeLayout === true}
               en={binding.en}
               getDraftContext={binding.getDraftContext}
               onReply={binding.onReply}

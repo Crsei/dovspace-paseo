@@ -25,9 +25,15 @@ export interface PageTabs {
   activeId: string | null;
 }
 
+/** Workspace tab actions belong to the focused pane while an Agent route
+ * is active. Explicit Workbench shortcuts still target the outer tab strip. */
+export function handlesPageShortcut(action: string, workspace: boolean) {
+  return !workspace || action === "workbench.page.close" || action === "workbench.page.reopen";
+}
+
 // A project owns its views, but not full-page entities or the new-task editor.
 const projectView =
-  /^(\/pm\/[^/]+\/projects\/[^/]+)(?:\/(?:overview|workbench|story|roadmap(?:\/canvas)?|issues|displays|documents|events|files|activity))?$/;
+  /^(\/pm\/[^/]+\/projects\/[^/]+)(?:\/(?:overview|acceptance|workbench|story|roadmap(?:\/canvas)?|issues|displays|documents|events|files|activity))?$/;
 
 export function pmPage(
   path: string,

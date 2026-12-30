@@ -1,3 +1,5 @@
+import { canAskFromPage, pageChat, type PageChat } from "./page-chat";
+import { safeLocation } from "./links";
 import { z } from "zod";
 import { parsePluginSurfaceRoute } from "@/plugins/routes";
 import {
@@ -23,6 +25,7 @@ const savedPage = z.discriminatedUnion("kind", [
 const savedTabs = z.object({
   actorId: z.string().nullable(),
   pages: z.array(savedPage),
+  pageChats: z.array(pageChat).optional(),
   activeId: z.string().nullable(),
   closed: z.array(
     z.object({
@@ -33,17 +36,7 @@ const savedTabs = z.object({
 });
 
 type Snapshot = z.infer<typeof savedTabs>;
-export type WindowTabs = PageTabs & { closed: ClosedGroup[] };
-
-// Never retain OAuth, invitation or signed-download material in a page history.
-function safeLocation(path: string) {
-  return (
-    !/[\\\p{Cc}]/u.test(path) &&
-    !/(?:[?#&]|%26|%3[fF])(?:[\w-]*token|code|secret|password|signature|invitation|key)(?:=|%3d)/i.test(
-      path,
-    )
-  );
-}
+export type WindowTabs = PageTabs & { closed: ClosedGroup[]; pageChats?: PageChat[] };
 
 export function readWindowTabs(raw: string | null): Snapshot | null {
   if (!raw) return null;
@@ -60,6 +53,7 @@ export function writeWindowTabs({
   activeId,
   closed,
   actorId,
+  pageChats,
 }: WindowTabs & { actorId: string | null }) {
   const keep = (page: WorkbenchPage) => {
     if (page.kind === "agent") return true;
@@ -85,6 +79,7 @@ export function writeWindowTabs({
   return JSON.stringify({
     actorId,
     pages: saved.map(snapshot),
+    pageChats: actorId ? pageChats?.filter((chat) => safeLocation(chat.source.path)) : undefined,
     activeId: saved.some((item) => item.id === activeId) ? activeId : null,
     closed: closed.flatMap((group) => {
       const entries = group.items.filter((item) => keep(item.page));
@@ -168,5 +163,20 @@ export function mergeWindowTabs(
   }
   const activeId =
     live.activeId ?? (snapshot.activeId && pages.has(snapshot.activeId) ? snapshot.activeId : null);
-  return { pages: [...pages.values()], activeId, closed: [...live.closed, ...closed].slice(0, 10) };
+  const restored = session.actorId
+    ? (snapshot.pageChats ?? []).filter(
+        (chat) =>
+          canAskFromPage(chat.source.path, session.workspaces) &&
+          !live.pageChats?.some(
+            (old) => old.serverId === chat.serverId && old.agentId === chat.agentId,
+          ),
+      )
+    : [];
+  const pageChats = [...(live.pageChats ?? []), ...restored].slice(0, 20);
+  return {
+    pages: [...pages.values()],
+    activeId,
+    ...(pageChats.length && { pageChats }),
+    closed: [...live.closed, ...closed].slice(0, 10),
+  };
 }

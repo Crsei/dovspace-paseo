@@ -15,7 +15,13 @@ import { composerWorkspaceAttachment } from "@/composer/attachments/workspace";
 import { useAgentInputDraft } from "@/composer/draft/input-draft";
 import type { CreateAgentInitialValues } from "@/hooks/use-agent-form-state";
 import { useDraftAgentCreateFlow, type DraftCreateAttempt } from "@/composer/draft/create-flow";
-import { useHostRuntimeClient, useHostRuntimeIsConnected } from "@/runtime/host-runtime";
+import {
+  getHostRuntimeStore,
+  useHostRuntimeClient,
+  useHostRuntimeIsConnected,
+} from "@/runtime/host-runtime";
+import { normalizeAgentSnapshot } from "@/utils/agent-snapshots";
+import { applyLegacyDaemonWorkspaceOwnership } from "@/workspace/legacy-daemon-workspaces";
 import { buildWorkspaceDraftAgentConfig } from "@/screens/workspace/workspace-draft-agent-config";
 import { buildDraftStoreKey } from "@/stores/draft-keys";
 import { useCreateFlowStore } from "@/stores/create-flow-store";
@@ -267,6 +273,8 @@ interface WorkspaceDraftComposerProps {
   onCreated: (snapshot: AgentSnapshotPayload) => void;
   onOpenImportSheet?: () => void;
   isolated?: boolean;
+  /** A detached editor can create a normal, visible workspace conversation. */
+  outsideWorkspacePanels?: boolean;
   getContextAttachment?: () => ComposerContextAttachment;
   placeholder?: string;
 }
@@ -304,6 +312,7 @@ export function WorkspaceDraftComposer({
   onCreated,
   onOpenImportSheet,
   isolated = false,
+  outsideWorkspacePanels = isolated,
   getContextAttachment,
   placeholder,
 }: WorkspaceDraftComposerProps) {
@@ -394,10 +403,10 @@ export function WorkspaceDraftComposer({
   const openInSidePane = useSettings((settings) => settings.openInSidePane);
   const attachmentScopeKeys = useMemo(
     () =>
-      isolated
+      outsideWorkspacePanels
         ? [draftAttachmentScopeKey]
         : [draftAttachmentScopeKey, workspaceAttachmentScopeKey].filter(Boolean),
-    [draftAttachmentScopeKey, isolated, workspaceAttachmentScopeKey],
+    [draftAttachmentScopeKey, outsideWorkspacePanels, workspaceAttachmentScopeKey],
   );
   const clearWorkspaceAttachments = useWorkspaceAttachmentsStore(
     (state) => state.clearWorkspaceAttachments,
@@ -476,6 +485,9 @@ export function WorkspaceDraftComposer({
         });
       },
       onCreateSuccess: ({ result }) => {
+        const normalized = normalizeAgentSnapshot(result, serverId);
+        const agent = applyLegacyDaemonWorkspaceOwnership({ serverId, agent: normalized });
+        getHostRuntimeStore().acceptAgentSnapshot(serverId, agent);
         clearDraftInput("sent");
         clearWorkspaceAttachments({ scopeKey: draftAttachmentScopeKey });
         useWorkspaceDraftSubmissionStore.getState().clearDraftSetup({ draftId });
@@ -569,7 +581,7 @@ export function WorkspaceDraftComposer({
         serverId={serverId}
         workspaceId={workspaceId}
         isPaneFocused={isPaneFocused}
-        outsideWorkspacePanels={isolated}
+        outsideWorkspacePanels={outsideWorkspacePanels}
         onSubmitMessage={handleCreateFromInput}
         getContextAttachment={getContextAttachment}
         placeholder={placeholder}
@@ -580,7 +592,9 @@ export function WorkspaceDraftComposer({
         textReplacement={draftInput.textReplacement}
         attachments={draftInput.attachments}
         attachmentScopeKeys={attachmentScopeKeys}
-        onOpenWorkspaceAttachment={isolated ? undefined : handleOpenWorkspaceAttachment}
+        onOpenWorkspaceAttachment={
+          outsideWorkspacePanels ? undefined : handleOpenWorkspaceAttachment
+        }
         onChangeAttachments={draftInput.setAttachments}
         cwd={composerState.workingDir}
         clearDraft={draftInput.clear}
@@ -593,7 +607,7 @@ export function WorkspaceDraftComposer({
         isCompactLayout={isCompactComposerLayout}
         error={
           formErrorMessage ||
-          (isolated
+          (outsideWorkspacePanels
             ? draftProviderError(composerState, t("providerSelection.readiness.noProviders"))
             : null)
         }

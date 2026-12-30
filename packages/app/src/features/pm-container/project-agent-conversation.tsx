@@ -40,6 +40,7 @@ import { ProductReplyMessage } from "./product-reply-message";
 interface ProjectAgentConversationProps {
   visible: boolean;
   productChange?: boolean;
+  homeLayout?: boolean;
   en: boolean;
   getDraftContext: () => string;
   onReply: (text: string, turn: string) => void;
@@ -80,6 +81,7 @@ function WorkspaceConversation({
   workspace,
   visible,
   productChange,
+  homeLayout,
   en,
   getDraftContext,
   onReply,
@@ -126,7 +128,8 @@ function WorkspaceConversation({
     },
     [draftKey, editingSession],
   );
-  const copy = (productChange ? changeCopy : projectCopy)[en ? "en" : "zh"];
+  const draftCopy = productChange ? changeCopy : projectCopy;
+  const copy = (homeLayout ? layoutCopy : draftCopy)[en ? "en" : "zh"];
   const getContextAttachment = useCallback(
     (): ComposerContextAttachment => ({
       type: "text",
@@ -316,6 +319,32 @@ const projectCopy = {
     description: "明确项目目标，规划时间线，并确定所需的团队成员。",
     placeholder: "和 Paseo 一起起草项目…",
     prompts: ["梳理项目范围", "分析客户需求", "规划时间线", "确定团队分工"],
+  },
+};
+const layoutCopy = {
+  en: {
+    attachment: "Home components",
+    title: "Arrange my home",
+    description: "Describe your priorities. Preview the suggested layout before applying it.",
+    placeholder: "What should come first?",
+    prompts: [
+      "Show attention first",
+      "Focus on the selected project",
+      "Put the Workbench result first, full width",
+      "Hide sessions and show upcoming deadlines",
+    ],
+  },
+  zh: {
+    attachment: "首页可选组件",
+    title: "编排我的首页",
+    description: "说出你想先看到的内容，预览布局后再决定是否应用。",
+    placeholder: "哪些内容放在最前面？",
+    prompts: [
+      "先看需要我处理的事项",
+      "只看所选项目",
+      "工作台成果通栏置顶",
+      "隐藏会话，显示即将截止",
+    ],
   },
 };
 const changeCopy = {

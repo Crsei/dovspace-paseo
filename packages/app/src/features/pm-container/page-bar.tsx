@@ -1,3 +1,4 @@
+import { usePageAttention, usePageShortcuts, usePageKeys } from "./host-navigation";
 import { router, usePathname, type Href } from "expo-router";
 import {
   Activity,
@@ -21,6 +22,7 @@ import {
   Plus,
   Puzzle,
   Settings,
+  Sparkle,
   Users,
   X,
   type LucideIcon,
@@ -49,10 +51,6 @@ import {
 } from "@/components/ui/context-menu";
 import { Shortcut } from "@/components/ui/shortcut";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { useKeyboardActionHandler } from "@/hooks/use-keyboard-action-handler";
-import { useShortcutKeys } from "@/hooks/use-shortcut-keys";
-import { useSessionStore } from "@/stores/session-store";
-import { useShallow } from "zustand/shallow";
 import { useTranslation } from "react-i18next";
 import {
   ScrollView,
@@ -87,7 +85,7 @@ import { ToolbarButton } from "@/components/ui/pane-content-toolbar";
 import { useIsCompactFormFactor } from "@/constants/layout";
 import { isWeb } from "@/constants/platform";
 import { useInstalledPlugins } from "@/plugins/registry";
-import { buildPluginSurfaceRoute, parsePluginSurfaceRoute } from "@/plugins/routes";
+import { buildPluginSurfaceRoute, isBotsSurface, parsePluginSurfaceRoute } from "@/plugins/routes";
 import { sidebarViews, WORKBENCH_VIEW_ID } from "@/plugins/sidebar-view/catalog";
 import { useSidebarViewSelection } from "@/plugins/sidebar-view/selection";
 import { usePanelStore } from "@/stores/panel-store";
@@ -98,7 +96,6 @@ import { openPmPage } from "./navigate";
 import { useWorkbenchPages, WorkbenchNavigationContext } from "./page-store";
 import { pageLabel, type PageCloseMode, type WorkbenchPage } from "./page-tabs";
 import { useWindowTabs } from "./use-window-tabs";
-import { pageAttention } from "./page-attention";
 import { watchAgentExecution } from "./execution-source";
 import "./page-bar.css";
 
@@ -161,7 +158,7 @@ export function WorkbenchPageBar({
   return <PageBar serverId={serverId} pathname={pathname} />;
 }
 
-const agentIcon = <DensityIcon icon={Bot} size="sm" color="foregroundMuted" />;
+const agentIcon = <DensityIcon icon={Sparkle} size="sm" color="foregroundMuted" />;
 const managementIcon = <DensityIcon icon={PanelsTopLeft} size="sm" color="foregroundMuted" />;
 const newIcon = <DensityIcon icon={Plus} size="sm" color="foregroundMuted" />;
 
@@ -191,44 +188,6 @@ function reopenPage() {
   if (next) activate(next);
 }
 
-function usePageShortcuts(enabled: boolean) {
-  useKeyboardActionHandler({
-    handlerId: "workbench-pages",
-    actions: [
-      "workspace.tab.close-current",
-      "workspace.tab.navigate-index",
-      "workspace.tab.navigate-relative",
-      "workbench.page.reopen",
-      "workbench.page.close",
-    ],
-    enabled,
-    priority: 110,
-    handle(action) {
-      const { pages, activeId, closed } = useWorkbenchPages.getState();
-      if (action.id === "workbench.page.reopen") {
-        if (!closed.length) return false;
-        reopenPage();
-        return true;
-      }
-      if (pages.length < 2 || !activeId) return false;
-      const current = pages.findIndex((page) => page.id === activeId);
-      if (current < 0) return false;
-      if (action.id === "workspace.tab.close-current" || action.id === "workbench.page.close") {
-        closePage(activeId);
-        return true;
-      }
-      let target: WorkbenchPage | undefined;
-      if (action.id === "workspace.tab.navigate-index") target = pages[action.index - 1];
-      else if (action.id === "workspace.tab.navigate-relative") {
-        target = pages[(current + action.delta + pages.length) % pages.length];
-      }
-      if (!target) return false;
-      if (target.id !== activeId) activate(target);
-      return true;
-    },
-  });
-}
-
 const pageKey = (page: WorkbenchPage) => page.id;
 const menuIcon = (icon: LucideIcon) => (
   <DensityIcon icon={icon} size="sm" color="foregroundMuted" />
@@ -243,7 +202,7 @@ const othersIcon = menuIcon(CopyX);
 const closeRightIcon = menuIcon(ArrowRightToLine);
 
 function usePageHint(id: string | null) {
-  const keys = useShortcutKeys(id);
+  const keys = usePageKeys(id);
   return useMemo(() => (keys ? <Shortcut chord={keys} /> : undefined), [keys]);
 }
 
@@ -268,8 +227,8 @@ const tabScrollDataset = { ...WINDOW_NO_DRAG_DATASET, overlayScrollbar: "true" }
 const activeTabDataset = { workbenchTab: "active" };
 const idleTabDataset = { workbenchTab: "idle" };
 const tabSurfaceDataset = { workbenchTabSurface: "" };
-const tabFoot = 8;
-const barHeight = bySizing({ touch: 48, pointer: 40 });
+const tabInset = 4;
+const barHeight = bySizing({ touch: 48, pointer: 44 });
 
 function PageStrip({
   scroll,
@@ -342,6 +301,10 @@ function PageBar({ serverId, pathname }: { serverId: string; pathname: string })
   const { pages, activeId, browse, visit, reorder } = useWorkbenchPages();
   usePageShortcuts(
     inAgent || pathname === "/project-management" || !!parsePluginSurfaceRoute(pathname),
+    !!host,
+    activate,
+    closePage,
+    reopenPage,
   );
   const agentTitle = t("workspace.tabs.fallback.agent");
   const agentHost = host ?? pages.find((page) => page.kind === "agent")?.serverId ?? serverId;
@@ -446,8 +409,8 @@ function openManagement() {
 }
 
 function pageIcon(page: WorkbenchPage): LucideIcon {
-  if (page.kind === "agent") return Bot;
-  if (page.kind === "plugin") return Puzzle;
+  if (page.kind === "agent") return Sparkle;
+  if (page.kind === "plugin") return isBotsSurface(page.path) ? Bot : Puzzle;
   if (page.id.includes("/entities/")) return FileCheck2;
   if (page.id.endsWith("/notifications?section=activity")) return Activity;
   const area = page.id.split("/")[3];
@@ -506,7 +469,7 @@ function PageTab({
   const { t, i18n } = useTranslation();
   const title =
     page.kind === "agent" ? t("workspace.tabs.fallback.agent") : pageLabel(page, i18n.language);
-  const closeKeys = useShortcutKeys("workspace-tab-close-current");
+  const closeKeys = usePageKeys("workspace-tab-close-current");
   const position = useRef(0);
   const reveal = useCallback(() => {
     if (!active) return;
@@ -517,9 +480,9 @@ function PageTab({
       if (!tab) return;
       const bounds = view.getBoundingClientRect();
       const item = tab.getBoundingClientRect();
-      if (item.left - tabFoot < bounds.left) view.scrollLeft += item.left - tabFoot - bounds.left;
-      else if (item.right + tabFoot > bounds.right)
-        view.scrollLeft += item.right + tabFoot - bounds.right;
+      if (item.left - tabInset < bounds.left) view.scrollLeft += item.left - tabInset - bounds.left;
+      else if (item.right + tabInset > bounds.right)
+        view.scrollLeft += item.right + tabInset - bounds.right;
     } else {
       scroll.current?.scrollTo({ x: Math.max(0, position.current - 32), animated: false });
     }
@@ -648,9 +611,7 @@ function PageTab({
 
 function AgentNotice({ serverId }: { serverId: string }) {
   const { t } = useTranslation();
-  const { pending, unread } = useSessionStore(
-    useShallow((state) => pageAttention(state.sessions[serverId]?.agents.values())),
-  );
+  const { pending, unread } = usePageAttention(serverId);
   if (!pending && !unread) return null;
   return (
     <View style={styles.notices}>
@@ -695,7 +656,7 @@ const styles = StyleSheet.create((theme) => ({
     height: bySizing({ touch: 44, pointer: 36 }),
     borderRadius: theme.borderRadius.md,
   },
-  newTab: { marginLeft: tabFoot },
+  newTab: { marginLeft: tabInset },
   scroller: { flex: 1, minWidth: 0, alignSelf: "stretch" },
   tabThumb: {
     position: "absolute",
@@ -705,23 +666,21 @@ const styles = StyleSheet.create((theme) => ({
     borderRadius: theme.borderRadius.full,
     backgroundColor: theme.colors.foregroundExtraMuted,
   },
-  tabs: { alignItems: "center", paddingLeft: tabFoot },
+  tabs: { alignItems: "center", paddingLeft: tabInset },
   tab: {
     flexDirection: "row",
     alignItems: "center",
     height: barHeight,
-    paddingTop: theme.spacing[0.5],
     paddingRight: theme.spacing[1.5],
   },
   tabSurface: {
     position: "absolute",
-    top: theme.spacing[1],
-    bottom: theme.spacing[0.5],
-    left: 0,
-    right: 0,
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10,
-    backgroundColor: theme.colors.surfaceWorkbench,
+    top: tabInset,
+    bottom: tabInset,
+    left: theme.spacing[0.5],
+    right: theme.spacing[0.5],
+    borderRadius: 10,
+    backgroundColor: theme.colors.surface0,
   },
   notices: { flexDirection: "row", alignItems: "center", gap: theme.spacing[1] },
   notice: { flexDirection: "row", alignItems: "center", gap: theme.spacing[0.5] },

@@ -9,7 +9,6 @@ import {
 } from "@/runtime/host-runtime";
 import { useSessionStore } from "@/stores/session-store";
 import { fetchAgentTimelineOnce } from "@/timeline/fetch-agent-timeline-once";
-import { navigateToAgent } from "@/utils/navigate-to-agent";
 import {
   botLink,
   currentProgress,
@@ -21,7 +20,7 @@ import {
   type Progress,
   type ExecutionAgent,
 } from "./execution-progress";
-import { connectorId } from "./execution-source";
+import { connectorId, openVisibleExecution, watchHostDirectories } from "./execution-source";
 import { pmGatewayOrigin } from "./gateway";
 import { pmPathForUrl } from "./links";
 import { useWorkbenchPages } from "./page-store";
@@ -198,8 +197,7 @@ function Directory({ binding }: { binding: Binding }) {
         valid() && useSessionStore.getState().sessions[serverId]?.agents.get(agentId);
       const open = () => {
         const target = current();
-        if (target && visibleExecution(target))
-          navigateToAgent({ serverId, agentId, pin: true, asTab: true });
+        if (target && visibleExecution(target)) openVisibleExecution(serverId, agentId, true);
       };
       const client = runtime.getClient(serverId);
       if (!turnId || !client?.getLastServerInfoMessage()?.permissions?.includes("workspace.write"))
@@ -359,16 +357,9 @@ function Directory({ binding }: { binding: Binding }) {
         sampling = false;
       }
     }
-    const unsubscribe = useSessionStore.subscribe((next, prev) => {
-      for (const id of ids) {
-        const a = next.sessions[id],
-          b = prev.sessions[id];
-        if (a?.agents !== b?.agents || a?.hasHydratedAgents !== b?.hasHydratedAgents) {
-          if (a?.agents.size !== b?.agents.size || a?.hasHydratedAgents !== b?.hasHydratedAgents)
-            refreshLinks = true;
-          schedule();
-        }
-      }
+    const unsubscribe = watchHostDirectories(ids, (membershipChanged) => {
+      if (membershipChanged) refreshLinks = true;
+      schedule();
     });
     const refresh = () => {
       refreshLinks = true;

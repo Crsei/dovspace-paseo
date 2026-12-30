@@ -1,4 +1,7 @@
 import { useCallback } from "react";
+import { useRoute } from "expo-router";
+import { type RouteProp } from "expo-router/react-navigation";
+import { externalPmPage } from "./external-page";
 import { FolderKanban, ExternalLink } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
@@ -21,7 +24,13 @@ function OpenPmIcon({ color, size }: { color: string; size: number }) {
  */
 export function PmContainer() {
   const { t } = useTranslation();
-  const url = process.env.EXPO_PUBLIC_PM_URL?.trim();
+  // Keep escaped delimiters in PM's returnTo untouched, as in the web container.
+  const { params } = useRoute<
+    RouteProp<{
+      "project-management": { pmPath?: string | string[] } | undefined;
+    }>
+  >();
+  const url = externalPmPage(process.env.EXPO_PUBLIC_PM_URL?.trim(), params?.pmPath);
   const openPm = useCallback(() => {
     if (url) void openExternalUrl(url);
   }, [url]);

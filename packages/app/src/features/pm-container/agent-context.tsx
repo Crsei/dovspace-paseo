@@ -1,6 +1,6 @@
+import { useFocusedExecution, openLinkedTask } from "./host-navigation";
 import { useFetchQuery } from "@/data/query";
 import * as Clipboard from "expo-clipboard";
-import { useIsFocused } from "expo-router/react-navigation";
 import {
   BookOpen,
   ChevronDown,
@@ -10,7 +10,7 @@ import {
   PanelsTopLeft,
   Presentation,
 } from "lucide-react-native";
-import { useCallback, useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useEffect, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Text } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
@@ -26,10 +26,8 @@ import {
 import { useIsCompactFormFactor } from "@/constants/layout";
 import { isWeb } from "@/constants/platform";
 import { useToast } from "@/contexts/toast-context";
-import { getFocusedAgent, subscribeFocusedAgent } from "@/plugins/focused-agent";
-import { createPluginNavigation } from "@/plugins/navigation";
+import { useHostRuntimeIsConnected } from "@/runtime/host-runtime";
 import { useInstalledPlugin } from "@/plugins/registry";
-import { useSessionStore } from "@/stores/session-store";
 import { pmGatewayOrigin } from "./gateway";
 import { openPmPage } from "./navigate";
 import { useWorkbenchPages } from "./page-store";
@@ -45,14 +43,7 @@ export function AgentContext({
   project: string;
   children: ReactNode;
 }) {
-  const focused = useSyncExternalStore(subscribeFocusedAgent, getFocusedAgent, getFocusedAgent);
-  const visible = useIsFocused();
-  const agentId = visible && focused?.serverId === serverId ? focused.agentId : null;
-  const cwd = useSessionStore((state) => {
-    if (!agentId) return;
-    const session = state.sessions[serverId];
-    return (session?.agents.get(agentId) ?? session?.agentDetails.get(agentId))?.cwd;
-  });
+  const { agentId, cwd } = useFocusedExecution(serverId);
   if (!agentId || !cwd) return children;
   return <ExecutionMenu serverId={serverId} agentId={agentId} cwd={cwd} project={project} />;
 }
@@ -63,6 +54,56 @@ const displayIcon = <DensityIcon icon={Presentation} size="sm" color="foreground
 const libraryIcon = <DensityIcon icon={PanelsTopLeft} size="sm" color="foregroundMuted" />;
 const storyIcon = <DensityIcon icon={BookOpen} size="sm" color="foregroundMuted" />;
 const copyIcon = <DensityIcon icon={Copy} size="sm" color="foregroundMuted" />;
+
+function useLinkedTask(serverId: string, agentId: string) {
+  const plugin = useInstalledPlugin(serverId, "dovspace-workbench");
+  const connected = useHostRuntimeIsConnected(serverId);
+  const actor = useWorkbenchPages((state) => state.actorId);
+  const memberships = useWorkbenchPages((state) => state.memberships);
+  const enabled =
+    isWeb &&
+    connected &&
+    !!plugin &&
+    !!actor &&
+    memberships.some((m) => m.capabilities.includes("domain.read"));
+  const binding = useFetchQuery({
+    dataShape: "value",
+    staleTimeMs: 0,
+    queryKey: [
+      "workbench-agent-link",
+      serverId,
+      agentId,
+      actor,
+      connected,
+      memberships.map((m) => [m.id, m.version, m.projectIds, m.capabilities]),
+    ],
+    enabled,
+    queryFn: async ({ signal }) => {
+      if (!isWeb || !plugin || !actor) return null;
+      const result = await plugin.invoke("workbench.panel", { agentId });
+      if (signal.aborted || useWorkbenchPages.getState().actorId !== actor) return null;
+      const link =
+        result ?? (await readConnectorLink(serverId, agentId, actor, memberships, signal));
+      const current = useWorkbenchPages.getState();
+      if (signal.aborted || current.actorId !== actor || current.memberships !== memberships)
+        return null;
+      return resolveAgentLink(link, current.memberships, window.location.origin, pmGatewayOrigin);
+    },
+    retry: false,
+    gcTime: 0,
+  });
+  const { refetch } = binding;
+  useEffect(() => {
+    if (!enabled) return;
+    const refresh = () => void refetch();
+    window.addEventListener("paseo:execution-links-changed", refresh);
+    return () => window.removeEventListener("paseo:execution-links-changed", refresh);
+  }, [enabled, refetch]);
+  return {
+    plugin,
+    linked: enabled && !binding.isError && !binding.isFetching ? binding.data : null,
+  };
+}
 
 function ExecutionMenu({
   serverId,
@@ -77,54 +118,12 @@ function ExecutionMenu({
 }) {
   const { t } = useTranslation();
   const toast = useToast();
-  const plugin = useInstalledPlugin(serverId, "dovspace-workbench");
-  const actor = useWorkbenchPages((state) => state.actorId);
-  const memberships = useWorkbenchPages((state) => state.memberships);
-  const binding = useFetchQuery({
-    dataShape: "value",
-    staleTimeMs: 0,
-    queryKey: [
-      "workbench-agent-link",
-      serverId,
-      agentId,
-      actor,
-      memberships.map((m) => [m.id, m.version]),
-    ],
-    enabled:
-      isWeb &&
-      !!plugin &&
-      !!actor &&
-      memberships.some((m) => m.capabilities.includes("domain.read")),
-    queryFn: async () => {
-      if (!isWeb || !plugin || !actor) return null;
-      const result = await plugin.invoke("workbench.panel", { agentId });
-      const link = result ?? (await readConnectorLink(serverId, agentId, actor, memberships));
-      return resolveAgentLink(link, memberships, window.location.origin, pmGatewayOrigin);
-    },
-    retry: false,
-    gcTime: 0,
-  });
-  const { refetch } = binding;
-  useEffect(() => {
-    if (!isWeb || !actor || !plugin) return;
-    const refresh = () => void refetch();
-    window.addEventListener("paseo:execution-links-changed", refresh);
-    return () => window.removeEventListener("paseo:execution-links-changed", refresh);
-  }, [actor, plugin, refetch]);
+  const { linked, plugin } = useLinkedTask(serverId, agentId);
   const openTaskPanel = useCallback(() => {
-    const session = useSessionStore.getState().sessions[serverId];
-    const workspaceId = (session?.agents.get(agentId) ?? session?.agentDetails.get(agentId))
-      ?.workspaceId;
-    if (workspaceId && plugin) {
-      createPluginNavigation({ serverId, workspaceId }).openWorkspacePanel(
-        plugin.id,
-        "linked-task",
-        "explorer",
-      );
-    }
+    if (plugin) openLinkedTask(serverId, agentId, plugin.id);
   }, [agentId, plugin, serverId]);
   const compact = useIsCompactFormFactor();
-  const linked = actor && !binding.isError && binding.data;
+
   const fullLabel = linked ? `${linked.projectId} / ${linked.taskId}` : project;
   const label = compact && linked ? linked.taskId : fullLabel;
   const showProject = useCallback(() => {
