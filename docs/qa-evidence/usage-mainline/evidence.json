@@ -1,0 +1,593 @@
+{
+  "account": {
+    "registration": [
+      {
+        "time": "2026-12-26T14:35:24.545Z",
+        "method": "GET",
+        "path": "/pm-api/api/v1/auth/me",
+        "status": 401
+      },
+      {
+        "time": "2026-12-26T14:35:50.997Z",
+        "method": "GET",
+        "path": "/pm-api/api/v1/auth/me",
+        "status": 401
+      },
+      {
+        "time": "2026-12-26T14:35:51.681Z",
+        "method": "POST",
+        "path": "/pm-api/api/v1/auth/register",
+        "status": 200
+      },
+      {
+        "time": "2026-12-26T14:36:12.365Z",
+        "method": "POST",
+        "path": "/pm-api/api/v1/workspaces",
+        "status": 200
+      },
+      {
+        "time": "2026-12-26T14:36:12.512Z",
+        "method": "PATCH",
+        "path": "/pm-api/api/v1/auth/onboarding",
+        "status": 200
+      },
+      {
+        "time": "2026-12-26T14:36:25.731Z",
+        "method": "PATCH",
+        "path": "/pm-api/api/v1/auth/onboarding",
+        "status": 200
+      },
+      {
+        "time": "2026-12-26T14:36:25.922Z",
+        "method": "PATCH",
+        "path": "/pm-api/api/v1/auth/onboarding",
+        "status": 200
+      },
+      {
+        "time": "2026-12-26T14:36:34.764Z",
+        "method": "PATCH",
+        "path": "/pm-api/api/v1/auth/onboarding",
+        "status": 200
+      },
+      {
+        "time": "2026-12-26T14:37:15.225Z",
+        "method": "POST",
+        "path": "/pm-api/api/v1/auth/logout",
+        "status": 200
+      },
+      {
+        "time": "2026-12-26T14:37:16.107Z",
+        "method": "GET",
+        "path": "/pm-api/api/v1/auth/me",
+        "status": 401
+      },
+      {
+        "time": "2026-12-26T14:37:16.390Z",
+        "method": "POST",
+        "path": "/pm-api/api/v1/auth/login",
+        "status": 401
+      },
+      {
+        "time": "2026-12-26T14:37:29.477Z",
+        "method": "POST",
+        "path": "/pm-api/api/v1/auth/login",
+        "status": 200
+      }
+    ],
+    "workspaceCount": 1,
+    "sameActor": true,
+    "sameWorkspace": true,
+    "files": 0,
+    "role": "产品核查"
+  },
+  "flow": {
+    "scope": "Disposable PG16",
+    "roleGrant": [
+      {
+        "role": "周报负责人",
+        "capabilities": [
+          "domain.read",
+          "directory.read",
+          "audit.read",
+          "intent.propose",
+          "intent.decide",
+          "planning.edit",
+          "planning.lifecycle",
+          "workitem.cancel_reopen",
+          "delivery.write",
+          "delivery.submit",
+          "delivery.review",
+          "workitem.complete",
+          "access.manage"
+        ],
+        "projectIds": null
+      },
+      {
+        "role": "周报开发者",
+        "capabilities": [
+          "domain.read",
+          "planning.edit",
+          "intent.propose",
+          "planning.lifecycle",
+          "delivery.write",
+          "delivery.submit"
+        ],
+        "projectIds": ["PRJ-001"]
+      },
+      {
+        "role": "独立审核员",
+        "capabilities": ["domain.read", "delivery.review", "intent.propose", "planning.edit"],
+        "projectIds": ["PRJ-001"]
+      },
+      {
+        "role": "只读成员",
+        "capabilities": ["domain.read"],
+        "projectIds": ["PRJ-001"]
+      },
+      {
+        "role": "本轮助手",
+        "capabilities": ["domain.read", "intent.propose", "planning.edit", "delivery.write"],
+        "projectIds": ["PRJ-001"]
+      },
+      {
+        "role": "本轮工作台",
+        "capabilities": ["domain.read", "delivery.write"],
+        "projectIds": ["PRJ-001"]
+      }
+    ],
+    "hostMapped": true,
+    "runs": [
+      {
+        "id": "8675b7cd-73ff-83b8-8831-04fcba6d5858",
+        "agent": "34990ba7-1eaa-41d3-92ad-99259f41ad58",
+        "published": 1,
+        "error": null
+      }
+    ],
+    "commentCount": 5,
+    "timezoneAnswer": true,
+    "answerNoticeRead": true,
+    "retestComments": 1,
+    "task": "TASK-001",
+    "status": "done",
+    "related": ["TASK-001", "TASK-003"],
+    "docReferenced": true,
+    "ids": ["79ce66b3-9470-497c-95db-1328b31bab84", "089a45fe-cc3b-47ff-9b9c-4aab4275d3e4"],
+    "storyId": "35a5cc0e-75c4-4255-a0d2-dd0d42830104",
+    "hostVersion": "0.17.4"
+  },
+  "tasks": {
+    "initial": "af2604a475a0038f850ead1bd6ec91a9ce2f9027813691314e25af462880d5fa",
+    "edited": "f3d889a8282101437094921a0c726674aaa09360cd0ef7320acb1a10c6d0f573",
+    "after": [
+      {
+        "id": "TASK-001",
+        "title": "周报导出支持跨月日期范围",
+        "assignee": "owner",
+        "revision": "1fa5f55efc5f9c7f89c78622f8fb7f490d26ce5cee7c0b38e667be658485e08e",
+        "status": "in_progress",
+        "priority": "high",
+        "due": "2027-01-10",
+        "criteria": [
+          {
+            "id": "TASK-001-AC-1",
+            "text": "日期区间包含首尾两天"
+          },
+          {
+            "id": "TASK-001-AC-2",
+            "text": "CSV 记录与页面一致（不含表头共两行）"
+          },
+          {
+            "id": "TASK-001-AC-3",
+            "text": "不包含次日记录"
+          },
+          {
+            "id": "TASK-001-AC-4",
+            "text": "清空筛选可恢复全部记录"
+          }
+        ]
+      },
+      {
+        "id": "TASK-002",
+        "title": "整理三行样本",
+        "assignee": "exec",
+        "revision": "a39ea5d76acc5f81d3777e8f97fba626956c61eec5ca32049d073c4c5e3993db",
+        "status": "draft",
+        "priority": "normal",
+        "due": null,
+        "criteria": []
+      },
+      {
+        "id": "TASK-003",
+        "title": "核验 CSV",
+        "assignee": "audit",
+        "revision": "2a334d71e6a967f91096ec5d4e080219c58f318ec5d44e8241260e9448bdd023",
+        "status": "draft",
+        "priority": "normal",
+        "due": null,
+        "criteria": []
+      }
+    ],
+    "workspaceMatch": true,
+    "passed": true
+  },
+  "first": {
+    "post": "79ce66b3-9470-497c-95db-1328b31bab84",
+    "buildId": "f12f54fd-bbbe-4955-8213-c84e34c56534",
+    "outputId": "190227d2-3637-4243-83fc-59ec4cd31835",
+    "evidence": "8b16a90f-504d-4015-a925-8984ef951044",
+    "passed": false
+  },
+  "fixed": {
+    "post": "089a45fe-cc3b-47ff-9b9c-4aab4275d3e4",
+    "buildId": "4b6bacf0-3e49-4f54-bfd4-1dfd26204e6b",
+    "outputId": "a9e2693c-66c6-439a-8f4a-37fcfca6f65b",
+    "evidence": "67cd26dd-a329-4512-a8ba-c443445d2acb",
+    "passed": true
+  },
+  "R11.5-output": {
+    "shown": ["2024-02-29", "2024-03-01"],
+    "csv": "2024-02-29,设计评审,4",
+    "cleared": 3
+  },
+  "R12.3-output": {
+    "shown": ["2024-02-29", "2024-03-01"],
+    "csv": "2024-02-29,设计评审,4\n2024-03-01,跨月验证,6",
+    "cleared": 3
+  },
+  "review": {
+    "submission": "8c89d6e1-30a1-4214-8ac9-6295c9d9a286",
+    "first": {
+      "post": "79ce66b3-9470-497c-95db-1328b31bab84",
+      "buildId": "f12f54fd-bbbe-4955-8213-c84e34c56534",
+      "outputId": "190227d2-3637-4243-83fc-59ec4cd31835",
+      "evidence": "8b16a90f-504d-4015-a925-8984ef951044",
+      "passed": false
+    },
+    "fix": {
+      "post": "089a45fe-cc3b-47ff-9b9c-4aab4275d3e4",
+      "buildId": "4b6bacf0-3e49-4f54-bfd4-1dfd26204e6b",
+      "outputId": "a9e2693c-66c6-439a-8f4a-37fcfca6f65b",
+      "evidence": "67cd26dd-a329-4512-a8ba-c443445d2acb",
+      "passed": true
+    },
+    "artifacts": ["4b6bacf0-3e49-4f54-bfd4-1dfd26204e6b", "a9e2693c-66c6-439a-8f4a-37fcfca6f65b"],
+    "evidence": [
+      "67cd26dd-a329-4512-a8ba-c443445d2acb",
+      "7f648a03-f8c9-48db-959b-2d180901b716",
+      "c479dd7e-6fbd-4f46-9c26-54f76a75d7e0",
+      "5e665db4-a338-4bed-a2bb-095a285f0e3c"
+    ],
+    "contentRevision": 530969950,
+    "review": "4c7ecb89-bbb5-4eae-bb4c-7784766325ba",
+    "independentActor": true,
+    "verdict": "passed",
+    "criterionResults": [
+      {
+        "result": "pass",
+        "basisRefs": [
+          "4b6bacf0-3e49-4f54-bfd4-1dfd26204e6b",
+          "7f648a03-f8c9-48db-959b-2d180901b716"
+        ],
+        "criterionId": "TASK-001-AC-1",
+        "explanation": "隔离样本实测，日期包含所选首尾，各一条。"
+      },
+      {
+        "result": "pass",
+        "basisRefs": [
+          "a9e2693c-66c6-439a-8f4a-37fcfca6f65b",
+          "67cd26dd-a329-4512-a8ba-c443445d2acb"
+        ],
+        "criterionId": "TASK-001-AC-2",
+        "explanation": "隔离样本实测，导出 CSV 和页面两行一致，无表头。"
+      },
+      {
+        "result": "pass",
+        "basisRefs": [
+          "4b6bacf0-3e49-4f54-bfd4-1dfd26204e6b",
+          "c479dd7e-6fbd-4f46-9c26-54f76a75d7e0"
+        ],
+        "criterionId": "TASK-001-AC-3",
+        "explanation": "隔离样本实测，页面与 CSV 均无 3 月 2 日。"
+      },
+      {
+        "result": "pass",
+        "basisRefs": [
+          "4b6bacf0-3e49-4f54-bfd4-1dfd26204e6b",
+          "5e665db4-a338-4bed-a2bb-095a285f0e3c"
+        ],
+        "criterionId": "TASK-001-AC-4",
+        "explanation": "隔离样本实测，清空首尾筛选后恢复三行。"
+      }
+    ],
+    "afterReview": "in_progress"
+  },
+  "completion": {
+    "id": "TASK-001",
+    "before": "1fa5f55efc5f9c7f89c78622f8fb7f490d26ce5cee7c0b38e667be658485e08e",
+    "after": "73e9ec2466151de56d497cb56893d1a3f4f25866227af4274805d1b502a7cbb5",
+    "reviewRevision": 530969950,
+    "completedRevision": 1944710180,
+    "status": "done",
+    "review": "passed",
+    "workbench": ["TASK-001 · 已完成 · 未签核", "已完成 · 未签核"],
+    "lastRequest": {
+      "time": "2026-12-26T15:06:23.585Z",
+      "method": "PUT",
+      "path": "/pm-api/api/v1/workspaces/<id>/core/files/TASK-001",
+      "status": 200
+    }
+  },
+  "control": {
+    "id": "TASK-003",
+    "onlyState": true,
+    "before": 835989579,
+    "after": 607317703,
+    "verdict": "passed",
+    "submission": "26d8168e-63d9-4742-a6eb-e4c2c0029e15",
+    "review": "fef998d7-4a65-45e3-9b94-cf123f5e0484",
+    "statusAfter": "done",
+    "UI": ["TASK-003 · 已完成 · 未签核", "TASK-001 · 已完成 · 未签核", "TASK-003"]
+  },
+  "automation": {
+    "executions": [
+      {
+        "id": "0715c840-b064-4023-9fe4-aa0330c75efb",
+        "definition_revision": 2,
+        "status": "completed",
+        "trigger": "scheduled",
+        "summary": "PRJ-001：数据、模型或能力不完整，无法形成完整结论。没有写入任何业务对象。",
+        "due_at": "2026-12-26T14:55:00.000Z",
+        "finished_at": "2026-12-26T14:55:05.850Z"
+      }
+    ],
+    "connections": [
+      {
+        "status": "revoked",
+        "revision": 3
+      }
+    ],
+    "bot": [
+      {
+        "id": "run-4db55360431cf01cafc803ec",
+        "trigger": "manual",
+        "status": "succeeded",
+        "startedAt": "2026-12-26T15:01:08.146Z",
+        "endedAt": "2026-12-26T15:01:18.578Z",
+        "pmWrites": 0
+      },
+      {
+        "id": "run-802836327126843b58bcb7d5",
+        "trigger": "schedule",
+        "status": "succeeded",
+        "startedAt": "2026-12-26T15:03:24.699Z",
+        "endedAt": "2026-12-26T15:03:33.797Z",
+        "pmWrites": 0
+      }
+    ]
+  },
+  "github-readonly": {
+    "source": "https://github.com/getpaseo/paseo/pull/15078",
+    "sha": "d7b274e5aa6c5bb19846e10cac7536fdfbcfb788",
+    "state": "closed",
+    "merged": false,
+    "checks": "HTTP 403 / API rate limit exceeded",
+    "reviews": "TLS connection failed",
+    "method": "Anonymous public GitHub API GET",
+    "checkedAt": "2026-12-26T14:35:28.696Z"
+  },
+  "logout": {
+    "session": 401,
+    "reopenRequiresLogin": true,
+    "aliasLoginEnded": true,
+    "automation": [
+      {
+        "status": "draft",
+        "revision": 1
+      },
+      {
+        "status": "paused",
+        "revision": 3
+      }
+    ],
+    "runCount": "1",
+    "healthyBeforeShutdown": true,
+    "versions": {
+      "node": "24.21.0",
+      "chrome": "Google Chrome 138.0.7204.92",
+      "paseoBase": "748946e58",
+      "pmBase": "6b8cb61e",
+      "checklist": "9e5ead1a31",
+      "dirtyTrees": true,
+      "agentWebRelease": "weekly-access-finish-bIPf1vAi",
+      "paseoWeb": "isolated Expo export",
+      "pmWeb": "temporary Vite build and mapped build",
+      "agentWebBuildError": "Host build input changed: apps/web/vite.config.ts"
+    },
+    "migrations": ["0073", "0074", "0078"],
+    "endTime": "2026-12-26T15:16:40.576121+00:00",
+    "testHostShutdown": true,
+    "hostWebVersion": "0.17.4",
+    "tmpRepoClean": true,
+    "realProjectWritten": false,
+    "bundles": {
+      "web": "d5be3122f378ce8b16595441b552e19c49c7377dbb5673cb485212c88bb22e4b",
+      "webMapped": "3784a23848a51cab60ee5bdaa8f113e1342d3bf24831b5791e5b5f4e1463c88f",
+      "agentWeb": "14e795c9ef2cd467c5aff3df0759cc771ffc2b9dacce909ef0766d1f3b08f487",
+      "paseo": "8dd866e68e3a5853fc0e04dc8529733b60adf1322cff83a03124f2c3e0e3b02f"
+    }
+  },
+  "sessions": [
+    {
+      "id": "34990ba7-1eaa-41d3-92ad-99259f41ad58",
+      "provider": "pi",
+      "workspaceId": "wks_f1fea50baa76135e",
+      "folder": "repo",
+      "status": "idle",
+      "createdAt": "2026-12-26T15:01:02.035Z",
+      "updatedAt": "2026-12-26T15:01:08.185Z"
+    },
+    {
+      "id": "ea4de834-098b-4fb6-bd04-f02eb3de54b0",
+      "provider": "pi",
+      "workspaceId": "wks_f1fea50baa76135e",
+      "folder": "repo",
+      "status": "idle",
+      "createdAt": "2026-12-26T14:46:13.547Z",
+      "updatedAt": "2026-12-26T14:48:11.199Z"
+    },
+    {
+      "id": "74427778-23f1-8f4c-a66e-16759f02b2e9",
+      "provider": "pi",
+      "workspaceId": "wks_0e7fb9e19008376e",
+      "folder": "bot",
+      "status": "idle",
+      "createdAt": "2026-12-26T14:51:17.824Z",
+      "updatedAt": "2026-12-26T15:01:53.324Z"
+    },
+    {
+      "id": "6636c66f-e9e4-8b2f-af1b-19a7bcb808ab",
+      "provider": "pi",
+      "workspaceId": "wks_4e2f8a4f673dd853",
+      "folder": "bot",
+      "status": "idle",
+      "createdAt": "2026-12-26T14:52:46.381Z",
+      "updatedAt": "2026-12-26T14:52:52.046Z"
+    },
+    {
+      "id": "c42490ba-d616-424d-927b-1676b105d624",
+      "provider": "pi",
+      "workspaceId": "wks_4e2f8a4f673dd853",
+      "folder": "bot",
+      "status": "idle",
+      "createdAt": "2026-12-26T15:01:10.248Z",
+      "updatedAt": "2026-12-26T15:01:18.560Z"
+    },
+    {
+      "id": "b949b5e4-b9ed-447c-8331-f6775b7b7bce",
+      "provider": "pi",
+      "workspaceId": "wks_4e2f8a4f673dd853",
+      "folder": "bot",
+      "status": "idle",
+      "createdAt": "2026-12-26T15:03:26.946Z",
+      "updatedAt": "2026-12-26T15:04:18.634Z"
+    },
+    {
+      "id": "b99cb173-71a3-4bf9-9bc1-7b0f091c33d0",
+      "provider": "pi",
+      "workspaceId": "wks_e12d2313ffd692f9",
+      "folder": "group",
+      "status": "idle",
+      "createdAt": "2026-12-26T14:57:05.536Z",
+      "updatedAt": "2026-12-26T14:57:14.894Z"
+    },
+    {
+      "id": "79e5dcee-7fa2-47f4-9efa-3ebb1204066b",
+      "provider": "pi",
+      "workspaceId": "wks_e12d2313ffd692f9",
+      "folder": "group",
+      "status": "idle",
+      "createdAt": "2026-12-26T14:57:23.777Z",
+      "updatedAt": "2026-12-26T14:57:35.039Z"
+    },
+    {
+      "id": "51bcf4bb-4b1d-4ea1-a7a5-fdde2aeeff6b",
+      "provider": "pi",
+      "workspaceId": "wks_e12d2313ffd692f9",
+      "folder": "group",
+      "status": "idle",
+      "createdAt": "2026-12-26T14:58:19.918Z",
+      "updatedAt": "2026-12-26T14:58:30.197Z"
+    },
+    {
+      "id": "9cb42c87-089b-4343-8170-e23a0ff8b23b",
+      "provider": "pi",
+      "workspaceId": "wks_e12d2313ffd692f9",
+      "folder": "group",
+      "status": "idle",
+      "createdAt": "2026-12-26T14:58:40.596Z",
+      "updatedAt": "2026-12-26T14:58:50.096Z"
+    },
+    {
+      "id": "e701f20c-4681-4f51-a947-1d60d29400db",
+      "provider": "pi",
+      "workspaceId": "wks_e12d2313ffd692f9",
+      "folder": "group",
+      "status": "idle",
+      "createdAt": "2026-12-26T14:58:59.946Z",
+      "updatedAt": "2026-12-26T14:59:21.425Z"
+    },
+    {
+      "id": "c1fe26c9-e16e-4a36-af46-23dc6a25c3d7",
+      "provider": "pi",
+      "workspaceId": "wks_b76bf2278b203185",
+      "folder": "group",
+      "status": "idle",
+      "createdAt": "2026-12-26T14:54:55.611Z",
+      "updatedAt": "2026-12-26T14:55:18.974Z"
+    }
+  ],
+  "checks": {
+    "first.csv": "b10d5368da39b92a937b2651b6ba5c300f206aafade5402aee351f67e4ca9974",
+    "fixed.csv": "711bacf6ca1441dbd43aa1415be7041ccbcc228df09a2b96fb19f2d5f84b8074",
+    "shots/R12.6-control-before.png": "b7befd010f51b5a59713e9f0ab1f5f6e019a64358cbc5b29d150743cb83e4388",
+    "shots/R12.6-control-after.png": "99aafa5a79bdf335f4a1ab1e58e535337bf41e7153d989371db09a480f7bdd5a"
+  },
+  "integrationRequests": [
+    {
+      "time": "2026-12-26T14:45:54.433Z",
+      "method": "PUT",
+      "path": "/pm-api/api/v1/workspaces/<id>/core/files/TASK-001",
+      "status": 200
+    },
+    {
+      "time": "2026-12-26T14:46:16.855Z",
+      "method": "PUT",
+      "path": "/pm-api/api/v1/workspaces/<id>/core/files/TASK-001",
+      "status": 200
+    },
+    {
+      "time": "2026-12-26T14:47:22.469Z",
+      "method": "POST",
+      "path": "/pm-api/agent/api/task-deliveries/links",
+      "status": 200
+    },
+    {
+      "time": "2026-12-26T14:47:50.642Z",
+      "method": "POST",
+      "path": "/pm-api/agent/api/task-deliveries/check",
+      "status": 503
+    },
+    {
+      "time": "2026-12-26T14:50:20.664Z",
+      "method": "PUT",
+      "path": "/api/v1/workspaces/<id>/automations/integrations/<id>",
+      "status": 403
+    },
+    {
+      "time": "2026-12-26T14:51:27.519Z",
+      "method": "PUT",
+      "path": "/api/v1/workspaces/<id>/automations/integrations/<id>",
+      "status": 200
+    },
+    {
+      "time": "2026-12-26T14:51:36.710Z",
+      "method": "POST",
+      "path": "/api/v1/workspaces/<id>/automations/integrations/<id>/verify",
+      "status": 200
+    },
+    {
+      "time": "2026-12-26T15:06:23.585Z",
+      "method": "PUT",
+      "path": "/pm-api/api/v1/workspaces/<id>/core/files/TASK-001",
+      "status": 200
+    },
+    {
+      "time": "2026-12-26T15:09:37.925Z",
+      "method": "POST",
+      "path": "/api/v1/workspaces/<id>/automations/integrations/<id>/revoke",
+      "status": 200
+    }
+  ],
+  "verificationCode": "integration_authentication_required"
+}

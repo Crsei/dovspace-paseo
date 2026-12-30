@@ -134,6 +134,8 @@ npx skills add getpaseo/paseo
 
 ## 开发
 
+从 [Dovspace 开发者手册](docs/developer/README.md)查找模块分工、开发环境、Skill、CLI、API 和验证步骤。想了解助手如何接收任务，先看 [Bots 的作用](docs/developer/bots.md)。
+
 Monorepo 包结构速览：
 
 - `packages/server`：Paseo daemon（agent 进程编排、WebSocket API、MCP server）

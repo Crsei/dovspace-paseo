@@ -4,6 +4,8 @@ This guide is here to save us both time and help you find a useful way to contri
 
 Paseo grows through bug reports, testing, workflow discussions, plugins, documentation, and people helping each other. The sections below explain where each contribution belongs and what to expect.
 
+For Dovspace changes, use the [developer handbook (中文)](docs/developer/README.md) to find the repository, integration guide and checks for your change.
+
 ## Philosophy
 
 **Paseo has a lean, opinionated core built to be extended.**

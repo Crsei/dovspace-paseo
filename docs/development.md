@@ -7,6 +7,35 @@
 
 ## Running the dev server
 
+### Persistent Dovspace terminal
+
+The `algernon` checkout has a user service, `dovspace-paseo.service`, and a private tmux
+server. Both are local to the operator's account. Closing ChatGPT, VS Code or a terminal
+leaves them running. User lingering is enabled so the service also starts at boot.
+
+| Operation                                                     | Command                                                 |
+| ------------------------------------------------------------- | ------------------------------------------------------- |
+| Check the service, Metro, the daemon listener and embedded PM | `dovspace-paseo status`                                 |
+| Attach to the terminal                                        | `dovspace-paseo`                                        |
+| List windows without attaching                                | `tmux -L dovspace-paseo list-windows -t dovspace-paseo` |
+| Check the PM API, worker, Agent API and gateway               | `npm run pm:local:status`                               |
+| Verify the dev daemon and its home                            | `npm run cli -- daemon status`                          |
+
+Press `Ctrl+b` and then a digit to select status (0), Web (1), daemon (2), PM (3)
+or shell (4). Use `Ctrl+b` then `d` to detach. The private server uses its own socket,
+so a plain `tmux ls` can show no sessions while the project is running.
+
+The service leaves existing listeners in place. When a port becomes free it can take
+over Web or the dev daemon. It checks PM process IDs before invoking the project's
+launcher for missing processes. A waiting window can mean another terminal owns a
+healthy process. Check the endpoint before intervening.
+
+For planned maintenance, `dovspace-paseo stop` stops supervision and its managed processes,
+including the terminal. Independently started processes can remain active. Check for
+running agents first. Use `dovspace-paseo start` to resume supervision.
+
+### Manual startup
+
 ```bash
 npm run dev:server
 npm run dev:app
@@ -531,24 +560,20 @@ Package imports resolve through package exports to compiled `dist/` output, not 
 
 `npm run dev:server` builds the server-side workspace packages once, then keeps `@getpaseo/protocol` and `@getpaseo/client` fresh with TypeScript watch builds while the daemon runs. If you change protocol schemas or client code outside that watch workflow, rebuild the producer before trusting runtime behavior.
 
-Use the named root build targets instead of remembering workspace dependency chains:
+Choose the root build target for the consumer. These scripts rebuild its workspace dependencies.
 
 ```bash
-npm run build:client       # protocol -> client
-npm run build:server-deps  # highlight -> relay -> protocol -> client
-npm run build:server       # server-deps -> server -> cli
-npm run build:app-deps     # highlight -> protocol -> client -> expo-two-way-audio
+npm run build:client       # Protocol, relay and client
+npm run build:server-deps  # Client stack, highlight and plugin SDK
+npm run build:server       # Server dependencies, daemon and CLI
+npm run build:app-deps     # Highlight, client stack, plugin SDK and Expo audio
 ```
 
-Use `npm run build:server` whenever you have changed any daemon/server-facing package and need clean cross-package types or runtime behavior.
+After a change to a shared dependency such as `packages/plugin`, rebuild the stack you
+are checking. Use `npm run build:server` for the daemon and CLI or `npm run build:app-deps`
+for the app. Recheck any cross-package errors against those declarations.
 
 The app Metro config disables Watchman and uses Metro's node crawler for exports. Keep that invariant unless you have verified production app exports on machines with and without Watchman installed; distro Watchman builds can differ in capabilities and change Metro's crawl behavior.
-
-For tighter loops, you can rebuild a single workspace:
-
-- Changed `packages/protocol/src/*` or `packages/client/src/*`: `npm run build:client`.
-- Changed `packages/server/src/*`, `packages/cli/src/*`, `packages/relay/src/*`, or `packages/highlight/src/*`: `npm run build:server`.
-- Changed app build dependencies: `npm run build:app-deps`.
 
 ## Dependency patches
 

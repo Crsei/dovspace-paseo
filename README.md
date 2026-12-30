@@ -194,6 +194,8 @@ Then use them in any agent conversation:
 
 ## Development
 
+The [Dovspace developer handbook (中文)](docs/developer/README.md) maps Bots, Paseo and PM to their code, integration guides and verification steps.
+
 Quick monorepo package map:
 
 - `packages/server`: Paseo daemon (agent process orchestration, WebSocket API, MCP server)

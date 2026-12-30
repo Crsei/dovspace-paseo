@@ -22,6 +22,8 @@ With a supported coding agent installed and authenticated, you can open the desk
 
 You should not need to know that plugins exist to get a useful, complete experience. Extra capability should become discoverable when it helps with something you want to do.
 
+The [Dovspace design walkthrough (中文)](dovspace-design-principles.md) follows one question about a missing day in a report through parallel investigation, review, and automation.
+
 Keeping this starting point approachable is an ongoing responsibility. A technically correct feature can still make the product harder to understand through extra choices, controls, or setup.
 
 ### Room to build your own setup

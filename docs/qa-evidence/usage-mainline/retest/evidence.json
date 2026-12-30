@@ -1,0 +1,1482 @@
+{
+  "schema": 1,
+  "baseline": {
+    "通过": 45,
+    "部分验证": 12,
+    "失败": 3,
+    "受阻": 4
+  },
+  "counts": {
+    "通过": 57,
+    "部分验证": 3,
+    "失败": 0,
+    "受阻": 4
+  },
+  "checklist": "9e5ead1a316dab11e932a510c42a63984b50ceb7",
+  "timeZone": "Asia/Shanghai",
+  "run": "2026-12-27 07:08–07:54",
+  "mainline": [
+    {
+      "id": "R1.1",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R1.1.png", "observations.json", "http.json"]
+    },
+    {
+      "id": "R1.2",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R1.2.png", "observations.json"]
+    },
+    {
+      "id": "R1.3",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R1.3.png", "shots/R1.3-read.png", "observations.json"]
+    },
+    {
+      "id": "R1.4",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R1.4-reject.png", "shots/R1.4-ok.png", "observations.json", "http.json"]
+    },
+    {
+      "id": "R2.1",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R2.1.png", "timeline.json"]
+    },
+    {
+      "id": "R2.2",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R2.2.png", "timeline.json"]
+    },
+    {
+      "id": "R2.3",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R2.3.png", "shots/R2.3-applied.png", "shots/R2.3-edit.png", "timeline.json"]
+    },
+    {
+      "id": "R2.4",
+      "result": "通过",
+      "previous": "失败",
+      "bundle": [
+        "shots/R2.4-menu.png",
+        "shots/R2.4-agent.png",
+        "shots/R2.4-return.png",
+        "shots/R2.4-no-return.png",
+        "shots/R2.4-draft.png",
+        "shots/R2.4-cancel.png",
+        "shots/R2.4-cleared.png",
+        "shots/R2.4-launch.png",
+        "shots/R2.4-menu-chat.png",
+        "shots/R2.4-menu-back.png",
+        "timeline.json"
+      ]
+    },
+    {
+      "id": "R2.5",
+      "result": "通过",
+      "previous": "部分验证",
+      "bundle": ["shots/R2.5-plugins.png", "checks.json", "timeline.json"]
+    },
+    {
+      "id": "R3.1",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R3.1.png", "timeline.json"]
+    },
+    {
+      "id": "R3.2",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R3.2-follow.png", "shots/R3.2-return.png", "timeline.json"]
+    },
+    {
+      "id": "R3.3",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R3.3-stopped.png", "shots/R3.3-reply.png", "timeline.json"]
+    },
+    {
+      "id": "R3.4",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R3.4-result.png", "shots/R3.4-replay.png", "timeline.json"]
+    },
+    {
+      "id": "R4.1",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R4.1.png", "timeline.json", "observations.json"]
+    },
+    {
+      "id": "R4.2",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R4.2-read.png", "timeline.json", "observations.json"]
+    },
+    {
+      "id": "R4.3",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R4.3.png", "shots/R4.3-read.png", "timeline.json", "observations.json"]
+    },
+    {
+      "id": "R4.4",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R4.4-none.png",
+        "shots/R4.4-before.png",
+        "shots/R4.4-after.png",
+        "timeline.json",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R5.1",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R5.1-select.png",
+        "shots/R5.1-draft.png",
+        "timeline.json",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R5.2",
+      "result": "通过",
+      "previous": "部分验证",
+      "bundle": [
+        "shots/R5.2-draft.png",
+        "shots/R5.2-ready.png",
+        "shots/R5.2.png",
+        "timeline.json",
+        "observations.json",
+        "http.json"
+      ]
+    },
+    {
+      "id": "R5.3",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R5.3.png",
+        "shots/R5.3-link.png",
+        "shots/R5.3-main.png",
+        "timeline.json",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R5.4",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R5.4-board.png",
+        "shots/R5.4-search.png",
+        "shots/R5.4-names.png",
+        "shots/R5.4-filter.png",
+        "shots/R5.4-cleared.png",
+        "shots/R5.4-empty.png",
+        "timeline.json",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R6.1",
+      "result": "通过",
+      "previous": "部分验证",
+      "bundle": [
+        "shots/R6.1-undo.png",
+        "shots/R6.1.png",
+        "timeline.json",
+        "observations.json",
+        "http.json"
+      ]
+    },
+    {
+      "id": "R6.2",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R6.2.png", "shots/R6.2-mine.png", "timeline.json", "observations.json"]
+    },
+    {
+      "id": "R6.3",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R9.4-notice.png",
+        "shots/R9.4-answer.png",
+        "shots/R13.3-reply-web.png",
+        "timeline.json",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R6.4",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R6.4-brief.png",
+        "shots/R9.3-checked.png",
+        "timeline.json",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R7.1",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R7.1.png", "github.json", "observations.json"]
+    },
+    {
+      "id": "R7.2",
+      "result": "部分验证",
+      "previous": "部分验证",
+      "bundle": [
+        "shots/R7.2-pre.png",
+        "shots/R7.2-policy.png",
+        "shots/R7.2-saved.png",
+        "github.json",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R7.3",
+      "result": "受阻",
+      "previous": "受阻",
+      "bundle": ["shots/R7.3.png", "github.json", "observations.json", "http.json"]
+    },
+    {
+      "id": "R7.4",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R7.4.png", "github.json", "observations.json"]
+    },
+    {
+      "id": "R7.5",
+      "result": "受阻",
+      "previous": "受阻",
+      "bundle": ["shots/R7.5.png", "github.json", "observations.json"]
+    },
+    {
+      "id": "R8.1",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R8.1.png", "timeline.json"]
+    },
+    {
+      "id": "R8.2",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R8.2-setup.png",
+        "shots/R8.2-created.png",
+        "shots/R8.2-reopened.png",
+        "timeline.json"
+      ]
+    },
+    {
+      "id": "R8.3",
+      "result": "通过",
+      "previous": "部分验证",
+      "bundle": [
+        "shots/R8.3-setup.png",
+        "shots/R8.3-created.png",
+        "shots/R8.3-scope.png",
+        "shots/R8.3-tools.png",
+        "shots/R8.3-memory.png",
+        "shots/R8.3-skills.png",
+        "shots/R8.3-grants.png",
+        "shots/R8.3-policy.png",
+        "timeline.json"
+      ]
+    },
+    {
+      "id": "R8.4",
+      "result": "部分验证",
+      "previous": "部分验证",
+      "bundle": [
+        "shots/R8.4-private.png",
+        "shots/R8.4-name.png",
+        "shots/R8.4-linked.png",
+        "shots/R8.4-answer.png",
+        "shots/R8.4-switch.png",
+        "shots/R8.4-kept.png",
+        "timeline.json"
+      ]
+    },
+    {
+      "id": "R8.5",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R8.5-team.png",
+        "shots/R8.5-saved.png",
+        "shots/R8.5-room.png",
+        "timeline.json"
+      ]
+    },
+    {
+      "id": "R8.6",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R8.6-discuss.png",
+        "shots/R8.6-recipient.png",
+        "shots/R8.6-routed.png",
+        "shots/R8.6-answer.png",
+        "timeline.json"
+      ]
+    },
+    {
+      "id": "R9.1",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R9.1-preview.png",
+        "shots/R9.1-discard.png",
+        "shots/R9.1-analysis.png",
+        "timeline.json"
+      ]
+    },
+    {
+      "id": "R9.2",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R9.2-work.png",
+        "shots/R9.2-plan.png",
+        "shots/R9.2-research.png",
+        "shots/R9.2-read.png",
+        "shots/R9.2-done.png",
+        "shots/R9.2-note.png",
+        "shots/R13.2-unread.png",
+        "timeline.json"
+      ]
+    },
+    {
+      "id": "R9.3",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R9.3-checked.png", "shots/R9.3.png", "timeline.json"]
+    },
+    {
+      "id": "R9.4",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R9.4-notice.png", "shots/R9.4-answer.png", "timeline.json"]
+    },
+    {
+      "id": "R9.5",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R9.5.png", "timeline.json"]
+    },
+    {
+      "id": "R10.1",
+      "result": "受阻",
+      "previous": "受阻",
+      "bundle": [
+        "shots/R10.1-pr.png",
+        "shots/R10.1-draft.png",
+        "github.json",
+        "timeline.json",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R10.2",
+      "result": "受阻",
+      "previous": "受阻",
+      "bundle": ["shots/R10.2.png", "github.json", "timeline.json", "observations.json"]
+    },
+    {
+      "id": "R10.3",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R10.3-config.png",
+        "shots/R10.3-enabled.png",
+        "shots/R10.3-job.png",
+        "timeline.json",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R10.4",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R10.4.png", "shots/R10.4-read.png", "timeline.json", "observations.json"]
+    },
+    {
+      "id": "R10.5",
+      "result": "通过",
+      "previous": "失败",
+      "bundle": [
+        "shots/R10.5-before.png",
+        "shots/R10.5-after.png",
+        "shots/R10.5-no-tick.png",
+        "timeline.json",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R10.6",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R10.6-confirm.png",
+        "shots/R10.6-manual.png",
+        "shots/R10.6-both.png",
+        "shots/R10.6-result.png",
+        "timeline.json",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R11.1",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R11.1.png", "observations.json"]
+    },
+    {
+      "id": "R11.2",
+      "result": "通过",
+      "previous": "部分验证",
+      "bundle": [
+        "shots/R11.2.png",
+        "shots/R11.2-read.png",
+        "shots/R11.2-second.png",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R11.3",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R11.5-csv.png", "first.csv", "first.json", "observations.json"]
+    },
+    {
+      "id": "R11.4",
+      "result": "通过",
+      "previous": "部分验证",
+      "bundle": ["shots/R11.4-recent.png", "shots/R11.4.png", "first.json", "observations.json"]
+    },
+    {
+      "id": "R11.5",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R11.5-csv.png", "shots/R11.5-checks.png", "first.csv", "observations.json"]
+    },
+    {
+      "id": "R11.6",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": ["shots/R11.6-draft.png", "shots/R11.6-sent.png", "observations.json"]
+    },
+    {
+      "id": "R12.1",
+      "result": "部分验证",
+      "previous": "部分验证",
+      "bundle": ["shots/R12.1-dev.png", "shots/R12.1-audit.png", "acceptance.json", "fixed.json"]
+    },
+    {
+      "id": "R12.2",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R12.2-both.png",
+        "shots/R12.2-history.png",
+        "first.json",
+        "fixed.json",
+        "acceptance.json"
+      ]
+    },
+    {
+      "id": "R12.3",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R12.3-csv.png",
+        "shots/R12.3-file.png",
+        "shots/R12.3-clear.png",
+        "fixed.csv",
+        "first.csv",
+        "observations.json",
+        "acceptance.json",
+        "fixed.json"
+      ]
+    },
+    {
+      "id": "R12.4",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R12.4-select.png",
+        "shots/R12.4-saved.png",
+        "acceptance.json",
+        "fixed.json",
+        "http.json"
+      ]
+    },
+    {
+      "id": "R12.5",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R12.5-confirm.png",
+        "shots/R12.5-saved.png",
+        "acceptance.json",
+        "fixed.json",
+        "http.json"
+      ]
+    },
+    {
+      "id": "R12.6",
+      "result": "通过",
+      "previous": "失败",
+      "bundle": [
+        "shots/R12.6-before.png",
+        "shots/R12.6-detail.png",
+        "shots/R12.6-after.png",
+        "shots/R12.6-proof.png",
+        "shots/R12.6-control-before.png",
+        "shots/R12.6-list.png",
+        "shots/R12.6-control-all.png",
+        "shots/R12.6-board.png",
+        "shots/R12.6-control-after.png",
+        "shots/R12.6-control-edited.png",
+        "shots/R12.6-current-vs-history.png",
+        "acceptance.json",
+        "fixed.json"
+      ]
+    },
+    {
+      "id": "R13.1",
+      "result": "通过",
+      "previous": "部分验证",
+      "bundle": [
+        "shots/R13.1-note.png",
+        "shots/R13.1-sources.png",
+        "shots/R13.1-preview.png",
+        "shots/R13.1-story.png",
+        "shots/R13.1-old.png",
+        "shots/R13.1-links.png",
+        "shots/R13.1-new.png",
+        "timeline.json",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R13.2",
+      "result": "通过",
+      "previous": "部分验证",
+      "bundle": [
+        "shots/R13.2-open.png",
+        "shots/R13.2-alerts.png",
+        "shots/R13.2-reminders.png",
+        "shots/R13.2-detail.png",
+        "shots/R13.2-task.png",
+        "shots/R13.2-track.png",
+        "shots/R13.2-inbox-only.png",
+        "shots/R13.2-paused.png",
+        "shots/R13.2-unread.png",
+        "shots/R13.2-seen.png",
+        "timeline.json",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R13.3",
+      "result": "通过",
+      "previous": "部分验证",
+      "bundle": [
+        "shots/R13.3-check-embed-390.png",
+        "shots/R13.3-check-web-390.png",
+        "shots/R13.3-check-embed-1440.png",
+        "shots/R13.3-check-web-1440.png",
+        "shots/R13.3-history-web-1440.png",
+        "shots/R13.3-history-embed-1440.png",
+        "shots/R13.3-fixed-web-1440.png",
+        "shots/R13.3-fixed-embed-1440.png",
+        "shots/R13.3-list-web-1440.png",
+        "shots/R13.3-list-embed-1440.png",
+        "shots/R13.3-task-web-1440.png",
+        "shots/R13.3-task-embed-1440.png",
+        "shots/R13.3-history-web-390.png",
+        "shots/R13.3-history-embed-390.png",
+        "shots/R13.3-fixed-web-390.png",
+        "shots/R13.3-fixed-embed-390.png",
+        "shots/R13.3-list-web-390.png",
+        "shots/R13.3-task-web-390.png",
+        "shots/R13.3-list-embed-390.png",
+        "shots/R13.3-conv-390.png",
+        "shots/R13.3-conv-1440.png",
+        "shots/R13.3-task-embed-390.png",
+        "shots/R13.3-reply-web.png",
+        "shots/R13.3-reply-embed.png",
+        "shots/R13.3-pin-false-390.png",
+        "shots/R13.3-back-false-390.png",
+        "shots/R13.3-pin-true-390.png",
+        "shots/R13.3-back-true-390.png",
+        "shots/R13.3-pin-false-1440.png",
+        "shots/R13.3-back-false-1440.png",
+        "shots/R13.3-pin-true-1440.png",
+        "shots/R13.3-back-true-1440.png",
+        "timeline.json",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R13.6",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R13.6-revoke.png",
+        "shots/R13.6-disabled.png",
+        "shots/R13.6-cron.png",
+        "timeline.json",
+        "observations.json"
+      ]
+    },
+    {
+      "id": "R13.7",
+      "result": "通过",
+      "previous": "通过",
+      "bundle": [
+        "shots/R13.7-auditor.png",
+        "shots/R13.7-owner.png",
+        "http.json",
+        "timeline.json",
+        "observations.json"
+      ]
+    }
+  ],
+  "timeline": {
+    "workspace": "0479118f-0b4f-4f74-891a-5e5fa3e617f6",
+    "project": "PRJ-001",
+    "main": "TASK-001",
+    "sample": "DOC-001",
+    "paseo": {
+      "workspace": "wks_16005180cb150e13",
+      "host": "weekly-qa",
+      "executionDirectory": "$QA/repo",
+      "branch": "qa-weekly",
+      "sessions": [
+        {
+          "shortId": "7dc29b9",
+          "status": "idle",
+          "provider": "pi/ollama/qwen3:8b"
+        },
+        {
+          "shortId": "04c9e4b",
+          "status": "idle",
+          "provider": "pi/ollama/qwen3:8b"
+        },
+        {
+          "shortId": "f61183d",
+          "status": "idle",
+          "provider": "pi/ollama/qwen3:8b"
+        },
+        {
+          "shortId": "6b8677a",
+          "status": "closed",
+          "provider": "pi/ollama/qwen3:8b"
+        },
+        {
+          "shortId": "119e8cd",
+          "status": "closed",
+          "provider": "pi/ollama/qwen3:8b"
+        },
+        {
+          "shortId": "f6fab66",
+          "status": "closed",
+          "provider": "pi/ollama/qwen3:8b"
+        },
+        {
+          "shortId": "d31c54b",
+          "status": "closed",
+          "provider": "pi/ollama/qwen3:8b"
+        },
+        {
+          "shortId": "03e834b",
+          "status": "closed",
+          "provider": "pi/ollama/qwen3:8b"
+        },
+        {
+          "shortId": "15be020",
+          "status": "closed",
+          "provider": "pi/ollama/qwen3:8b"
+        },
+        {
+          "shortId": "1117913",
+          "status": "closed",
+          "provider": "pi/ollama/qwen3:8b"
+        },
+        {
+          "shortId": "bcf3a93",
+          "status": "closed",
+          "provider": "pi/ollama/qwen3:8b"
+        },
+        {
+          "shortId": "e92dd9a",
+          "status": "closed",
+          "provider": "pi/ollama/qwen3:8b"
+        },
+        {
+          "shortId": "9665d7b",
+          "status": "closed",
+          "provider": "pi/ollama/qwen3:8b"
+        }
+      ]
+    },
+    "agentWeb": {
+      "workspace": "981d529b-49cc-44d7-91ca-9a5a3cff3b76",
+      "executionDirectory": "$QA/repo"
+    },
+    "initial": {
+      "criteria": [
+        "日期区间包含首尾两天",
+        "CSV 记录与页面一致",
+        "不包含次日记录",
+        "清空筛选可恢复全部记录"
+      ],
+      "dueDate": "2027-01-08",
+      "assigned": true,
+      "relatedTo": ["DOC-001"]
+    },
+    "edited": {
+      "priority": "high",
+      "dueDate": "2027-01-10",
+      "labels": ["周报验收"]
+    },
+    "crossLinks": {
+      "prompt": "78e7abed-e6c6-4e0b-91e5-5a467d80285c",
+      "reply": "3d4170d0-a716-4f90-877b-a176a8fdba56",
+      "returnFromBot": true,
+      "retest": "5f7917df-0db1-45a1-84f9-fa4711e777b6",
+      "original": true,
+      "retests": 1,
+      "finalComments": 5
+    },
+    "paseoRuns": [
+      {
+        "id": "048caec9-f1f8-86fd-9e1b-8e908f4bf576",
+        "agent": "bcf3a93b-62c0-4ccf-ac9d-650f8835da1d",
+        "published": 1,
+        "error": null
+      }
+    ],
+    "story": "note:778bc067-9e43-44cc-a6e6-df206ac44c39",
+    "room": {
+      "works": 1,
+      "tracking": [],
+      "revision": "9ce464e3ac94cbc55d8bc1f05eafcae1c42ed2fdaabfd400d1ebe00c7220fc52",
+      "status": "completed",
+      "analysisOnly": true,
+      "steps": [
+        {
+          "id": "step_1",
+          "runId": "03e834b3-655d-4e2c-ac74-113baec8745b",
+          "status": "completed",
+          "kind": "research",
+          "assignee": "周报核查员"
+        },
+        {
+          "id": "step_2",
+          "runId": "d31c54b8-1e95-47ec-8f55-222cb2fb0668",
+          "status": "completed",
+          "kind": "research",
+          "assignee": "周报核查员"
+        },
+        {
+          "id": "step_3",
+          "runId": "f6fab66f-42b3-489c-9c8c-cf3a2b9b10e2",
+          "status": "completed",
+          "kind": "research",
+          "assignee": "周报核查员"
+        },
+        {
+          "id": "_report",
+          "runId": "119e8cd1-3f24-450d-82af-ded0c13ba915",
+          "status": "completed",
+          "kind": "report",
+          "assignee": "周报开发"
+        }
+      ],
+      "observation": "汇总误把范围外的 03-02 列为缺失，不能作通过证据。",
+      "reminders": "removed"
+    },
+    "rules": [
+      {
+        "status": "draft",
+        "revision": 1
+      },
+      {
+        "status": "paused",
+        "revision": 3
+      }
+    ],
+    "scheduled": [
+      {
+        "id": "a351e681-7948-4f6f-b374-e8acf4a9b96a",
+        "definition_revision": 2,
+        "status": "completed",
+        "trigger": "scheduled",
+        "summary": "PRJ-001：数据、模型或能力不完整，无法形成完整结论。没有写入任何业务对象。",
+        "due_at": "2026-12-26T23:19:00.000Z",
+        "finished_at": "2026-12-26T23:19:05.702Z"
+      }
+    ],
+    "bot": [
+      {
+        "trigger": "manual",
+        "status": "succeeded",
+        "startedAt": "2026-12-26T23:23:17.744Z",
+        "id": "run-0c04cf9a424f2c3fac2bdcb1",
+        "writes": 0
+      },
+      {
+        "trigger": "schedule",
+        "status": "succeeded",
+        "startedAt": "2026-12-26T23:25:00.475Z",
+        "id": "run-19a40740c7a424b95e9d8c43",
+        "writes": 0
+      }
+    ],
+    "connection": [
+      {
+        "status": "revoked",
+        "revision": 3,
+        "last_error": "integration_authentication_required"
+      }
+    ]
+  },
+  "first": {
+    "post": "55587ba2-233e-4fed-96f2-1053b1b11714",
+    "buildId": "3f1fffaa-edb0-4a03-ba8d-32fd8bd143c8",
+    "outputId": "616afa34-eda9-4842-ac9a-54d773c56f1a",
+    "evidence": "40775f7c-973c-4530-8a1f-6fb41f7e79eb",
+    "passed": false
+  },
+  "fixed": {
+    "post": "713d227c-2c83-4679-8348-a086539242ac",
+    "buildId": "1507a196-7f28-4a8b-93c2-43c74a85d4e6",
+    "outputId": "3fecf717-5cae-4fc2-a523-faaaa57bb4a1",
+    "evidence": "25bb11d6-cda3-4973-bb28-4e8d45d6f591",
+    "passed": true
+  },
+  "acceptance": {
+    "main": {
+      "submission": "370e01a9-9bd8-4463-bb99-79e445bf1b60",
+      "review": "fe0450e7-73a4-4665-b40e-e798db8cf653",
+      "submissionResult": "committed",
+      "reviewResult": "committed",
+      "reviewerIsAudit": true,
+      "approval": "passed",
+      "criteria": [
+        [
+          "TASK-001-AC-1",
+          "pass",
+          ["1507a196-7f28-4a8b-93c2-43c74a85d4e6", "1683d877-5c4f-4ea2-b521-095b309ad94d"]
+        ],
+        [
+          "TASK-001-AC-2",
+          "pass",
+          ["3fecf717-5cae-4fc2-a523-faaaa57bb4a1", "25bb11d6-cda3-4973-bb28-4e8d45d6f591"]
+        ],
+        [
+          "TASK-001-AC-3",
+          "pass",
+          ["1507a196-7f28-4a8b-93c2-43c74a85d4e6", "13349335-b21d-4ccf-99f9-b17e80d611e9"]
+        ],
+        [
+          "TASK-001-AC-4",
+          "pass",
+          ["1507a196-7f28-4a8b-93c2-43c74a85d4e6", "60a8cfcc-a902-44a8-8544-dceb65d12524"]
+        ]
+      ],
+      "revisions": [484730083, 2011610826],
+      "unchangedAfterCompletion": true,
+      "status": "done"
+    },
+    "control": {
+      "submission": "8cf4e787-5732-4ae5-bbb7-6534ec26e666",
+      "review": "2fa8e415-7365-4ac8-a54a-6ee1974afc04",
+      "statusOnly": true,
+      "stages": ["已验收", "已验收", "已完成 · 未签核"],
+      "revisions": [1697419955, 382497446, 1882481401],
+      "reviewPreserved": "passed"
+    }
+  },
+  "github": {
+    "observed": "2026-12-26 23:18:07.474261+00:00",
+    "source": "https://github.com/getpaseo/paseo/pull/15078",
+    "pr": "200",
+    "state": "closed",
+    "merged": false,
+    "sha": "d7b274e5aa6c5bb19846e10cac7536fdfbcfb788",
+    "checks": "200",
+    "reported": 27,
+    "observations": [
+      "failure",
+      "success",
+      "success",
+      "success",
+      "failure",
+      "success",
+      "success",
+      "success",
+      "success",
+      "skipped",
+      "skipped",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "success",
+      "skipped",
+      "success",
+      "success"
+    ],
+    "reviews": "200",
+    "events": ["COMMENTED"]
+  },
+  "observations": [
+    {
+      "at": "2026-12-26T23:08:50.890Z",
+      "key": "R1.1",
+      "data": {
+        "sessionMatches": true,
+        "existingSpaces": 0
+      }
+    },
+    {
+      "at": "2026-12-26T23:08:52.519Z",
+      "key": "R1.2",
+      "data": {
+        "workspaces": 1,
+        "files": 0
+      }
+    },
+    {
+      "at": "2026-12-26T23:08:56.287Z",
+      "key": "R1.3",
+      "data": {
+        "profile": "产品核查",
+        "ai": false
+      }
+    },
+    {
+      "at": "2026-12-26T23:09:18.981Z",
+      "key": "R1.4",
+      "data": {
+        "sameActor": true,
+        "sameWorkspace": true,
+        "statuses": [401, 200]
+      }
+    },
+    {
+      "at": "2026-12-26T23:10:41.324Z",
+      "key": "R5.1",
+      "data": {
+        "title": "周报导出支持跨月日期范围",
+        "sharedPrivateText": false,
+        "taskCount": 0
+      }
+    },
+    {
+      "at": "2026-12-26T23:13:37.941Z",
+      "key": "R2.4",
+      "data": {
+        "returnTo": "home",
+        "withoutArgument": true
+      }
+    },
+    {
+      "at": "2026-12-26T23:14:26.669Z",
+      "key": "R4.4",
+      "data": {
+        "missingRejected": true,
+        "hotMapping": true,
+        "unchangedProcess": true
+      }
+    },
+    {
+      "at": "2026-12-26T23:15:06.628Z",
+      "key": "R6.1-R6.2",
+      "data": {
+        "initial": "2aa04a6893aaba457f3042911e71d92147738674d5f62909ad91d6a8d6ebb4b3",
+        "revised": "9cb975db58185b8e3acac9f1766d9b88bc80701f38fb68861e0e0917aaa05f09",
+        "scheduled": "9ce464e3ac94cbc55d8bc1f05eafcae1c42ed2fdaabfd400d1ebe00c7220fc52",
+        "priority": "high",
+        "status": "in_progress",
+        "subjects": ["DOC-001", "TASK-002", "TASK-003"]
+      }
+    },
+    {
+      "at": "2026-12-26T23:17:16.938Z",
+      "key": "R7.2-R7.3",
+      "data": {
+        "result": [
+          {
+            "status": "error",
+            "revision": 2,
+            "last_error": "integration_authentication_required"
+          }
+        ],
+        "prompt": true
+      }
+    },
+    {
+      "at": "2026-12-26T23:22:02.105Z",
+      "key": "R11.2",
+      "data": {
+        "saved": [
+          ["agent", 6, 7],
+          ["canvas", 7, 7],
+          ["display", 7, 7],
+          ["review", 5, 7],
+          ["library", 12, 9]
+        ],
+        "other": [
+          "拖动或按方向键移动 · 展示画布",
+          "拖动或按方向键移动 · Agent 会话",
+          "拖动或按方向键移动 · 任务展示",
+          "拖动或按方向键移动 · 验收与证据",
+          "拖动或按方向键移动 · 文档与知识"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-26T23:22:23.232Z",
+      "key": "file",
+      "data": {
+        "name": "first.csv",
+        "checksum": "b10d5368da39b92a937b2651b6ba5c300f206aafade5402aee351f67e4ca9974",
+        "id": "616afa34-eda9-4842-ac9a-54d773c56f1a"
+      }
+    },
+    {
+      "at": "2026-12-26T23:22:23.255Z",
+      "key": "file",
+      "data": {
+        "checksum": "25df0a6f2848611f151b2b3db45968b593416f452ab838bb7f9fa2e56257a08f",
+        "id": "3f1fffaa-edb0-4a03-ba8d-32fd8bd143c8"
+      }
+    },
+    {
+      "at": "2026-12-26T23:25:20.115Z",
+      "key": "R10.5-R10.6",
+      "data": {
+        "pausedAt": "07:23",
+        "unintendedBeforeTrial": 0,
+        "expected": "07:25",
+        "runs": [
+          {
+            "trigger": "manual",
+            "status": "succeeded",
+            "startedAt": "2026-12-26T23:23:17.744Z",
+            "id": "run-0c04cf9a424f2c3fac2bdcb1",
+            "writes": 0
+          },
+          {
+            "trigger": "schedule",
+            "status": "succeeded",
+            "startedAt": "2026-12-26T23:25:00.475Z",
+            "id": "run-19a40740c7a424b95e9d8c43",
+            "writes": 0
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-26T23:32:26.687Z",
+      "key": "file",
+      "data": {
+        "checksum": "651cce66f2ee0b4defa6f8dd34f6000a699c628fbce968a34f62aa7fc11f9c55",
+        "id": "1507a196-7f28-4a8b-93c2-43c74a85d4e6"
+      }
+    },
+    {
+      "at": "2026-12-26T23:32:26.708Z",
+      "key": "file",
+      "data": {
+        "name": "fixed.csv",
+        "checksum": "711bacf6ca1441dbd43aa1415be7041ccbcc228df09a2b96fb19f2d5f84b8074",
+        "id": "3fecf717-5cae-4fc2-a523-faaaa57bb4a1"
+      }
+    },
+    {
+      "at": "2026-12-26T23:33:21.928Z",
+      "key": "R12.3",
+      "data": {
+        "lines": ["2024-02-29", "2024-03-01"],
+        "csv": "2024-02-29,设计评审,4\n2024-03-01,跨月验证,6",
+        "clear": ["2024-02-29", "2024-03-01", "2024-03-02"]
+      }
+    },
+    {
+      "at": "2026-12-26T23:42:32.642Z",
+      "key": "R13.3",
+      "data": {
+        "k": "history",
+        "tag": "web-1440",
+        "x": [1440, 1440],
+        "main": true,
+        "historic": true,
+        "accepted": false
+      }
+    },
+    {
+      "at": "2026-12-26T23:42:39.591Z",
+      "key": "R13.3",
+      "data": {
+        "k": "history",
+        "tag": "embed-1440",
+        "x": [1120, 1120],
+        "main": true,
+        "historic": true,
+        "accepted": false
+      }
+    },
+    {
+      "at": "2026-12-26T23:42:43.259Z",
+      "key": "R13.3",
+      "data": {
+        "k": "fixed",
+        "tag": "web-1440",
+        "x": [1440, 1440],
+        "main": true,
+        "historic": false,
+        "accepted": true
+      }
+    },
+    {
+      "at": "2026-12-26T23:42:47.881Z",
+      "key": "R13.3",
+      "data": {
+        "k": "fixed",
+        "tag": "embed-1440",
+        "x": [1120, 1120],
+        "main": true,
+        "historic": false,
+        "accepted": true
+      }
+    },
+    {
+      "at": "2026-12-26T23:42:51.504Z",
+      "key": "R13.3",
+      "data": {
+        "k": "list",
+        "tag": "web-1440",
+        "x": [1440, 1440],
+        "main": true,
+        "historic": false,
+        "accepted": false
+      }
+    },
+    {
+      "at": "2026-12-26T23:42:55.415Z",
+      "key": "R13.3",
+      "data": {
+        "k": "list",
+        "tag": "embed-1440",
+        "x": [1120, 1120],
+        "main": true,
+        "historic": false,
+        "accepted": false
+      }
+    },
+    {
+      "at": "2026-12-26T23:43:00.022Z",
+      "key": "R13.3",
+      "data": {
+        "k": "task",
+        "tag": "web-1440",
+        "x": [1440, 1440],
+        "main": true,
+        "historic": false,
+        "accepted": false
+      }
+    },
+    {
+      "at": "2026-12-26T23:43:04.938Z",
+      "key": "R13.3",
+      "data": {
+        "k": "task",
+        "tag": "embed-1440",
+        "x": [1120, 1120],
+        "main": true,
+        "historic": false,
+        "accepted": false
+      }
+    },
+    {
+      "at": "2026-12-26T23:43:07.431Z",
+      "key": "R13.3",
+      "data": {
+        "k": "history",
+        "tag": "web-390",
+        "x": [390, 390],
+        "main": true,
+        "historic": true,
+        "accepted": false
+      }
+    },
+    {
+      "at": "2026-12-26T23:43:12.526Z",
+      "key": "R13.3",
+      "data": {
+        "k": "history",
+        "tag": "embed-390",
+        "x": [390, 390],
+        "main": true,
+        "historic": true,
+        "accepted": false
+      }
+    },
+    {
+      "at": "2026-12-26T23:43:16.108Z",
+      "key": "R13.3",
+      "data": {
+        "k": "fixed",
+        "tag": "web-390",
+        "x": [390, 390],
+        "main": true,
+        "historic": false,
+        "accepted": true
+      }
+    },
+    {
+      "at": "2026-12-26T23:43:20.437Z",
+      "key": "R13.3",
+      "data": {
+        "k": "fixed",
+        "tag": "embed-390",
+        "x": [390, 390],
+        "main": true,
+        "historic": false,
+        "accepted": true
+      }
+    },
+    {
+      "at": "2026-12-26T23:43:25.078Z",
+      "key": "R13.3",
+      "data": {
+        "k": "list",
+        "tag": "web-390",
+        "x": [390, 390],
+        "main": true,
+        "historic": false,
+        "accepted": false
+      }
+    },
+    {
+      "at": "2026-12-26T23:44:16.342Z",
+      "key": "R13.3",
+      "data": {
+        "k": "task",
+        "tag": "embed-390",
+        "x": [390, 390],
+        "main": true,
+        "historic": false,
+        "accepted": false
+      }
+    },
+    {
+      "at": "2026-12-26T23:44:56.303Z",
+      "key": "R13.3",
+      "data": {
+        "k": "task",
+        "tag": "web-390",
+        "x": [390, 390],
+        "main": true
+      }
+    },
+    {
+      "at": "2026-12-26T23:45:00.470Z",
+      "key": "R13.3",
+      "data": {
+        "k": "list",
+        "tag": "embed-390",
+        "x": [390, 390],
+        "main": true,
+        "historic": false,
+        "accepted": false
+      }
+    },
+    {
+      "at": "2026-12-26T23:46:41.182Z",
+      "key": "R2.4-draft",
+      "data": {
+        "beforeUnload": ["beforeunload"],
+        "cancelKeptDraft": true,
+        "afterClear": true
+      }
+    },
+    {
+      "at": "2026-12-26T23:48:32.484Z",
+      "key": "R13.2",
+      "data": {
+        "gatewayLink": "TASK-001",
+        "enteredWithinPaseo": true,
+        "timezone": false,
+        "versions": 2,
+        "pmRead": ["2026-12-26T23:19:57.736Z"]
+      }
+    },
+    {
+      "at": "2026-12-26T23:50:15.048Z",
+      "key": "R13.2-inboxes",
+      "data": {
+        "before": ["2026-12-26T23:19:57.736Z", null],
+        "after": ["2026-12-26T23:19:57.736Z", null],
+        "unreadBots": [1, 0],
+        "watch": "manual",
+        "destination": "inbox"
+      }
+    },
+    {
+      "at": "2026-12-26T23:51:58.046Z",
+      "key": "R2.4-menu",
+      "data": {
+        "viaSwitchApp": true,
+        "restoredChat": true,
+        "returnHome": true
+      }
+    },
+    {
+      "at": "2026-12-26T23:52:58.809Z",
+      "key": "R13.3-history",
+      "data": {
+        "width": 390,
+        "embedded": false,
+        "restoredReply": true,
+        "readOnly": true
+      }
+    },
+    {
+      "at": "2026-12-26T23:53:07.120Z",
+      "key": "R13.3-history",
+      "data": {
+        "width": 390,
+        "embedded": true,
+        "restoredReply": true,
+        "readOnly": true
+      }
+    },
+    {
+      "at": "2026-12-26T23:53:13.606Z",
+      "key": "R13.3-history",
+      "data": {
+        "width": 1440,
+        "embedded": false,
+        "restoredReply": true,
+        "readOnly": true
+      }
+    },
+    {
+      "at": "2026-12-26T23:53:20.228Z",
+      "key": "R13.3-history",
+      "data": {
+        "width": 1440,
+        "embedded": true,
+        "restoredReply": true,
+        "readOnly": true
+      }
+    },
+    {
+      "at": "2026-12-26T23:54:04.151Z",
+      "key": "R13.7",
+      "data": {
+        "protectedTabs": 2,
+        "oldCookie": 401,
+        "privateTextVisible": false
+      }
+    }
+  ],
+  "checks": {
+    "platform": "Chrome 138 / Linux / Node 24.21.0 / PostgreSQL 16 / Pi + Ollama qwen3:8b",
+    "revisions": {
+      "paseo": "105d53142",
+      "pm": "6b8cb61e",
+      "bots": "5095363",
+      "workbench": "0.1.0 (uncommitted)"
+    },
+    "plugins": {
+      "host": "0.17.4",
+      "directory": ["dovspace-bots@0.1.0", "dovspace-workbench@0.1.0"],
+      "bundled": "dovspace-pm requires Paseo >=0.17.0, no separate version",
+      "pm:plugin:check": "pass"
+    },
+    "focusedTests": {
+      "pm": {
+        "passed": 32,
+        "suites": ["delivery/model", "markdown/task-review-model"]
+      },
+      "bots": {
+        "passed": 112,
+        "suites": [
+          "routine-draft",
+          "team-room",
+          "autonomy-plan",
+          "autonomy-evidence",
+          "pm-bridge",
+          "pm-links",
+          "pm-catalog",
+          "work-scope"
+        ]
+      },
+      "workbench": {
+        "passed": 12,
+        "suites": ["workbench"]
+      }
+    },
+    "projectChecks": [
+      "PM Web + Agent Web scoped ESLint, tsc, Vite",
+      "PM check-sources (current and release)",
+      "Bots tsc",
+      "Workbench tsc and lint"
+    ],
+    "qaIndexSha256": {
+      "web-latest": "60a6a3debff499a4336f831ef60cd836123552b810e1a2664a3061848f96662b",
+      "web-menu": "ffacebb535920abe79f6badc269463cec6f76a13d971ac39ce5c649f66cdb671",
+      "agent-web": "04d1473d5575bcc1885f2bb3ffee581bc05ee69cac8dc1b883cbcc448740d223"
+    },
+    "deployment": {
+      "port": 3224,
+      "result": "blocked",
+      "mode": "compared copied release with scoped patch, no changes to live service",
+      "release": "pm-opening-20261226-233956 + weekly-reading-h28xb4me",
+      "webBefore": "79775dec12324a82ed2c40e7a6e4187a11edbecedc79e9530ed321f753401108",
+      "webAfter": "442c10050c6b71c665b8840181cea211787351a6f5df7e88153b23254b1bcf75",
+      "rebuiltWeb": "f34cc0905d79f1082b0a00ed06fc8470f2bb204b70157205cc7d8bd643c5e251",
+      "agent": "2dffa808aaab9c2c6b2fa0e71837e783c1a5a1ab35e5cd18b3f1f4c1e786e85b",
+      "rebuiltAgent": "38e3532c09bdd10f31cf3684726ed4b6badfee9fe57a402ac8904919f78372d6",
+      "dryRunConflicts": [
+        "model.test.ts",
+        "TaskEvidenceSummary.tsx",
+        "TaskPullRequests.tsx",
+        "TaskReviewDesk.tsx",
+        "catalog-connections.tsx",
+        "Criteria.tsx",
+        "studio-integrations.tsx"
+      ]
+    }
+  }
+}
