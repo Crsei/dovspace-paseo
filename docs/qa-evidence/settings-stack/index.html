@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设置改版 · 前后对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#232936;font:16px/1.64 system-ui,sans-serif}main{max-width:1560px;margin:auto;padding:30px 3.5vw}
+small{color:#475776;letter-spacing:.045em}h1{font-size:clamp(23px,3vw,33px);margin:6px 0}p{margin:7px 0 20px}form{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+label{display:flex;align-items:center;gap:8px;font-size:14px;color:#515c73}select{font:inherit;background:#fff;border:1px solid #c7ccda;border-radius:8px;padding:8px;color:#152033}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}figure{margin:0}img{display:block;width:100%;height:auto;background:white;border-radius:12px;border:1px solid #dee3e9}
+figcaption{color:#515c73;font-weight:600;margin-bottom:8px}figure+figure figcaption,a{color:#225bad}footer{font-size:14px;color:#5d6574;margin-top:20px}section.phone{max-width:800px}
+@media(max-width:680px){section{grid-template-columns:1fr}main{padding:20px 14px}section.phone img{max-width:390px}}
+</style></head>
+<body><main><small>Dovspace　 /　设置　 /　2026.12.27</small>
+<h1>同一分类，向下滚动查看</h1>
+<form><label>查看区域<select id="page"><option value="configuration">工作区编辑器</option><option value="notifications">通知</option><option value="workspace">工作区管理</option><option value="team">团队设置</option><option value="cover">项目设置</option></select></label><label>窗口宽度<select id="width"><option value="390">手机 · 390</option><option value="1280">桌面 · 1280</option></select></label></form>
+<p id="caption" aria-live="polite"></p><section id="compare">
+<figure><figcaption>修改前</figcaption><a target="_blank" rel="noopener"><img alt="修改前页面"></a></figure>
+<figure><figcaption>修改后</figcaption><a target="_blank" rel="noopener"><img alt="修改后页面"></a></figure>
+</section>
+<footer>使用隔离账号和示例团队。点击截图可打开原图。另见 <a href="direct-notif-slack.png">Slack 通知</a> · <a href="direct-migrations.png">协议迁移</a> · <a href="direct-automation.png">团队自动化</a> · <a href="team-1280.png">项目成员</a> · <a href="general-390.png">项目常规</a>。</footer>
+</main><script>
+const descriptions={"configuration": "原先有两行分区选择。现在直接到达工作流编辑器，向下滚动即可查看协议迁移和诊断。", "notifications": "保留工作区切换按钮。8 个通知分区共享一个滚动区域，各自保存原先的设置。", "workspace": "工作区资料、团队、成员、权限和常规依次排列。管理员名单及管理入口集中在权限分区。", "team": "选定团队后直接显示团队资料、成员、任务与项目等内容，原 panel 链接直接定位。", "cover": "从封面入口打开时直接显示封面。继续向下可见任务卡片、自动标题和看板。上滚可查看常规和成员。"}
+const el=id=>document.getElementById(id)
+function show(){
+ const part=el('page').value,w=el('width').value
+ el('compare').classList.toggle('phone',w==='390')
+ el('caption').textContent=descriptions[part]
+ document.querySelectorAll('figure a').forEach((link,index)=>{
+  link.href=part+'-'+w+'-'+(index?'after':'before')+'.png'
+  link.querySelector('img').src=link.href
+ })
+}
+document.querySelector('form').addEventListener('change',show)
+show()
+</script></body></html>

@@ -1,0 +1,1699 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>工作区设置 · 19 页逐项验证</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #f5f7fa;
+        color: #19283c;
+        margin: 0;
+        font:
+          15px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1500px;
+        margin: auto;
+        padding: 32px clamp(12px, 3vw, 52px) 100px;
+      }
+      a {
+        color: #225699;
+      }
+      p {
+        margin: 6px 0 10px;
+        color: #4c5d74;
+      }
+      h1 {
+        font-size: clamp(24px, 3vw, 36px);
+        line-height: 1.28;
+        margin: 9px 0;
+      }
+      h2 {
+        font-size: 21px;
+        margin: 0;
+      }
+      header > small {
+        color: #096957;
+        letter-spacing: 1.1px;
+        font-weight: 700;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        padding: 12px 0;
+        background: #f5f7fa;
+      }
+      input,
+      select {
+        font: inherit;
+        border-radius: 7px;
+        border: 1px solid #b8c5d2;
+        padding: 9px 12px;
+        color: inherit;
+        background: #fff;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input {
+        flex: 1;
+        min-width: 184px;
+      }
+      output {
+        font-variant-numeric: tabular-nums;
+      }
+      section {
+        margin: 12px 0 24px;
+        border: 1px solid #dae1e9;
+        border-radius: 12px;
+        padding: clamp(14px, 2vw, 28px);
+        background: white;
+        scroll-margin-top: 96px;
+      }
+      article {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 18px 0;
+      }
+      figure {
+        margin: 0;
+        text-align: center;
+      }
+      figcaption {
+        text-align: left;
+        font-weight: 600;
+        color: #5b6b7d;
+        margin-bottom: 8px;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 750px;
+        border: 1px solid #e0e6ec;
+        border-radius: 7px;
+        object-fit: contain;
+      }
+      details {
+        border-top: 1px solid #e1e7ef;
+        padding-top: 10px;
+      }
+      summary {
+        font-weight: 600;
+        cursor: pointer;
+        padding: 4px 0;
+      }
+      ul {
+        list-style: none;
+        margin: 6px 0 0;
+        padding: 0;
+      }
+      li {
+        display: grid;
+        gap: 16px;
+        align-items: start;
+        grid-template-columns: 1fr minmax(104px, 0.45fr) 2.1fr;
+        padding: 9px 0;
+        border-top: 1px solid #edf1f4;
+      }
+      li span {
+        color: #51657b;
+      }
+      b {
+        font-weight: 600;
+      }
+      em {
+        font-style: normal;
+        font-size: 13px;
+        background: #e7f5f0;
+        border-radius: 5px;
+        padding: 2px 7px;
+        justify-self: start;
+        color: #07594a;
+      }
+      li[data-kind="draft"] em {
+        background: #faf1dc;
+        color: #825217;
+      }
+      figure:last-child figcaption {
+        color: #07594a;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 810px) {
+        nav {
+          gap: 6px;
+          position: static;
+        }
+        input,
+        select {
+          flex: auto;
+        }
+        section {
+          scroll-margin-top: 10px;
+        }
+        article {
+          grid-template-columns: 1fr;
+        }
+        li {
+          grid-template-columns: 1fr auto;
+          gap: 5px;
+        }
+        li span {
+          grid-column: 1/-1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <small>DOVSPACE　/　2026-12-26　·　PM WEB</small>
+        <h1>19 页设置逐项核对</h1>
+        <p>
+          原有 145 个草案字段中，42 个已接入功能或提供受限用法，103
+          个仍仅供评审。展开各页清单查看每项的用途与边界。更改前的本地草案不会自动生效。
+        </p>
+        <p>
+          3224、3225 和 8081 已逐页打开。对照图来自隔离工作区，点击可看原图。<a href="live.json"
+            >正式入口核验</a
+          >　<a href="options.json">完整选项数据</a>　<a href="README.md">验收说明</a>
+        </p>
+      </header>
+      <nav>
+        <input type="search" aria-label="搜索设置" placeholder="搜索页面或选项" /><select
+          id="kind"
+          aria-label="生效状态"
+        >
+          <option value="">全部选项</option>
+          <option value="on">已接入或部分支持</option>
+          <option value="draft">仅草案</option>
+        </select>
+        <select id="size" aria-label="视口">
+          <option value="1440">桌面 1440 × 900</option>
+          <option value="390">窄屏 390 × 844</option></select
+        ><select id="jump" aria-label="选择页面">
+          <option value="">选择页面</option>
+          <option value="preferences">操作偏好</option>
+          <option value="notifications">通知概览</option>
+          <option value="notif-mentions">提及</option>
+          <option value="notif-assign">任务分配</option>
+          <option value="notif-mobile">移动通知</option>
+          <option value="notif-slack">Slack</option>
+          <option value="code-reviews">代码与评审</option>
+          <option value="project-updates">项目更新</option>
+          <option value="ai-agents">AI 与 Agent</option>
+          <option value="agent-code">Agent 编程</option>
+          <option value="automations">自动化</option>
+          <option value="initiatives">战略计划</option>
+          <option value="pulse">动态摘要</option>
+          <option value="github">GitHub</option>
+          <option value="workspace">工作区资料</option>
+          <option value="permissions">权限</option>
+          <option value="workspace-security">工作区安全</option>
+          <option value="api">API</option>
+          <option value="plans">套餐与用量</option></select
+        ><output aria-live="polite"></output>
+      </nav>
+      <section id="preferences">
+        <h2>01　操作偏好</h2>
+        <p>
+          打开个人收件箱后，浏览器标题显示圆点或未读数。支持角标的已安装网页应用也会更新图标。离开收件箱后清除。
+        </p>
+        <p>
+          桌面应用链接、工作台开关、全局快捷键、标签清理、会话归档和环境声需要宿主提供相应能力。桌面通知提示音可在「桌面通知」设置。
+        </p>
+        <details>
+          <summary>查看 10 个选项　·　1 项已接入或部分支持　·　9 项仅草案</summary>
+          <ul>
+            <li data-kind="draft">
+              <b>在桌面应用打开链接</b><em>仅草案</em
+              ><span
+                >桌面应用链接、工作台开关、全局快捷键、标签清理、会话归档和环境声需要宿主提供相应能力。桌面通知提示音可在「桌面通知」设置。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>启用工作台</b><em>仅草案</em
+              ><span
+                >桌面应用链接、工作台开关、全局快捷键、标签清理、会话归档和环境声需要宿主提供相应能力。桌面通知提示音可在「桌面通知」设置。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>全局命令菜单快捷键</b><em>仅草案</em
+              ><span
+                >桌面应用链接、工作台开关、全局快捷键、标签清理、会话归档和环境声需要宿主提供相应能力。桌面通知提示音可在「桌面通知」设置。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>全局输入框快捷键</b><em>仅草案</em
+              ><span
+                >桌面应用链接、工作台开关、全局快捷键、标签清理、会话归档和环境声需要宿主提供相应能力。桌面通知提示音可在「桌面通知」设置。</span
+              >
+            </li>
+            <li data-kind="on">
+              <b>应用图标角标</b><em>已接入或部分支持</em
+              ><span>个人收件箱打开期间同步未读角标。</span>
+            </li>
+            <li data-kind="draft">
+              <b>新标签页打开位置</b><em>仅草案</em
+              ><span
+                >桌面应用链接、工作台开关、全局快捷键、标签清理、会话归档和环境声需要宿主提供相应能力。桌面通知提示音可在「桌面通知」设置。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>自动关闭不活跃标签（不含固定和未保存）</b><em>仅草案</em
+              ><span
+                >桌面应用链接、工作台开关、全局快捷键、标签清理、会话归档和环境声需要宿主提供相应能力。桌面通知提示音可在「桌面通知」设置。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>自动归档空闲工作台会话</b><em>仅草案</em
+              ><span
+                >桌面应用链接、工作台开关、全局快捷键、标签清理、会话归档和环境声需要宿主提供相应能力。桌面通知提示音可在「桌面通知」设置。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>界面音效模式</b><em>仅草案</em
+              ><span
+                >桌面应用链接、工作台开关、全局快捷键、标签清理、会话归档和环境声需要宿主提供相应能力。桌面通知提示音可在「桌面通知」设置。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>音效主题</b><em>仅草案</em
+              ><span
+                >桌面应用链接、工作台开关、全局快捷键、标签清理、会话归档和环境声需要宿主提供相应能力。桌面通知提示音可在「桌面通知」设置。</span
+              >
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="preferences-before-1440.png"
+              ><img
+                alt="操作偏好 · 修改前"
+                data-img="preferences-before"
+                src="preferences-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="preferences-after-1440.png"
+              ><img
+                alt="操作偏好 · 修改后"
+                data-img="preferences-after"
+                src="preferences-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="notifications">
+        <h2>02　通知概览</h2>
+        <p>现有优先收件箱与个人通知渠道仍可使用。</p>
+        <p>
+          没有版本动态源和产品/法规邮件订阅系统。邀请状态可在成员目录查看，不会另发接收确认邮件。
+        </p>
+        <details>
+          <summary>查看 6 个选项　·　0 项已接入或部分支持　·　6 项仅草案</summary>
+          <ul>
+            <li data-kind="draft">
+              <b>侧栏显示版本动态</b><em>仅草案</em
+              ><span
+                >没有版本动态源和产品/法规邮件订阅系统。邀请状态可在成员目录查看，不会另发接收确认邮件。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>更新日志邮件</b><em>仅草案</em
+              ><span
+                >没有版本动态源和产品/法规邮件订阅系统。邀请状态可在成员目录查看，不会另发接收确认邮件。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>推广与上手指南</b><em>仅草案</em
+              ><span
+                >没有版本动态源和产品/法规邮件订阅系统。邀请状态可在成员目录查看，不会另发接收确认邮件。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>邀请已接受</b><em>仅草案</em
+              ><span
+                >没有版本动态源和产品/法规邮件订阅系统。邀请状态可在成员目录查看，不会另发接收确认邮件。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>隐私与法律更新</b><em>仅草案</em
+              ><span
+                >没有版本动态源和产品/法规邮件订阅系统。邀请状态可在成员目录查看，不会另发接收确认邮件。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>数据处理协议</b><em>仅草案</em
+              ><span
+                >没有版本动态源和产品/法规邮件订阅系统。邀请状态可在成员目录查看，不会另发接收确认邮件。</span
+              >
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="notifications-before-1440.png"
+              ><img
+                alt="通知概览 · 修改前"
+                data-img="notifications-before"
+                src="notifications-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="notifications-after-1440.png"
+              ><img
+                alt="通知概览 · 修改后"
+                data-img="notifications-after"
+                src="notifications-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="notif-mentions">
+        <h2>03　提及</h2>
+        <p>个人提及可在收件箱隐藏和恢复，也影响浏览器提醒。</p>
+        <p>团队、全员提及缺少广播投递与收件人范围校验。</p>
+        <details>
+          <summary>查看 3 个选项　·　1 项已接入或部分支持　·　2 项仅草案</summary>
+          <ul>
+            <li data-kind="on">
+              <b>个人提及</b><em>已接入或部分支持</em><span>筛选个人提及，保留原始收件记录。</span>
+            </li>
+            <li data-kind="draft">
+              <b>团队提及</b><em>仅草案</em
+              ><span>团队、全员提及缺少广播投递与收件人范围校验。</span>
+            </li>
+            <li data-kind="draft">
+              <b>工作区提及</b><em>仅草案</em
+              ><span>团队、全员提及缺少广播投递与收件人范围校验。</span>
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="notif-mentions-before-1440.png"
+              ><img
+                alt="提及 · 修改前"
+                data-img="notif-mentions-before"
+                src="notif-mentions-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="notif-mentions-after-1440.png"
+              ><img
+                alt="提及 · 修改后"
+                data-img="notif-mentions-after"
+                src="notif-mentions-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="notif-assign">
+        <h2>04　任务分配</h2>
+        <p>
+          分配、状态和逾期提醒过滤已经收到的站内消息。显示全部可恢复。不会删除提醒或创建逾期检查任务。
+        </p>
+        <details>
+          <summary>查看 3 个选项　·　3 项已接入或部分支持　·　0 项仅草案</summary>
+          <ul>
+            <li data-kind="on">
+              <b>任务分配给我</b><em>已接入或部分支持</em><span>筛选已路由的分配通知。</span>
+            </li>
+            <li data-kind="on">
+              <b>我的任务状态变化</b><em>已接入或部分支持</em
+              ><span>筛选已路由的本人受派任务状态变化。</span>
+            </li>
+            <li data-kind="on">
+              <b>我的任务逾期</b><em>已接入或部分支持</em
+              ><span>筛选已有的 SLA 或逾期提醒，不会生成新的提醒。</span>
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="notif-assign-before-1440.png"
+              ><img
+                alt="任务分配 · 修改前"
+                data-img="notif-assign-before"
+                src="notif-assign-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="notif-assign-after-1440.png"
+              ><img
+                alt="任务分配 · 修改后"
+                data-img="notif-assign-after"
+                src="notif-assign-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="notif-mobile">
+        <h2>05　移动通知</h2>
+        <p>
+          小于 768
+          像素且收件箱位于前台时显示新消息条。按设备时间筛选，跨夜按开始日。预览限数量或数量与任务编号。
+        </p>
+        <p>未接入后台推送、发件人或全文预览。其余类别缺少可路由的消息源。</p>
+        <details>
+          <summary>查看 27 个选项　·　21 项已接入或部分支持　·　6 项仅草案</summary>
+          <ul>
+            <li data-kind="on">
+              <b>启用移动通知</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>仅接收优先通知</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>仅在规定的工作时间接收</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>周一</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>周二</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>周三</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>周四</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>周五</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>周六</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>周日</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>开始时间</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>结束时间</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>预览内容</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。预览只提供数量或任务编号。</span>
+            </li>
+            <li data-kind="on">
+              <b>任务分配</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>状态变化</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>评论与回复</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>提及</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="draft">
+              <b>表情回应</b><em>仅草案</em
+              ><span>未接入后台推送、发件人或全文预览。其余类别缺少可路由的消息源。</span>
+            </li>
+            <li data-kind="on">
+              <b>关注的内容</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="draft">
+              <b>文档变更</b><em>仅草案</em
+              ><span>未接入后台推送、发件人或全文预览。其余类别缺少可路由的消息源。</span>
+            </li>
+            <li data-kind="on">
+              <b>进展更新</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>提醒与截止日期</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="on">
+              <b>自动化</b><em>已接入或部分支持</em
+              ><span>移动收件箱前台提醒。未接入系统后台推送。</span>
+            </li>
+            <li data-kind="draft">
+              <b>应用与集成</b><em>仅草案</em
+              ><span>未接入后台推送、发件人或全文预览。其余类别缺少可路由的消息源。</span>
+            </li>
+            <li data-kind="draft">
+              <b>账单</b><em>仅草案</em
+              ><span>未接入后台推送、发件人或全文预览。其余类别缺少可路由的消息源。</span>
+            </li>
+            <li data-kind="draft">
+              <b>评审</b><em>仅草案</em
+              ><span>未接入后台推送、发件人或全文预览。其余类别缺少可路由的消息源。</span>
+            </li>
+            <li data-kind="draft">
+              <b>分流</b><em>仅草案</em
+              ><span>未接入后台推送、发件人或全文预览。其余类别缺少可路由的消息源。</span>
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="notif-mobile-before-1440.png"
+              ><img
+                alt="移动通知 · 修改前"
+                data-img="notif-mobile-before"
+                src="notif-mobile-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="notif-mobile-after-1440.png"
+              ><img
+                alt="移动通知 · 修改后"
+                data-img="notif-mobile-after"
+                src="notif-mobile-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="notif-slack">
+        <h2>06　Slack</h2>
+        <p>可前往已关联账号查看连接。</p>
+        <p>个人提醒缺少逐用户 Slack 收件地址和投递服务。已有自动化连接不会代替个人订阅。</p>
+        <details>
+          <summary>查看 14 个选项　·　0 项已接入或部分支持　·　14 项仅草案</summary>
+          <ul>
+            <li data-kind="draft">
+              <b>启用 Slack 通知</b><em>仅草案</em
+              ><span
+                >个人提醒缺少逐用户 Slack 收件地址和投递服务。已有自动化连接不会代替个人订阅。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>任务分配</b><em>仅草案</em
+              ><span
+                >个人提醒缺少逐用户 Slack 收件地址和投递服务。已有自动化连接不会代替个人订阅。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>状态变化</b><em>仅草案</em
+              ><span
+                >个人提醒缺少逐用户 Slack 收件地址和投递服务。已有自动化连接不会代替个人订阅。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>评论与回复</b><em>仅草案</em
+              ><span
+                >个人提醒缺少逐用户 Slack 收件地址和投递服务。已有自动化连接不会代替个人订阅。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>提及</b><em>仅草案</em
+              ><span
+                >个人提醒缺少逐用户 Slack 收件地址和投递服务。已有自动化连接不会代替个人订阅。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>表情回应</b><em>仅草案</em
+              ><span
+                >个人提醒缺少逐用户 Slack 收件地址和投递服务。已有自动化连接不会代替个人订阅。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>关注的内容</b><em>仅草案</em
+              ><span
+                >个人提醒缺少逐用户 Slack 收件地址和投递服务。已有自动化连接不会代替个人订阅。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>文档变更</b><em>仅草案</em
+              ><span
+                >个人提醒缺少逐用户 Slack 收件地址和投递服务。已有自动化连接不会代替个人订阅。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>进展更新</b><em>仅草案</em
+              ><span
+                >个人提醒缺少逐用户 Slack 收件地址和投递服务。已有自动化连接不会代替个人订阅。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>提醒与截止日期</b><em>仅草案</em
+              ><span
+                >个人提醒缺少逐用户 Slack 收件地址和投递服务。已有自动化连接不会代替个人订阅。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>自动化</b><em>仅草案</em
+              ><span
+                >个人提醒缺少逐用户 Slack 收件地址和投递服务。已有自动化连接不会代替个人订阅。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>应用与集成</b><em>仅草案</em
+              ><span
+                >个人提醒缺少逐用户 Slack 收件地址和投递服务。已有自动化连接不会代替个人订阅。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>账单</b><em>仅草案</em
+              ><span
+                >个人提醒缺少逐用户 Slack 收件地址和投递服务。已有自动化连接不会代替个人订阅。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>评审</b><em>仅草案</em
+              ><span
+                >个人提醒缺少逐用户 Slack 收件地址和投递服务。已有自动化连接不会代替个人订阅。</span
+              >
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="notif-slack-before-1440.png"
+              ><img
+                alt="Slack · 修改前"
+                data-img="notif-slack-before"
+                src="notif-slack-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="notif-slack-after-1440.png"
+              ><img
+                alt="Slack · 修改后"
+                data-img="notif-slack-after"
+                src="notif-slack-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="code-reviews">
+        <h2>07　代码与评审</h2>
+        <p>交付证据中的 PR 可先打开 PM 任务评审，外部链接仍独立保留。按当前浏览器保存。</p>
+        <p>仓库端 PR 写入、合并策略、检查状态和评审订阅需要仓库事件和相应授权。</p>
+        <details>
+          <summary>查看 8 个选项　·　1 项已接入或部分支持　·　7 项仅草案</summary>
+          <ul>
+            <li data-kind="draft">
+              <b>自动将草稿 PR 转为待评审</b><em>仅草案</em
+              ><span>仓库端 PR 写入、合并策略、检查状态和评审订阅需要仓库事件和相应授权。</span>
+            </li>
+            <li data-kind="draft">
+              <b>合并策略</b><em>仅草案</em
+              ><span>仓库端 PR 写入、合并策略、检查状态和评审订阅需要仓库事件和相应授权。</span>
+            </li>
+            <li data-kind="draft">
+              <b>评论与评审</b><em>仅草案</em
+              ><span>仓库端 PR 写入、合并策略、检查状态和评审订阅需要仓库事件和相应授权。</span>
+            </li>
+            <li data-kind="draft">
+              <b>个人评审请求</b><em>仅草案</em
+              ><span>仓库端 PR 写入、合并策略、检查状态和评审订阅需要仓库事件和相应授权。</span>
+            </li>
+            <li data-kind="draft">
+              <b>GitHub 团队评审请求</b><em>仅草案</em
+              ><span>仓库端 PR 写入、合并策略、检查状态和评审订阅需要仓库事件和相应授权。</span>
+            </li>
+            <li data-kind="draft">
+              <b>检查失败</b><em>仅草案</em
+              ><span>仓库端 PR 写入、合并策略、检查状态和评审订阅需要仓库事件和相应授权。</span>
+            </li>
+            <li data-kind="draft">
+              <b>移出合并队列</b><em>仅草案</em
+              ><span>仓库端 PR 写入、合并策略、检查状态和评审订阅需要仓库事件和相应授权。</span>
+            </li>
+            <li data-kind="on">
+              <b>在 PM 内打开评审链接</b><em>已接入或部分支持</em
+              ><span>在 PM 任务评审中打开交付证据 PR，保留外部入口。</span>
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="code-reviews-before-1440.png"
+              ><img
+                alt="代码与评审 · 修改前"
+                data-img="code-reviews-before"
+                src="code-reviews-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="code-reviews-after-1440.png"
+              ><img
+                alt="代码与评审 · 修改后"
+                data-img="code-reviews-after"
+                src="code-reviews-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="project-updates">
+        <h2>08　项目更新</h2>
+        <p>原有更新周期、站内提醒、导出日历仍可使用。</p>
+        <p>Slack 项目更新缺少频道级授权与实际发送服务。</p>
+        <details>
+          <summary>查看 2 个选项　·　0 项已接入或部分支持　·　2 项仅草案</summary>
+          <ul>
+            <li data-kind="draft">
+              <b>发送项目更新至 Slack</b><em>仅草案</em
+              ><span>Slack 项目更新缺少频道级授权与实际发送服务。</span>
+            </li>
+            <li data-kind="draft">
+              <b>目标频道名称或 ID</b><em>仅草案</em
+              ><span>Slack 项目更新缺少频道级授权与实际发送服务。</span>
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="project-updates-before-1440.png"
+              ><img
+                alt="项目更新 · 修改前"
+                data-img="project-updates-before"
+                src="project-updates-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="project-updates-after-1440.png"
+              ><img
+                alt="项目更新 · 修改后"
+                data-img="project-updates-after"
+                src="project-updates-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="ai-agents">
+        <h2>09　AI 与 Agent</h2>
+        <p>
+          两类指引在任务评论中手动选择插入。建议分支名作用于编码工具的提示词，不会自动提交代码或改写系统指令。
+        </p>
+        <p>主机联网和分发更新由运行主机控制。智能分流、代码智能和讨论摘要缺少对应的执行流程。</p>
+        <details>
+          <summary>查看 8 个选项　·　3 项已接入或部分支持　·　5 项仅草案</summary>
+          <ul>
+            <li data-kind="draft">
+              <b>允许访问网络</b><em>仅草案</em
+              ><span
+                >主机联网和分发更新由运行主机控制。智能分流、代码智能和讨论摘要缺少对应的执行流程。</span
+              >
+            </li>
+            <li data-kind="on">
+              <b>工作区指引</b><em>已接入或部分支持</em><span>可在任务评论中选用工作区指引。</span>
+            </li>
+            <li data-kind="on">
+              <b>已安装 Agent 的指引</b><em>已接入或部分支持</em
+              ><span>可在任务评论中手动插入，不修改已安装 Agent 配置。</span>
+            </li>
+            <li data-kind="draft">
+              <b>接收 Agent 更新</b><em>仅草案</em
+              ><span
+                >主机联网和分发更新由运行主机控制。智能分流、代码智能和讨论摘要缺少对应的执行流程。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>代码智能</b><em>仅草案</em
+              ><span
+                >主机联网和分发更新由运行主机控制。智能分流、代码智能和讨论摘要缺少对应的执行流程。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>智能分流</b><em>仅草案</em
+              ><span
+                >主机联网和分发更新由运行主机控制。智能分流、代码智能和讨论摘要缺少对应的执行流程。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>总结已解决的讨论</b><em>仅草案</em
+              ><span
+                >主机联网和分发更新由运行主机控制。智能分流、代码智能和讨论摘要缺少对应的执行流程。</span
+              >
+            </li>
+            <li data-kind="on">
+              <b>在提示中建议分支名</b><em>已接入或部分支持</em
+              ><span>现有编码提示词不含分支名时追加建议。</span>
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="ai-agents-before-1440.png"
+              ><img
+                alt="AI 与 Agent · 修改前"
+                data-img="ai-agents-before"
+                src="ai-agents-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="ai-agents-after-1440.png"
+              ><img
+                alt="AI 与 Agent · 修改后"
+                data-img="ai-agents-after"
+                src="ai-agents-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="agent-code">
+        <h2>10　Agent 编程</h2>
+        <p>现有提供方与连接权限仍由对应管理入口负责。</p>
+        <p>沙箱、仓库访问、签名验证及留存承诺都需要执行端强制实施。</p>
+        <details>
+          <summary>查看 7 个选项　·　0 项已接入或部分支持　·　7 项仅草案</summary>
+          <ul>
+            <li data-kind="draft">
+              <b>启用代码执行</b><em>仅草案</em
+              ><span>沙箱、仓库访问、签名验证及留存承诺都需要执行端强制实施。</span>
+            </li>
+            <li data-kind="draft">
+              <b>要求签名提交</b><em>仅草案</em
+              ><span>沙箱、仓库访问、签名验证及留存承诺都需要执行端强制实施。</span>
+            </li>
+            <li data-kind="draft">
+              <b>指定沙箱区域</b><em>仅草案</em
+              ><span>沙箱、仓库访问、签名验证及留存承诺都需要执行端强制实施。</span>
+            </li>
+            <li data-kind="draft">
+              <b>强制零数据保留</b><em>仅草案</em
+              ><span>沙箱、仓库访问、签名验证及留存承诺都需要执行端强制实施。</span>
+            </li>
+            <li data-kind="draft">
+              <b>环境名称（每行一个）</b><em>仅草案</em
+              ><span>沙箱、仓库访问、签名验证及留存承诺都需要执行端强制实施。</span>
+            </li>
+            <li data-kind="draft">
+              <b>可信来源</b><em>仅草案</em
+              ><span>沙箱、仓库访问、签名验证及留存承诺都需要执行端强制实施。</span>
+            </li>
+            <li data-kind="draft">
+              <b>允许的仓库（组织/仓库）</b><em>仅草案</em
+              ><span>沙箱、仓库访问、签名验证及留存承诺都需要执行端强制实施。</span>
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="agent-code-before-1440.png"
+              ><img
+                alt="Agent 编程 · 修改前"
+                data-img="agent-code-before"
+                src="agent-code-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="agent-code-after-1440.png"
+              ><img
+                alt="Agent 编程 · 修改后"
+                data-img="agent-code-after"
+                src="agent-code-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="automations">
+        <h2>11　自动化</h2>
+        <p>可跳转到现有规则管理、运行历史和连接管理。</p>
+        <p>缺少统一的全局启停和执行权限策略。这里的草案不能覆盖各项目和连接的授权。</p>
+        <details>
+          <summary>查看 5 个选项　·　0 项已接入或部分支持　·　5 项仅草案</summary>
+          <ul>
+            <li data-kind="draft">
+              <b>启用自动化</b><em>仅草案</em
+              ><span>缺少统一的全局启停和执行权限策略。这里的草案不能覆盖各项目和连接的授权。</span>
+            </li>
+            <li data-kind="draft">
+              <b>管理自动化</b><em>仅草案</em
+              ><span>缺少统一的全局启停和执行权限策略。这里的草案不能覆盖各项目和连接的授权。</span>
+            </li>
+            <li data-kind="draft">
+              <b>允许自动化访问代码</b><em>仅草案</em
+              ><span>缺少统一的全局启停和执行权限策略。这里的草案不能覆盖各项目和连接的授权。</span>
+            </li>
+            <li data-kind="draft">
+              <b>允许的来源</b><em>仅草案</em
+              ><span>缺少统一的全局启停和执行权限策略。这里的草案不能覆盖各项目和连接的授权。</span>
+            </li>
+            <li data-kind="draft">
+              <b>允许 Webhook 触发</b><em>仅草案</em
+              ><span>缺少统一的全局启停和执行权限策略。这里的草案不能覆盖各项目和连接的授权。</span>
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="automations-before-1440.png"
+              ><img
+                alt="自动化 · 修改前"
+                data-img="automations-before"
+                src="automations-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="automations-after-1440.png"
+              ><img
+                alt="自动化 · 修改后"
+                data-img="automations-after"
+                src="automations-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="initiatives">
+        <h2>12　战略计划</h2>
+        <p>管理员设置提醒周期和时间，成员下载并导入日历。修改后需要重新导入。</p>
+        <p>没有向 Slack 频道发送计划更新的服务。</p>
+        <details>
+          <summary>查看 3 个选项　·　2 项已接入或部分支持　·　1 项仅草案</summary>
+          <ul>
+            <li data-kind="on">
+              <b>更新周期</b><em>已接入或部分支持</em
+              ><span>管理员设置提醒周期和时间，成员下载并导入日历。修改后需要重新导入。</span>
+            </li>
+            <li data-kind="on">
+              <b>提醒时间</b><em>已接入或部分支持</em
+              ><span>管理员设置提醒周期和时间，成员下载并导入日历。修改后需要重新导入。</span>
+            </li>
+            <li data-kind="draft">
+              <b>Slack 通知频道</b><em>仅草案</em><span>没有向 Slack 频道发送计划更新的服务。</span>
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="initiatives-before-1440.png"
+              ><img
+                alt="战略计划 · 修改前"
+                data-img="initiatives-before"
+                src="initiatives-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="initiatives-after-1440.png"
+              ><img
+                alt="战略计划 · 修改后"
+                data-img="initiatives-after"
+                src="initiatives-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="pulse">
+        <h2>13　动态摘要</h2>
+        <p>个人未保存周期时使用工作区默认值。时间用于可导入的日历提醒，不会自动外发摘要。</p>
+        <details>
+          <summary>查看 2 个选项　·　2 项已接入或部分支持　·　0 项仅草案</summary>
+          <ul>
+            <li data-kind="on">
+              <b>工作区默认周期</b><em>已接入或部分支持</em
+              ><span
+                >个人未保存周期时使用工作区默认值。时间用于可导入的日历提醒，不会自动外发摘要。</span
+              >
+            </li>
+            <li data-kind="on">
+              <b>投递时间</b><em>已接入或部分支持</em
+              ><span
+                >个人未保存周期时使用工作区默认值。时间用于可导入的日历提醒，不会自动外发摘要。</span
+              >
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="pulse-before-1440.png"
+              ><img
+                alt="动态摘要 · 修改前"
+                data-img="pulse-before"
+                src="pulse-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="pulse-after-1440.png"
+              ><img
+                alt="动态摘要 · 修改后"
+                data-img="pulse-after"
+                src="pulse-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="github">
+        <h2>14　GitHub</h2>
+        <p>可在选中任务后手动复制 Markdown 回链。默认不包含描述，勾选后先显示待复制内容。</p>
+        <p>
+          没有自动回写 PR 和评论或变更负责人、仓库同步的托管服务。仓库与团队的映射仍是本地草案。
+        </p>
+        <details>
+          <summary>查看 6 个选项　·　1 项已接入或部分支持　·　5 项仅草案</summary>
+          <ul>
+            <li data-kind="draft">
+              <b>合并时关联或创建任务</b><em>仅草案</em
+              ><span
+                >没有自动回写 PR
+                和评论或变更负责人、仓库同步的托管服务。仓库与团队的映射仍是本地草案。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>关联提交和任务</b><em>仅草案</em
+              ><span
+                >没有自动回写 PR
+                和评论或变更负责人、仓库同步的托管服务。仓库与团队的映射仍是本地草案。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>将 PR 负责人视为所有者</b><em>仅草案</em
+              ><span
+                >没有自动回写 PR
+                和评论或变更负责人、仓库同步的托管服务。仓库与团队的映射仍是本地草案。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>私有仓库评论回链</b><em>仅草案</em
+              ><span
+                >没有自动回写 PR
+                和评论或变更负责人、仓库同步的托管服务。仓库与团队的映射仍是本地草案。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>公共仓库评论回链</b><em>仅草案</em
+              ><span
+                >没有自动回写 PR
+                和评论或变更负责人、仓库同步的托管服务。仓库与团队的映射仍是本地草案。</span
+              >
+            </li>
+            <li data-kind="on">
+              <b>在评论中包含任务描述</b><em>已接入或部分支持</em
+              ><span>复制时可选择包含任务描述，不会自动发到 GitHub。</span>
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="github-before-1440.png"
+              ><img
+                alt="GitHub · 修改前"
+                data-img="github-before"
+                src="github-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="github-after-1440.png"
+              ><img
+                alt="GitHub · 修改后"
+                data-img="github-after"
+                src="github-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="workspace">
+        <h2>15　工作区资料</h2>
+        <p>欢迎消息显示在引导页，首页展示公告和财季。默认首页仅用于尚未保存个人偏好的账号。</p>
+        <p>变更区域需要部署和数据迁移，填写位置不会移动文件。</p>
+        <details>
+          <summary>查看 5 个选项　·　4 项已接入或部分支持　·　1 项仅草案</summary>
+          <ul>
+            <li data-kind="on">
+              <b>财年开始月份</b><em>已接入或部分支持</em><span>在工作区首页换算并显示财季。</span>
+            </li>
+            <li data-kind="draft">
+              <b>数据所在区域</b><em>仅草案</em
+              ><span>变更区域需要部署和数据迁移，填写位置不会移动文件。</span>
+            </li>
+            <li data-kind="on">
+              <b>欢迎消息</b><em>已接入或部分支持</em><span>成员引导页显示。</span>
+            </li>
+            <li data-kind="on">
+              <b>公告</b><em>已接入或部分支持</em><span>工作区首页显示。</span>
+            </li>
+            <li data-kind="on">
+              <b>新成员默认首页</b><em>已接入或部分支持</em
+              ><span>没有个人偏好时使用此启动页。</span>
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="workspace-before-1440.png"
+              ><img
+                alt="工作区资料 · 修改前"
+                data-img="workspace-before"
+                src="workspace-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="workspace-after-1440.png"
+              ><img
+                alt="工作区资料 · 修改后"
+                data-img="workspace-after"
+                src="workspace-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="permissions">
+        <h2>16　权限</h2>
+        <p>成员管理使用服务端的有效授权。新邀请策略可在工作区安全页设置，原授权保持不变。</p>
+        <p>其余角色默认值未接入逐操作校验。模板、团队、标签和导入仍按已有能力及项目范围判断。</p>
+        <details>
+          <summary>查看 15 个选项　·　1 项已接入或部分支持　·　14 项仅草案</summary>
+          <ul>
+            <li data-kind="on">
+              <b>邀请新用户</b><em>已接入或部分支持</em
+              ><span>可限定仅管理员邀请，也可关闭新邀请。现有权限保持不变。</span>
+            </li>
+            <li data-kind="draft">
+              <b>创建团队</b><em>仅草案</em
+              ><span
+                >其余角色默认值未接入逐操作校验。模板、团队、标签和导入仍按已有能力及项目范围判断。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>战略计划</b><em>仅草案</em
+              ><span
+                >其余角色默认值未接入逐操作校验。模板、团队、标签和导入仍按已有能力及项目范围判断。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>管理工作区标签</b><em>仅草案</em
+              ><span
+                >其余角色默认值未接入逐操作校验。模板、团队、标签和导入仍按已有能力及项目范围判断。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>管理工作区模板</b><em>仅草案</em
+              ><span
+                >其余角色默认值未接入逐操作校验。模板、团队、标签和导入仍按已有能力及项目范围判断。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>管理置顶视图</b><em>仅草案</em
+              ><span
+                >其余角色默认值未接入逐操作校验。模板、团队、标签和导入仍按已有能力及项目范围判断。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>管理工作区文档和首页</b><em>仅草案</em
+              ><span
+                >其余角色默认值未接入逐操作校验。模板、团队、标签和导入仍按已有能力及项目范围判断。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>管理自动化</b><em>仅草案</em
+              ><span
+                >其余角色默认值未接入逐操作校验。模板、团队、标签和导入仍按已有能力及项目范围判断。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>修改 Agent 指引</b><em>仅草案</em
+              ><span
+                >其余角色默认值未接入逐操作校验。模板、团队、标签和导入仍按已有能力及项目范围判断。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>创建 API 密钥</b><em>仅草案</em
+              ><span
+                >其余角色默认值未接入逐操作校验。模板、团队、标签和导入仍按已有能力及项目范围判断。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>导入和同步数据</b><em>仅草案</em
+              ><span
+                >其余角色默认值未接入逐操作校验。模板、团队、标签和导入仍按已有能力及项目范围判断。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>团队设置管理</b><em>仅草案</em
+              ><span
+                >其余角色默认值未接入逐操作校验。模板、团队、标签和导入仍按已有能力及项目范围判断。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>团队成员管理</b><em>仅草案</em
+              ><span
+                >其余角色默认值未接入逐操作校验。模板、团队、标签和导入仍按已有能力及项目范围判断。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>团队自动化管理</b><em>仅草案</em
+              ><span
+                >其余角色默认值未接入逐操作校验。模板、团队、标签和导入仍按已有能力及项目范围判断。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>限制加入团队</b><em>仅草案</em
+              ><span
+                >其余角色默认值未接入逐操作校验。模板、团队、标签和导入仍按已有能力及项目范围判断。</span
+              >
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="permissions-before-1440.png"
+              ><img
+                alt="权限 · 修改前"
+                data-img="permissions-before"
+                src="permissions-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="permissions-after-1440.png"
+              ><img
+                alt="权限 · 修改后"
+                data-img="permissions-after"
+                src="permissions-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="workspace-security">
+        <h2>17　工作区安全</h2>
+        <p>
+          管理员可关闭新邀请、限制为管理员邀请、限定邮箱域名。发出和重发时服务端执行，旧链接保留原有效期。
+        </p>
+        <p>
+          身份系统、上传限制、全局网络及数据策略、合规证明需要相应服务支持。集成的 HTTPS
+          来源可在已授权应用管理。
+        </p>
+        <details>
+          <summary>查看 15 个选项　·　2 项已接入或部分支持　·　13 项仅草案</summary>
+          <ul>
+            <li data-kind="on">
+              <b>允许邀请链接</b><em>已接入或部分支持</em
+              ><span>限制新邀请和重发，不撤销已发链接。</span>
+            </li>
+            <li data-kind="on">
+              <b>批准的邮箱域名（每行一个）</b><em>已接入或部分支持</em
+              ><span>新发和重发邀请在服务端按完整邮箱域名匹配。</span>
+            </li>
+            <li data-kind="draft">
+              <b>Google 登录</b><em>仅草案</em
+              ><span
+                >身份系统、上传限制、全局网络及数据策略、合规证明需要相应服务支持。集成的 HTTPS
+                来源可在已授权应用管理。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>邮箱和通行密钥登录</b><em>仅草案</em
+              ><span
+                >身份系统、上传限制、全局网络及数据策略、合规证明需要相应服务支持。集成的 HTTPS
+                来源可在已授权应用管理。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>SAML 单点登录</b><em>仅草案</em
+              ><span
+                >身份系统、上传限制、全局网络及数据策略、合规证明需要相应服务支持。集成的 HTTPS
+                来源可在已授权应用管理。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>SCIM 身份同步</b><em>仅草案</em
+              ><span
+                >身份系统、上传限制、全局网络及数据策略、合规证明需要相应服务支持。集成的 HTTPS
+                来源可在已授权应用管理。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>Claude 签发的 MCP 身份验证</b><em>仅草案</em
+              ><span
+                >身份系统、上传限制、全局网络及数据策略、合规证明需要相应服务支持。集成的 HTTPS
+                来源可在已授权应用管理。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>限制上传文件</b><em>仅草案</em
+              ><span
+                >身份系统、上传限制、全局网络及数据策略、合规证明需要相应服务支持。集成的 HTTPS
+                来源可在已授权应用管理。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>审核第三方应用</b><em>仅草案</em
+              ><span
+                >身份系统、上传限制、全局网络及数据策略、合规证明需要相应服务支持。集成的 HTTPS
+                来源可在已授权应用管理。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>减少支持集成中的个人信息</b><em>仅草案</em
+              ><span
+                >身份系统、上传限制、全局网络及数据策略、合规证明需要相应服务支持。集成的 HTTPS
+                来源可在已授权应用管理。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>禁止访客与 Agent 交互</b><em>仅草案</em
+              ><span
+                >身份系统、上传限制、全局网络及数据策略、合规证明需要相应服务支持。集成的 HTTPS
+                来源可在已授权应用管理。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>共享使用数据以改进 AI</b><em>仅草案</em
+              ><span
+                >身份系统、上传限制、全局网络及数据策略、合规证明需要相应服务支持。集成的 HTTPS
+                来源可在已授权应用管理。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>允许 Agent 访问网络</b><em>仅草案</em
+              ><span
+                >身份系统、上传限制、全局网络及数据策略、合规证明需要相应服务支持。集成的 HTTPS
+                来源可在已授权应用管理。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>受信任的外部来源</b><em>仅草案</em
+              ><span
+                >身份系统、上传限制、全局网络及数据策略、合规证明需要相应服务支持。集成的 HTTPS
+                来源可在已授权应用管理。</span
+              >
+            </li>
+            <li data-kind="draft">
+              <b>要求 HIPAA 合规审查</b><em>仅草案</em
+              ><span
+                >身份系统、上传限制、全局网络及数据策略、合规证明需要相应服务支持。集成的 HTTPS
+                来源可在已授权应用管理。</span
+              >
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="workspace-security-before-1440.png"
+              ><img
+                alt="工作区安全 · 修改前"
+                data-img="workspace-security-before"
+                src="workspace-security-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="workspace-security-after-1440.png"
+              ><img
+                alt="工作区安全 · 修改后"
+                data-img="workspace-security-after"
+                src="workspace-security-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="api">
+        <h2>18　API</h2>
+        <p>可在本地核对 HTTPS 地址、名称与范围后导出。</p>
+        <p>当前没有通用 OAuth 客户端注册及签发服务，导出不会产生密钥。</p>
+        <details>
+          <summary>查看 4 个选项　·　0 项已接入或部分支持　·　4 项仅草案</summary>
+          <ul>
+            <li data-kind="draft">
+              <b>应用名称</b><em>仅草案</em
+              ><span>当前没有通用 OAuth 客户端注册及签发服务，导出不会产生密钥。</span>
+            </li>
+            <li data-kind="draft">
+              <b>应用首页</b><em>仅草案</em
+              ><span>当前没有通用 OAuth 客户端注册及签发服务，导出不会产生密钥。</span>
+            </li>
+            <li data-kind="draft">
+              <b>回调地址</b><em>仅草案</em
+              ><span>当前没有通用 OAuth 客户端注册及签发服务，导出不会产生密钥。</span>
+            </li>
+            <li data-kind="draft">
+              <b>申请的权限范围</b><em>仅草案</em
+              ><span>当前没有通用 OAuth 客户端注册及签发服务，导出不会产生密钥。</span>
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="api-before-1440.png"
+              ><img
+                alt="API · 修改前"
+                data-img="api-before"
+                src="api-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="api-after-1440.png"
+              ><img
+                alt="API · 修改后"
+                data-img="api-after"
+                src="api-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <section id="plans">
+        <h2>19　套餐与用量</h2>
+        <p>可以按规划人数上限比较方案，超过规划上限时提示。</p>
+        <p>未接入支付与订阅，不改变当前实例的配额。</p>
+        <details>
+          <summary>查看 2 个选项　·　0 项已接入或部分支持　·　2 项仅草案</summary>
+          <ul>
+            <li data-kind="draft">
+              <b>拟申请套餐</b><em>仅草案</em><span>未接入支付与订阅，不改变当前实例的配额。</span>
+            </li>
+            <li data-kind="draft">
+              <b>所需真人席位</b><em>仅草案</em
+              ><span>未接入支付与订阅，不改变当前实例的配额。</span>
+            </li>
+          </ul>
+        </details>
+        <article>
+          <figure>
+            <figcaption>修改前</figcaption>
+            <a target="_blank" href="plans-before-1440.png"
+              ><img
+                alt="套餐与用量 · 修改前"
+                data-img="plans-before"
+                src="plans-before-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>修改后</figcaption>
+            <a target="_blank" href="plans-after-1440.png"
+              ><img
+                alt="套餐与用量 · 修改后"
+                data-img="plans-after"
+                src="plans-after-1440.png"
+                width="1440"
+                height="900"
+                loading="lazy"
+            /></a>
+          </figure>
+        </article>
+      </section>
+      <script>
+        const q = document.querySelector("input"),
+          kind = document.querySelector("#kind"),
+          size = document.querySelector("#size"),
+          jump = document.querySelector("#jump");
+        function filter() {
+          const text = q.value.trim().toLowerCase();
+          let count = 0;
+          for (const s of document.querySelectorAll("section")) {
+            let found = 0;
+            for (const li of s.querySelectorAll("li")) {
+              li.hidden =
+                (kind.value && kind.value !== li.dataset.kind) ||
+                !(s.querySelector("h2").textContent + " " + li.querySelector("b").textContent)
+                  .toLowerCase()
+                  .includes(text);
+              if (!li.hidden) found++;
+            }
+            s.hidden = !found;
+            s.querySelector("details").open = !!(text || kind.value);
+            count += found;
+          }
+          document.querySelector("output").textContent = count + " / 145 项";
+        }
+        q.oninput = kind.onchange = filter;
+        jump.onchange = () => {
+          if (!jump.value) return;
+          q.value = kind.value = "";
+          filter();
+          location.hash = jump.value;
+        };
+        size.onchange = () => {
+          for (const img of document.querySelectorAll("img")) {
+            img.src = img.parentElement.href = img.dataset.img + "-" + size.value + ".png";
+            img.width = Number(size.value);
+            img.height = size.value === "390" ? 844 : 900;
+          }
+        };
+        filter();
+      </script>
+    </main>
+  </body>
+</html>

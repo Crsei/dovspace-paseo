@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dovspace · 第四阶段业务页面对比</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: light-dark(#fff, #181817);
+      --base: light-dark(#f7f7f8, #111110);
+      --ink: light-dark(#202124, #ecece8);
+      --muted: light-dark(#60636b, #b0b0a8);
+      --line: light-dark(#e5e5e8, #393937);
+      --hover: light-dark(#f4f4f6, #222220);
+      --focus: light-dark(#a6533a, #de9a7b);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--base);
+      font:
+        14px/1.5 system-ui,
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    main {
+      max-width: 1680px;
+      margin: auto;
+      padding: 24px 3vw 32px;
+    }
+    header,
+    .bar,
+    nav,
+    .source {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    header {
+      justify-content: space-between;
+      padding-bottom: 14px;
+    }
+    strong {
+      font: 700 20px system-ui;
+      letter-spacing: -0.6px;
+    }
+    p {
+      margin: 12px 0 16px;
+      color: var(--muted);
+    }
+    small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    h1 {
+      font-weight: 600;
+      font-size: 20px;
+      margin: 12px 0;
+    }
+    .bar {
+      justify-content: space-between;
+      margin: 0 0 14px;
+    }
+    nav {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      padding: 3px;
+      gap: 2px;
+    }
+    button,
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 500;
+      color: inherit;
+      text-decoration: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button {
+      padding: 6px 12px;
+      border: none;
+      background: transparent;
+    }
+    button:hover,
+    .source a:hover {
+      background: var(--hover);
+    }
+    button[aria-pressed="true"] {
+      background: light-dark(#e9e9ed, #343432);
+      font-weight: 600;
+    }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    #view {
+      display: block;
+      max-width: 100%;
+      margin: auto;
+      text-align: center;
+      cursor: zoom-in;
+    }
+    img {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      vertical-align: middle;
+    }
+    #view.phone {
+      max-width: 798px;
+    }
+    .source {
+      margin-top: 14px;
+      justify-content: center;
+    }
+    .source a {
+      padding: 6px 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    @media (max-width: 650px), (pointer: coarse) {
+      button,
+      a {
+        min-height: 44px;
+      }
+      main {
+        padding: 12px;
+      }
+      nav {
+        max-width: 100%;
+        flex-wrap: wrap;
+      }
+      button {
+        padding-inline: 9px;
+      }
+      header strong {
+        font-size: 18px;
+      }
+    }
+
+    .picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    select,
+    .picker button {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 6px 12px;
+      min-height: 38px;
+      border-radius: 8px;
+      color: var(--ink);
+      font: inherit;
+    }
+    select {
+      font-weight: 600;
+      min-width: 218px;
+      cursor: pointer;
+    }
+    .picker button:hover {
+      background: var(--hover);
+    }
+    .picker button:disabled {
+      cursor: default;
+      opacity: 0.46;
+    }
+    .pair {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #caption {
+      margin-top: 0;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      font-size: 22px;
+      margin: 16px 0;
+    }
+    header strong {
+      font-weight: 630;
+    }
+    @media (max-width: 650px) {
+      .picker {
+        width: 100%;
+      }
+      .picker select {
+        flex: 1;
+        min-width: 0;
+      }
+      .picker button,
+      .picker select {
+        min-height: 44px;
+      }
+      .bar {
+        gap: 10px;
+      }
+      h1 {
+        font-size: 19px;
+      }
+      .pair {
+        width: 100%;
+      }
+      nav {
+        width: 100%;
+      }
+      nav button {
+        flex: 1;
+        white-space: nowrap;
+      }
+      .source {
+        gap: 6px;
+      }
+      .source a {
+        font-size: 12px;
+        padding-inline: 9px;
+      }
+      header small {
+        font-size: 12px;
+      }
+    }
+    #sections {
+      max-width: 100%;
+      flex-wrap: wrap;
+    }
+    #sections button {
+      min-width: fit-content;
+    }
+    @media (max-width: 650px) {
+      #sections button {
+        padding-inline: 7px;
+      }
+    }
+  </style>
+  <main>
+    <header><strong>Dovspace</strong><small>第四阶段 · 2026 年 12 月 26 日</small></header>
+    <h1>业务页面改版对比</h1>
+    <div class="bar">
+      <div class="picker">
+        <button id="prev" type="button" aria-label="上一页">←</button>
+        <select aria-label="选择页面" id="page"></select>
+        <button id="next" type="button" aria-label="下一页">→</button>
+      </div>
+      <div class="pair">
+        <nav id="sections" aria-label="截图区域" hidden></nav>
+        <nav aria-label="截图尺寸">
+          <button data-width="1440">桌面 1440 × 900</button
+          ><button data-width="390">手机 390 × 844</button>
+        </nav>
+      </div>
+    </div>
+    <p id="caption" aria-live="polite"></p>
+    <a id="view" target="_blank" rel="noopener"><img id="shot" alt="左侧修改前，右侧修改后" /></a>
+    <div class="source">
+      <a id="before" target="_blank" rel="noopener">修改前原图</a>
+      <a id="after" target="_blank" rel="noopener">修改后原图</a>
+      <a id="both" download>下载对比图</a>
+    </div>
+    <p>
+      左侧为修改前，右侧为修改后。点击图片可查看原始尺寸。两轮截图使用同一个隔离工作区和中文浅色主题，手机为
+      Chrome 触屏模拟。较长的页面已滚动至相关入口。
+    </p>
+  </main>
+  <script>
+    const pages = [
+      {
+        id: "home",
+        name: "首页",
+        summary:
+          "全部任务、工作区会话和全部项目统一使用页头导航按钮。开始使用清单可点击整行，日历、逾期和动态入口也已调整。",
+        regions: { main: "首页上方", setup: "开始使用", more: "日历和动态" },
+      },
+      {
+        id: "overview",
+        name: "项目概览",
+        summary: "查看任务、交付总览和查看路线图都有独立按钮。进度数字、风险项和状态筛选仍可点击。",
+        regions: { main: "主要入口" },
+      },
+      {
+        id: "roadmap",
+        name: "项目路线图",
+        summary:
+          "打开产品画布与请 Agent 审阅各有一个按钮。返回时保留排期筛选、当前问题和选中节点。",
+        regions: { main: "主要入口" },
+      },
+      {
+        id: "canvas",
+        name: "产品画布",
+        summary:
+          "标题与返回路线图放在同一行。需求、设计、预览、构建和刷新操作可以换行，缩放与滚动位置会保留。",
+        regions: { main: "主要入口" },
+      },
+      {
+        id: "onboarding",
+        name: "工作区引导",
+        summary:
+          "工作区名称与操作一起展示。使用此工作区与选择其他工作区分开，继续上次工作保留原来的返回地址。",
+        regions: { main: "主要入口" },
+      },
+      {
+        id: "verify",
+        name: "恢复邮箱验证",
+        summary: "缺少验证令牌时，提供前往账号安全的主按钮和重新申请说明。打开页面或刷新不会发信。",
+        regions: { main: "主要入口" },
+      },
+    ];
+    const el = (id) => document.getElementById(id);
+    const picker = el("page");
+    pages.forEach((p, i) =>
+      picker.add(
+        new Option(String(i + 1).padStart(2, "0") + " / " + pages.length + "　" + p.name, p.id),
+      ),
+    );
+    function show() {
+      const parts = location.hash.match(/^#([a-z-]+)-(1440|390)(?:-([a-z]+))?$/);
+      const index = Math.max(
+        0,
+        pages.findIndex((p) => p.id === parts?.[1]),
+      );
+      const p = pages[index];
+      const width = parts?.[2] || (matchMedia("(max-width:650px)").matches ? "390" : "1440");
+      const area = Object.hasOwn(p.regions, parts?.[3]) ? parts[3] : "main";
+      const target = (page, w, section = "main") =>
+        page.id + "-" + w + (section === "main" ? "" : "-" + section);
+      const key = target(p, width, area);
+      picker.value = p.id;
+      picker.onchange = () => {
+        location.hash = picker.value + "-" + width;
+      };
+      el("prev").disabled = index === 0;
+      el("next").disabled = index === pages.length - 1;
+      el("prev").onclick = () => {
+        location.hash = target(pages[index - 1], width);
+      };
+      el("next").onclick = () => {
+        location.hash = target(pages[index + 1], width);
+      };
+      const sections = el("sections");
+      if (sections.dataset.page !== p.id) {
+        sections.replaceChildren();
+        sections.dataset.page = p.id;
+        sections.hidden = Object.keys(p.regions).length === 1;
+        for (const [id, label] of Object.entries(p.regions)) {
+          const b = document.createElement("button");
+          b.dataset.region = id;
+          b.textContent = label;
+          sections.appendChild(b);
+        }
+      }
+      document.querySelectorAll("nav button").forEach((b) => {
+        b.setAttribute(
+          "aria-pressed",
+          String(b.dataset.width === width || b.dataset.region === area),
+        );
+        b.onclick = () => {
+          location.hash = target(p, b.dataset.width || width, b.dataset.region || area);
+        };
+      });
+      el("caption").textContent = p.summary;
+      el("view").classList.toggle("phone", width === "390");
+      el("view").href = el("shot").src = el("both").href = key + ".png";
+      el("shot").alt = p.name + "，" + p.regions[area] + "，左侧修改前，右侧修改后";
+      for (const side of ["before", "after"]) el(side).href = key + "-" + side + ".png";
+      document.title = p.name + " · 业务页面改版对比 · Dovspace";
+    }
+    addEventListener("hashchange", show);
+    show();
+  </script>
+</html>

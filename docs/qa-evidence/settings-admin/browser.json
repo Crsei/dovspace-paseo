@@ -1,0 +1,261 @@
+[
+  {
+    "file": "agent-profiles-settings.spec.ts",
+    "line": 62,
+    "case": "host owner creates, edits, reorders and removes agent profiles",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "metadata-generation-settings.spec.ts",
+    "line": 25,
+    "case": "chooses a metadata model and can return to automatic selection",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "metadata-generation-settings.spec.ts",
+    "line": 74,
+    "case": "replaces only the first configured metadata model",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "projects-settings.spec.ts",
+    "line": 197,
+    "case": "freshly-added project with no workspace is editable from the sidebar without a reload",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "projects-settings.spec.ts",
+    "line": 228,
+    "case": "edits worktree setup, navigates within the host, and removes a script",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "projects-settings.spec.ts",
+    "line": 262,
+    "case": "cancelled and duplicate scripts cannot replace a saved command",
+    "before": "new",
+    "after": "pass"
+  },
+  {
+    "file": "projects-settings.spec.ts",
+    "line": 292,
+    "case": "unsaved changes warn before returning to the projects list",
+    "before": "new",
+    "after": "pass"
+  },
+  {
+    "file": "projects-settings.spec.ts",
+    "line": 318,
+    "case": "user edits worktree setup on a non-GitHub remote project",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "projects-settings.spec.ts",
+    "line": 330,
+    "case": "renames a project, reopens the saved edit sheet, and adds an icon",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "projects-settings.spec.ts",
+    "line": 361,
+    "case": "user sets a project name and icon in one save",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "projects-settings.spec.ts",
+    "line": 377,
+    "case": "project edit keeps a rejected icon URL actionable",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "projects-settings.spec.ts",
+    "line": 391,
+    "case": "project Back returns through Projects and Settings without reopening the project",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "projects-settings.spec.ts",
+    "line": 416,
+    "case": "stale-write callout appears on save, disables save, and reload clears it",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "projects-settings.spec.ts",
+    "line": 437,
+    "case": "invalid paseo.json shows read-error callout, reload after fix shows form",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "projects-settings.spec.ts",
+    "line": 458,
+    "case": "write_failed callout appears on save with blocked directory, retry re-attempts, reload clears it",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "projects-settings.spec.ts",
+    "line": 481,
+    "case": "read-transport failure shows callout, reload recovers",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "projects-settings.spec.ts",
+    "line": 504,
+    "case": "project settings shows no-target state when daemon connection drops",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "settings-host-page.spec.ts",
+    "line": 51,
+    "case": "visits host settings and opens the label editor",
+    "before": "fail",
+    "after": "pass"
+  },
+  {
+    "file": "settings-host-page.spec.ts",
+    "line": 160,
+    "case": "idle agent release changes live on one host and stays saved without restarting",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "settings-host-page.spec.ts",
+    "line": 226,
+    "case": "a failed idle release save stays visible and retry applies it live",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "settings-host-page.spec.ts",
+    "line": 271,
+    "case": "loads a provider's page on a cold visit",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "settings-host-page.spec.ts",
+    "line": 284,
+    "case": "restart recovery defaults off and persists opt-in and custom prompt",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "settings-i18n.spec.ts",
+    "line": 5,
+    "case": "Settings search finds the PM access controls by their full labels",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "settings-i18n.spec.ts",
+    "line": 26,
+    "case": "Settings search includes full PM page names in both languages",
+    "before": "new",
+    "after": "pass"
+  },
+  {
+    "file": "settings-i18n.spec.ts",
+    "line": 45,
+    "case": "Settings language selector switches General labels",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "settings-i18n.spec.ts",
+    "line": 65,
+    "case": "Settings language selector switches to Korean",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "settings-navigation.spec.ts",
+    "line": 103,
+    "case": "updates appearance without losing the detail scroll or form edits",
+    "before": "fail",
+    "after": "pass"
+  },
+  {
+    "file": "settings-navigation.spec.ts",
+    "line": 114,
+    "case": "shows normalized font sizes after committing out-of-range and empty values",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "settings-navigation.spec.ts",
+    "line": 123,
+    "case": "keeps the sidebar context through interface font changes",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "settings-navigation.spec.ts",
+    "line": 133,
+    "case": "keeps sidebar and detail scrolling independent through section changes",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "settings-navigation.spec.ts",
+    "line": 281,
+    "case": "clicking a sidebar section updates the URL and renders the section",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "settings-navigation.spec.ts",
+    "line": 372,
+    "case": "Escape lets settings dropdowns and modals close before leaving settings",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "settings-navigation.spec.ts",
+    "line": 525,
+    "case": "opens compact app and host details and returns through the settings list",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "sidebar-nav-settings.spec.ts",
+    "line": 108,
+    "case": "owner reorders and hides top-level sidebar items",
+    "before": "fail",
+    "after": "pass"
+  },
+  {
+    "file": "sidebar-nav-settings.spec.ts",
+    "line": 184,
+    "case": "renders no top-level items when every one is turned off",
+    "before": "fail",
+    "after": "pass"
+  },
+  {
+    "file": "sidebar-nav-settings.spec.ts",
+    "line": 222,
+    "case": "owner reorders and hides footer rows; the icon row stays fixed",
+    "before": "pass",
+    "after": "pass"
+  },
+  {
+    "file": "voice-settings.spec.ts",
+    "line": 73,
+    "case": "a failed save keeps the sheet open with the user's input",
+    "before": "pass",
+    "after": "pass"
+  }
+]

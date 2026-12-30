@@ -1,0 +1,806 @@
+[
+  {
+    "lang": "en",
+    "term": "Preferences",
+    "section": "Display & preferences",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Appearance",
+    "section": "Display & preferences",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Language & spelling",
+    "section": "Display & preferences",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Date & time",
+    "section": "Display & preferences",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Keyboard shortcuts",
+    "section": "Display & preferences",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Design system",
+    "section": "Display & preferences",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Profile",
+    "section": "Profile & security",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Notifications",
+    "section": "PM notifications",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Desktop",
+    "section": "PM notifications",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Email",
+    "section": "PM notifications",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Mentions",
+    "section": "PM notifications",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Assignments",
+    "section": "PM notifications",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Password",
+    "section": "Profile & security",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Sessions",
+    "section": "Profile & security",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Two-factor authentication",
+    "section": "Profile & security",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Projects",
+    "section": "Project settings",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Agent extensions",
+    "section": "AI & agents",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Integration catalog",
+    "section": "PM integrations",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Email",
+    "section": "PM integrations",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Webhook",
+    "section": "PM integrations",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Instant messaging",
+    "section": "PM integrations",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Workspace identity",
+    "section": "Workspace & members",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Teams",
+    "section": "Workspace & members",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Members",
+    "section": "Workspace & members",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Permissions",
+    "section": "Workspace & members",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Overview",
+    "section": "Workspace & members",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Plans & usage",
+    "section": "Plans & billing",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Billing service",
+    "section": "Plans & billing",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Invoices",
+    "section": "Plans & billing",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Security & access",
+    "section": "Profile & security",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Connected accounts",
+    "section": "Profile & security",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Priority",
+    "section": "PM notifications",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Mobile",
+    "section": "PM notifications",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Slack",
+    "section": "PM notifications",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Code & reviews",
+    "section": "Code & reviews",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "External coding tools",
+    "section": "Code & reviews",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Issue labels",
+    "section": "Issues",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Issue templates",
+    "section": "Issues",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "SLAs",
+    "section": "Issues",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Project labels",
+    "section": "Project settings",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Project templates",
+    "section": "Project settings",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Project statuses",
+    "section": "Project settings",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Project updates",
+    "section": "Project settings",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Agent personalization",
+    "section": "AI & agents",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "AI & agents",
+    "section": "AI & agents",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Agent code",
+    "section": "AI & agents",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Automations",
+    "section": "Collaboration",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Initiatives",
+    "section": "Collaboration",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Documents",
+    "section": "Collaboration",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Customer requests",
+    "section": "Collaboration",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Releases",
+    "section": "Collaboration",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Pulse",
+    "section": "Collaboration",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Asks",
+    "section": "Collaboration",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Custom emoji",
+    "section": "Collaboration",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "GitHub",
+    "section": "PM integrations",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Workspace security",
+    "section": "Security & policies",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "MCP connectors",
+    "section": "Developer & apps",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "API",
+    "section": "Developer & apps",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Authorized applications",
+    "section": "Developer & apps",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Usage & limits",
+    "section": "Plans & billing",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Import & export",
+    "section": "Workflows & data",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Team settings",
+    "section": "My teams",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Page layouts",
+    "section": "Display & preferences",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Workflows & fields",
+    "section": "Workflows & data",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Local project storage",
+    "section": "Workflows & data",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Protocol migrations",
+    "section": "Workflows & data",
+    "active": 1
+  },
+  {
+    "lang": "en",
+    "term": "Diagnostics",
+    "section": "Workflows & data",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "操作偏好",
+    "section": "显示与操作偏好",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "外观",
+    "section": "显示与操作偏好",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "语言与拼写",
+    "section": "显示与操作偏好",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "日期与时间",
+    "section": "显示与操作偏好",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "键盘快捷键",
+    "section": "显示与操作偏好",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "设计系统",
+    "section": "显示与操作偏好",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "个人资料",
+    "section": "个人资料与安全",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "通知概览",
+    "section": "项目通知",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "桌面通知",
+    "section": "项目通知",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "邮件通知",
+    "section": "项目通知",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "提及",
+    "section": "项目通知",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "任务分配",
+    "section": "项目通知",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "密码",
+    "section": "个人资料与安全",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "登录会话",
+    "section": "个人资料与安全",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "双因素认证",
+    "section": "个人资料与安全",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "项目",
+    "section": "项目管理",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "Agent 扩展",
+    "section": "AI 与 Agent",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "集成目录",
+    "section": "项目集成",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "邮件",
+    "section": "项目集成",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "Webhook",
+    "section": "项目集成",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "即时通讯",
+    "section": "项目集成",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "工作区资料",
+    "section": "工作区与成员",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "团队",
+    "section": "工作区与成员",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "成员",
+    "section": "工作区与成员",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "权限",
+    "section": "工作区与成员",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "设置概览",
+    "section": "工作区与成员",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "套餐与用量",
+    "section": "套餐与账单",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "账单服务",
+    "section": "套餐与账单",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "发票",
+    "section": "套餐与账单",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "安全与访问",
+    "section": "个人资料与安全",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "已关联账号",
+    "section": "个人资料与安全",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "优先通知",
+    "section": "项目通知",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "移动通知",
+    "section": "项目通知",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "Slack",
+    "section": "项目通知",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "代码与评审",
+    "section": "代码与评审",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "外部编码工具",
+    "section": "代码与评审",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "任务标签",
+    "section": "任务",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "任务模板",
+    "section": "任务",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "服务时限 · SLA",
+    "section": "任务",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "项目标签",
+    "section": "项目管理",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "项目模板",
+    "section": "项目管理",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "项目状态",
+    "section": "项目管理",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "项目更新",
+    "section": "项目管理",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "Agent 个性化",
+    "section": "AI 与 Agent",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "AI 与 Agent",
+    "section": "AI 与 Agent",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "Agent 编程",
+    "section": "AI 与 Agent",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "自动化",
+    "section": "协作功能",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "战略计划",
+    "section": "协作功能",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "文档模板",
+    "section": "协作功能",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "客户请求",
+    "section": "协作功能",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "发布",
+    "section": "协作功能",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "动态摘要",
+    "section": "协作功能",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "需求收集",
+    "section": "协作功能",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "自定义表情",
+    "section": "协作功能",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "GitHub",
+    "section": "项目集成",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "工作区安全",
+    "section": "安全与策略",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "MCP 连接器",
+    "section": "开发者与应用",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "API",
+    "section": "开发者与应用",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "已授权应用",
+    "section": "开发者与应用",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "用量与限额",
+    "section": "套餐与账单",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "导入与导出",
+    "section": "工作流与数据",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "团队设置",
+    "section": "我的团队",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "页面布局",
+    "section": "显示与操作偏好",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "工作流与字段",
+    "section": "工作流与数据",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "本地项目存储",
+    "section": "工作流与数据",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "协议迁移",
+    "section": "工作流与数据",
+    "active": 1
+  },
+  {
+    "lang": "zh-CN",
+    "term": "诊断",
+    "section": "工作流与数据",
+    "active": 1
+  }
+]

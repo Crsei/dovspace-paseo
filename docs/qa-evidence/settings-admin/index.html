@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>工作区管理员与设置 · 页面验证</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f7f9;
+      color: #202c3e;
+      font:
+        15px/1.65 system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 1670px;
+      margin: auto;
+      padding: 24px 3vw 68px;
+    }
+    h1 {
+      font-size: clamp(23px, 3vw, 34px);
+      letter-spacing: -0.7px;
+      margin: 5px 0;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0;
+    }
+    p {
+      margin: 4px 0 15px;
+      color: #4b5d72;
+    }
+    a {
+      color: #145aa2;
+    }
+    small {
+      font-weight: 600;
+      color: #0a665c;
+      letter-spacing: 1px;
+    }
+    section {
+      background: #fff;
+      border: 1px solid #dae1e7;
+      border-radius: 12px;
+      margin: 18px 0;
+      padding: 16px;
+      scroll-margin-top: 72px;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      background: #f5f7f9;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    select {
+      padding: 10px;
+      max-width: 100%;
+      min-width: 0;
+      border-radius: 6px;
+      color: inherit;
+      background: white;
+      border: 1px solid #97adbc;
+      font: inherit;
+    }
+    figure {
+      margin: 0;
+      min-width: 0;
+    }
+    article {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    figcaption {
+      font-weight: 600;
+      margin: 3px 0 7px;
+      color: #516171;
+    }
+    figure:last-child figcaption {
+      color: #09635e;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 800px;
+      object-fit: contain;
+      border: 1px solid #e1e7ed;
+      border-radius: 6px;
+    }
+    figure a {
+      display: block;
+    }
+    @media (max-width: 700px) {
+      article {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 12px;
+        scroll-margin-top: 113px;
+      }
+      select {
+        flex: 0 0 100%;
+      }
+      nav {
+        font-size: 14px;
+        gap: 6px 11px;
+      }
+    }
+  </style>
+  <main>
+    <small>DOVSPACE　/　2026-12-26　·　CHROME 138</small>
+    <h1>工作区管理员与设置</h1>
+    <p>
+      隔离账号和样例项目。桌面 1440 × 900，窄屏 390 ×
+      844。点击截图查看原图。两轮测试数据单独创建，账号标识、时间和临时项目名可能不同。
+    </p>
+    <nav>
+      <select aria-label="选择对照页面" onchange="location.hash = this.value">
+        <option value="top">选择页面</option>
+        <option value="solo">单人工作区</option>
+        <option value="cookie-permissions">管理员 · 权限</option>
+        <option value="cookie-permissions-mobile">管理员 · 权限 · 窄屏</option>
+        <option value="reader-permissions">项目成员 · 权限</option>
+        <option value="reader-permissions-mobile">项目成员 · 权限 · 窄屏</option>
+        <option value="invite">邀请权限 · 项目成员</option>
+        <option value="general">设置概览</option>
+        <option value="cookie-members">管理员 · 成员设置</option>
+        <option value="cookie-members-mobile">管理员 · 成员设置 · 窄屏</option>
+        <option value="reader-members">项目成员 · 成员设置</option>
+        <option value="reader-members-mobile">项目成员 · 成员设置 · 窄屏</option>
+        <option value="cookie-directory">管理员 · 成员与团队</option>
+        <option value="reader-directory">项目成员 · 成员与团队</option>
+        <option value="cookie-project">项目设置 · 成员与团队</option>
+        <option value="cookie-project-mobile">项目设置 · 成员与团队 · 窄屏</option>
+        <option value="reader-project">项目成员 · 项目设置</option>
+        <option value="reader-project-mobile">项目成员 · 项目设置 · 窄屏</option>
+        <option value="cookie-share">管理员 · 分享项目</option>
+        <option value="reader-share">项目成员 · 分享项目</option>
+        <option value="projects">工作区设置 · 项目</option>
+        <option value="cancel">项目设置 · 取消改名</option>
+        <option value="agent">Agent 扩展</option>
+        <option value="diag">诊断 · 窄屏</option>
+        <option value="search">宿主设置 · 中文搜索</option>
+        <option value="host-canceled">主机项目 · 取消修改脚本</option>
+        <option value="host-duplicate">主机项目 · 同名脚本</option></select
+      ><a href="search.json">134 项搜索</a><a href="promote.png">授权确认</a
+      ><a href="last.png">移除保护</a>
+    </nav>
+    <section id="solo">
+      <h2>单人工作区</h2>
+      <p>创建者保留原有全部能力，并显示为唯一管理员。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-solo.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="单人工作区 · 修改前"
+              src="before-solo.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-solo.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="单人工作区 · 修改后"
+              src="after-solo.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="cookie-permissions">
+      <h2>管理员 · 权限</h2>
+      <p>显示两位管理员、本人和创建者标识、实际授权与模板。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-cookie-permissions.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="管理员 · 权限 · 修改前"
+              src="before-cookie-permissions.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-cookie-permissions.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="管理员 · 权限 · 修改后"
+              src="after-cookie-permissions.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="cookie-permissions-mobile">
+      <h2>管理员 · 权限 · 窄屏</h2>
+      <p>手机宽度可见权限说明和设置管理员入口。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-cookie-permissions-mobile.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="390"
+              height="844"
+              alt="管理员 · 权限 · 窄屏 · 修改前"
+              src="before-cookie-permissions-mobile.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-cookie-permissions-mobile.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="390"
+              height="844"
+              alt="管理员 · 权限 · 窄屏 · 修改后"
+              src="after-cookie-permissions-mobile.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="reader-permissions">
+      <h2>项目成员 · 权限</h2>
+      <p>可见管理员姓名，不能设置管理员。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-reader-permissions.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="项目成员 · 权限 · 修改前"
+              src="before-reader-permissions.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-reader-permissions.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="项目成员 · 权限 · 修改后"
+              src="after-reader-permissions.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="reader-permissions-mobile">
+      <h2>项目成员 · 权限 · 窄屏</h2>
+      <p>查看当前项目范围和权限。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-reader-permissions-mobile.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="390"
+              height="844"
+              alt="项目成员 · 权限 · 窄屏 · 修改前"
+              src="before-reader-permissions-mobile.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-reader-permissions-mobile.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="390"
+              height="844"
+              alt="项目成员 · 权限 · 窄屏 · 修改后"
+              src="after-reader-permissions-mobile.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="invite">
+      <h2>邀请权限 · 项目成员</h2>
+      <p>
+        同一账号只有项目读取和规划编辑权限。缺少访客模板要求的目录读取权限时，页面会显示没有邀请权限。<a
+          href="invite-granted.png"
+          >查看补齐权限后的状态</a
+        >。
+      </p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-invite.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="邀请权限 · 修改前"
+              src="before-invite.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-invite.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="邀请权限 · 修改后"
+              src="after-invite.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="general">
+      <h2>设置概览</h2>
+      <p>从管理员名单进入权限页。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-general.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="设置概览 · 修改前"
+              src="before-general.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-general.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="设置概览 · 修改后"
+              src="after-general.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="cookie-members">
+      <h2>管理员 · 成员设置</h2>
+      <p>有额外能力的管理员保留标识。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-cookie-members.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="管理员 · 成员设置 · 修改前"
+              src="before-cookie-members.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-cookie-members.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="管理员 · 成员设置 · 修改后"
+              src="after-cookie-members.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="cookie-members-mobile">
+      <h2>管理员 · 成员设置 · 窄屏</h2>
+      <p>可按管理员筛选成员。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-cookie-members-mobile.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="390"
+              height="844"
+              alt="管理员 · 成员设置 · 窄屏 · 修改前"
+              src="before-cookie-members-mobile.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-cookie-members-mobile.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="390"
+              height="844"
+              alt="管理员 · 成员设置 · 窄屏 · 修改后"
+              src="after-cookie-members-mobile.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="reader-members">
+      <h2>项目成员 · 成员设置</h2>
+      <p>其他人的详细权限、联系方式继续隐藏。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-reader-members.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="项目成员 · 成员设置 · 修改前"
+              src="before-reader-members.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-reader-members.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="项目成员 · 成员设置 · 修改后"
+              src="after-reader-members.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="reader-members-mobile">
+      <h2>项目成员 · 成员设置 · 窄屏</h2>
+      <p>成员目录受可见范围限制。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-reader-members-mobile.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="390"
+              height="844"
+              alt="项目成员 · 成员设置 · 窄屏 · 修改前"
+              src="before-reader-members-mobile.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-reader-members-mobile.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="390"
+              height="844"
+              alt="项目成员 · 成员设置 · 窄屏 · 修改后"
+              src="after-reader-members-mobile.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="cookie-directory">
+      <h2>管理员 · 成员与团队</h2>
+      <p>区分创建者和管理权，提供权限入口。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-cookie-directory.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="管理员 · 成员与团队 · 修改前"
+              src="before-cookie-directory.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-cookie-directory.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="管理员 · 成员与团队 · 修改后"
+              src="after-cookie-directory.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="reader-directory">
+      <h2>项目成员 · 成员与团队</h2>
+      <p>普通成员也能识别可见管理员。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-reader-directory.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="项目成员 · 成员与团队 · 修改前"
+              src="before-reader-directory.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-reader-directory.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="项目成员 · 成员与团队 · 修改后"
+              src="after-reader-directory.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="cookie-project">
+      <h2>项目设置 · 成员与团队</h2>
+      <p>区分参与人、团队关联和工作区管理权。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-cookie-project.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="项目设置 · 成员与团队 · 修改前"
+              src="before-cookie-project.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-cookie-project.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="项目设置 · 成员与团队 · 修改后"
+              src="after-cookie-project.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="cookie-project-mobile">
+      <h2>项目设置 · 成员与团队 · 窄屏</h2>
+      <p>管理员入口保留在项目内。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-cookie-project-mobile.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="390"
+              height="844"
+              alt="项目设置 · 成员与团队 · 窄屏 · 修改前"
+              src="before-cookie-project-mobile.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-cookie-project-mobile.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="390"
+              height="844"
+              alt="项目设置 · 成员与团队 · 窄屏 · 修改后"
+              src="after-cookie-project-mobile.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="reader-project">
+      <h2>项目成员 · 项目设置</h2>
+      <p>可查看管理员，无共享设置写权限。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-reader-project.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="项目成员 · 项目设置 · 修改前"
+              src="before-reader-project.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-reader-project.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="项目成员 · 项目设置 · 修改后"
+              src="after-reader-project.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="reader-project-mobile">
+      <h2>项目成员 · 项目设置 · 窄屏</h2>
+      <p>说明可见范围。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-reader-project-mobile.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="390"
+              height="844"
+              alt="项目成员 · 项目设置 · 窄屏 · 修改前"
+              src="before-reader-project-mobile.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-reader-project-mobile.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="390"
+              height="844"
+              alt="项目成员 · 项目设置 · 窄屏 · 修改后"
+              src="after-reader-project-mobile.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="cookie-share">
+      <h2>管理员 · 分享项目</h2>
+      <p>可见管理员及项目授权。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-cookie-share.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="管理员 · 分享项目 · 修改前"
+              src="before-cookie-share.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-cookie-share.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="管理员 · 分享项目 · 修改后"
+              src="after-cookie-share.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="reader-share">
+      <h2>项目成员 · 分享项目</h2>
+      <p>可查看管理员，完整授权和管理操作不展示。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-reader-share.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="项目成员 · 分享项目 · 修改前"
+              src="before-reader-share.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-reader-share.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="项目成员 · 分享项目 · 修改后"
+              src="after-reader-share.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="projects">
+      <h2>工作区设置 · 项目</h2>
+      <p>项目设置、成员与团队、封面直接打开所选项目对应面板。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-projects.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="工作区设置 · 项目 · 修改前"
+              src="before-projects.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-projects.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="工作区设置 · 项目 · 修改后"
+              src="after-projects.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="cancel">
+      <h2>项目设置 · 取消改名</h2>
+      <p>取消后再次进入，显示服务端原值。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-cancel.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="项目设置 · 取消改名 · 修改前"
+              src="before-cancel.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-cancel.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="项目设置 · 取消改名 · 修改后"
+              src="after-cancel.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="agent">
+      <h2>Agent 扩展</h2>
+      <p>工具能力读取改走 /pm-api，隔离服务返回 JSON 200。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-agent.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="Agent 扩展 · 修改前"
+              src="before-agent.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-agent.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="Agent 扩展 · 修改后"
+              src="after-agent.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="diag">
+      <h2>诊断 · 窄屏</h2>
+      <p>顶部选中项自动滚动到可见区域。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-diag.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="390"
+              height="844"
+              alt="诊断 · 窄屏 · 修改前"
+              src="before-diag.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-diag.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="390"
+              height="844"
+              alt="诊断 · 窄屏 · 修改后"
+              src="after-diag.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="search">
+      <h2>宿主设置 · 中文搜索</h2>
+      <p>查找日期与时间，显示正确的分组。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-search.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="宿主设置 · 中文搜索 · 修改前"
+              src="before-search.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-search.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="宿主设置 · 中文搜索 · 修改后"
+              src="after-search.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="host-canceled">
+      <h2>主机项目 · 取消修改脚本</h2>
+      <p>取消后保留 echo original，修改其他字段不会写入已取消的命令。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-host-canceled.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="主机项目 · 取消修改脚本 · 修改前"
+              src="before-host-canceled.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-host-canceled.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="主机项目 · 取消修改脚本 · 修改后"
+              src="after-host-canceled.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+    <section id="host-duplicate">
+      <h2>主机项目 · 同名脚本</h2>
+      <p>重复名称留在编辑弹窗并提示。</p>
+      <article>
+        <figure>
+          <figcaption>修改前</figcaption>
+          <a href="before-host-duplicate.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="主机项目 · 同名脚本 · 修改前"
+              src="before-host-duplicate.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>修改后</figcaption>
+          <a href="after-host-duplicate.png" target="_blank"
+            ><img
+              loading="lazy"
+              width="1440"
+              height="900"
+              alt="主机项目 · 同名脚本 · 修改后"
+              src="after-host-duplicate.png"
+          /></a>
+        </figure>
+      </article>
+    </section>
+  </main>
+</html>

@@ -1,0 +1,233 @@
+﻿场景,页面,视口宽度 px,操作,控件宽度 px,控件高度 px
+issues,工作区任务,1440,连接详情,77.0,28
+issues,工作区任务,1440,重新读取交付,120.0,28
+issues,工作区任务,1440,重连会话,94.0,28
+issues,工作区任务,390,连接详情,77.0,44
+issues,工作区任务,390,重新读取交付,120.0,44
+issues,工作区任务,390,重连会话,94.0,44
+issues,工作区任务,1280,Connection details,136.6,28
+issues,工作区任务,1280,Reload delivery,134.2,28
+issues,工作区任务,1280,Reconnect sessions,162.0,28
+issues,工作区任务,320,Connection details,136.6,44
+issues,工作区任务,320,Reload delivery,134.2,44
+issues,工作区任务,320,Reconnect sessions,162.0,44
+project,项目任务,1440,连接详情,77.0,28
+project,项目任务,1440,重新读取交付,120.0,28
+project,项目任务,1440,重连会话,94.0,28
+project,项目任务,390,连接详情,77.0,44
+project,项目任务,390,重新读取交付,120.0,44
+project,项目任务,390,重连会话,94.0,44
+project,项目任务,1280,Connection details,136.6,28
+project,项目任务,1280,Reload delivery,134.2,28
+project,项目任务,1280,Reconnect sessions,162.0,28
+project,项目任务,320,Connection details,136.6,44
+project,项目任务,320,Reload delivery,134.2,44
+project,项目任务,320,Reconnect sessions,162.0,44
+board,任务看板,1440,连接详情,77.0,28
+board,任务看板,1440,重新读取交付,120.0,28
+board,任务看板,1440,重连会话,94.0,28
+board,任务看板,390,连接详情,77.0,44
+board,任务看板,390,重新读取交付,120.0,44
+board,任务看板,390,重连会话,94.0,44
+board,任务看板,1280,Connection details,136.6,28
+board,任务看板,1280,Reload delivery,134.2,28
+board,任务看板,1280,Reconnect sessions,162.0,28
+board,任务看板,320,Connection details,136.6,44
+board,任务看板,320,Reload delivery,134.2,44
+board,任务看板,320,Reconnect sessions,162.0,44
+attention,待审阅变更读取失败,1440,连接详情,77.0,28
+attention,待审阅变更读取失败,1440,重新读取交付,120.0,28
+attention,待审阅变更读取失败,1440,重连会话,94.0,28
+attention,待审阅变更读取失败,1440,重新读取变更,120.0,28
+attention,待审阅变更读取失败,390,连接详情,77.0,44
+attention,待审阅变更读取失败,390,重新读取交付,120.0,44
+attention,待审阅变更读取失败,390,重连会话,94.0,44
+attention,待审阅变更读取失败,390,重新读取变更,120.0,44
+attention,待审阅变更读取失败,1280,Connection details,136.6,28
+attention,待审阅变更读取失败,1280,Reload delivery,134.2,28
+attention,待审阅变更读取失败,1280,Reconnect sessions,162.0,28
+attention,待审阅变更读取失败,1280,Reload changes,138.0,28
+attention,待审阅变更读取失败,320,Connection details,136.6,44
+attention,待审阅变更读取失败,320,Reload delivery,134.2,44
+attention,待审阅变更读取失败,320,Reconnect sessions,162.0,44
+attention,待审阅变更读取失败,320,Reload changes,138.0,44
+criteria,工作台验收标准,1440,查看提交 · SUB-0821 · 当前修订,396,44
+criteria,工作台验收标准,1440,01 · 按工作区时区导出本周已完成的任务。,396,28
+criteria,工作台验收标准,1440,进入任务复核,396,28
+criteria,工作台验收标准,390,查看提交 · SUB-0821 · 当前修订,318,44
+criteria,工作台验收标准,390,01 · 按工作区时区导出本周已完成的任务。,318,44
+criteria,工作台验收标准,390,进入任务复核,318,44
+criteria,工作台验收标准,1280,View submission · SUB-0821 · Current revision,396,44
+criteria,工作台验收标准,1280,01 · Export completed tasks in the workspace time zone.,396,28
+criteria,工作台验收标准,1280,Open task review,396,28
+criteria,工作台验收标准,320,View submission · SUB-0821 · Current revision,248,44
+criteria,工作台验收标准,320,01 · Export completed tasks in the workspace time zone.,248,48
+criteria,工作台验收标准,320,Open task review,248,44
+trace,成果关联索引,1440,周报导出 · 验收演示 · 历史版本 v2,390.6,36
+trace,成果关联索引,1440,QA · v4,390.6,36
+trace,成果关联索引,1440,同一发布记录 · v1,390.6,36
+trace,成果关联索引,1440,weekly-report.xlsx · ART-0082,390.6,36
+trace,成果关联索引,1440,TASK-021,131.2,36
+trace,成果关联索引,1440,TASK-021 · r323664129,208.8,36
+trace,成果关联索引,1440,查看任务验收,235.6,36
+trace,成果关联索引,390,周报导出 · 验收演示 · 历史版本 v2,354,44
+trace,成果关联索引,390,QA · v4,354,44
+trace,成果关联索引,390,同一发布记录 · v1,354,44
+trace,成果关联索引,390,weekly-report.xlsx · ART-0082,354,44
+trace,成果关联索引,390,TASK-021,131.2,44
+trace,成果关联索引,390,TASK-021 · r323664129,208.8,44
+trace,成果关联索引,390,查看任务验收,235.6,44
+trace,成果关联索引,1280,Weekly export · acceptance demo · History v2,390.6,36
+trace,成果关联索引,1280,QA · v4,390.6,36
+trace,成果关联索引,1280,Same publication · v1,390.6,36
+trace,成果关联索引,1280,weekly-report.xlsx · ART-0082,390.6,36
+trace,成果关联索引,1280,TASK-021,131.1,36
+trace,成果关联索引,1280,TASK-021 · r323664129,205.4,36
+trace,成果关联索引,1280,Inspect task review,269.4,36
+trace,成果关联索引,320,Weekly export · acceptance demo · History v2,284,44
+trace,成果关联索引,320,QA · v4,284,44
+trace,成果关联索引,320,Same publication · v1,284,44
+trace,成果关联索引,320,weekly-report.xlsx · ART-0082,284,44
+trace,成果关联索引,320,TASK-021,131.1,44
+trace,成果关联索引,320,TASK-021 · r323664129,205.4,44
+trace,成果关联索引,320,Inspect task review,269.4,44
+tools,工作台工具栏,1440,交付总览,90.0,28
+tools,工作台工具栏,390,交付总览,90.0,44
+tools,工作台工具栏,1280,Overview,95.2,28
+tools,工作台工具栏,320,Overview,95.2,44
+blocked,工作台前置任务,1440,TASK-018,97.9,28
+blocked,工作台前置任务,1440,TASK-020,100.5,28
+blocked,工作台前置任务,390,TASK-018,97.9,44
+blocked,工作台前置任务,390,TASK-020,100.5,44
+blocked,工作台前置任务,1280,TASK-018,96.6,28
+blocked,工作台前置任务,1280,TASK-020,99.2,28
+blocked,工作台前置任务,320,TASK-018,96.6,44
+blocked,工作台前置任务,320,TASK-020,99.2,44
+compare,成果版本变更,1440,核对观察原件,114.0,28
+compare,成果版本变更,1440,打开上版原文,114.0,28
+compare,成果版本变更,390,核对观察原件,114.0,44
+compare,成果版本变更,390,打开上版原文,114.0,44
+compare,成果版本变更,1280,Inspect observations,159.1,28
+compare,成果版本变更,1280,Open previous version,167.7,28
+compare,成果版本变更,320,Inspect observations,159.1,44
+compare,成果版本变更,320,Open previous version,167.7,44
+handoff,验收问题接续,1440,查看背景与差异,133.0,28
+handoff,验收问题接续,1440,复制接续链接,120.0,28
+handoff,验收问题接续,1440,核对全部标准,120.0,28
+handoff,验收问题接续,390,查看背景与差异,133.0,44
+handoff,验收问题接续,390,复制接续链接,120.0,44
+handoff,验收问题接续,390,核对全部标准,120.0,44
+handoff,验收问题接续,1280,Background and changes,196.6,28
+handoff,验收问题接续,1280,Copy handoff link,148.8,28
+handoff,验收问题接续,1280,All criteria,103.0,28
+handoff,验收问题接续,320,Background and changes,196.6,44
+handoff,验收问题接续,320,Copy handoff link,148.8,44
+handoff,验收问题接续,320,All criteria,103.0,44
+retest,补测历史,1440,周报导出 · v1,854.0,36
+retest,补测历史,1440,查看原评论,102.0,28
+retest,补测历史,390,周报导出 · v1,224.0,44
+retest,补测历史,390,查看原评论,102.0,44
+retest,补测历史,1280,Weekly export · v1,815.0,36
+retest,补测历史,1280,Original comment,141.0,28
+retest,补测历史,320,Weekly export · v1,264,44
+retest,补测历史,320,Original comment,141.0,44
+changes,变更分析,1440,修改想法并重新分析,150.0,36
+changes,变更分析,1440,分析影响,99.0,32
+changes,变更分析,390,修改想法并重新分析,150.0,44
+changes,变更分析,390,分析影响,99.0,44
+changes,变更分析,1280,Revise and re-analyze,165.8,36
+changes,变更分析,1280,Analyze impact,140.5,32
+changes,变更分析,320,Revise and re-analyze,165.8,44
+changes,变更分析,320,Analyze impact,140.5,44
+observed,待核对变更,1440,重新读取变更,114.0,28
+observed,待核对变更,390,重新读取变更,114.0,44
+observed,待核对变更,1280,Reload changes,131.4,28
+observed,待核对变更,320,Reload changes,131.4,44
+context,Agent 上下文,1440,上下文来源,100.0,28
+context,Agent 上下文,1440,复用到草稿,100.0,28
+context,Agent 上下文,390,上下文来源,100.0,44
+context,Agent 上下文,390,复用到草稿,100.0,44
+context,Agent 上下文,1280,Context provenance,156,28
+context,Agent 上下文,1280,Add to draft,107.9,28
+context,Agent 上下文,320,Context provenance,156,44
+context,Agent 上下文,320,Add to draft,107.9,44
+comment,Agent 保存评论,1440,保存评论,88.0,28
+comment,Agent 保存评论,390,保存评论,88.0,44
+comment,Agent 保存评论,1280,Save comment,125.1,28
+comment,Agent 保存评论,320,Save comment,125.1,44
+source,Agent 引文原件,1440,打开来源,88.0,28
+source,Agent 引文原件,390,打开来源,88.0,44
+source,Agent 引文原件,1280,Open source,113.4,28
+source,Agent 引文原件,320,Open source,113.4,44
+threads,Agent 相关会话,1440,周报导出 · 需求核对 · 父会话,674,51
+threads,Agent 相关会话,1440,权限与日期边界验证 · 分叉会话,674,51
+threads,Agent 相关会话,1440,打开自动化,107.0,34
+threads,Agent 相关会话,390,周报导出 · 需求核对 · 父会话,324.8,51
+threads,Agent 相关会话,390,权限与日期边界验证 · 分叉会话,324.8,51
+threads,Agent 相关会话,390,打开自动化,107.0,44
+threads,Agent 相关会话,1280,Weekly export · requirements · Parent session,674,51
+threads,Agent 相关会话,1280,Access and date checks · Forked session,674,51
+threads,Agent 相关会话,1280,Open automation,148.6,34
+threads,Agent 相关会话,320,Weekly export · requirements · Parent session,258,51
+threads,Agent 相关会话,320,Access and date checks · Forked session,258,51
+threads,Agent 相关会话,320,Open automation,148.6,44
+keys,Agent 快捷键,1440,更改,64.0,28
+keys,Agent 快捷键,1440,恢复默认,88.0,28
+keys,Agent 快捷键,390,更改,64.0,44
+keys,Agent 快捷键,390,恢复默认,88.0,44
+keys,Agent 快捷键,1280,Change,84.5,28
+keys,Agent 快捷键,1280,Reset,72.3,28
+keys,Agent 快捷键,320,Change,84.5,44
+keys,Agent 快捷键,320,Reset,72.3,44
+automation,自动化执行方式,1440,重试读取目录,112.0,28
+automation,自动化执行方式,1440,改用直接模型,112.0,28
+automation,自动化执行方式,390,重试读取目录,112.0,44
+automation,自动化执行方式,390,改用直接模型,112.0,44
+automation,自动化执行方式,1280,Retry catalog,116.2,28
+automation,自动化执行方式,1280,Use a direct model,147.1,28
+automation,自动化执行方式,320,Retry catalog,116.2,44
+automation,自动化执行方式,320,Use a direct model,147.1,44
+appearance,嵌入外观,1440,在 Paseo 中更改主题与字体,212.1,32
+appearance,嵌入外观,390,在 Paseo 中更改主题与字体,212.1,44
+appearance,嵌入外观,1280,Change theme and fonts in Paseo,253.8,32
+appearance,嵌入外观,320,Change theme and fonts in Paseo,253.8,44
+language,嵌入语言,1440,在 Paseo 中更改界面语言,199.1,32
+language,嵌入语言,390,在 Paseo 中更改界面语言,199.1,44
+language,嵌入语言,1280,Change interface language in Paseo,268.9,32
+language,嵌入语言,320,Change interface language in Paseo,268.9,44
+preferences,嵌入操作偏好,1440,自定义应用侧栏,141.0,32
+preferences,嵌入操作偏好,1440,字体和界面主题,141.0,32
+preferences,嵌入操作偏好,390,自定义应用侧栏,141.0,44
+preferences,嵌入操作偏好,390,字体和界面主题,141.0,44
+preferences,嵌入操作偏好,1280,Customize app sidebar,189.6,32
+preferences,嵌入操作偏好,1280,Fonts and interface theme,208.4,32
+preferences,嵌入操作偏好,320,Customize app sidebar,189.6,44
+preferences,嵌入操作偏好,320,Fonts and interface theme,208.4,44
+scripts,宿主项目脚本,1440,Add script,28,28
+scripts,宿主项目脚本,390,Add script,44,44
+scripts,宿主项目脚本,1280,Add script,28,28
+scripts,宿主项目脚本,320,Add script,44,44
+decision,调整变更方案,1440,调整为新方案,114.0,28
+decision,调整变更方案,390,调整为新方案,114.0,44
+decision,调整变更方案,1280,Revise as new option,159.8,28
+decision,调整变更方案,320,Revise as new option,159.8,44
+note,记录变更效果,1440,回放变更,90.0,28
+note,记录变更效果,1440,仅记录,78.0,28
+note,记录变更效果,390,回放变更,90.0,44
+note,记录变更效果,390,仅记录,78.0,44
+note,记录变更效果,1280,Replay,79.7,28
+note,记录变更效果,1280,Save note,97.3,28
+note,记录变更效果,320,Replay,79.7,44
+note,记录变更效果,320,Save note,97.3,44
+replay,回放变更,1440,打开当前变更,114.0,28
+replay,回放变更,390,打开当前变更,114.0,44
+replay,回放变更,1280,Open current change,160.6,28
+replay,回放变更,320,Open current change,160.6,44
+plans,对照方案,1440,带入审阅,90.0,28
+plans,对照方案,390,带入审阅,90.0,44
+plans,对照方案,1280,Review this preview,152.7,28
+plans,对照方案,320,Review this preview,152.7,44
+curate,整理故事候选,1440,放弃候选，重新选取,150.0,36
+curate,整理故事候选,390,放弃候选，重新选取,150.0,44
+curate,整理故事候选,1280,Discard candidate and reselect,214.9,36
+curate,整理故事候选,320,Discard candidate and reselect,214.9,44

@@ -1,0 +1,464 @@
+{
+  "release": "settings-34-20261226-230657",
+  "previous": "settings-43-20261226-223112",
+  "schema": 78,
+  "grants": {
+    "verifiedProfile": true,
+    "workspaceAdmin": true,
+    "members": 4,
+    "admins": 2,
+    "roles": ["admin", "admin"],
+    "self": true,
+    "creator": true,
+    "projectHasTools": true,
+    "unchanged": true
+  },
+  "assets": [
+    {
+      "port": 3224,
+      "entryMatch": true,
+      "resources": 6,
+      "oldPreserved": true,
+      "agentWeb": 200,
+      "agentErrors": 0
+    },
+    {
+      "port": 3225,
+      "entryMatch": true,
+      "resources": 6,
+      "oldPreserved": true,
+      "agentWeb": 200,
+      "agentErrors": 0
+    },
+    {
+      "port": 8081,
+      "entryMatch": true,
+      "resources": 6,
+      "oldPreserved": true
+    }
+  ],
+  "browsers": [
+    {
+      "port": 3224,
+      "pages": {
+        "preferences": {},
+        "notifications": {},
+        "notif-mentions": {},
+        "notif-assign": {},
+        "notif-mobile": {},
+        "notif-slack": {
+          "24": "disabled",
+          "25": "disabled",
+          "26": "disabled",
+          "27": "disabled",
+          "28": "disabled",
+          "29": "disabled",
+          "30": "disabled",
+          "31": "disabled",
+          "32": "disabled",
+          "33": "disabled",
+          "34": "disabled",
+          "35": "disabled",
+          "36": "disabled",
+          "37": "disabled"
+        },
+        "code-reviews": {
+          "38": "personal-preference",
+          "39": "personal-preference",
+          "40": "personal-preference",
+          "41": "personal-preference",
+          "42": "personal-preference",
+          "43": "personal-preference",
+          "44": "personal-preference"
+        },
+        "project-updates": {
+          "45": "disabled",
+          "46": "disabled"
+        },
+        "ai-agents": {},
+        "agent-code": {
+          "55": "local-policy"
+        },
+        "automations": {},
+        "initiatives": {
+          "64": "disabled"
+        },
+        "pulse": {},
+        "github": {
+          "65": "disabled",
+          "66": "disabled",
+          "67": "disabled",
+          "68": "disabled",
+          "69": "disabled"
+        },
+        "workspace": {},
+        "permissions": {},
+        "workspace-security": {
+          "85": "unconfigured",
+          "87": "unconfigured",
+          "88": "disabled",
+          "89": "disabled"
+        },
+        "api": {},
+        "plans": {}
+      },
+      "adminCount": 2,
+      "pageErrors": 0,
+      "drafts": 0,
+      "checks": 34,
+      "passkeyApi": true
+    },
+    {
+      "port": 3225,
+      "pages": {
+        "preferences": {},
+        "notifications": {},
+        "notif-mentions": {},
+        "notif-assign": {},
+        "notif-mobile": {},
+        "notif-slack": {
+          "24": "disabled",
+          "25": "disabled",
+          "26": "disabled",
+          "27": "disabled",
+          "28": "disabled",
+          "29": "disabled",
+          "30": "disabled",
+          "31": "disabled",
+          "32": "disabled",
+          "33": "disabled",
+          "34": "disabled",
+          "35": "disabled",
+          "36": "disabled",
+          "37": "disabled"
+        },
+        "code-reviews": {
+          "38": "personal-preference",
+          "39": "personal-preference",
+          "40": "personal-preference",
+          "41": "personal-preference",
+          "42": "personal-preference",
+          "43": "personal-preference",
+          "44": "personal-preference"
+        },
+        "project-updates": {
+          "45": "disabled",
+          "46": "disabled"
+        },
+        "ai-agents": {},
+        "agent-code": {
+          "55": "local-policy"
+        },
+        "automations": {},
+        "initiatives": {
+          "64": "disabled"
+        },
+        "pulse": {},
+        "github": {
+          "65": "disabled",
+          "66": "disabled",
+          "67": "disabled",
+          "68": "disabled",
+          "69": "disabled"
+        },
+        "workspace": {},
+        "permissions": {},
+        "workspace-security": {
+          "85": "unconfigured",
+          "87": "unconfigured",
+          "88": "disabled",
+          "89": "disabled"
+        },
+        "api": {},
+        "plans": {}
+      },
+      "adminCount": 2,
+      "pageErrors": 0,
+      "drafts": 0,
+      "checks": 34,
+      "passkeyApi": true
+    },
+    {
+      "port": 8081,
+      "pages": {
+        "preferences": {},
+        "notifications": {},
+        "notif-mentions": {},
+        "notif-assign": {},
+        "notif-mobile": {},
+        "notif-slack": {
+          "24": "disabled",
+          "25": "disabled",
+          "26": "disabled",
+          "27": "disabled",
+          "28": "disabled",
+          "29": "disabled",
+          "30": "disabled",
+          "31": "disabled",
+          "32": "disabled",
+          "33": "disabled",
+          "34": "disabled",
+          "35": "disabled",
+          "36": "disabled",
+          "37": "disabled"
+        },
+        "code-reviews": {
+          "38": "personal-preference",
+          "39": "personal-preference",
+          "40": "personal-preference",
+          "41": "personal-preference",
+          "42": "personal-preference",
+          "43": "personal-preference",
+          "44": "personal-preference"
+        },
+        "project-updates": {
+          "45": "disabled",
+          "46": "disabled"
+        },
+        "ai-agents": {},
+        "agent-code": {
+          "55": "local-policy"
+        },
+        "automations": {},
+        "initiatives": {
+          "64": "disabled"
+        },
+        "pulse": {},
+        "github": {
+          "65": "disabled",
+          "66": "disabled",
+          "67": "disabled",
+          "68": "disabled",
+          "69": "disabled"
+        },
+        "workspace": {},
+        "permissions": {},
+        "workspace-security": {
+          "85": "unconfigured",
+          "87": "unconfigured",
+          "88": "disabled",
+          "89": "disabled"
+        },
+        "api": {},
+        "plans": {}
+      },
+      "adminCount": 2,
+      "pageErrors": 0,
+      "drafts": 0,
+      "checks": 34,
+      "passkeyApi": true
+    }
+  ],
+  "externalProviderVerified": false,
+  "parallelWeb": {
+    "entries": [
+      {
+        "port": 3224,
+        "initial": "ebc012d95994d69fded130502d8ed45ae7b776fd587c530569aa541f5221f2af",
+        "current": "4ab72280d8f26de83dba02826e01f68cfb40f105e2069a268d3923a7cf7e6d8b",
+        "filesCompared": 964
+      },
+      {
+        "port": 3225,
+        "initial": "290f7df0808647a12c8688e2c9fec265408f51e1e2da5dfa89bce14ad7dd2a69",
+        "current": "180b007f9ed99094c2fd38a7628439c1d1d108f0e4824cdf11b2a22bf47ee557",
+        "filesCompared": 967
+      }
+    ],
+    "browsers": [
+      {
+        "port": 3224,
+        "pages": {
+          "notif-slack": {
+            "24": "disabled",
+            "25": "disabled",
+            "26": "disabled",
+            "27": "disabled",
+            "28": "disabled",
+            "29": "disabled",
+            "30": "disabled",
+            "31": "disabled",
+            "32": "disabled",
+            "33": "disabled",
+            "34": "disabled",
+            "35": "disabled",
+            "36": "disabled",
+            "37": "disabled"
+          },
+          "code-reviews": {
+            "38": "personal-preference",
+            "39": "personal-preference",
+            "40": "personal-preference",
+            "41": "personal-preference",
+            "42": "personal-preference",
+            "43": "personal-preference",
+            "44": "personal-preference"
+          },
+          "project-updates": {
+            "45": "disabled",
+            "46": "disabled"
+          },
+          "agent-code": {
+            "55": "local-policy"
+          },
+          "initiatives": {
+            "64": "disabled"
+          },
+          "github": {
+            "65": "disabled",
+            "66": "disabled",
+            "67": "disabled",
+            "68": "disabled",
+            "69": "disabled"
+          },
+          "workspace-security": {
+            "85": "unconfigured",
+            "87": "unconfigured",
+            "88": "disabled",
+            "89": "disabled"
+          }
+        },
+        "checks": 34,
+        "permissions": true,
+        "retry": 1
+      },
+      {
+        "port": 3225,
+        "pages": {
+          "notif-slack": {
+            "24": "disabled",
+            "25": "disabled",
+            "26": "disabled",
+            "27": "disabled",
+            "28": "disabled",
+            "29": "disabled",
+            "30": "disabled",
+            "31": "disabled",
+            "32": "disabled",
+            "33": "disabled",
+            "34": "disabled",
+            "35": "disabled",
+            "36": "disabled",
+            "37": "disabled"
+          },
+          "code-reviews": {
+            "38": "personal-preference",
+            "39": "personal-preference",
+            "40": "personal-preference",
+            "41": "personal-preference",
+            "42": "personal-preference",
+            "43": "personal-preference",
+            "44": "personal-preference"
+          },
+          "project-updates": {
+            "45": "disabled",
+            "46": "disabled"
+          },
+          "agent-code": {
+            "55": "local-policy"
+          },
+          "initiatives": {
+            "64": "disabled"
+          },
+          "github": {
+            "65": "disabled",
+            "66": "disabled",
+            "67": "disabled",
+            "68": "disabled",
+            "69": "disabled"
+          },
+          "workspace-security": {
+            "85": "unconfigured",
+            "87": "unconfigured",
+            "88": "disabled",
+            "89": "disabled"
+          }
+        },
+        "checks": 34,
+        "permissions": true,
+        "retry": 0
+      },
+      {
+        "port": 8081,
+        "pages": {
+          "notif-slack": {
+            "24": "disabled",
+            "25": "disabled",
+            "26": "disabled",
+            "27": "disabled",
+            "28": "disabled",
+            "29": "disabled",
+            "30": "disabled",
+            "31": "disabled",
+            "32": "disabled",
+            "33": "disabled",
+            "34": "disabled",
+            "35": "disabled",
+            "36": "disabled",
+            "37": "disabled"
+          },
+          "code-reviews": {
+            "38": "personal-preference",
+            "39": "personal-preference",
+            "40": "personal-preference",
+            "41": "personal-preference",
+            "42": "personal-preference",
+            "43": "personal-preference",
+            "44": "personal-preference"
+          },
+          "project-updates": {
+            "45": "disabled",
+            "46": "disabled"
+          },
+          "agent-code": {
+            "55": "local-policy"
+          },
+          "initiatives": {
+            "64": "disabled"
+          },
+          "github": {
+            "65": "disabled",
+            "66": "disabled",
+            "67": "disabled",
+            "68": "disabled",
+            "69": "disabled"
+          },
+          "workspace-security": {
+            "85": "unconfigured",
+            "87": "unconfigured",
+            "88": "disabled",
+            "89": "disabled"
+          }
+        },
+        "checks": 34,
+        "permissions": true,
+        "retry": 0
+      }
+    ],
+    "assets": [
+      {
+        "port": 3224,
+        "entryMatch": true,
+        "resources": 6,
+        "oldPreserved": true,
+        "agentWeb": 200,
+        "agentErrors": 0
+      },
+      {
+        "port": 3225,
+        "entryMatch": true,
+        "resources": 6,
+        "oldPreserved": true,
+        "agentWeb": 200,
+        "agentErrors": 0
+      },
+      {
+        "port": 8081,
+        "entryMatch": true,
+        "resources": 6,
+        "oldPreserved": true
+      }
+    ],
+    "note": "并行网页发布后对 7 个目标页和权限页再次核对。3224 首次打开权限页提示服务暂时不可用，完整重跑成功。"
+  }
+}

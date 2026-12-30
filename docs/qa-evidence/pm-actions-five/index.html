@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dovspace · 第五阶段操作入口对比</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: light-dark(#fff, #181817);
+      --base: light-dark(#f7f7f8, #111110);
+      --ink: light-dark(#202124, #ecece8);
+      --muted: light-dark(#60636b, #b0b0a8);
+      --line: light-dark(#e5e5e8, #393937);
+      --hover: light-dark(#f4f4f6, #222220);
+      --focus: light-dark(#a6533a, #de9a7b);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--base);
+      font:
+        14px/1.5 system-ui,
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    main {
+      max-width: 1680px;
+      margin: auto;
+      padding: 24px 3vw 32px;
+    }
+    header,
+    .bar,
+    nav,
+    .source {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    header {
+      justify-content: space-between;
+      padding-bottom: 14px;
+    }
+    strong {
+      font: 700 20px system-ui;
+      letter-spacing: -0.6px;
+    }
+    p {
+      margin: 12px 0 16px;
+      color: var(--muted);
+    }
+    small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    h1 {
+      font-weight: 600;
+      font-size: 20px;
+      margin: 12px 0;
+    }
+    .bar {
+      justify-content: space-between;
+      margin: 0 0 14px;
+    }
+    nav {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      padding: 3px;
+      gap: 2px;
+    }
+    button,
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 500;
+      color: inherit;
+      text-decoration: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button {
+      padding: 6px 12px;
+      border: none;
+      background: transparent;
+    }
+    button:hover,
+    .source a:hover {
+      background: var(--hover);
+    }
+    button[aria-pressed="true"] {
+      background: light-dark(#e9e9ed, #343432);
+      font-weight: 600;
+    }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    #view {
+      display: block;
+      max-width: 100%;
+      margin: auto;
+      text-align: center;
+      cursor: zoom-in;
+    }
+    img {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      vertical-align: middle;
+    }
+    #view.phone {
+      max-width: 798px;
+    }
+    .source {
+      margin-top: 14px;
+      justify-content: center;
+    }
+    .source a {
+      padding: 6px 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    @media (max-width: 650px), (pointer: coarse) {
+      button,
+      a {
+        min-height: 44px;
+      }
+      main {
+        padding: 12px;
+      }
+      nav {
+        max-width: 100%;
+        flex-wrap: wrap;
+      }
+      button {
+        padding-inline: 9px;
+      }
+      header strong {
+        font-size: 18px;
+      }
+    }
+
+    .picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    select,
+    .picker button {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 6px 12px;
+      min-height: 38px;
+      border-radius: 8px;
+      color: var(--ink);
+      font: inherit;
+    }
+    select {
+      font-weight: 600;
+      min-width: 218px;
+      cursor: pointer;
+    }
+    .picker button:hover {
+      background: var(--hover);
+    }
+    .picker button:disabled {
+      cursor: default;
+      opacity: 0.46;
+    }
+    .pair {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #caption {
+      margin-top: 0;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      font-size: 22px;
+      margin: 16px 0;
+    }
+    header strong {
+      font-weight: 630;
+    }
+    @media (max-width: 650px) {
+      .picker {
+        width: 100%;
+      }
+      .picker select {
+        flex: 1;
+        min-width: 0;
+      }
+      .picker button,
+      .picker select {
+        min-height: 44px;
+      }
+      .bar {
+        gap: 10px;
+      }
+      h1 {
+        font-size: 19px;
+      }
+      .pair {
+        width: 100%;
+      }
+      nav {
+        width: 100%;
+      }
+      nav button {
+        flex: 1;
+        white-space: nowrap;
+      }
+      .source {
+        gap: 6px;
+      }
+      .source a {
+        font-size: 12px;
+        padding-inline: 9px;
+      }
+      header small {
+        font-size: 12px;
+      }
+    }
+    #sections {
+      max-width: 100%;
+      flex-wrap: wrap;
+    }
+    #sections button {
+      min-width: fit-content;
+    }
+    @media (max-width: 650px) {
+      #sections button {
+        padding-inline: 7px;
+      }
+    }
+  </style>
+  <main>
+    <header><strong>Dovspace</strong><small>第五阶段 · 2026 年 12 月 26 日</small></header>
+    <h1>操作入口与错误恢复</h1>
+    <div class="bar">
+      <div class="picker">
+        <button id="prev" type="button" aria-label="上一页">←</button>
+        <select aria-label="选择页面" id="page"></select>
+        <button id="next" type="button" aria-label="下一页">→</button>
+      </div>
+      <div class="pair">
+        <nav id="sections" aria-label="截图区域" hidden></nav>
+        <nav aria-label="截图尺寸">
+          <button data-width="1440">桌面 1440 × 900</button
+          ><button data-width="390">手机 390 × 844</button>
+        </nav>
+      </div>
+    </div>
+    <p id="caption" aria-live="polite"></p>
+    <a id="view" target="_blank" rel="noopener"><img id="shot" alt="左侧修改前，右侧修改后" /></a>
+    <div class="source">
+      <a id="before" target="_blank" rel="noopener">修改前原图</a>
+      <a id="after" target="_blank" rel="noopener">修改后原图</a>
+      <a id="both" download>下载对比图</a>
+    </div>
+    <p>
+      左侧为修改前，右侧为修改后。点击图片可查看原始尺寸。手机截图使用 Chrome
+      触屏模拟。任务、工具栏和设置使用隔离页面。带「组件」标记的画面由真实组件和固定数据生成，覆盖带权限或版本条件的操作。项目脚本使用独立测试项目，项目信息可能略有不同。
+    </p>
+  </main>
+  <script>
+    const pages = [
+      {
+        id: "issues",
+        name: "工作区任务",
+        regions: { main: "操作区域" },
+        summary:
+          "【PM 任务页】重新读取交付和重连会话各有独立按钮，连接详情可展开。两次操作都只发出读取请求。",
+      },
+      {
+        id: "project",
+        name: "项目任务",
+        regions: { main: "操作区域" },
+        summary: "【PM 任务页】重新读取交付状态或会话后仍在当前项目列表，失败后按钮恢复可用。",
+      },
+      {
+        id: "board",
+        name: "任务看板",
+        regions: { main: "操作区域" },
+        summary: "【PM 任务页】手机展开会话提醒后可直接重连。未执行任务，也没有改变看板分组。",
+      },
+      {
+        id: "attention",
+        name: "待审阅变更读取失败",
+        regions: { main: "操作区域" },
+        summary:
+          "【PM 任务页】待审阅变更读取失败时单独重试。恢复后原地显示审阅标记，不提交审阅结论。",
+      },
+      {
+        id: "criteria",
+        name: "工作台验收标准",
+        regions: { main: "操作区域" },
+        summary: "【PM 组件】最新正式提交显示标识和修订状态。点击后按完整提交编号打开依据。",
+      },
+      {
+        id: "trace",
+        name: "成果关联索引",
+        regions: { main: "操作区域" },
+        summary:
+          "【PM 组件】文件、历史成果、发布者和测试结果使用不同图标。文件链接保留版本编号，历史成果打开指定的 v2。",
+      },
+      {
+        id: "tools",
+        name: "工作台工具栏",
+        regions: { main: "操作区域" },
+        summary: "【PM 工作台】点击交付总览退出工具模式，保留原有路由处理。",
+      },
+      {
+        id: "blocked",
+        name: "工作台前置任务",
+        regions: { main: "操作区域" },
+        summary: "【PM 组件】前置任务分别显示编号。核对了两个按钮各自打开的任务。",
+      },
+      {
+        id: "compare",
+        name: "成果版本变更",
+        regions: { main: "操作区域" },
+        summary: "【PM 组件】核对观察原件和打开上版原文分开操作。从 v2 返回同一成果的 v1。",
+      },
+      {
+        id: "handoff",
+        name: "验收问题接续",
+        regions: { main: "操作区域" },
+        summary:
+          "【PM 组件】查看背景、复制接续链接和核对全部标准分开操作。复制内容保留指定的版本和问题编号。",
+      },
+      {
+        id: "retest",
+        name: "补测历史",
+        regions: { main: "操作区域" },
+        summary: "【PM 组件】补测来源显示标题和版本，可分别进入对应成果与原评论。",
+      },
+      {
+        id: "changes",
+        name: "变更分析",
+        regions: { main: "操作区域" },
+        summary: "【PM 组件】修改想法并重新分析保留已填内容，再次分析不会提交方案。",
+      },
+      {
+        id: "observed",
+        name: "待核对变更",
+        regions: { main: "操作区域" },
+        summary: "【PM 组件】按失败来源重试待审阅变更或历史列表，不重复保存原文。",
+      },
+      {
+        id: "context",
+        name: "Agent 上下文",
+        regions: { main: "操作区域" },
+        summary: "【Agent 组件】上下文来源可展开，复用只加入草稿。引用不可访问时不再提供复用。",
+      },
+      {
+        id: "comment",
+        name: "Agent 保存评论",
+        regions: { main: "操作区域" },
+        summary: "【Agent 组件】保存评论有处理中提示。失败时保留输入，保存成功只更新本条草稿。",
+      },
+      {
+        id: "source",
+        name: "Agent 引文原件",
+        regions: { main: "操作区域" },
+        summary: "【Agent 组件】打开来源前重新核验。核验失败不打开文件，通过后定位原始文件。",
+      },
+      {
+        id: "threads",
+        name: "Agent 相关会话",
+        regions: { main: "操作区域" },
+        summary:
+          "【Agent 组件】父会话与分叉会话整行可点，自动化定义保留链接。核对了三个不同目的地。",
+      },
+      {
+        id: "keys",
+        name: "Agent 快捷键",
+        regions: { main: "操作区域" },
+        summary:
+          "【Agent 组件】更改快捷键和恢复默认都有按钮。验证了取消录制、修改、重载和恢复默认。",
+      },
+      {
+        id: "automation",
+        name: "自动化执行方式",
+        regions: { main: "操作区域" },
+        summary:
+          "【Agent 组件】读取目录失败时可重试。改用直接模型只解除当前配置的 Agent 选择，没有执行自动化。",
+      },
+      {
+        id: "appearance",
+        name: "嵌入外观",
+        regions: { main: "操作区域" },
+        summary:
+          "【同源嵌入页】按钮明确说明在 Paseo 中更改主题与字体。点击后发送 appearance 设置事件。",
+      },
+      {
+        id: "language",
+        name: "嵌入语言",
+        regions: { main: "操作区域" },
+        summary: "【同源嵌入页】按钮明确说明在 Paseo 中更改界面语言。点击后发送 general 设置事件。",
+      },
+      {
+        id: "preferences",
+        name: "嵌入操作偏好",
+        regions: { main: "操作区域" },
+        summary:
+          "【同源嵌入页】侧栏和主题入口分别发送 sidebar 和 appearance 事件，不触发偏好保存。",
+      },
+      {
+        id: "scripts",
+        name: "宿主项目脚本",
+        regions: { main: "操作区域" },
+        summary:
+          "【Paseo Web 项目设置】新增脚本复用工具栏按钮，桌面 28 × 28，手机 44 × 44。取消编辑后脚本列表保持不变。",
+      },
+      {
+        id: "decision",
+        name: "调整变更方案",
+        regions: { main: "操作区域" },
+        summary: "【PM 组件】以选中的方案为基础另起草稿，不提交决定。",
+      },
+      {
+        id: "note",
+        name: "记录变更效果",
+        regions: { main: "操作区域" },
+        summary: "【PM 组件】仅记录保留原有语义，不把观察记为验证通过。",
+      },
+      {
+        id: "replay",
+        name: "回放变更",
+        regions: { main: "操作区域" },
+        summary: "【PM 组件】从回放打开当前变更，按原变更编号定位。",
+      },
+      {
+        id: "plans",
+        name: "对照方案",
+        regions: { main: "操作区域" },
+        summary: "【PM 组件】将当前预览带入审阅，不直接采用或发布。",
+      },
+      {
+        id: "curate",
+        name: "整理故事候选",
+        regions: { main: "操作区域" },
+        summary: "【PM 组件】放弃候选后回到来源选择，不写入知识库。",
+      },
+    ];
+    const el = (id) => document.getElementById(id);
+    const picker = el("page");
+    pages.forEach((p, i) =>
+      picker.add(
+        new Option(String(i + 1).padStart(2, "0") + " / " + pages.length + "　" + p.name, p.id),
+      ),
+    );
+    function show() {
+      const parts = location.hash.match(/^#([a-z-]+)-(1440|390)(?:-([a-z]+))?$/);
+      const index = Math.max(
+        0,
+        pages.findIndex((p) => p.id === parts?.[1]),
+      );
+      const p = pages[index];
+      const width = parts?.[2] || (matchMedia("(max-width:650px)").matches ? "390" : "1440");
+      const area = Object.hasOwn(p.regions, parts?.[3]) ? parts[3] : "main";
+      const target = (page, w, section = "main") =>
+        page.id + "-" + w + (section === "main" ? "" : "-" + section);
+      const key = target(p, width, area);
+      picker.value = p.id;
+      picker.onchange = () => {
+        location.hash = picker.value + "-" + width;
+      };
+      el("prev").disabled = index === 0;
+      el("next").disabled = index === pages.length - 1;
+      el("prev").onclick = () => {
+        location.hash = target(pages[index - 1], width);
+      };
+      el("next").onclick = () => {
+        location.hash = target(pages[index + 1], width);
+      };
+      const sections = el("sections");
+      if (sections.dataset.page !== p.id) {
+        sections.replaceChildren();
+        sections.dataset.page = p.id;
+        sections.hidden = Object.keys(p.regions).length === 1;
+        for (const [id, label] of Object.entries(p.regions)) {
+          const b = document.createElement("button");
+          b.dataset.region = id;
+          b.textContent = label;
+          sections.appendChild(b);
+        }
+      }
+      document.querySelectorAll("nav button").forEach((b) => {
+        b.setAttribute(
+          "aria-pressed",
+          String(b.dataset.width === width || b.dataset.region === area),
+        );
+        b.onclick = () => {
+          location.hash = target(p, b.dataset.width || width, b.dataset.region || area);
+        };
+      });
+      el("caption").textContent = p.summary;
+      el("view").classList.toggle("phone", width === "390");
+      el("view").href = el("shot").src = el("both").href = key + ".png";
+      el("shot").alt = p.name + "，" + p.regions[area] + "，左侧修改前，右侧修改后";
+      for (const side of ["before", "after"]) el(side).href = key + "-" + side + ".png";
+      document.title = p.name + " · 操作入口与错误恢复 · Dovspace";
+    }
+    addEventListener("hashchange", show);
+    show();
+  </script>
+</html>

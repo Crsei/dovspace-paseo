@@ -1,0 +1,911 @@
+{
+  "release": "settings-43-20261226-223112",
+  "date": "2026-12-26",
+  "grantsUnchanged": true,
+  "activeAdmins": 2,
+  "registry": [
+    {
+      "port": 3224,
+      "discovery": 200,
+      "json": true,
+      "registration": 201,
+      "client": true,
+      "callback": true,
+      "noToken": true
+    },
+    {
+      "port": 3225,
+      "discovery": 200,
+      "json": true,
+      "registration": 201,
+      "client": true,
+      "callback": true,
+      "noToken": true
+    },
+    {
+      "port": 8081,
+      "discovery": 200,
+      "json": true,
+      "registration": 201,
+      "client": true,
+      "callback": true,
+      "noToken": true
+    }
+  ],
+  "assets": [
+    {
+      "port": 3224,
+      "entryMatch": true,
+      "resources": 6,
+      "oldPreserved": true,
+      "agentWeb": 200,
+      "agentErrors": 0
+    },
+    {
+      "port": 3225,
+      "entryMatch": true,
+      "resources": 6,
+      "oldPreserved": true,
+      "agentWeb": 200,
+      "agentErrors": 0
+    },
+    {
+      "port": 8081,
+      "entryMatch": true,
+      "resources": 6,
+      "oldPreserved": true
+    }
+  ],
+  "passkeyOptions": [
+    {
+      "port": 3224,
+      "button": true,
+      "result": {
+        "status": 200,
+        "challenge": true,
+        "host": true
+      }
+    },
+    {
+      "port": 3225,
+      "button": true,
+      "result": {
+        "status": 200,
+        "challenge": true,
+        "host": true
+      }
+    },
+    {
+      "port": 8081,
+      "button": true,
+      "result": {
+        "status": 200,
+        "challenge": true,
+        "host": true
+      }
+    }
+  ],
+  "ports": {
+    "3224": {
+      "pages": {
+        "permissions": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["workspace-controls", "workspace-pins"],
+          "fields": [],
+          "controls": 14,
+          "tested": [75, 76, 79, 80]
+        },
+        "preferences": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["preferences", "alert-preferences"],
+          "fields": [],
+          "controls": 0,
+          "tested": [1, 2, 3, 4, 5, 6, 7, 8],
+          "globalDisabled": true,
+          "workbenchAvailable": false
+        },
+        "notifications": {
+          "text": true,
+          "drafts": 0,
+          "active": 4,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["inbox-rules", "account-features", "news-subscriptions", "workspace-notice"],
+          "fields": [],
+          "controls": 0,
+          "smtpDisabled": true,
+          "tested": []
+        },
+        "notif-mentions": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["alert-preferences", "account-features"],
+          "fields": [],
+          "controls": 0,
+          "tested": []
+        },
+        "notif-assign": {
+          "text": true,
+          "drafts": 0,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["alert-preferences"],
+          "fields": [],
+          "controls": 0,
+          "tested": []
+        },
+        "notif-mobile": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["alert-preferences", "account-features"],
+          "fields": [],
+          "controls": 0,
+          "tested": [18, 19, 20, 21, 22, 23]
+        },
+        "notif-slack": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false,
+          "keys": [],
+          "fields": [
+            "notif-slack/enabled",
+            "notif-slack/assign",
+            "notif-slack/status",
+            "notif-slack/reply",
+            "notif-slack/mention",
+            "notif-slack/reaction",
+            "notif-slack/watch",
+            "notif-slack/document",
+            "notif-slack/update",
+            "notif-slack/due",
+            "notif-slack/automation",
+            "notif-slack/app",
+            "notif-slack/billing",
+            "notif-slack/review"
+          ],
+          "controls": 0,
+          "tested": []
+        },
+        "code-reviews": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["code-tools"],
+          "fields": [
+            "reviews/draft",
+            "reviews/merge",
+            "reviews/comments",
+            "reviews/requests",
+            "reviews/teams",
+            "reviews/checks",
+            "reviews/queue"
+          ],
+          "controls": 0,
+          "tested": []
+        },
+        "project-updates": {
+          "text": true,
+          "drafts": 1,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["project-update-schedule", "reminder-plan"],
+          "fields": ["project-update-slack/enabled", "project-update-slack/channel"],
+          "controls": 0,
+          "tested": []
+        },
+        "ai-agents": {
+          "text": true,
+          "drafts": 0,
+          "active": 3,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["workspace-prompts", "account-features", "workspace-controls"],
+          "fields": [],
+          "controls": 1,
+          "tested": [47, 48, 49, 50, 51]
+        },
+        "agent-code": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["workspace-controls"],
+          "fields": ["execution/retention"],
+          "controls": 5,
+          "tested": [52, 54, 56, 57, 58],
+          "localRegion": true
+        },
+        "automations": {
+          "text": true,
+          "drafts": 0,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["workspace-controls"],
+          "fields": [],
+          "controls": 5,
+          "tested": [61]
+        },
+        "initiatives": {
+          "text": true,
+          "drafts": 1,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["initiatives", "initiative-reminders"],
+          "fields": ["initiative-updates/slack"],
+          "controls": 0,
+          "tested": []
+        },
+        "pulse": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["pulse", "workspace-digest"],
+          "fields": [],
+          "controls": 0,
+          "tested": []
+        },
+        "github": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["code-tools"],
+          "fields": [
+            "github/merge",
+            "github/commits",
+            "github/owner",
+            "github/private",
+            "github/public"
+          ],
+          "controls": 0,
+          "tested": []
+        },
+        "workspace": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["workspace-welcome", "data-placement"],
+          "fields": [],
+          "controls": 0,
+          "tested": [70],
+          "singleSite": true
+        },
+        "workspace-security": {
+          "text": true,
+          "drafts": 1,
+          "active": 5,
+          "scope": true,
+          "unavailable": false,
+          "keys": [
+            "invitation-policy",
+            "workspace-controls",
+            "destination-reviews",
+            "support-privacy",
+            "assistant-feedback"
+          ],
+          "fields": [
+            "organization-access/google",
+            "organization-access/saml",
+            "organization-access/scim",
+            "organization-access/claude"
+          ],
+          "controls": 6,
+          "tested": [86, 90, 91, 92, 93, 94, 95, 96, 97],
+          "redacted": true,
+          "reviewQueue": 1,
+          "canSubmitWithoutEvidence": false
+        },
+        "api": {
+          "text": true,
+          "drafts": 0,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["application-registration"],
+          "fields": [],
+          "controls": 0,
+          "canIssue": true,
+          "requireProject": true,
+          "tested": [99, 101]
+        },
+        "plans": {
+          "text": true,
+          "drafts": 0,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["plan-request"],
+          "fields": [],
+          "controls": 0,
+          "tested": [102, 103]
+        }
+      },
+      "roleTableRows": 13,
+      "adminList": 2,
+      "passkeyListRead": true,
+      "localhostLink": true,
+      "jsErrors": 0
+    },
+    "3225": {
+      "pages": {
+        "permissions": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["workspace-controls", "workspace-pins"],
+          "fields": [],
+          "controls": 14,
+          "tested": [75, 76, 79, 80]
+        },
+        "preferences": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["preferences", "alert-preferences"],
+          "fields": [],
+          "controls": 0,
+          "tested": [1, 2, 3, 4, 5, 6, 7, 8],
+          "globalDisabled": true,
+          "workbenchAvailable": true
+        },
+        "notifications": {
+          "text": true,
+          "drafts": 0,
+          "active": 4,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["inbox-rules", "account-features", "news-subscriptions", "workspace-notice"],
+          "fields": [],
+          "controls": 0,
+          "smtpDisabled": true,
+          "tested": []
+        },
+        "notif-mentions": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["alert-preferences", "account-features"],
+          "fields": [],
+          "controls": 0,
+          "tested": []
+        },
+        "notif-assign": {
+          "text": true,
+          "drafts": 0,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["alert-preferences"],
+          "fields": [],
+          "controls": 0,
+          "tested": []
+        },
+        "notif-mobile": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["alert-preferences", "account-features"],
+          "fields": [],
+          "controls": 0,
+          "tested": [18, 19, 20, 21, 22, 23]
+        },
+        "notif-slack": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false,
+          "keys": [],
+          "fields": [
+            "notif-slack/enabled",
+            "notif-slack/assign",
+            "notif-slack/status",
+            "notif-slack/reply",
+            "notif-slack/mention",
+            "notif-slack/reaction",
+            "notif-slack/watch",
+            "notif-slack/document",
+            "notif-slack/update",
+            "notif-slack/due",
+            "notif-slack/automation",
+            "notif-slack/app",
+            "notif-slack/billing",
+            "notif-slack/review"
+          ],
+          "controls": 0,
+          "tested": []
+        },
+        "code-reviews": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["code-tools"],
+          "fields": [
+            "reviews/draft",
+            "reviews/merge",
+            "reviews/comments",
+            "reviews/requests",
+            "reviews/teams",
+            "reviews/checks",
+            "reviews/queue"
+          ],
+          "controls": 0,
+          "tested": []
+        },
+        "project-updates": {
+          "text": true,
+          "drafts": 1,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["project-update-schedule", "reminder-plan"],
+          "fields": ["project-update-slack/enabled", "project-update-slack/channel"],
+          "controls": 0,
+          "tested": []
+        },
+        "ai-agents": {
+          "text": true,
+          "drafts": 0,
+          "active": 3,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["workspace-prompts", "account-features", "workspace-controls"],
+          "fields": [],
+          "controls": 1,
+          "tested": [47, 48, 49, 50, 51]
+        },
+        "agent-code": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["workspace-controls"],
+          "fields": ["execution/retention"],
+          "controls": 5,
+          "tested": [52, 54, 56, 57, 58],
+          "localRegion": true
+        },
+        "automations": {
+          "text": true,
+          "drafts": 0,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["workspace-controls"],
+          "fields": [],
+          "controls": 5,
+          "tested": [61]
+        },
+        "initiatives": {
+          "text": true,
+          "drafts": 1,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["initiatives", "initiative-reminders"],
+          "fields": ["initiative-updates/slack"],
+          "controls": 0,
+          "tested": []
+        },
+        "pulse": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["pulse", "workspace-digest"],
+          "fields": [],
+          "controls": 0,
+          "tested": []
+        },
+        "github": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["code-tools"],
+          "fields": [
+            "github/merge",
+            "github/commits",
+            "github/owner",
+            "github/private",
+            "github/public"
+          ],
+          "controls": 0,
+          "tested": []
+        },
+        "workspace": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["workspace-welcome", "data-placement"],
+          "fields": [],
+          "controls": 0,
+          "tested": [70],
+          "singleSite": true
+        },
+        "workspace-security": {
+          "text": true,
+          "drafts": 1,
+          "active": 5,
+          "scope": true,
+          "unavailable": false,
+          "keys": [
+            "invitation-policy",
+            "workspace-controls",
+            "destination-reviews",
+            "support-privacy",
+            "assistant-feedback"
+          ],
+          "fields": [
+            "organization-access/google",
+            "organization-access/saml",
+            "organization-access/scim",
+            "organization-access/claude"
+          ],
+          "controls": 6,
+          "tested": [86, 90, 91, 92, 93, 94, 95, 96, 97],
+          "redacted": true,
+          "reviewQueue": 1,
+          "canSubmitWithoutEvidence": false
+        },
+        "api": {
+          "text": true,
+          "drafts": 0,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["application-registration"],
+          "fields": [],
+          "controls": 0,
+          "canIssue": true,
+          "requireProject": true,
+          "tested": [99, 101]
+        },
+        "plans": {
+          "text": true,
+          "drafts": 0,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["plan-request"],
+          "fields": [],
+          "controls": 0,
+          "tested": [102, 103]
+        }
+      },
+      "roleTableRows": 13,
+      "adminList": 2,
+      "passkeyListRead": true,
+      "localhostLink": true,
+      "jsErrors": 0
+    },
+    "8081": {
+      "pages": {
+        "permissions": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["workspace-controls", "workspace-pins"],
+          "fields": [],
+          "controls": 14,
+          "tested": [75, 76, 79, 80]
+        },
+        "preferences": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["preferences", "alert-preferences"],
+          "fields": [],
+          "controls": 0,
+          "tested": [1, 2, 3, 4, 5, 6, 7, 8],
+          "globalDisabled": true,
+          "workbenchAvailable": true
+        },
+        "notifications": {
+          "text": true,
+          "drafts": 0,
+          "active": 4,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["inbox-rules", "account-features", "news-subscriptions", "workspace-notice"],
+          "fields": [],
+          "controls": 0,
+          "smtpDisabled": true,
+          "tested": []
+        },
+        "notif-mentions": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["alert-preferences", "account-features"],
+          "fields": [],
+          "controls": 0,
+          "tested": []
+        },
+        "notif-assign": {
+          "text": true,
+          "drafts": 0,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["alert-preferences"],
+          "fields": [],
+          "controls": 0,
+          "tested": []
+        },
+        "notif-mobile": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["alert-preferences", "account-features"],
+          "fields": [],
+          "controls": 0,
+          "tested": [18, 19, 20, 21, 22, 23]
+        },
+        "notif-slack": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false,
+          "keys": [],
+          "fields": [
+            "notif-slack/enabled",
+            "notif-slack/assign",
+            "notif-slack/status",
+            "notif-slack/reply",
+            "notif-slack/mention",
+            "notif-slack/reaction",
+            "notif-slack/watch",
+            "notif-slack/document",
+            "notif-slack/update",
+            "notif-slack/due",
+            "notif-slack/automation",
+            "notif-slack/app",
+            "notif-slack/billing",
+            "notif-slack/review"
+          ],
+          "controls": 0,
+          "tested": []
+        },
+        "code-reviews": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["code-tools"],
+          "fields": [
+            "reviews/draft",
+            "reviews/merge",
+            "reviews/comments",
+            "reviews/requests",
+            "reviews/teams",
+            "reviews/checks",
+            "reviews/queue"
+          ],
+          "controls": 0,
+          "tested": []
+        },
+        "project-updates": {
+          "text": true,
+          "drafts": 1,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["project-update-schedule", "reminder-plan"],
+          "fields": ["project-update-slack/enabled", "project-update-slack/channel"],
+          "controls": 0,
+          "tested": []
+        },
+        "ai-agents": {
+          "text": true,
+          "drafts": 0,
+          "active": 3,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["workspace-prompts", "account-features", "workspace-controls"],
+          "fields": [],
+          "controls": 1,
+          "tested": [47, 48, 49, 50, 51]
+        },
+        "agent-code": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["workspace-controls"],
+          "fields": ["execution/retention"],
+          "controls": 5,
+          "tested": [52, 54, 56, 57, 58],
+          "localRegion": true
+        },
+        "automations": {
+          "text": true,
+          "drafts": 0,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["workspace-controls"],
+          "fields": [],
+          "controls": 5,
+          "tested": [61]
+        },
+        "initiatives": {
+          "text": true,
+          "drafts": 1,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["initiatives", "initiative-reminders"],
+          "fields": ["initiative-updates/slack"],
+          "controls": 0,
+          "tested": []
+        },
+        "pulse": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["pulse", "workspace-digest"],
+          "fields": [],
+          "controls": 0,
+          "tested": []
+        },
+        "github": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["code-tools"],
+          "fields": [
+            "github/merge",
+            "github/commits",
+            "github/owner",
+            "github/private",
+            "github/public"
+          ],
+          "controls": 0,
+          "tested": []
+        },
+        "workspace": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["workspace-welcome", "data-placement"],
+          "fields": [],
+          "controls": 0,
+          "tested": [70],
+          "singleSite": true
+        },
+        "workspace-security": {
+          "text": true,
+          "drafts": 1,
+          "active": 5,
+          "scope": true,
+          "unavailable": false,
+          "keys": [
+            "invitation-policy",
+            "workspace-controls",
+            "destination-reviews",
+            "support-privacy",
+            "assistant-feedback"
+          ],
+          "fields": [
+            "organization-access/google",
+            "organization-access/saml",
+            "organization-access/scim",
+            "organization-access/claude"
+          ],
+          "controls": 6,
+          "tested": [86, 90, 91, 92, 93, 94, 95, 96, 97],
+          "redacted": true,
+          "reviewQueue": 1,
+          "canSubmitWithoutEvidence": false
+        },
+        "api": {
+          "text": true,
+          "drafts": 0,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["application-registration"],
+          "fields": [],
+          "controls": 0,
+          "canIssue": true,
+          "requireProject": true,
+          "tested": [99, 101]
+        },
+        "plans": {
+          "text": true,
+          "drafts": 0,
+          "active": 1,
+          "scope": true,
+          "unavailable": false,
+          "keys": ["plan-request"],
+          "fields": [],
+          "controls": 0,
+          "tested": [102, 103]
+        }
+      },
+      "roleTableRows": 13,
+      "adminList": 2,
+      "passkeyListRead": true,
+      "localhostLink": true,
+      "jsErrors": 0
+    }
+  },
+  "isolatedBrowser": [
+    "preferences",
+    "register",
+    "plan",
+    "access",
+    "execution",
+    "automation",
+    "security",
+    "mentions",
+    "mobile",
+    "features",
+    "privacy",
+    "approve",
+    "network",
+    "region",
+    "reader"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "webRelease": "settings-stack-f5e2iwvj-2",
+  "subsequentRelease": "pm-agent-icons-nArt37xF",
+  "serverRelease": "pm-task-operations-20261227-192154",
+  "verified": "2026-12-27",
+  "entrypoints": [3224, 3225, 8081],
+  "groupSections": {
+    "standalone": [
+      "preferences-layout",
+      "local-storage",
+      "configuration",
+      "migrations",
+      "diagnostics"
+    ],
+    "pm-display": [
+      "preferences",
+      "appearance",
+      "language",
+      "datetime",
+      "shortcuts",
+      "preferences-layout",
+      "design-system"
+    ],
+    "pm-account": [
+      "profile",
+      "password",
+      "sessions",
+      "two-factor",
+      "security-access",
+      "connected-accounts"
+    ],
+    "pm-notifications": [
+      "notifications",
+      "notif-push",
+      "notif-email",
+      "notif-mentions",
+      "notif-assign",
+      "notif-priority",
+      "notif-mobile",
+      "notif-slack"
+    ],
+    "pm-projects": [
+      "projects",
+      "project-labels",
+      "project-templates",
+      "project-statuses",
+      "project-updates"
+    ],
+    "pm-agent": ["agent", "agent-personalization", "ai-agents", "agent-code"],
+    "pm-integrations": ["plugins", "integration-email", "integration-webhook", "im", "github"],
+    "pm-workspace": ["workspace", "teams", "members", "permissions", "general"],
+    "pm-billing": ["plans", "billing", "invoices", "usage-limits"],
+    "pm-code": ["code-reviews", "coding-tools"],
+    "pm-issues": ["issue-labels", "issue-templates", "slas"],
+    "pm-features": [
+      "automations",
+      "initiatives",
+      "documents",
+      "customer-requests",
+      "releases",
+      "pulse",
+      "asks",
+      "emojis"
+    ],
+    "pm-admin": ["workspace-security"],
+    "pm-developer": ["mcp-connectors", "api", "applications"],
+    "pm-data": ["import-export", "local-storage", "configuration", "migrations", "diagnostics"],
+    "pm-team": ["team"]
+  },
+  "visibleAdmins": 2,
+  "members": 4,
+  "allGrantsUnchanged": true,
+  "chromeWidths": [390, 1280, 1440],
+  "hostNotifications": 8,
+  "sampleTeamParts": 22,
+  "projectDialogParts": 6,
+  "pluginBrowserChecks": 2,
+  "postUpdateChecks": 18,
+  "postUpdateAreas": [
+    "standalone",
+    "pm-workspace",
+    "pm-team",
+    "pm-agent",
+    "pm-projects",
+    "pm-notifications"
+  ],
+  "postUpdateGrantsUnchanged": true
+}

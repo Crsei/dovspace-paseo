@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dovspace · 三页操作入口对比</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: light-dark(#fff, #181817);
+      --base: light-dark(#f7f7f8, #111110);
+      --ink: light-dark(#202124, #ecece8);
+      --muted: light-dark(#60636b, #b0b0a8);
+      --line: light-dark(#e5e5e8, #393937);
+      --hover: light-dark(#f4f4f6, #222220);
+      --focus: light-dark(#a6533a, #de9a7b);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--base);
+      font:
+        14px/1.5 system-ui,
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    main {
+      max-width: 1680px;
+      margin: auto;
+      padding: 24px 3vw 32px;
+    }
+    header,
+    .bar,
+    nav,
+    .source {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    header {
+      justify-content: space-between;
+      padding-bottom: 14px;
+    }
+    strong {
+      font: 700 20px system-ui;
+      letter-spacing: -0.6px;
+    }
+    p {
+      margin: 12px 0 16px;
+      color: var(--muted);
+    }
+    small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    h1 {
+      font-weight: 600;
+      font-size: 20px;
+      margin: 12px 0;
+    }
+    .bar {
+      justify-content: space-between;
+      margin: 0 0 14px;
+    }
+    nav {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      padding: 3px;
+      gap: 2px;
+    }
+    button,
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 500;
+      color: inherit;
+      text-decoration: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button {
+      padding: 6px 12px;
+      border: none;
+      background: transparent;
+    }
+    button:hover,
+    .source a:hover {
+      background: var(--hover);
+    }
+    button[aria-pressed="true"] {
+      background: light-dark(#e9e9ed, #343432);
+      font-weight: 600;
+    }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    #view {
+      display: block;
+      max-width: 100%;
+      margin: auto;
+      text-align: center;
+      cursor: zoom-in;
+    }
+    img {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      vertical-align: middle;
+    }
+    #view.phone {
+      max-width: 798px;
+    }
+    .source {
+      margin-top: 14px;
+      justify-content: center;
+    }
+    .source a {
+      padding: 6px 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    @media (max-width: 650px), (pointer: coarse) {
+      button,
+      a {
+        min-height: 44px;
+      }
+      main {
+        padding: 12px;
+      }
+      nav {
+        max-width: 100%;
+        flex-wrap: wrap;
+      }
+      button {
+        padding-inline: 9px;
+      }
+      header strong {
+        font-size: 18px;
+      }
+    }
+  </style>
+  <main>
+    <header><strong>Dovspace</strong><small>Web 对比 · 2026 年 12 月 26 日</small></header>
+    <h1>通知、安全与任务入口</h1>
+    <div class="bar">
+      <nav aria-label="页面">
+        <button data-page="notifications">通知概览</button
+        ><button data-page="security">安全与访问</button><button data-page="task">任务详情</button>
+      </nav>
+      <nav aria-label="截图尺寸">
+        <button data-width="1440">桌面 1440 × 900</button
+        ><button data-width="390">手机 390 × 844</button>
+      </nav>
+    </div>
+    <p id="caption" aria-live="polite"></p>
+    <a id="view" target="_blank" rel="noopener"><img id="shot" alt="页面对比" /></a>
+    <div class="source">
+      <a id="before" target="_blank" rel="noopener">修改前原图</a
+      ><a id="after" target="_blank" rel="noopener">修改后原图</a
+      ><a id="both" download>下载对比图</a>
+    </div>
+    <p>
+      截图来自同一隔离工作区，使用中文浅色主题。手机为 Chrome 触屏模拟。点击图片可查看原始尺寸。
+    </p>
+  </main>
+  <script>
+    const summaries = {
+      notifications: "优先收件箱开关独立操作。渠道名称、状态和箭头共用一条 48px 高的导航行。",
+      security: "登录与安全、应用访问与签名分组。右箭头进入详情，斜箭头表示前往 GitHub。",
+      task: "任务按钮打开面板，成果行跳转到对应任务与版本。知识动态和知识候选收进更多操作。",
+    };
+    const el = (id) => document.getElementById(id);
+    const narrow = matchMedia("(max-width:650px)").matches;
+    function draw() {
+      const match = location.hash.match(/^#(notifications|security|task)-(1440|390)$/);
+      const page = match?.[1] || "notifications",
+        width = match?.[2] || (narrow ? "390" : "1440");
+      const key = page + "-" + width;
+      document.querySelectorAll("nav button").forEach((b) => {
+        const active = b.dataset.page === page || b.dataset.width === width;
+        b.setAttribute("aria-pressed", String(active));
+        b.onclick = () => {
+          location.hash = (b.dataset.page || page) + "-" + (b.dataset.width || width);
+        };
+      });
+      el("caption").textContent = summaries[page];
+      el("view").classList.toggle("phone", width === "390");
+      el("view").href = el("shot").src = el("both").href = key + ".png";
+      el("shot").alt =
+        document.querySelector("[data-page][aria-pressed=true]").textContent +
+        "，左侧修改前，右侧修改后";
+      for (const state of ["before", "after"]) el(state).href = key + "-" + state + ".png";
+    }
+    addEventListener("hashchange", draw);
+    draw();
+  </script>
+</html>

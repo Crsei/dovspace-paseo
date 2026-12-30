@@ -1,0 +1,591 @@
+{
+  "browser": "Chrome 138 / Linux",
+  "date": "2026-12-26",
+  "before": {
+    "verifiedProfile": true,
+    "workspaceAdmin": true,
+    "members": 4,
+    "admins": 2,
+    "roles": ["custom", "custom"],
+    "self": true,
+    "creator": true,
+    "projectHasTools": true
+  },
+  "after": {
+    "verifiedProfile": true,
+    "workspaceAdmin": true,
+    "members": 4,
+    "admins": 2,
+    "roles": ["admin", "admin"],
+    "self": true,
+    "creator": true,
+    "projectHasTools": true,
+    "unchanged": true
+  },
+  "entries": [
+    {
+      "port": 3224,
+      "admin": true,
+      "errors": [],
+      "pages": {
+        "permissions": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        },
+        "agent": {
+          "text": true,
+          "drafts": 0,
+          "active": 0
+        },
+        "projects": {
+          "text": true,
+          "drafts": 0,
+          "active": 1
+        },
+        "?section=diagnostics": {
+          "text": true,
+          "drafts": 0,
+          "active": 0
+        },
+        "preferences": {
+          "text": true,
+          "drafts": 1,
+          "active": 2,
+          "scope": true,
+          "unavailable": false
+        },
+        "notifications": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "notif-mentions": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "notif-assign": {
+          "text": true,
+          "drafts": 0,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "notif-mobile": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "notif-slack": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        },
+        "code-reviews": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "project-updates": {
+          "text": true,
+          "drafts": 1,
+          "active": 2,
+          "scope": true,
+          "unavailable": false
+        },
+        "ai-agents": {
+          "text": true,
+          "drafts": 2,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "agent-code": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        },
+        "automations": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        },
+        "initiatives": {
+          "text": true,
+          "drafts": 1,
+          "active": 2,
+          "scope": true,
+          "unavailable": false
+        },
+        "pulse": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false
+        },
+        "github": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "workspace": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "workspace-security": {
+          "text": true,
+          "drafts": 2,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "api": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        },
+        "plans": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        }
+      },
+      "visibleNames": 2,
+      "adminPanel": 1,
+      "manage": 1,
+      "invite": "true",
+      "inviteMatches": true,
+      "matrix": 13,
+      "capability": {
+        "viaProxy": true,
+        "code": 200,
+        "json": true
+      },
+      "tools": true,
+      "projectActions": [
+        ["成员与团队", "成员与团队"],
+        ["封面", "封面"],
+        ["项目设置", "常规"]
+      ],
+      "cancel": true,
+      "nav": {
+        "x": 338,
+        "y": 56,
+        "width": 52,
+        "height": 36
+      },
+      "indexSha256": "db4b5127e7cac9388771ddbaf074b3fbe8f15c03c638255dbaa915d152a4d034"
+    },
+    {
+      "port": 3225,
+      "admin": true,
+      "errors": [],
+      "pages": {
+        "permissions": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        },
+        "agent": {
+          "text": true,
+          "drafts": 0,
+          "active": 0
+        },
+        "projects": {
+          "text": true,
+          "drafts": 0,
+          "active": 1
+        },
+        "?section=diagnostics": {
+          "text": true,
+          "drafts": 0,
+          "active": 0
+        },
+        "preferences": {
+          "text": true,
+          "drafts": 1,
+          "active": 2,
+          "scope": true,
+          "unavailable": false
+        },
+        "notifications": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "notif-mentions": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "notif-assign": {
+          "text": true,
+          "drafts": 0,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "notif-mobile": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "notif-slack": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        },
+        "code-reviews": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "project-updates": {
+          "text": true,
+          "drafts": 1,
+          "active": 2,
+          "scope": true,
+          "unavailable": false
+        },
+        "ai-agents": {
+          "text": true,
+          "drafts": 2,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "agent-code": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        },
+        "automations": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        },
+        "initiatives": {
+          "text": true,
+          "drafts": 1,
+          "active": 2,
+          "scope": true,
+          "unavailable": false
+        },
+        "pulse": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false
+        },
+        "github": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "workspace": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "workspace-security": {
+          "text": true,
+          "drafts": 2,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "api": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        },
+        "plans": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        }
+      },
+      "visibleNames": 2,
+      "adminPanel": 1,
+      "manage": 1,
+      "invite": "true",
+      "inviteMatches": true,
+      "matrix": 13,
+      "capability": {
+        "viaProxy": true,
+        "code": 200,
+        "json": true
+      },
+      "tools": true,
+      "projectActions": [
+        ["成员与团队", "成员与团队"],
+        ["封面", "封面"],
+        ["项目设置", "常规"]
+      ],
+      "cancel": true,
+      "nav": {
+        "x": 338,
+        "y": 56,
+        "width": 52,
+        "height": 36
+      },
+      "indexSha256": "2865410a1bc742295d95426ce9006ef5cc89cc438f7736307bb18e4361a38a82"
+    },
+    {
+      "port": 8081,
+      "admin": true,
+      "errors": [],
+      "pages": {
+        "permissions": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        },
+        "agent": {
+          "text": true,
+          "drafts": 0,
+          "active": 0
+        },
+        "projects": {
+          "text": true,
+          "drafts": 0,
+          "active": 1
+        },
+        "?section=diagnostics": {
+          "text": true,
+          "drafts": 0,
+          "active": 0
+        },
+        "preferences": {
+          "text": true,
+          "drafts": 1,
+          "active": 2,
+          "scope": true,
+          "unavailable": false
+        },
+        "notifications": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "notif-mentions": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "notif-assign": {
+          "text": true,
+          "drafts": 0,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "notif-mobile": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "notif-slack": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        },
+        "code-reviews": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "project-updates": {
+          "text": true,
+          "drafts": 1,
+          "active": 2,
+          "scope": true,
+          "unavailable": false
+        },
+        "ai-agents": {
+          "text": true,
+          "drafts": 2,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "agent-code": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        },
+        "automations": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        },
+        "initiatives": {
+          "text": true,
+          "drafts": 1,
+          "active": 2,
+          "scope": true,
+          "unavailable": false
+        },
+        "pulse": {
+          "text": true,
+          "drafts": 0,
+          "active": 2,
+          "scope": true,
+          "unavailable": false
+        },
+        "github": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "workspace": {
+          "text": true,
+          "drafts": 1,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "workspace-security": {
+          "text": true,
+          "drafts": 2,
+          "active": 1,
+          "scope": true,
+          "unavailable": false
+        },
+        "api": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        },
+        "plans": {
+          "text": true,
+          "drafts": 1,
+          "active": 0,
+          "scope": true,
+          "unavailable": false
+        }
+      },
+      "visibleNames": 2,
+      "adminPanel": 1,
+      "manage": 1,
+      "invite": "true",
+      "inviteMatches": true,
+      "matrix": 13,
+      "capability": {
+        "viaProxy": true,
+        "code": 200,
+        "json": true
+      },
+      "tools": true,
+      "projectActions": [
+        ["成员与团队", "成员与团队"],
+        ["封面", "封面"],
+        ["项目设置", "常规"]
+      ],
+      "cancel": true,
+      "nav": {
+        "x": 338,
+        "y": 56,
+        "width": 52,
+        "height": 36
+      },
+      "indexSha256": "2865410a1bc742295d95426ce9006ef5cc89cc438f7736307bb18e4361a38a82"
+    }
+  ],
+  "assets": [
+    {
+      "port": 3224,
+      "entryMatch": true,
+      "resources": 111,
+      "oldPreserved": true,
+      "agentWeb": 200,
+      "agentErrors": 0
+    },
+    {
+      "port": 3225,
+      "entryMatch": true,
+      "resources": 141,
+      "oldPreserved": true,
+      "agentWeb": 200,
+      "agentErrors": 0
+    },
+    {
+      "port": 8081,
+      "entryMatch": true,
+      "resources": 141,
+      "oldPreserved": true
+    }
+  ]
+}

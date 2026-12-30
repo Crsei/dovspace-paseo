@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dovspace · 第二阶段设置页对比</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: light-dark(#fff, #181817);
+      --base: light-dark(#f7f7f8, #111110);
+      --ink: light-dark(#202124, #ecece8);
+      --muted: light-dark(#60636b, #b0b0a8);
+      --line: light-dark(#e5e5e8, #393937);
+      --hover: light-dark(#f4f4f6, #222220);
+      --focus: light-dark(#a6533a, #de9a7b);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--base);
+      font:
+        14px/1.5 system-ui,
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    main {
+      max-width: 1680px;
+      margin: auto;
+      padding: 24px 3vw 32px;
+    }
+    header,
+    .bar,
+    nav,
+    .source {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    header {
+      justify-content: space-between;
+      padding-bottom: 14px;
+    }
+    strong {
+      font: 700 20px system-ui;
+      letter-spacing: -0.6px;
+    }
+    p {
+      margin: 12px 0 16px;
+      color: var(--muted);
+    }
+    small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    h1 {
+      font-weight: 600;
+      font-size: 20px;
+      margin: 12px 0;
+    }
+    .bar {
+      justify-content: space-between;
+      margin: 0 0 14px;
+    }
+    nav {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      padding: 3px;
+      gap: 2px;
+    }
+    button,
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 500;
+      color: inherit;
+      text-decoration: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button {
+      padding: 6px 12px;
+      border: none;
+      background: transparent;
+    }
+    button:hover,
+    .source a:hover {
+      background: var(--hover);
+    }
+    button[aria-pressed="true"] {
+      background: light-dark(#e9e9ed, #343432);
+      font-weight: 600;
+    }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    #view {
+      display: block;
+      max-width: 100%;
+      margin: auto;
+      text-align: center;
+      cursor: zoom-in;
+    }
+    img {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      vertical-align: middle;
+    }
+    #view.phone {
+      max-width: 798px;
+    }
+    .source {
+      margin-top: 14px;
+      justify-content: center;
+    }
+    .source a {
+      padding: 6px 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    @media (max-width: 650px), (pointer: coarse) {
+      button,
+      a {
+        min-height: 44px;
+      }
+      main {
+        padding: 12px;
+      }
+      nav {
+        max-width: 100%;
+        flex-wrap: wrap;
+      }
+      button {
+        padding-inline: 9px;
+      }
+      header strong {
+        font-size: 18px;
+      }
+    }
+
+    .picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    select,
+    .picker button {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 6px 12px;
+      min-height: 38px;
+      border-radius: 8px;
+      color: var(--ink);
+      font: inherit;
+    }
+    select {
+      font-weight: 600;
+      min-width: 218px;
+      cursor: pointer;
+    }
+    .picker button:hover {
+      background: var(--hover);
+    }
+    .picker button:disabled {
+      cursor: default;
+      opacity: 0.46;
+    }
+    .pair {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #caption {
+      margin-top: 0;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      font-size: 22px;
+      margin: 16px 0;
+    }
+    header strong {
+      font-weight: 630;
+    }
+    @media (max-width: 650px) {
+      .picker {
+        width: 100%;
+      }
+      .picker select {
+        flex: 1;
+        min-width: 0;
+      }
+      .picker button,
+      .picker select {
+        min-height: 44px;
+      }
+      .bar {
+        gap: 10px;
+      }
+      h1 {
+        font-size: 19px;
+      }
+      .pair {
+        width: 100%;
+      }
+      nav {
+        width: 100%;
+      }
+      nav button {
+        flex: 1;
+        white-space: nowrap;
+      }
+      .source {
+        gap: 6px;
+      }
+      .source a {
+        font-size: 12px;
+        padding-inline: 9px;
+      }
+      header small {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <main>
+    <header><strong>Dovspace</strong><small>第二阶段 · 2026 年 12 月 26 日</small></header>
+    <h1>设置页改版对比</h1>
+    <div class="bar">
+      <div class="picker">
+        <button id="prev" type="button" aria-label="上一页">←</button>
+        <select aria-label="选择页面" id="page"></select>
+        <button id="next" type="button" aria-label="下一页">→</button>
+      </div>
+      <div class="pair">
+        <nav id="sections" aria-label="截图区域" hidden>
+          <button data-region="main">主要入口</button
+          ><button data-region="detail" id="more"></button>
+        </nav>
+        <nav aria-label="截图尺寸">
+          <button data-width="1440">桌面 1440 × 900</button
+          ><button data-width="390">手机 390 × 844</button>
+        </nav>
+      </div>
+    </div>
+    <p id="caption" aria-live="polite"></p>
+    <a id="view" target="_blank" rel="noopener"><img id="shot" alt="左侧修改前，右侧修改后" /></a>
+    <div class="source">
+      <a id="before" target="_blank" rel="noopener">修改前原图</a>
+      <a id="after" target="_blank" rel="noopener">修改后原图</a>
+      <a id="both" download>下载对比图</a>
+    </div>
+    <p>
+      左侧为修改前，右侧为修改后。点击图片可查看原始尺寸。两次截图使用同一隔离工作区与中文浅色主题，手机为
+      Chrome 触屏模拟。较长的页面已滚动至相关入口。
+    </p>
+  </main>
+  <script>
+    const pages = [
+      {
+        id: "connected-accounts",
+        name: "已关联账号",
+        summary: "即时通讯绑定显示当前状态。第三方授权列出服务名称，并用斜箭头标明站外去向。",
+        detail: "连接与集成",
+      },
+      {
+        id: "applications",
+        name: "已授权应用",
+        summary: "把应用入口与工作区权限上限分开。页面下方保留个人授权和第三方管理入口。",
+        detail: "第三方授权",
+      },
+      {
+        id: "github",
+        name: "GitHub",
+        summary: "账号与代码访问集中显示个人账号、组织安装和代码评审。刷新状态使用独立按钮。",
+        detail: null,
+      },
+      {
+        id: "ai-agents",
+        name: "AI 与 Agent",
+        summary: "个人指引与用量、执行身份与权限分组。执行身份入口保留工作区和返回地址。",
+        detail: null,
+      },
+      {
+        id: "automations",
+        name: "自动化",
+        summary: "规则、运行历史、Git 同步归入自动化控制台，集成配置单独成组。",
+        detail: null,
+      },
+      {
+        id: "api",
+        name: "API",
+        summary: "把 Webhook、已授权应用和密钥创建权限列为三条导航。个人安全入口保留在密钥说明下。",
+        detail: "已签发的密钥",
+      },
+      {
+        id: "mcp-connectors",
+        name: "MCP 连接器",
+        summary: "连接入口与本机地址簿分开。工作区访问策略从下方的已授权应用进入。",
+        detail: "访问管理",
+      },
+      {
+        id: "code-reviews",
+        name: "代码与评审",
+        summary: "评审环境、链接工具和个人开关分开。外链按钮带方向提示，复制操作保持独立。",
+        detail: null,
+      },
+      {
+        id: "agent-code",
+        name: "Agent 编程",
+        summary: "模型提供方、用量与限额、GitHub 放在同一组，运行环境草案继续单独编辑。",
+        detail: null,
+      },
+      {
+        id: "agent-personalization",
+        name: "Agent 个性化",
+        summary: "个人指引和技能保留在原位置，工具与连接区提供 MCP 本机目录入口。",
+        detail: null,
+      },
+      {
+        id: "members",
+        name: "成员",
+        summary: "邀请记录、成员目录与权限可整行点击。长邮箱在表格内换行，返回后保留成员筛选。",
+        detail: null,
+      },
+      {
+        id: "teams",
+        name: "团队",
+        summary: "目录入口显示活跃或归档状态。成员与邀请、容量与工作量集中在团队管理区。",
+        detail: null,
+      },
+      {
+        id: "projects",
+        name: "项目",
+        summary: "资料跳转和归档确认分开。查看项目 Markdown 再返回时，保留先前选中的项目。",
+        detail: null,
+      },
+      {
+        id: "permissions",
+        name: "权限",
+        summary: "成员与角色入口展示独立能力和项目范围。权限矩阵与只读开关保持原有行为。",
+        detail: null,
+      },
+      {
+        id: "usage-limits",
+        name: "用量与限额",
+        summary: "AI 用量入口保留原路返回信息。套餐、账单和发票归入订阅与结算。",
+        detail: null,
+      },
+    ];
+    const el = (id) => document.getElementById(id);
+    const option = el("page");
+    pages.forEach((item, i) =>
+      option.add(
+        new Option(
+          String(i + 1).padStart(2, "0") + " / " + pages.length + "　" + item.name,
+          item.id,
+        ),
+      ),
+    );
+    function show() {
+      const params = location.hash.match(/^#([a-z-]+)-(1440|390)(-detail)?$/);
+      const current = pages.findIndex((item) => item.id === params?.[1]);
+      const i = Math.max(0, current),
+        page = pages[i];
+      const width = params?.[2] || (matchMedia("(max-width:650px)").matches ? "390" : "1440");
+      const detail = Boolean(page.detail && params?.[3]);
+      const key = page.id + "-" + width + (detail ? "-detail" : "");
+      option.value = page.id;
+      option.onchange = () => {
+        location.hash = option.value + "-" + width;
+      };
+      el("prev").disabled = i === 0;
+      el("next").disabled = i === pages.length - 1;
+      el("prev").onclick = () => {
+        location.hash = pages[i - 1].id + "-" + width;
+      };
+      el("next").onclick = () => {
+        location.hash = pages[i + 1].id + "-" + width;
+      };
+      el("sections").hidden = !page.detail;
+      el("more").textContent = page.detail || "";
+      document.querySelectorAll("nav button").forEach((b) => {
+        const section = detail ? "detail" : "main";
+        b.setAttribute(
+          "aria-pressed",
+          String(b.dataset.width === width || b.dataset.region === section),
+        );
+        b.onclick = () => {
+          location.hash =
+            page.id +
+            "-" +
+            (b.dataset.width || width) +
+            ((b.dataset.region || section) === "detail" ? "-detail" : "");
+        };
+      });
+      el("caption").textContent = page.summary;
+      el("view").classList.toggle("phone", width === "390");
+      el("view").href = el("shot").src = el("both").href = key + ".png";
+      el("shot").alt =
+        page.name + "，" + (detail ? page.detail : "主要入口") + "，左侧修改前，右侧修改后";
+      for (const side of ["before", "after"]) el(side).href = key + "-" + side + ".png";
+      document.title = page.name + " · 设置页改版对比 · Dovspace";
+    }
+    addEventListener("hashchange", show);
+    show();
+  </script>
+</html>
