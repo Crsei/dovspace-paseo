@@ -18,7 +18,7 @@ import { MarkdownBlockStack } from "./block-stack";
 import { WEB_RENDERERS } from "./renderers";
 import { createMarkdownStyles } from "./styles";
 import { PENDING_MARKDOWN_IMAGE } from "./source";
-import { splitStreamingMarkdown } from "./streaming";
+import { createStreamingBoundary, webFencePrefix } from "./streaming";
 import { useMarkdownSource, type MarkdownImageContext } from "./images";
 
 import { MermaidFence, MermaidStreamingContext, splitMermaidFences } from "./fence/mermaid";
@@ -65,13 +65,15 @@ export interface MarkdownRendererProps extends MarkdownImageContext {
 
 /** All Markdown surfaces share the same engine and source adaptation. */
 export const MarkdownRenderer = memo(function MarkdownRenderer(props: MarkdownRendererProps) {
-  const streaming = !isWeb && !!props.streaming;
+  const streaming = !!props.streaming;
   // Only completed lines affect block closure. Do not run mdast on every reveal frame.
-  const completeLines = streaming ? props.text.slice(0, props.text.lastIndexOf("\n") + 1) : "";
-  const boundary = useMemo(
-    () => splitStreamingMarkdown(completeLines, true).head.length,
-    [completeLines],
-  );
+  const completeLines = useMemo(() => {
+    if (!streaming) return "";
+    if (isWeb) return webFencePrefix(props.text);
+    return props.text.slice(0, props.text.lastIndexOf("\n") + 1);
+  }, [props.text, streaming]);
+  const [readBoundary] = useState(createStreamingBoundary);
+  const boundary = useMemo(() => readBoundary(completeLines), [readBoundary, completeLines]);
   const Part = props.agentCommands ? CommandMarkdownPart : MarkdownPart;
   if (!streaming || boundary === 0) return <Part {...props} />;
   return (

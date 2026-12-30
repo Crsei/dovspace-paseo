@@ -30,3 +30,31 @@ export function splitStreamingMarkdown(text: string, streaming: boolean) {
   }
   return { head: text.slice(0, boundary), tail: text.slice(boundary) };
 }
+
+/**
+ * One reply owns a cursor. A completed prefix may be reused only when the
+ * entire previous input is still present, including the line that proved the
+ * boundary. Replacement, rewind and unmount discard that proof.
+ */
+export function createStreamingBoundary() {
+  let previous = "";
+  let boundary = 0;
+  return (lines: string) => {
+    if (lines === previous) return boundary;
+    const offset = boundary > 0 && lines.startsWith(previous) ? boundary : 0;
+    boundary = lines ? offset + splitStreamingMarkdown(lines.slice(offset), true).head.length : 0;
+    previous = lines;
+    return boundary;
+  };
+}
+
+// Web renders the whole document for selection and copy. While a long code
+// fence grows, only the lines through its opener can establish the split.
+// Ask the normal parser once per candidate, never for each subsequent line.
+export function webFencePrefix(text: string): string {
+  const start = text.lastIndexOf("\n\n```");
+  if (start < 512) return "";
+  const end = text.indexOf("\n", start + 5);
+  if (end < 0 || !/^```[\w.+-]*[ \t]*$/.test(text.slice(start + 2, end))) return "";
+  return text.slice(0, end + 1);
+}

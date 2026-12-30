@@ -24,6 +24,23 @@ Skills give your agents reusable instructions for delegation, handoffs, and revi
 
 Use the same settings card to update or uninstall skills. The host also refreshes selected installed Paseo skills on startup.
 
+## Interactive displays
+
+On a Dovspace host, **Dovspace Intelligent UI** includes a skill for ordinary interactive chats. Ask for a comparison, a task board or an interactive plot. For example:
+
+> Compare a local draft and cloud sync. Estimate two and five days respectively. Let me choose.
+
+The agent can return a Dovspace card, a GenUI control or an Orca diagram. Simple replies can stay text. Turn off **Suggest cards** in the composer before starting a chat, or **Suggest cards on next open** in an existing one. The skill follows the plugin, not the orchestration skill selection. No files are added to provider skill directories.
+
+- **Permissions:** the default card tools don't read your files or publish to PM. `/genui` in an idle chat opts that agent into workspace reads and the `render_ui` tool. Network and GitHub lookups, automatic repair and session review are off by default. Enabling automatic review also covers available history. A handoff to Workbench or Storyboard creates a draft, not an approval.
+- **Updates:** update the host to update its bundled plugin and skill together. An existing manual Dovspace Intelligent UI or GenUI installation takes precedence and keeps its own update policy.
+- **Disable or remove:** open **Settings → your host → Plugins → Installed**. Disabling keeps the settings. Uninstalling clears them and stops automatic loading across upgrades. It does not delete chats, saved reviews or project data. A running turn is not interrupted.
+- **Restore:** choose **Install from source** and enter `bundled:dovspace-intelligent-ui`, or use the CLI below. This uses the host's own copy without enabling external plugins.
+
+```bash
+paseo plugin install bundled:dovspace-intelligent-ui
+```
+
 ## `/paseo`, Paseo Reference
 
 The foundational reference used by the other skills. It teaches agents to check your [agent profiles and their notes](/docs/agent-profiles#guide-delegation-with-notes) before delegating, then apply the selected launch settings. If no profile fits, it directs them to discover available providers and models and tell you about the fallback.

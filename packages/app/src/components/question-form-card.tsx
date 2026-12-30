@@ -267,7 +267,7 @@ function QuestionNav({
   if (questions.length <= 1) {
     return null;
   }
-  return (
+  const tabs = (
     <View
       style={styles.questionNav}
       testID="question-form-question-nav"
@@ -285,6 +285,14 @@ function QuestionNav({
           onSelect={onSelect}
         />
       ))}
+    </View>
+  );
+  return (
+    <View style={styles.questionProgressRow}>
+      {tabs}
+      <Text style={styles.questionProgress} testID="question-form-progress">
+        {questions.filter((_, index) => isAnswered(index)).length} / {questions.length}
+      </Text>
     </View>
   );
 }
@@ -493,13 +501,14 @@ export function QuestionFormCard({
   const dismissButtonStyle = useCallback(
     ({ pressed, hovered }: PressableStateCallbackType & { hovered?: boolean }) => [
       styles.actionButton,
+      isMobile && styles.touchAction,
       {
         backgroundColor: hovered ? theme.colors.surface2 : theme.colors.surface1,
         borderColor: theme.colors.borderAccent,
       },
       pressed && styles.optionItemPressed,
     ],
-    [theme.colors.surface2, theme.colors.surface1, theme.colors.borderAccent],
+    [theme.colors.surface2, theme.colors.surface1, theme.colors.borderAccent, isMobile],
   );
 
   const pendingAction = isResponding ? respondingAction : null;
@@ -510,6 +519,7 @@ export function QuestionFormCard({
   const submitButtonStyle = useCallback(
     ({ pressed }: PressableStateCallbackType & { hovered?: boolean }) => [
       styles.actionButton,
+      isMobile && styles.touchAction,
       {
         backgroundColor: theme.colors.accent,
         borderColor: theme.colors.accent,
@@ -517,7 +527,7 @@ export function QuestionFormCard({
       },
       pressed && !primaryDisabled ? styles.optionItemPressed : null,
     ],
-    [primaryDisabled, theme.colors.accent],
+    [primaryDisabled, theme.colors.accent, isMobile],
   );
 
   const containerStyle = useMemo(
@@ -684,11 +694,23 @@ const styles = StyleSheet.create((theme) => ({
     gap: theme.spacing[1],
   },
   questionNav: {
+    flexShrink: 1,
     flexDirection: "row",
     flexWrap: "wrap",
     alignItems: "center",
     gap: theme.spacing[1],
     paddingHorizontal: theme.spacing[3],
+  },
+  questionProgressRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingRight: theme.spacing[3],
+  },
+  questionProgress: {
+    marginLeft: "auto",
+    color: theme.colors.foregroundMuted,
+    fontSize: theme.fontSize.sm,
+    fontVariant: ["tabular-nums"],
   },
   questionNavButton: {
     flexDirection: "row",
@@ -755,6 +777,8 @@ const styles = StyleSheet.create((theme) => ({
     fontSize: theme.fontSize.base,
   },
   actionsContainer: {
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: theme.spacing[2],
   },
   actionsContainerDesktop: {
@@ -762,6 +786,7 @@ const styles = StyleSheet.create((theme) => ({
     justifyContent: "flex-start",
     alignItems: "center",
   },
+  touchAction: { flexGrow: 1, minHeight: 44, justifyContent: "center" },
   actionButton: {
     paddingVertical: theme.spacing[2],
     paddingHorizontal: theme.spacing[3],

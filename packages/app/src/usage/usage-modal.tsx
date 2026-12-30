@@ -1,4 +1,5 @@
-import { useMemo, type ReactNode } from "react";
+import { RunPanel, UsageChoice } from "./run-panel";
+import { useState, useMemo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { AdaptiveModalSheet, SheetHeaderSubtitle } from "@/components/adaptive-modal-sheet";
@@ -8,6 +9,8 @@ import { getHostPickerLabel } from "@/components/hosts/host-picker";
 import { hasHostChoice, useUsageHostSelection } from "./hosts";
 import type { UsageHost } from "./model";
 import { UsageBody, UsageMessage } from "./usage-section";
+
+const tabRow = { flexDirection: "row", gap: 4, flexWrap: "wrap", marginBottom: 12 } as const;
 
 interface UsageModalProps {
   visible: boolean;
@@ -80,17 +83,19 @@ function UsageModalFrame({
   children,
 }: UsageModalProps & { actions?: ReactNode; subtitle?: string; children: ReactNode }) {
   const { t } = useTranslation();
+  const [tab, setTab] = useState<"title" | "runs" | "models">("title");
   const title = t(builtinSidebarNavLabelKey("usage"));
   const header = useMemo(
     () => ({
       title,
       titleTestID: "usage-modal-title",
-      subtitle: subtitle ? (
-        <SheetHeaderSubtitle text={subtitle} testID="usage-modal-host" />
-      ) : undefined,
-      actions,
+      subtitle:
+        tab === "title" && subtitle ? (
+          <SheetHeaderSubtitle text={subtitle} testID="usage-modal-host" />
+        ) : undefined,
+      actions: tab === "title" ? actions : undefined,
     }),
-    [actions, subtitle, title],
+    [tab, actions, subtitle, title],
   );
   return (
     <AdaptiveModalSheet
@@ -102,7 +107,21 @@ function UsageModalFrame({
       contextBridge={null}
       testID="usage-modal"
     >
-      <View testID="usage-modal-body">{children}</View>
+      <View testID="usage-modal-body">
+        <View style={tabRow}>
+          {(["title", "runs", "models"] as const).map((key) => (
+            <UsageChoice
+              key={key}
+              value={key}
+              selected={tab}
+              choose={setTab}
+              testID={"usage-view-" + key}
+              label={t(`providerUsage.${key}` as const)}
+            />
+          ))}
+        </View>
+        {tab === "title" ? children : <RunPanel models={tab === "models"} close={onClose} />}
+      </View>
     </AdaptiveModalSheet>
   );
 }

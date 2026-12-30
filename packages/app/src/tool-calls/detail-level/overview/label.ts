@@ -27,6 +27,7 @@ export function useOverviewSummaryLabel(
   const { t } = useTranslation();
   return useMemo(() => {
     const parts = [...leadingParts];
+    if (summary.failedCount) parts.push(t("paneFind.failed") + " · " + summary.failedCount);
     const entries = [
       [summary.editedFileCount, "toolCallGroup.editedFiles"],
       [summary.commandCount, "toolCallGroup.commands"],

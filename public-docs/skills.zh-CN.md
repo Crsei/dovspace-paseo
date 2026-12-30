@@ -22,6 +22,23 @@ nav: 技能
 
 使用同一张设置卡片更新或卸载技能。主机启动时也会刷新已选择安装的 Paseo 技能。
 
+## 交互展示 {#interactive-displays}
+
+Dovspace 主机随包提供 **Dovspace Intelligent UI**。普通交互会话自动加载展示技能。直接让 Agent 生成方案对比、任务看板或交互图解，例如：
+
+> 帮我比较本机草稿和云同步，预计分别需要两天和五天，做成可以选择的方案卡片。
+
+Agent 可选用 Dovspace 卡片、GenUI 控件或 Orca 图解。简单问题仍可用文字回答。新会话在输入区关闭「建议使用卡片」，已有会话可关闭「下次启动时建议使用卡片」。技能跟随插件，不受编排技能列表影响，不写入提供方的全局技能目录。
+
+- **权限**：基础卡片工具不读取文件，也不向 PM 发布。在空闲会话里输入 `/genui` 才为该 Agent 授权工作区读取和 `render_ui`。网络和 GitHub 查询、自动修复、会话复盘默认关闭。开启自动沉淀也会读取可用历史。带入工作台或故事板只创建草稿，不代表批准。
+- **更新**：升级主机即可一起更新内置插件与技能。已手动安装的 Dovspace Intelligent UI 或 GenUI 优先，沿用原更新方式。
+- **停用或卸载**：打开「设置 → 你的主机 → 插件 → 已安装」。停用会保留设置。卸载会清除插件设置，后续升级不会自动装回；原会话、已保存的复盘和项目数据仍保留。进行中的回合不会被打断。
+- **恢复**：选择「从来源安装」，输入 `bundled:dovspace-intelligent-ui`，或使用以下命令。恢复使用主机随附的版本，不会打开外部插件开关。
+
+```bash
+paseo plugin install bundled:dovspace-intelligent-ui
+```
+
 ## `/paseo`：Paseo 参考 {#paseo-paseo-reference}
 
 其他技能所依赖的基础参考。它教 Agent 在委派之前先查看你的 [Agent 配置及其说明](/docs/agent-profiles#guide-delegation-with-notes)，然后应用选定的启动设置。如果没有合适的配置，它会引导 Agent 发现可用的 Provider 和模型，并告诉你采用了哪个备选方案。

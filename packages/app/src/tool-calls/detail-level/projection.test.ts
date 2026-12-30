@@ -1,3 +1,4 @@
+import { indexWork, summarizeToolCalls } from "./overview/model";
 import { describe, expect, it } from "vitest";
 import type { ToolCallDetail } from "@getpaseo/protocol/agent-types";
 import type { StreamItem, ToolCallItem } from "@/types/stream";
@@ -244,6 +245,7 @@ describe("tool call detail-level projection", () => {
       run: expect.any(Object),
       isLoading: false,
       summary: {
+        failedCount: 1,
         thoughtCount: 0,
         editedFileCount: 1,
         commandCount: 1,
@@ -571,4 +573,27 @@ it("shows one thought as itself until another groupable item arrives", () => {
   });
   expect(grouped.tail.map((item) => item.id)).toEqual([thought.id]);
   expect(grouped.groupsByHostId.get(thought.id)?.run.calls).toHaveLength(2);
+});
+
+it("keeps failed attempts, canceled commands and retries separate without double counting paths", () => {
+  const calls = [
+    toolCall("1", { type: "read", filePath: "weekly.md" }),
+    toolCall("2", { type: "read", filePath: "weekly.md" }),
+    toolCall("3", { type: "shell", command: "test", exitCode: 1 }),
+    toolCall("4", { type: "shell", command: "test", exitCode: 0 }),
+    toolCall("5", { type: "shell", command: "build" }, { status: "failed" }),
+    toolCall("6", { type: "shell", command: "build" }, { status: "canceled" }),
+  ];
+  expect(summarizeToolCalls(calls)).toMatchObject({
+    readFileCount: 1,
+    commandCount: 4,
+    failedCount: 2,
+  });
+  expect(indexWork(calls)).toEqual({
+    all: [0, 1, 2, 3, 4, 5],
+    files: [0, 1],
+    commands: [2, 3, 4, 5],
+    search: [],
+    failed: [2, 4],
+  });
 });

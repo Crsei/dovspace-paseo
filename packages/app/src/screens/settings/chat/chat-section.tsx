@@ -10,7 +10,8 @@ import {
 import { isNative } from "@/constants/platform";
 import { useAppSettings, type ChatDisplay } from "@/hooks/use-settings";
 
-const CHAT_DISPLAYS: readonly ChatDisplay[] = ["full", "collapseToolCalls", "collapseTurns"];
+import { CHAT_DISPLAYS } from "@/features/chat-view";
+import { ChatDisplayPreview } from "./chat-display-preview";
 
 export function ChatSection() {
   const { t } = useTranslation();
@@ -64,6 +65,7 @@ export function ChatSection() {
             />
           )}
         </SettingsCard>
+        <ChatDisplayPreview mode={settings.chatDisplay} />
       </SettingsSection>
     </View>
   );

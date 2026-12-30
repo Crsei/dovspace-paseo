@@ -42,7 +42,7 @@ import {
   type InlinePathTarget,
 } from "@/components/message";
 import { PlanCard } from "@/components/plan-card";
-import { getAssistantReply, getStreamItemMessageId, type StreamItem } from "@/types/stream";
+import { getStreamItemMessageId, type StreamItem } from "@/types/stream";
 import type { PendingMessageSubmission } from "@/composer/submission/model";
 import type { TurnPresentation } from "@/timeline/turn-liveness";
 import type { PendingPermission } from "@/types/shared";
@@ -852,6 +852,32 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
     const getToolCallGroup = useStableEvent((hostId: string) =>
       presentation.groupsByHostId.get(hostId),
     );
+    const renderGroupedCall = useCallback(
+      (call: Extract<StreamItem, { kind: "tool_call" | "thought" }>, isLast: boolean) => (
+        <React.Fragment key={call.id}>
+          {call.kind === "thought" ? (
+            // Reasoning is grouped only while Expand thinking is off, so an opened
+            // group shows each thought as a closed row like any other call.
+            <ThoughtSlot
+              itemId={call.id}
+              text={call.text}
+              status={call.status}
+              isLastInSequence={isLast}
+              defaultExpanded={false}
+              maxDetailHeight={GROUPED_TOOL_CALL_DETAIL_MAX_HEIGHT}
+              standalone={false}
+              onInlineDetailsExpandedChangeByItemId={setInlineDetailsExpanded}
+            />
+          ) : (
+            renderSingleToolCallItem(call, isLast, {
+              maxDetailHeight: GROUPED_TOOL_CALL_DETAIL_MAX_HEIGHT,
+              standalone: false,
+            })
+          )}
+        </React.Fragment>
+      ),
+      [renderSingleToolCallItem, setInlineDetailsExpanded],
+    );
     const renderToolCallItem = useCallback(
       (
         layoutItem: StreamLayoutItem,
@@ -870,39 +896,14 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
             expanded={expanded}
             isLastInSequence={layoutItem.isLastInToolSequence}
             onExpandedChange={setToolCallGroupExpanded}
-          >
-            {expanded
-              ? group.run.calls.map((call, index) => (
-                  <React.Fragment key={call.id}>
-                    {call.kind === "thought" ? (
-                      // Reasoning is grouped only while Expand thinking is off, so an opened
-                      // group shows each thought as a closed row like any other call.
-                      <ThoughtSlot
-                        itemId={call.id}
-                        text={call.text}
-                        status={call.status}
-                        isLastInSequence={index === group.run.calls.length - 1}
-                        defaultExpanded={false}
-                        maxDetailHeight={GROUPED_TOOL_CALL_DETAIL_MAX_HEIGHT}
-                        standalone={false}
-                        onInlineDetailsExpandedChangeByItemId={setInlineDetailsExpanded}
-                      />
-                    ) : (
-                      renderSingleToolCallItem(call, index === group.run.calls.length - 1, {
-                        maxDetailHeight: GROUPED_TOOL_CALL_DETAIL_MAX_HEIGHT,
-                        standalone: false,
-                      })
-                    )}
-                  </React.Fragment>
-                ))
-              : null}
-          </OverviewToolCallGroupView>
+            renderCall={renderGroupedCall}
+          />
         );
       },
       [
         expandedToolCallGroups,
         renderThoughtItem,
-        setInlineDetailsExpanded,
+        renderGroupedCall,
         getToolCallGroup,
         renderSingleToolCallItem,
         setToolCallGroupExpanded,
@@ -912,9 +913,10 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
     const Reply = React.useContext(AssistantPresentation);
     const renderStreamItemContent = useCallback(
       (item: StreamItem, layoutItem: StreamLayoutItem) => {
-        if (Reply) {
-          const message = getAssistantReply(item);
-          if (message) return <Reply text={message.text} phase={layoutItem.phase} />;
+        // Projected cards already own their fragment. Re-reading the original
+        // reply here would repeat the entire message for every rendered card.
+        if (Reply && item.kind === "assistant_message") {
+          return <Reply text={item.text} phase={layoutItem.phase} />;
         }
         switch (item.kind) {
           case "user_message":

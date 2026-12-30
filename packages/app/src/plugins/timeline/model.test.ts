@@ -1,3 +1,4 @@
+import { conversationTransform } from "@/features/pm-container/interactive-reply";
 import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
 import { QueryClient } from "@tanstack/react-query";
 import { describe, expect, it, vi } from "vitest";
@@ -222,5 +223,67 @@ describe("plugin timeline transforms", () => {
       phase: "streaming",
     });
     expect(transformed?.[0]?.id).toBe("summary");
+  });
+});
+
+describe("explicit interactive replies", () => {
+  function assistant(id: string, accept: boolean) {
+    const installed = plugin({ id, transform: () => undefined });
+    const transform = vi.fn(() =>
+      accept
+        ? { items: [{ type: "plugin" as const, kind: "reply", version: 1, data: {} }] }
+        : undefined,
+    );
+    installed.timelineTransformers = [
+      { id: "reply", query: { itemType: "assistant_message" }, transform },
+    ];
+    return { installed, transform };
+  }
+  it("leaves a product proposal intact when the conversation owns its reply", () => {
+    const generic = assistant("markdown", true);
+    const transform = conversationTransform([generic.installed], true);
+    for (const phase of ["streaming", "complete"] as const) {
+      const item = { type: "assistant_message" as const, text: '{"title":"draft","plans":[]}' };
+      expect(transform({ item, phase, sourceId: "proposal" })).toBeUndefined();
+    }
+    expect(generic.transform).not.toHaveBeenCalled();
+  });
+  for (const phase of ["streaming", "complete"] as const) {
+    it.each(["dovspace-ui", "orca-ui", "intelligent-ui"])(
+      "gives %s to its renderer once during " + phase,
+      (language) => {
+        const ui = assistant("dovspace-intelligent-ui", true);
+        const generic = assistant("better-paseo", true);
+        const transform = conversationTransform([generic.installed, ui.installed]);
+        const input = {
+          item: {
+            type: "assistant_message" as const,
+            text: "before\n```" + language + "\n{}\n```\nafter",
+          },
+          phase,
+          sourceId: "assistant",
+        };
+        expect(transform(input)?.map((item) => item.pluginId)).toEqual([ui.installed.id]);
+        expect(ui.transform).toHaveBeenCalledTimes(1);
+        expect(generic.transform).not.toHaveBeenCalled();
+        expect(conversationTransform([])(input)).toBeUndefined();
+      },
+    );
+  }
+  it("keeps normal order and offers declined examples to Markdown only once", () => {
+    const ui = assistant("dovspace-intelligent-ui", false);
+    const generic = assistant("markdown", true);
+    const transform = conversationTransform([generic.installed, ui.installed]);
+    for (const text of ["plain reply", "```ui\n{}\n```", "~~~~md\n```dovspace-ui\n{}\n```\n~~~~"]) {
+      expect(
+        transform({
+          item: { type: "assistant_message", text },
+          phase: "complete",
+          sourceId: "assistant",
+        })?.[0]?.pluginId,
+      ).toEqual("markdown");
+    }
+    expect(generic.transform).toHaveBeenCalledTimes(3);
+    expect(ui.transform).toHaveBeenCalledTimes(1);
   });
 });
