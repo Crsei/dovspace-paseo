@@ -1,0 +1,107 @@
+{
+  "release": "pm-projects-p12-20261229-0750",
+  "previous": "pm-documents-p1-20261229-0728",
+  "standalone": "c2d81a54fd32152151249a26a0d1905f3db6e3a93b3fadd26c0cda4293eb41ff",
+  "embedded": "3fc81b5ff2cdbe55d65b78607ef33ed6dc4a4e58ac43e7d36841362b257f4343",
+  "host": "e597f86faeb770e9e08438ff352c4c8e24ca59bcd080cc366e9f007a0758595e",
+  "browser": "Chrome 138.0.7204.92",
+  "node": "v24.21.0",
+  "testFiles": [
+    "project-list-model",
+    "project-overview-model",
+    "project-experience-model",
+    "read-project-summary",
+    "task-collection-model"
+  ],
+  "unit": {
+    "3224": 34,
+    "3225": 36,
+    "dev": 36,
+    "graph": 1,
+    "projectSummaryIntegration": 1
+  },
+  "published": {
+    "3224": {
+      "index": "c2d81a54fd32152151249a26a0d1905f3db6e3a93b3fadd26c0cda4293eb41ff",
+      "checked": 992,
+      "startup": 8,
+      "added": 223
+    },
+    "3225": {
+      "index": "3fc81b5ff2cdbe55d65b78607ef33ed6dc4a4e58ac43e7d36841362b257f4343",
+      "checked": 1013,
+      "startup": 8,
+      "added": 179
+    },
+    "8081": {
+      "index": "3fc81b5ff2cdbe55d65b78607ef33ed6dc4a4e58ac43e7d36841362b257f4343",
+      "checked": 1013,
+      "startup": 8,
+      "added": 179
+    }
+  },
+  "changedWebSources": {
+    "3224": [
+      "apps/web/src/features/pm/components/ProjectMark.tsx",
+      "apps/web/src/features/pm/markdown/TaskCollectionView.tsx",
+      "apps/web/src/features/pm/markdown/TaskDependencyGraph.tsx",
+      "apps/web/src/features/pm/markdown/page.tsx",
+      "apps/web/src/features/pm/service/project-brief.tsx",
+      "apps/web/src/features/pm/service/project-insight-panel.module.css",
+      "apps/web/src/features/pm/service/project-insight-panel.tsx",
+      "apps/web/src/features/pm/service/project-insights.ts",
+      "apps/web/src/features/pm/service/project-list-model.test.ts",
+      "apps/web/src/features/pm/service/project-list-model.ts",
+      "apps/web/src/features/pm/service/project-milestones.tsx",
+      "apps/web/src/features/pm/service/project-overview-model.test.ts",
+      "apps/web/src/features/pm/service/project-stage-control.module.css",
+      "apps/web/src/features/pm/service/project-stage-control.tsx",
+      "apps/web/src/features/pm/service/service-project-list.tsx",
+      "apps/web/src/features/pm/service/use-project-preview.ts",
+      "apps/web/src/views/pm/project-card-risk.tsx",
+      "apps/web/src/views/pm/project-collection-contracts.ts",
+      "apps/web/src/views/pm/project-collection-rows.tsx",
+      "apps/web/src/views/pm/project-collection.tsx",
+      "apps/web/src/views/pm/project-list-1.module.css",
+      "apps/web/src/views/pm/project-list-2-surface.tsx",
+      "apps/web/src/views/pm/project-list-2.module.css",
+      "apps/web/src/views/pm/project-list-3.module.css",
+      "apps/web/src/views/pm/project-list-4-surface.tsx",
+      "apps/web/src/views/pm/project-list-4.module.css",
+      "apps/web/src/views/pm/project-list-metrics.tsx",
+      "packages/ui/src/radix/data-region.tsx",
+      "packages/ui/src/radix/status-indicator.tsx"
+    ],
+    "3225": [
+      "apps/web/src/features/pm/markdown/TaskCollectionView.tsx",
+      "apps/web/src/features/pm/markdown/TaskDependencyGraph.tsx",
+      "apps/web/src/features/pm/markdown/page.tsx",
+      "apps/web/src/features/pm/service/project-brief.tsx",
+      "apps/web/src/features/pm/service/project-insight-panel.module.css",
+      "apps/web/src/features/pm/service/project-insight-panel.tsx",
+      "apps/web/src/features/pm/service/project-insights.ts",
+      "apps/web/src/features/pm/service/project-list-model.test.ts",
+      "apps/web/src/features/pm/service/project-list-model.ts",
+      "apps/web/src/features/pm/service/project-milestones.tsx",
+      "apps/web/src/features/pm/service/project-overview-model.test.ts",
+      "apps/web/src/features/pm/service/project-stage-control.module.css",
+      "apps/web/src/features/pm/service/project-stage-control.tsx",
+      "apps/web/src/features/pm/service/service-project-layout.module.css",
+      "apps/web/src/features/pm/service/service-project-layout.tsx",
+      "apps/web/src/features/pm/service/service-project-list.tsx",
+      "apps/web/src/features/pm/service/use-project-preview.ts",
+      "apps/web/src/views/pm/project-card-risk.tsx",
+      "apps/web/src/views/pm/project-collection-contracts.ts",
+      "apps/web/src/views/pm/project-collection-rows.tsx",
+      "apps/web/src/views/pm/project-collection.tsx",
+      "apps/web/src/views/pm/project-list-1.module.css",
+      "apps/web/src/views/pm/project-list-2-surface.tsx",
+      "apps/web/src/views/pm/project-list-2.module.css",
+      "apps/web/src/views/pm/project-list-3.module.css",
+      "apps/web/src/views/pm/project-list-4-surface.tsx",
+      "apps/web/src/views/pm/project-list-4.module.css",
+      "apps/web/src/views/pm/project-list-metrics.tsx",
+      "packages/ui/src/radix/status-indicator.tsx"
+    ]
+  }
+}

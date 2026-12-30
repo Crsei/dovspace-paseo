@@ -2,6 +2,7 @@
 // Capture both timestamps inside the PM frame so a busy fixture process cannot
 // stretch the browser interval while Playwright is waiting for a response.
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -9,10 +10,11 @@ import { datasets, withDatabase, withWorkspace } from "./projects-fixture.mjs";
 
 const repo = path.resolve(process.env.PM_REPO ?? "../project-management-agent-v4");
 const out = path.resolve(process.env.PROJECTS_OUT ?? "artifacts/projects");
-const builds = process.argv.slice(2).map((directory) => ({
-  pm: path.resolve(directory, "pm"),
-  paseo: path.resolve(directory, "paseo"),
-}));
+const builds = process.argv.slice(2).map((directory) => {
+  const pm = path.resolve(directory, "pm");
+  const embed = path.resolve(directory, "pm-embed");
+  return { pm, embed: existsSync(embed) ? embed : pm, paseo: path.resolve(directory, "paseo") };
+});
 assert.equal(
   builds.length,
   2,
@@ -140,7 +142,8 @@ try {
         for (const layout of ["cover", "browse", "table", "compact"])
           for (const mode of ["pm", "paseo"]) {
             for (const [i, build] of builds.entries()) {
-              Object.assign(roots, build);
+              roots.pm = mode === "pm" ? build.pm : build.embed;
+              roots.paseo = build.paseo;
               const key = { size, mode, layout, version: i === 0 ? "before" : "after" };
               console.log(size, mode, layout, key.version);
               await measureBuild(key, fixture, dataset.projects);

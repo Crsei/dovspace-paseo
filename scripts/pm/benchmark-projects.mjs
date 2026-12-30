@@ -9,13 +9,20 @@ import { datasets, withDatabase, withWorkspace } from "./projects-fixture.mjs";
 
 const host = path.resolve(process.env.PASEO_REPO ?? ".");
 const repo = path.resolve(process.env.PM_REPO ?? "../project-management-agent-v4");
-const roots = { pm: path.join(repo, "apps/web/dist"), paseo: path.join(host, "packages/app/dist") };
+const roots = {
+  pm: path.resolve(process.env.PM_FLOW_WEB ?? path.join(repo, "apps/web/dist")),
+  paseo: path.resolve(process.env.WB_PASEO ?? path.join(host, "packages/app/dist")),
+};
+const standalone = roots.pm;
+const embeddedWeb = path.resolve(process.env.PROJECTS_EMBED_WEB ?? standalone);
 const out = path.resolve(process.env.PROJECTS_OUT ?? "artifacts/projects");
 const layouts = ["cover", "browse", "table", "compact"];
 const viewport = { width: 1440, height: 900 };
 const search = ["PRJ-00", "PRJ-001", "PRJ-0", "PRJ-01", "PRJ-012", ""];
 const smoke = process.argv.includes("--smoke");
 const switches = process.argv.includes("--switch");
+const coldOnly = process.argv.includes("--cold-only");
+assert.ok(!coldOnly || !switches, "Choose cold starts or sidebar switches");
 const row =
   "[data-pm-project] h2 button, [data-pm-project-row] td:first-child button, [data-pm-summary-row]";
 const input = "[data-pm-toolbar-actions] input";
@@ -164,6 +171,8 @@ async function measure(browser, fixture, { mode, layout, projects, trial }) {
     );
     await frame.evaluate(() => document.fonts.ready.then(() => true));
     marks.push(["loaded", start, await paint()]);
+    // Cold starts stop before search or any transition into a project.
+    if (coldOnly) return await measurements();
     for (const query of search) {
       await frame.locator(input).fill(query);
       const expected = Array.from(
@@ -226,7 +235,7 @@ async function measure(browser, fixture, { mode, layout, projects, trial }) {
         )
         .click();
     }
-    await action("open", `[data-pm-project-workspace="${id}"] h1[title="${id}"]`);
+    await action("open", `[data-pm-project-workspace="${id}"] h1`);
     const back = await frame.evaluate(() => {
       const begin = performance.timeOrigin + performance.now();
       history.back();
@@ -244,35 +253,35 @@ async function measure(browser, fixture, { mode, layout, projects, trial }) {
           .locator(`a[data-navigation-close][href$="/projects/${target}"]`)
           .first()
           .click();
-        await action(
-          step ? "switch" : "enter",
-          `[data-pm-project-workspace="${target}"] h1[title="${target}"]`,
-        );
+        await action(step ? "switch" : "enter", `[data-pm-project-workspace="${target}"] h1`);
       }
     }
-    const app = await frame.evaluate(() => window.projectsStats);
-    const top = embedded ? await page.evaluate(() => window.projectsStats) : app;
-    assert.ok(app.commits.length > 0, "Missing PM React measurements");
-    assert.deepEqual(errors, []);
-    return marks
-      .filter(([phase]) => !switches || phase === "switch")
-      .map(([phase, begin, end]) => {
-        const between = (t) => t >= begin && t < end;
-        assert.ok(end > begin && begin >= start && end - begin < 60000);
-        const network = [...requests.values()];
-        const tasks = top.tasks.filter(([t]) => between(t));
-        return {
-          phase,
-          ms: Math.round(end - begin),
-          requests: network.filter((e) => between(e.at)).length,
-          api: network.filter((e) => e.api && between(e.at)).length,
-          bytes: network.reduce((n, e) => n + (between(e.end) ? e.bytes : 0), 0),
-          longTasks: tasks.length,
-          longMs: Math.round(tasks.reduce((sum, [, ms]) => sum + ms, 0)),
-          commits: app.commits.filter(between).length,
-          hostCommits: embedded ? top.commits.filter(between).length : 0,
-        };
-      });
+    return await measurements();
+    async function measurements() {
+      const app = await frame.evaluate(() => window.projectsStats);
+      const top = embedded ? await page.evaluate(() => window.projectsStats) : app;
+      assert.ok(app.commits.length > 0, "Missing PM React measurements");
+      assert.deepEqual(errors, []);
+      return marks
+        .filter(([phase]) => !switches || phase === "switch")
+        .map(([phase, begin, end]) => {
+          const between = (t) => t >= begin && t < end;
+          assert.ok(end > begin && begin >= start && end - begin < 60000);
+          const network = [...requests.values()];
+          const tasks = top.tasks.filter(([t]) => between(t));
+          return {
+            phase,
+            ms: Math.round(end - begin),
+            requests: network.filter((e) => between(e.at)).length,
+            api: network.filter((e) => e.api && between(e.at)).length,
+            bytes: network.reduce((n, e) => n + (between(e.end) ? e.bytes : 0), 0),
+            longTasks: tasks.length,
+            longMs: Math.round(tasks.reduce((sum, [, ms]) => sum + ms, 0)),
+            commits: app.commits.filter(between).length,
+            hostCommits: embedded ? top.commits.filter(between).length : 0,
+          };
+        });
+    }
   } finally {
     await context.close();
   }
@@ -294,13 +303,17 @@ try {
     pm: head(repo),
     paseo: head(host),
     pmIndex: await digest(roots.pm),
+    embedIndex: await digest(embeddedWeb),
     paseoIndex: await digest(roots.paseo),
     samples: [],
   };
-  const filename = smoke ? "smoke.json" : "samples.json";
+  const sequenceFile = smoke ? "smoke.json" : "samples.json";
+  const filename = coldOnly ? "cold.json" : sequenceFile;
   const destination = path.join(out, switches ? "switches.json" : filename);
   if (process.argv.includes("--resume")) {
     const previous = JSON.parse(await readFile(destination, "utf8"));
+    // Earlier samples used the same PM build in both modes.
+    previous.embedIndex ??= previous.pmIndex;
     for (const key of [
       "browser",
       "node",
@@ -310,6 +323,7 @@ try {
       "pm",
       "paseo",
       "pmIndex",
+      "embedIndex",
       "paseoIndex",
     ]) {
       assert.deepEqual(previous[key], report[key], `Cannot resume after changing ${key}`);
@@ -343,6 +357,7 @@ try {
               )
                 continue;
               const key = { size, layout, mode, trial };
+              roots.pm = mode === "pm" ? standalone : embeddedWeb;
               console.log("Measuring", size, layout, mode, trial + 1);
               const measurements = await measure(browser, fixture, {
                 ...key,

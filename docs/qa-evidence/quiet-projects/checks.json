@@ -1,0 +1,1564 @@
+{
+  "captures": [
+    {
+      "page": "projects",
+      "width": 1440,
+      "version": "before",
+      "sha256": "d622772a870cb0a975ed306f8f62a8c25c7fd026aa2bcec7ec90bbffb7d33ee3",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "projects",
+      "width": 1440,
+      "version": "after",
+      "sha256": "7869cfb6c1d0505da7b0865896c99d34fc253377d6b1c0753c4002afb36afa2b",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "projects",
+      "width": 390,
+      "version": "before",
+      "sha256": "5f8714c55918f4f9a560c335c027f677d0b78555bf2987494541151232793e7c",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "projects",
+      "width": 390,
+      "version": "after",
+      "sha256": "44472f359afe29d45bac2ed3e3c55999e06bb295b9be66b320651c9117322589",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "projects-table",
+      "width": 1440,
+      "version": "before",
+      "sha256": "e1d63cf4d5dd965469e5c12a0503c1159c8de00cc02deff0bc19d844ea730422",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "projects-table",
+      "width": 1440,
+      "version": "after",
+      "sha256": "ac3f447256342b15ad76fe4f55ba77a4a060579f1f5443249552f6702ffc1724",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "projects-table",
+      "width": 390,
+      "version": "before",
+      "sha256": "acbc84a3ccd70b924f0386011d6bf5bca0dc4958b5f076d3671519ed56779215",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "projects-table",
+      "width": 390,
+      "version": "after",
+      "sha256": "ec79b04ca073f490ccd304064976ab67d7d0316b7ddcc8f5e60d60032624b3d2",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "projects-compact",
+      "width": 1440,
+      "version": "before",
+      "sha256": "58e61118c710324a9cd00942b93d8a2c8290170c3b60aa575c52f0f1d5570c84",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "projects-compact",
+      "width": 1440,
+      "version": "after",
+      "sha256": "c51afaffb0ea8e61d1c43d5cc0a360ace20cc8aec13b79ea87b0e28223076aa5",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "projects-compact",
+      "width": 390,
+      "version": "before",
+      "sha256": "0fa38e98577ee30d9e6cfaf4be596826a5dbbb3ee09343c67b2dfed4ecaf850d",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "projects-compact",
+      "width": 390,
+      "version": "after",
+      "sha256": "566a3556b312eaf6740ff983e1aca3b100727fe9253e12a9a8e2f511465e4802",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "projects-browse",
+      "width": 1440,
+      "version": "before",
+      "sha256": "64aa83a4e62356bf455da8c71e1f52ad2c27f6977d0620d8377d98e9b8b83639",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "projects-browse",
+      "width": 1440,
+      "version": "after",
+      "sha256": "a4331d56ed6645d7e7e358f016e1006d6b81772508f1e99fe3967b9fd79a4287",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "projects-browse",
+      "width": 390,
+      "version": "before",
+      "sha256": "26a066c61ba51d55a4c64d91cf3a297339412528fc5beb5f5e90c1469958a726",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "projects-browse",
+      "width": 390,
+      "version": "after",
+      "sha256": "ba9577f2ab25335f3c72bf392a1665cc200a788da9e0d1fd49899b295e0f6d45",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "project-overview",
+      "width": 1440,
+      "version": "before",
+      "sha256": "5730f2f223ef2d8daf60ecac75e6d09739c6fce051b3bca1331e1a24a2aafaa6",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "project-overview",
+      "width": 1440,
+      "version": "after",
+      "sha256": "20a6fd0de5c60db3f272755a09ff3e407445e936de9f3c66e63ea1f689d9474c",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "project-overview",
+      "width": 390,
+      "version": "before",
+      "sha256": "19835cec885bd6cee4aaeebc019e22cc148122e9d75cd47ed02a65ff8c871045",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "project-overview",
+      "width": 390,
+      "version": "after",
+      "sha256": "5d24616ad90001785a4ccc7efb18104cd1092fcf74e621d0cbb6a5c92ee7fcdb",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "project-board",
+      "width": 1440,
+      "version": "before",
+      "sha256": "7390ee8b6a00d86424486907ccd22d9ff35e5042879e2649435c4af2734fb34d",
+      "agentUnavailable": 2
+    },
+    {
+      "page": "project-board",
+      "width": 1440,
+      "version": "after",
+      "sha256": "4033eab09c533a96d435142bec9bac78ccda60c541cd804bff6f428459585596",
+      "agentUnavailable": 2
+    },
+    {
+      "page": "project-board",
+      "width": 390,
+      "version": "before",
+      "sha256": "9c074b8dcbeff9af4e8f57302f8541a1065790cc0f92713a61e31496120ad433",
+      "agentUnavailable": 3
+    },
+    {
+      "page": "project-board",
+      "width": 390,
+      "version": "after",
+      "sha256": "b97ad41305e07a8f57039e1a43ba06043e46bf3fb08c51fa154cff84519ccd5d",
+      "agentUnavailable": 2
+    },
+    {
+      "page": "demo-board",
+      "width": 1440,
+      "version": "before",
+      "sha256": "ae3ee51e8af881188fa5e2b6452da8c2ce53d53b9dcfd23aeb2aa1a7b3001003",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "demo-board",
+      "width": 1440,
+      "version": "after",
+      "sha256": "9d946f7992078f318ea9401be3b919ff1c9cce999fa4931a58b1058a9358a2ff",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "demo-board",
+      "width": 390,
+      "version": "before",
+      "sha256": "19c7347d251d11de5d68bd6d0f65e91bc0332a1d3c64c224685d27aaf9a3e6cf",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "demo-board",
+      "width": 390,
+      "version": "after",
+      "sha256": "a46e2176eacd57f6c280edcd81a3e0b33546e6ae7ce12a886fac82fd579befb3",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "project-issues",
+      "width": 1440,
+      "version": "before",
+      "sha256": "5e1d3a0603a01b5f18313eca59583d0311195816653b856491ad310935dfa49c",
+      "agentUnavailable": 2
+    },
+    {
+      "page": "project-issues",
+      "width": 1440,
+      "version": "after",
+      "sha256": "cd1c3a93ae01cac5306a3e32939bb6323e0384e30efadc012c7678d0751d0f1e",
+      "agentUnavailable": 2
+    },
+    {
+      "page": "project-issues",
+      "width": 390,
+      "version": "before",
+      "sha256": "1aa97cd01304feeafd91acf1cca2696acc1166daf886312dd42d538128e2652c",
+      "agentUnavailable": 2
+    },
+    {
+      "page": "project-issues",
+      "width": 390,
+      "version": "after",
+      "sha256": "953ee2ae43dca244dd0ce0d6e19369115383b601c3536cf134d068633f0a6502",
+      "agentUnavailable": 2
+    },
+    {
+      "page": "workspace-issues",
+      "width": 1440,
+      "version": "before",
+      "sha256": "63312e77c7e07f0f332f2664c1edfbc91a20464087da0963e016f32577c479d5",
+      "agentUnavailable": 2
+    },
+    {
+      "page": "workspace-issues",
+      "width": 1440,
+      "version": "after",
+      "sha256": "1e1b05af27cc10a8387c886acc0f7ef94da4ff69cd6bb7b58cb523212623e00b",
+      "agentUnavailable": 2
+    },
+    {
+      "page": "workspace-issues",
+      "width": 390,
+      "version": "before",
+      "sha256": "d26f8ad9a94675b9e183aa256d6485f710db83534b047e730ae9a1abe04b818b",
+      "agentUnavailable": 2
+    },
+    {
+      "page": "workspace-issues",
+      "width": 390,
+      "version": "after",
+      "sha256": "0da4d8182c8989b0e5110764bbbf8fb2957d242e3a9ab9355650886aed2891f4",
+      "agentUnavailable": 2
+    },
+    {
+      "page": "sessions",
+      "width": 1440,
+      "version": "before",
+      "sha256": "7e6ee4f5db41f58216eaddfc9a73ee100f346b16b5e5ae286e2120f64d6095dc",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "sessions",
+      "width": 1440,
+      "version": "after",
+      "sha256": "393216d9b426af24b59dc6b5e982e0b97347c5f520b6cff52c234feab9e3f283",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "sessions",
+      "width": 390,
+      "version": "before",
+      "sha256": "82287257f2ab2a681f91cbc710789c495b76f0bc1fa2db6146acd5ce89eb7969",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "sessions",
+      "width": 390,
+      "version": "after",
+      "sha256": "3cb73c78b07efcbac2e3b32968e973434cc896a6dbd33070298f3b014de13f1b",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "workbench",
+      "width": 1440,
+      "version": "before",
+      "sha256": "a399a2a3e73a9369ffe6119412fa025be82a3f4b386f6dde580d91e8f5a1082b",
+      "agentUnavailable": 1
+    },
+    {
+      "page": "workbench",
+      "width": 1440,
+      "version": "after",
+      "sha256": "e9d51cec9e01df5888013066d598a978ef0786d01c43338abf3d5ea049b7e33c",
+      "agentUnavailable": 1
+    },
+    {
+      "page": "workbench",
+      "width": 390,
+      "version": "before",
+      "sha256": "b0b90b21e6c1d497673544439ab7530b95ffe68aa700e653eec48970942685b9",
+      "agentUnavailable": 1
+    },
+    {
+      "page": "workbench",
+      "width": 390,
+      "version": "after",
+      "sha256": "85887b28d4c7a23c417e5f6d848edc28133cd8844df9e8dda19dd6119bf3123d",
+      "agentUnavailable": 1
+    },
+    {
+      "page": "project-entity",
+      "width": 1440,
+      "version": "before",
+      "sha256": "38f87a63e3ba8e8a17ac43dd1482cf586e88ec69beb68806cd68a3ee38ebfe2e",
+      "agentUnavailable": 1
+    },
+    {
+      "page": "project-entity",
+      "width": 1440,
+      "version": "after",
+      "sha256": "eff6fbe882293665980bac31821994b7e20e214a4268b19c05a329ae79b1a899",
+      "agentUnavailable": 1
+    },
+    {
+      "page": "project-entity",
+      "width": 390,
+      "version": "before",
+      "sha256": "e9f5ae657d83d56d9f1c1e87bed8c4428b9592f564707618e44ff25d4891eda9",
+      "agentUnavailable": 1
+    },
+    {
+      "page": "project-entity",
+      "width": 390,
+      "version": "after",
+      "sha256": "8bb826503b414a88bfd876f45a74dc7ed4d0de39352e2f6acadcb8bffba6b788",
+      "agentUnavailable": 1
+    },
+    {
+      "page": "design",
+      "width": 1440,
+      "version": "before",
+      "sha256": "daadee96dd5a7fb9d8cc37a75abf0b694e0954dcaf92605e5438df619dc69ee7",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "design",
+      "width": 1440,
+      "version": "after",
+      "sha256": "e40c52e698d04029ffd8126d3cda2f20586291ac87b4ac8f67d50cb6d6f5227f",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "design",
+      "width": 390,
+      "version": "before",
+      "sha256": "f0c41493657810e3832fca4aea390f75b71fae08963267740e2a7f8c81eae28f",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "design",
+      "width": 390,
+      "version": "after",
+      "sha256": "8f0881317a001f3f62413f24e3a7d2ae653c1c1996360c1a103d577812f6d00a",
+      "agentUnavailable": 0
+    },
+    {
+      "page": "site-home",
+      "width": 1440,
+      "version": "before",
+      "sha256": "c572017dc7d7c2bcd5e3abd99a5d85d51e254bcf9519b14cda8f8d6d216ecda0"
+    },
+    {
+      "page": "site-home",
+      "width": 1440,
+      "version": "after",
+      "sha256": "307645b1adae2b4fb5ef98f35324ecd4b12678a8037d22203659b8ae365dfe85"
+    },
+    {
+      "page": "site-home",
+      "width": 390,
+      "version": "before",
+      "sha256": "64f12bee3c78210ff9a80f0c5674888dca19692f66c0f79dea16766a68059f6c"
+    },
+    {
+      "page": "site-home",
+      "width": 390,
+      "version": "after",
+      "sha256": "d619645434141230dc3e50537eb87adcf346dffa64cb5647a0887e9c944f1411"
+    },
+    {
+      "page": "site-get-started",
+      "width": 1440,
+      "version": "before",
+      "sha256": "e7ba06d3a793c2459f09c71cb6f7052726868e9b9182a4358384f3dc80a9b1db"
+    },
+    {
+      "page": "site-get-started",
+      "width": 1440,
+      "version": "after",
+      "sha256": "f2ebe82a87206591867ef249ff4bd3d30ccc23928ae0735a7e0e8b5987928138"
+    },
+    {
+      "page": "site-get-started",
+      "width": 390,
+      "version": "before",
+      "sha256": "a1b242653359140a5424bda2d19d13c73cd5d9d5686cd52bab5ab50bfe459707"
+    },
+    {
+      "page": "site-get-started",
+      "width": 390,
+      "version": "after",
+      "sha256": "9d96aef0944c14866f1f0a8b3525b29ccf03621d8ecc760baaec32f4a3737bb7"
+    },
+    {
+      "page": "site-desktop",
+      "width": 1440,
+      "version": "before",
+      "sha256": "a12667143502b4d20733d9a3386ff3276d7e82e341b5f357c1b89a3626fb69b3"
+    },
+    {
+      "page": "site-desktop",
+      "width": 1440,
+      "version": "after",
+      "sha256": "b4d7934d13bcead933154367f4150ace20d2518e79062460e2e6b3e2cf94df1a"
+    },
+    {
+      "page": "site-desktop",
+      "width": 390,
+      "version": "before",
+      "sha256": "358a7d347b0b61f1f15862938209fcfc93f00732cdd450364b2e44b5cc4ee57d"
+    },
+    {
+      "page": "site-desktop",
+      "width": 390,
+      "version": "after",
+      "sha256": "6090913e55f715717e1ebece597ccd1d945cb6abc5440e6855fe1a2415bd67d5"
+    },
+    {
+      "page": "site-download",
+      "width": 1440,
+      "version": "before",
+      "sha256": "2365b5cdd2127efcf7f3dad0a95255464e68bf146db49f738f9eb3a68f069c30"
+    },
+    {
+      "page": "site-download",
+      "width": 1440,
+      "version": "after",
+      "sha256": "539dbe8d2be0d6fc5a126d1b05b6b9492534ccb9d4500515b787b76ab7c9eb46"
+    },
+    {
+      "page": "site-download",
+      "width": 390,
+      "version": "before",
+      "sha256": "4c45bf201a832cd3a3b6688396345991be150b936fc71acb40656edc66f8ad69"
+    },
+    {
+      "page": "site-download",
+      "width": 390,
+      "version": "after",
+      "sha256": "6e378c5fab292152b6bea832dd33087603e92246b239f52d6b961e7006e31e75"
+    },
+    {
+      "page": "site-plans",
+      "width": 1440,
+      "version": "before",
+      "sha256": "9e49f15551d7c84f30f0d3289d00a396953a1c0a399aa08d4803f48fbafee9a2"
+    },
+    {
+      "page": "site-plans",
+      "width": 1440,
+      "version": "after",
+      "sha256": "8e8e49c147b7979adbb67cf1bec5a7b7dd4a30923efc33a18b3a0d45adaf9c8d"
+    },
+    {
+      "page": "site-plans",
+      "width": 390,
+      "version": "before",
+      "sha256": "6fe9d2066f6847cf58c2c7c1627cb62020544feb13a584b0bd4bcca183c5a608"
+    },
+    {
+      "page": "site-plans",
+      "width": 390,
+      "version": "after",
+      "sha256": "48fcada101e2cbf2243240dcec2fe7ff7c880162afbad8fe95e87d8ae510ab67"
+    },
+    {
+      "page": "site-security",
+      "width": 1440,
+      "version": "before",
+      "sha256": "7fd139e12c6005168f50ee328e0e35d54684cce44009ce38359f304257c5801c"
+    },
+    {
+      "page": "site-security",
+      "width": 1440,
+      "version": "after",
+      "sha256": "7793e9c8c2ece2cc86712167a16bd58638d59cd1de88c431937f97e5e9d1674a"
+    },
+    {
+      "page": "site-security",
+      "width": 390,
+      "version": "before",
+      "sha256": "f25da7a4c1bc1758f72052fd08cb55ac5899b05f6f05d977a14cd58135cad7d7"
+    },
+    {
+      "page": "site-security",
+      "width": 390,
+      "version": "after",
+      "sha256": "167f9d5b122820789318e9882cdcc53f5cf99ba33a9a3790741392d2321d4411"
+    }
+  ],
+  "ui": {
+    "log": [
+      "1440 baseline",
+      "1440 display toggles, order, persistence, labels",
+      "1440 list, stage popover, columns",
+      "1440 search by hidden ID, filters, more, hover, star and unstar",
+      "1440 two native PATCH updates + reload, restored planned 3/3",
+      "1440 opened project and returned",
+      "390 baseline",
+      "390 display toggles, order, persistence, labels",
+      "390 list, stage popover, columns",
+      "390 search by hidden ID, filters, more",
+      "390 two native PATCH updates + reload, restored planned 3/3",
+      "390 opened project and returned"
+    ],
+    "errs": []
+  },
+  "responsive": {
+    "checks": [
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "cover",
+        "width": 1440,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(96, 99, 107)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "cover",
+        "width": 1024,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(96, 99, 107)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "cover",
+        "width": 991,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(96, 99, 107)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "cover",
+        "width": 900,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(96, 99, 107)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "cover",
+        "width": 768,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(96, 99, 107)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "cover",
+        "width": 767,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(96, 99, 107)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "cover",
+        "width": 640,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(96, 99, 107)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "cover",
+        "width": 390,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(96, 99, 107)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "cover",
+        "width": 360,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(96, 99, 107)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "cover",
+        "width": 320,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(96, 99, 107)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "table",
+        "width": 1440,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(32, 33, 36)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "table",
+        "width": 1024,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(32, 33, 36)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "table",
+        "width": 991,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(32, 33, 36)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "table",
+        "width": 900,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(32, 33, 36)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "table",
+        "width": 768,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(32, 33, 36)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "table",
+        "width": 767,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(32, 33, 36)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "table",
+        "width": 640,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(32, 33, 36)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "table",
+        "width": 390,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(32, 33, 36)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "table",
+        "width": 360,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(32, 33, 36)",
+        "titleClip": 0
+      },
+      {
+        "locale": "zh-CN",
+        "theme": "light",
+        "mode": "table",
+        "width": 320,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "进行中",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(32, 33, 36)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "cover",
+        "width": 1440,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(176, 176, 168)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "cover",
+        "width": 1024,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(176, 176, 168)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "cover",
+        "width": 991,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(176, 176, 168)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "cover",
+        "width": 900,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(176, 176, 168)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "cover",
+        "width": 768,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(176, 176, 168)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "cover",
+        "width": 767,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(176, 176, 168)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "cover",
+        "width": 640,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(176, 176, 168)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "cover",
+        "width": 390,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(176, 176, 168)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "cover",
+        "width": 360,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(176, 176, 168)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "cover",
+        "width": 320,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(176, 176, 168)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "table",
+        "width": 1440,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(236, 236, 232)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "table",
+        "width": 1024,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(236, 236, 232)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "table",
+        "width": 991,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(236, 236, 232)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "table",
+        "width": 900,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(236, 236, 232)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "table",
+        "width": 768,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 30,
+        "color": "rgb(236, 236, 232)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "table",
+        "width": 767,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(236, 236, 232)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "table",
+        "width": 640,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(236, 236, 232)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "table",
+        "width": 390,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(236, 236, 232)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "table",
+        "width": 360,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(236, 236, 232)",
+        "titleClip": 0
+      },
+      {
+        "locale": "en",
+        "theme": "dark",
+        "mode": "table",
+        "width": 320,
+        "overflow": 0,
+        "scroll": 0,
+        "stage": "Active",
+        "clip": 0,
+        "h": 44,
+        "color": "rgb(236, 236, 232)",
+        "titleClip": 0
+      }
+    ],
+    "errs": []
+  },
+  "site": {
+    "chrome": "138.0.7204.92",
+    "checks": [
+      {
+        "route": "get-started",
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "text": "开始使用 Dovspace",
+        "pageHeight": 6647,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "desktop",
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "text": "在桌面运行 Dovspace",
+        "pageHeight": 4775,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "home",
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "text": "把任务交给 Agent，把验收留给人。",
+        "pageHeight": 5156,
+        "noImage": false,
+        "imageTop": 523.921875,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "desktop",
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "text": "在桌面运行 Dovspace",
+        "pageHeight": 6043,
+        "noImage": false,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "get-started",
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "text": "开始使用 Dovspace",
+        "pageHeight": 8604,
+        "noImage": false,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "home",
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "text": "把任务交给 Agent，\n把验收留给人。",
+        "pageHeight": 6891,
+        "noImage": false,
+        "imageTop": 461.515625,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "desktop",
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "text": "在桌面运行 Dovspace",
+        "pageHeight": 4705,
+        "noImage": false,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "get-started",
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "text": "开始使用 Dovspace",
+        "pageHeight": 6668,
+        "noImage": false,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "desktop",
+        "width": 900,
+        "height": 900,
+        "overflow": 0,
+        "text": "在桌面运行 Dovspace",
+        "pageHeight": 5114,
+        "noImage": false,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "home",
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "text": "把任务交给 Agent，把验收留给人。",
+        "pageHeight": 6095,
+        "noImage": false,
+        "imageTop": 443.390625,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "get-started",
+        "width": 900,
+        "height": 900,
+        "overflow": 0,
+        "text": "开始使用 Dovspace",
+        "pageHeight": 7261,
+        "noImage": false,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "desktop",
+        "width": 901,
+        "height": 900,
+        "overflow": 0,
+        "text": "在桌面运行 Dovspace",
+        "pageHeight": 5032,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "home",
+        "width": 900,
+        "height": 900,
+        "overflow": 0,
+        "text": "把任务交给 Agent，把验收留给人。",
+        "pageHeight": 5729,
+        "noImage": false,
+        "imageTop": 449.34375,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "get-started",
+        "width": 901,
+        "height": 900,
+        "overflow": 0,
+        "text": "开始使用 Dovspace",
+        "pageHeight": 7236,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "desktop",
+        "width": 1024,
+        "height": 900,
+        "overflow": 0,
+        "text": "在桌面运行 Dovspace",
+        "pageHeight": 5017,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "home",
+        "width": 901,
+        "height": 900,
+        "overflow": 0,
+        "text": "把任务交给 Agent，把验收留给人。",
+        "pageHeight": 4974,
+        "noImage": false,
+        "imageTop": 453.453125,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "get-started",
+        "width": 1024,
+        "height": 900,
+        "overflow": 0,
+        "text": "开始使用 Dovspace",
+        "pageHeight": 7020,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "desktop",
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "text": "在桌面运行 Dovspace",
+        "pageHeight": 4819,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "home",
+        "width": 1024,
+        "height": 900,
+        "overflow": 0,
+        "text": "把任务交给 Agent，把验收留给人。",
+        "pageHeight": 4932,
+        "noImage": false,
+        "imageTop": 466.78125,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "get-started",
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "text": "开始使用 Dovspace",
+        "pageHeight": 6662,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "home",
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "text": "把任务交给 Agent，把验收留给人。",
+        "pageHeight": 5200,
+        "noImage": false,
+        "imageTop": 538.1875,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "security",
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "text": "安全与运维",
+        "pageHeight": 4917,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "plans",
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "text": "费用与服务规划",
+        "pageHeight": 2921,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "download",
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "text": "桌面下载与发行记录",
+        "pageHeight": 4003,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "plans",
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "text": "费用与服务规划",
+        "pageHeight": 3455,
+        "noImage": false,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "security",
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "text": "安全与运维",
+        "pageHeight": 6549,
+        "noImage": false,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "download",
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "text": "桌面下载与发行记录",
+        "pageHeight": 7890,
+        "noImage": false,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "plans",
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "text": "费用与服务规划",
+        "pageHeight": 2862,
+        "noImage": false,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "plans",
+        "width": 900,
+        "height": 900,
+        "overflow": 0,
+        "text": "费用与服务规划",
+        "pageHeight": 3031,
+        "noImage": false,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "security",
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "text": "安全与运维",
+        "pageHeight": 4908,
+        "noImage": false,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "download",
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "text": "桌面下载与发行记录",
+        "pageHeight": 5822,
+        "noImage": false,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "plans",
+        "width": 901,
+        "height": 900,
+        "overflow": 0,
+        "text": "费用与服务规划",
+        "pageHeight": 2977,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "security",
+        "width": 900,
+        "height": 900,
+        "overflow": 0,
+        "text": "安全与运维",
+        "pageHeight": 5476,
+        "noImage": false,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "download",
+        "width": 900,
+        "height": 900,
+        "overflow": 0,
+        "text": "桌面下载与发行记录",
+        "pageHeight": 5605,
+        "noImage": false,
+        "toggle": true,
+        "wide": []
+      },
+      {
+        "route": "plans",
+        "width": 1024,
+        "height": 900,
+        "overflow": 0,
+        "text": "费用与服务规划",
+        "pageHeight": 2905,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "security",
+        "width": 901,
+        "height": 900,
+        "overflow": 0,
+        "text": "安全与运维",
+        "pageHeight": 5422,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "download",
+        "width": 901,
+        "height": 900,
+        "overflow": 0,
+        "text": "桌面下载与发行记录",
+        "pageHeight": 5526,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "plans",
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "text": "费用与服务规划",
+        "pageHeight": 2965,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "security",
+        "width": 1024,
+        "height": 900,
+        "overflow": 0,
+        "text": "安全与运维",
+        "pageHeight": 5293,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "download",
+        "width": 1024,
+        "height": 900,
+        "overflow": 0,
+        "text": "桌面下载与发行记录",
+        "pageHeight": 4190,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "security",
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "text": "安全与运维",
+        "pageHeight": 4961,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      },
+      {
+        "route": "download",
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "text": "桌面下载与发行记录",
+        "pageHeight": 4005,
+        "noImage": false,
+        "toggle": false,
+        "wide": []
+      }
+    ],
+    "errors": []
+  },
+  "siteInteractions": {
+    "chrome": "138.0.7204.92",
+    "checks": [
+      ["home", 1440, "skip / resources / Esc / focus / reduced motion"],
+      [1440, "cards / list / originals"],
+      ["home", 1440, "tabs / screenshot pairs / case deep link / originals / FAQ / hero CTA"],
+      ["get-started", 1440, "skip / resources / Esc / focus / reduced motion"],
+      ["get-started", 1440, "10 section links / actions / code / details"],
+      ["desktop", 1440, "skip / resources / Esc / focus / reduced motion"],
+      ["desktop", 1440, "7 section links / actions / code / details"],
+      ["download", 1440, "skip / resources / Esc / focus / reduced motion"],
+      ["download", 1440, "disabled downloads / evidence / pre"],
+      ["plans", 1440, "skip / resources / Esc / focus / reduced motion"],
+      ["plans", 1440, "4 section links / actions / code / details"],
+      ["security", 1440, "skip / resources / Esc / focus / reduced motion"],
+      ["security", 1440, "8 section links / actions / code / details"],
+      [1440, "no JavaScript / 6 routes / disclosure / all panels"],
+      ["home", 390, "skip / resources / Esc / focus / reduced motion"],
+      [390, "cards / list / originals"],
+      ["home", 390, "tabs / screenshot pairs / case deep link / originals / FAQ / hero CTA"],
+      ["get-started", 390, "skip / resources / Esc / focus / reduced motion"],
+      ["get-started", 390, "10 section links / actions / code / details"],
+      ["desktop", 390, "skip / resources / Esc / focus / reduced motion"],
+      ["desktop", 390, "7 section links / actions / code / details"],
+      ["download", 390, "skip / resources / Esc / focus / reduced motion"],
+      ["download", 390, "disabled downloads / evidence / pre"],
+      ["plans", 390, "skip / resources / Esc / focus / reduced motion"],
+      ["plans", 390, "4 section links / actions / code / details"],
+      ["security", 390, "skip / resources / Esc / focus / reduced motion"],
+      ["security", 390, "8 section links / actions / code / details"],
+      [390, "no JavaScript / 6 routes / disclosure / all panels"],
+      ["900/901", "resize and mobile menu navigation"]
+    ],
+    "errors": []
+  }
+}

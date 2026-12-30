@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dovspace · 项目与状态设计对照</title>
+<style>
+*{box-sizing:border-box}body{background:#fff;color:#202124;max-width:1920px;margin:auto;padding:24px 3%;font:14px/1.65 system-ui,sans-serif}
+header,nav,footer,.group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,nav,footer{justify-content:space-between}
+h1{font-size:21px;margin:0;font-weight:600}h2{font-size:17px;margin:0}p{color:#60636b;margin:8px 0 16px}
+nav{padding:12px 0;margin:12px 0 20px;border-block:1px solid #e5e5e8}
+button,select{font:inherit;padding:7px 12px;min-height:40px;border:none;color:#202124;cursor:pointer;background:#fff;border-radius:6px}
+button:hover,select:hover{background:#f4f4f6}button[aria-pressed=true]{background:#e9e9ed;font-weight:600}select{border:1px solid #e5e5e8}
+:focus-visible{outline:2px solid #6366d1;outline-offset:2px}
+figure{margin:0;min-width:0}figcaption{font-size:13px;color:#60636b;margin-bottom:6px}
+#views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,450px),1fr));gap:14px}
+#views.phone{display:flex;justify-content:center;flex-wrap:wrap}#views.phone figure{width:min(100%,390px)}
+a{color:#414796;text-underline-offset:3px}img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #e5e5e8}
+footer{margin:16px 0;padding-top:12px;border-top:1px solid #e5e5e8}
+@media(max-width:700px){button,select{min-height:44px}body{padding:16px}}
+</style>
+<header><h1>Dovspace　项目与状态设计对照</h1><span>2026.12.25　·　Chrome</span></header>
+<nav>
+  <select aria-label="页面"></select>
+  <div class="group" id="size"><button value="1440">桌面</button><button value="390">手机视口</button></div>
+  <div class="group" id="mode"><button value="pair">前后对照</button><button value="after">改后大图</button><button value="before">改前大图</button></div>
+</nav>
+<main>
+<h2 aria-live="polite"></h2><p id="note"></p>
+<div id="views"></div>
+</main>
+<footer><button id="prev">← 上一页</button><span id="count"></span><button id="next">下一页 →</button></footer>
+<div class="group" id="more"><span>交互细节</span></div>
+<p>使用左右方向键换页，点击图片查看原尺寸。所有项目与成员来自隔离环境。任务与执行、Agent 会话使用模拟事件展示。其他任务页保留了未连接 Agent 服务的提示。</p>
+<script>
+const items=[
+  [
+    "projects",
+    "项目卡片",
+    "项目名在首行。保留阶段、截止日期、头像，以及一条细进度和一个完成分数。"
+  ],
+  [
+    "projects-table",
+    "项目列表",
+    "阶段和任务分别成列。按需打开健康、里程碑、团队和更新时间。"
+  ],
+  [
+    "projects-compact",
+    "任务摘要",
+    "项目名称保留完整可用宽度。任务数量去掉外框，摘要里的任务状态复用同一套图形。"
+  ],
+  [
+    "projects-browse",
+    "项目浏览",
+    "用轻量阶段标记和单一进度分数，保留描述和时间。"
+  ],
+  [
+    "project-overview",
+    "项目概览",
+    "阶段沿用项目工作流。概览保留进度、风险和里程碑的详细统计。"
+  ],
+  [
+    "project-board",
+    "任务看板",
+    "按状态分组时由列标题说明阶段。无关联运行的卡片省去重复的状态行。"
+  ],
+  [
+    "demo-board",
+    "任务与执行",
+    "接入合成会话数据，核对任务阶段与执行状态分别可见。单次执行仅显示一份摘要。"
+  ],
+  [
+    "project-issues",
+    "项目任务",
+    "状态图形与看板一致。待审阅数量改为轻量提示。"
+  ],
+  [
+    "workspace-issues",
+    "全部任务",
+    "跨项目上下文仍可见，待审阅操作和标题焦点分开。"
+  ],
+  [
+    "sessions",
+    "Agent 会话",
+    "这里使用六条合成事件检查多种运行状态。执行结束与业务验收分开呈现。"
+  ],
+  [
+    "workbench",
+    "工作台",
+    "用形状区分受阻、未开始、进行中与完成。保留正式签核说明。"
+  ],
+  [
+    "project-entity",
+    "任务详情",
+    "检查全局色板对正文、属性区和验收条件的影响。保留原有编辑路径。"
+  ],
+  [
+    "design",
+    "设置 · 设计系统",
+    "对照六种标准示例与实际任务工作流示例。样例中的状态不自动加入业务流程。"
+  ],
+  [
+    "site-home",
+    "宣传站 · 首页",
+    "同一批隔离数据，支持在卡片、列表实拍间切换。站点不写入 PM。"
+  ],
+  [
+    "site-get-started",
+    "宣传站 · 开始使用",
+    "核对指南目录、起点操作和正文对比度。"
+  ],
+  [
+    "site-desktop",
+    "宣传站 · 桌面运行",
+    "核对桌面说明和发行提示。"
+  ],
+  [
+    "site-download",
+    "宣传站 · 下载",
+    "核对版本、历史记录和禁用安装入口。"
+  ],
+  [
+    "site-plans",
+    "宣传站 · 费用",
+    "核对费用、规划和问答的层级。"
+  ],
+  [
+    "site-security",
+    "宣传站 · 安全",
+    "核对权限说明、插件与模型数据范围。"
+  ]
+], extra=[["tint", "彩色标签"], ["stage", "阶段菜单"], ["display", "显示与排序"], ["dark-cover", "深色卡片"], ["dark-table", "深色列表"]];
+const el=id=>document.getElementById(id),select=document.querySelector("select");
+for(const [key,label] of items) select.add(new Option(label,key));
+let width="1440",mode="pair",index=0;
+function draw(){
+ index=Math.max(0,items.findIndex(x=>x[0]===location.hash.slice(1)));
+ const [key,label,note]=items[index];select.value=key;
+ document.querySelector("h2").textContent=label;el("note").textContent=note;
+ for (const [id,value] of [["size",width],["mode",mode]]) for(const btn of el(id).children)btn.setAttribute("aria-pressed",btn.value===value);
+ el("views").className=width==="390"?"phone":"";
+ el("views").innerHTML=(mode==="pair"?["before","after"]:[mode]).map(v=>{
+  const file=`${key}-${width}-${v}.png`,text=`${v==='before'?'改前':'改后'}　${width} × ${width==="390"?844:900}`;
+  return `<figure><figcaption>${text}</figcaption><a href="${file}"><img alt="${label} · ${text}" src="${file}"></a></figure>`
+ }).join("");
+ el("count").textContent=`${index+1} / ${items.length}`;
+ el("more").innerHTML="交互细节　"+extra.map(([key,t])=>`<a href="${key}-${width}.png">${t}</a>`).join("　")+`　<a href="hover.png">悬停</a>　<a href="stale.png">部分数据</a>`
+}
+function move(delta){location.hash=items[(index+items.length+delta)%items.length][0]}
+el("prev").onclick=()=>move(-1);el("next").onclick=()=>move(1);
+select.onchange=()=>location.hash=select.value;
+for (const b of el("size").children)b.onclick=()=>{width=b.value;draw()};
+for (const b of el("mode").children)b.onclick=()=>{mode=b.value;draw()};
+window.onhashchange=draw;
+window.onkeydown=e=>{if(e.target===select||e.metaKey||e.altKey||e.ctrlKey)return;if(e.key==="ArrowLeft")move(-1);if(e.key==="ArrowRight")move(1)};
+draw()
+</script>
+</html>

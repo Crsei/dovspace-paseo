@@ -1,0 +1,84 @@
+[
+  {
+    "tag": "pm-1440",
+    "initial": {
+      "metrics": [0, 0, 12, 2],
+      "tasks": [0, 2, 7, 5],
+      "progress": [7, 2, 5, 5],
+      "week": [0, 7, 7, 5],
+      "milestones": [7, 7, 5, 5]
+    },
+    "edited": {
+      "metrics": [0, 0, 12, 2],
+      "tasks": [1, 2, 6, 4],
+      "week": [0, 7, 7, 5],
+      "milestones": [7, 7, 5, 5],
+      "documents": [0, 12, 7, 4],
+      "progress": [7, 12, 5, 5]
+    }
+  },
+  {
+    "tag": "pm-390",
+    "initial": {
+      "metrics": [0, 0, 12, 2],
+      "tasks": [0, 2, 7, 5],
+      "progress": [7, 2, 5, 5],
+      "week": [0, 7, 7, 5],
+      "milestones": [7, 7, 5, 5]
+    },
+    "edited": {
+      "metrics": [0, 0, 12, 2],
+      "tasks": [0, 2, 7, 5],
+      "progress": [7, 2, 5, 5],
+      "week": [0, 7, 7, 5],
+      "milestones": [7, 7, 5, 5],
+      "documents": [0, 12, 7, 4]
+    }
+  },
+  {
+    "tag": "paired-1440",
+    "initial": {
+      "metrics": [0, 0, 12, 2],
+      "tasks": [0, 2, 7, 5],
+      "progress": [7, 2, 5, 5],
+      "week": [0, 7, 7, 5],
+      "milestones": [7, 7, 5, 5]
+    },
+    "edited": {
+      "metrics": [0, 0, 12, 2],
+      "tasks": [1, 2, 6, 4],
+      "week": [0, 7, 7, 5],
+      "milestones": [7, 7, 5, 5],
+      "documents": [0, 12, 7, 4],
+      "progress": [7, 12, 5, 5]
+    }
+  },
+  {
+    "tag": "paired-390",
+    "initial": {
+      "metrics": [0, 0, 12, 2],
+      "tasks": [0, 2, 7, 5],
+      "progress": [7, 2, 5, 5],
+      "week": [0, 7, 7, 5],
+      "milestones": [7, 7, 5, 5]
+    },
+    "edited": {
+      "metrics": [0, 0, 12, 2],
+      "tasks": [0, 2, 7, 5],
+      "progress": [7, 2, 5, 5],
+      "week": [0, 7, 7, 5],
+      "milestones": [7, 7, 5, 5],
+      "documents": [0, 12, 7, 4]
+    }
+  },
+  {
+    "tag": "host-1440",
+    "resize": "mouse",
+    "restoredHeight": 6
+  },
+  {
+    "tag": "host-390",
+    "resize": "touch",
+    "restoredHeight": 6
+  }
+]

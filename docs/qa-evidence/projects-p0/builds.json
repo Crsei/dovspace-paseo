@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-29",
+  "node": "24.21.0",
+  "browser": "Chrome 138.0.7204.92",
+  "platform": "Linux",
+  "paseo": "105d53142 + local",
+  "pm": "6b8cb61e + local",
+  "releaseBase": "pm-documents-p0-20261229-0519",
+  "indexSha256": {
+    "pm": "b1c9ba4d84bcab64661af8b74e95d6f0becfa9ede4c314b5f2a701d6d841b742",
+    "embedded-pm": "d4deabae81d4b76e8fe27979e592f04dbf339b0d2ca00f97769d1ba3ce00fc20",
+    "paseo": "e597f86faeb770e9e08438ff352c4c8e24ca59bcd080cc366e9f007a0758595e",
+    "before": "da8bcf02f3a5047bca5b268eaa4dceae9264e28883ad4f30128b5c6079f5a951",
+    "workspace": "3883d56ca3ff6914ad403996e450b90f529cdc568a4a37b475fd9830e2e31117"
+  }
+}

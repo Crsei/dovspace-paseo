@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PM 项目页 · 两个入口对照</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.6 system-ui,
+          sans-serif;
+        background: #f6f7fa;
+        color: #20242d;
+      }
+      main {
+        max-width: 1520px;
+        margin: auto;
+        padding: clamp(14px, 3vw, 40px);
+      }
+      h1 {
+        font-size: clamp(22px, 3vw, 30px);
+        margin: 4px 0 18px;
+        line-height: 1.35;
+      }
+      p,
+      figure {
+        margin: 0;
+      }
+      header,
+      figcaption {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        justify-content: space-between;
+      }
+      header,
+      small {
+        font-size: 13px;
+        color: #545b6d;
+      }
+      a {
+        color: #3b47ae;
+        text-underline-offset: 3px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      label,
+      [role="group"] {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      label {
+        margin-right: auto;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        background: white;
+        min-height: 44px;
+        border: 1px solid #cfd2df;
+        border-radius: 8px;
+        padding: 7px 13px;
+        cursor: pointer;
+      }
+      button[aria-pressed="true"] {
+        color: white;
+        background: #3843a5;
+        border-color: #3843a5;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #f1a748;
+        outline-offset: 2px;
+      }
+      figure {
+        min-width: 0;
+      }
+      figcaption {
+        margin: 0 0 10px;
+      }
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border: 1px solid #d4d7e1;
+        border-radius: 10px;
+        background: white;
+      }
+      #screens {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 530px), 1fr));
+      }
+      #screens.phone {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        max-width: 840px;
+        margin: auto;
+      }
+      .phone img {
+        max-width: 390px;
+        margin: auto;
+      }
+      #observation {
+        margin-bottom: 18px;
+        max-width: 80ch;
+      }
+      footer {
+        margin-top: 24px;
+        color: #535e76;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>Dovspace PM　/　2026-12-29</span><a href="README.md">P0 记录</a
+        ><a href="../projects-p12/README.md">P1 和 P2 记录</a>
+      </header>
+      <h1>项目比较、风险与前置任务</h1>
+      <nav aria-label="截图范围">
+        <label
+          >场景
+          <select id="step"></select
+        ></label>
+        <div role="group" aria-label="视口">
+          <button data-width="1440" aria-pressed="true">桌面</button>
+          <button data-width="390" aria-pressed="false">手机</button>
+        </div>
+        <div role="group" aria-label="入口">
+          <button data-mode="both" aria-pressed="true">对照</button>
+          <button data-mode="pm" aria-pressed="false">独立 PM</button>
+          <button data-mode="embed" aria-pressed="false">Paseo 内嵌</button>
+        </div>
+      </nav>
+      <p id="observation" aria-live="polite"></p>
+      <div id="screens"></div>
+      <footer>
+        Chrome 138 · 独立数据库与真实 PM API ·
+        手机使用浏览器模拟。点击图片可查看原图。改前图记录工作区源码，候选包按两个发布入口分别构建。
+      </footer>
+    </main>
+    <script>
+      const scenes = [
+        [
+          "projects",
+          "waiting",
+          "前置任务",
+          "选中 1 月 2 日到期的 PRJ-001。点击 TASK-002 下的「等待 TASK-003」，焦点移至「核实导出边界」。",
+        ],
+        [
+          "before",
+          "list",
+          "原列表",
+          "改造前的同名项目已可按截止日期排序。查看任务需要进入项目或切换到任务摘要。",
+        ],
+        [
+          "projects",
+          "list",
+          "列表预览入口",
+          "列表保留项目名和空白区的直达操作。每行的预览按钮与项目菜单分开。",
+        ],
+        [
+          "projects",
+          "selected",
+          "切换同名项目",
+          "切到 PRJ-002，右侧仅剩 TASK-006。手机上独占内容区，返回按钮回到原行。",
+        ],
+        [
+          "navigation",
+          "summary",
+          "独立任务摘要",
+          "从原有任务摘要入口选 PRJ-002，对照编号、完成数和任务标题。",
+        ],
+        [
+          "locale",
+          "english",
+          "深色与大字",
+          "英文界面下保留自定义工作流名称。桌面用候选包，手机用工作区构建。",
+        ],
+        ["edges", "retry", "分页失败", "模拟第二页读取失败，右栏单独重试，列表仍可操作。", "1440"],
+        [
+          "revoke",
+          "revoked",
+          "撤销授权",
+          "隔离成员失去 PRJ-001 授权后，原项目和预览一起消失。",
+          "1440",
+        ],
+        [
+          "panel",
+          "agent",
+          "对话侧栏",
+          "通过回到 PM 的路由状态打开对话栏，真实面板缩小列表宽度。测试子页只提供关闭按钮。",
+          "1440",
+        ],
+        [
+          "locale",
+          "long",
+          "手机长标题",
+          "用工作区构建检查中文长标题和英文操作在放大文字后的换行。",
+          "390",
+        ],
+        [
+          "../projects-p12/risk",
+          "R7-overview",
+          "R7 项目概览",
+          "进度 1 / 5。等待复核是自定义状态，阻塞关系来自 TASK-003。展开说明可读完整正文。",
+        ],
+        [
+          "../projects-p12/risk",
+          "R8-blocked",
+          "R8 受阻明细",
+          "选择「受阻 1」打开 TASK-002。可直达前置任务，也可核对依赖。",
+        ],
+        [
+          "../projects-p12/risk",
+          "R10-graph",
+          "R10 直接依赖",
+          "已保存的 TASK-002 指向 TASK-003。在窄屏上下排列。",
+        ],
+        [
+          "../projects-p12/risk",
+          "R10-return",
+          "R10 回到原行",
+          "回到同一项受阻筛选，键盘焦点落到原任务。",
+        ],
+        [
+          "../projects-p12/risk",
+          "R9-criteria",
+          "R9 定位验收",
+          "从缺少验收标准的明细跳到 TASK-003 的交付审阅。",
+        ],
+        [
+          "../projects-p12/meeting",
+          "R11-weekly",
+          "R11 周会列",
+          "按截止日期升序比较同名项目。第一项有人工风险和里程碑，第二项尚未评估。",
+        ],
+        [
+          "../projects-p12/cards",
+          "R12-default",
+          "R12 默认卡片",
+          "默认收起目标与评估，未发出健康度请求。",
+        ],
+        [
+          "../projects-p12/cards",
+          "R12-cards",
+          "R12 卡片附加字段",
+          "仅显示已填写的目标，以及评估为存在风险或偏离计划的项目。",
+        ],
+        [
+          "../projects-p12/cards",
+          "R12-browse",
+          "R12 浏览视图",
+          "浏览视图保留目标，无目标的项目收起说明。",
+        ],
+        [
+          "../projects-p12/changes",
+          "R8-two-preview",
+          "R8 两个前置项",
+          "预览显示 TASK-003、TASK-004 两个前置项。",
+          "1440",
+        ],
+        [
+          "../projects-p12/changes",
+          "R8-two",
+          "R8 只计一项受阻",
+          "概览对相同受阻任务只计一次。",
+          "1440",
+        ],
+        [
+          "../projects-p12/changes",
+          "R8-clear",
+          "R8 解除受阻",
+          "最后一项前置任务完成后，受阻提示消失。",
+          "1440",
+        ],
+        [
+          "../projects-p12/changes",
+          "R7-complete",
+          "R7 进度与阶段",
+          "计入进度的任务全部完成，项目仍为进行中。",
+          "1440",
+        ],
+        [
+          "../projects-p12/clock",
+          "R9-before",
+          "R9 午夜前",
+          "用个人时区 Asia/Shanghai 检查，今天到期的任务尚未逾期。",
+          "1440",
+        ],
+        [
+          "../projects-p12/clock",
+          "R9-midnight",
+          "R9 午夜后",
+          "跨过当地午夜，逾期任务从一项增加到两项。",
+          "1440",
+        ],
+        [
+          "../projects-p12/clock",
+          "R9-unknown-zone",
+          "R9 时区不可用",
+          "未知时区保留已确认的受阻项，逾期数量显示为破折号。",
+          "1440",
+        ],
+        [
+          "../projects-p12/access",
+          "R10-cross",
+          "R10 跨项目",
+          "跨项目只提供可读前置项的原项目链接。",
+          "1440",
+        ],
+        [
+          "../projects-p12/access",
+          "R9-revoked",
+          "R9 收回前置项权限",
+          "失去另一项目权限后，明细只保留本项目中可确认的关系。",
+          "1440",
+        ],
+        [
+          "../projects-p12/filtered",
+          "R10-filter",
+          "R10 原有筛选",
+          "当前筛选遮住一端时，用户可临时显示这条依赖。",
+          "1440",
+        ],
+        [
+          "../projects-p12/resolved",
+          "R10-resolved",
+          "R10 依赖已解除",
+          "重新打开前置项已完成的图，保留返回入口并提示刷新。",
+          "1440",
+        ],
+        [
+          "../projects-p12/meeting",
+          "R11-error",
+          "R11 评估读取失败",
+          "模拟评估读取失败，里程碑与项目列表仍可读取。",
+          "1440",
+        ],
+      ];
+      const step = document.querySelector("#step"),
+        screens = document.querySelector("#screens");
+      scenes.forEach((s, i) => step.add(new Option(s[2], String(i))));
+      let mode = "both",
+        width = "1440";
+      function render() {
+        const [prefix, ending, name, note, limit] = scenes[step.selectedIndex];
+        const size = limit || width;
+        document
+          .querySelectorAll("[data-mode]")
+          .forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+        document.querySelectorAll("[data-width]").forEach((b) => {
+          b.setAttribute("aria-pressed", b.dataset.width === size);
+          b.disabled = !!limit && limit !== b.dataset.width;
+        });
+        document.querySelector("#observation").textContent = note;
+        screens.replaceChildren();
+        screens.classList.toggle("phone", size === "390");
+        for (const key of mode === "both" ? ["pm", "embed"] : [mode]) {
+          const title = key === "pm" ? "独立 PM" : "Paseo 内嵌";
+          const figure = document.createElement("figure");
+          const caption = document.createElement("figcaption");
+          const heading = document.createElement("strong"),
+            dimensions = document.createElement("small");
+          heading.textContent = title;
+          dimensions.textContent = size === "390" ? "390 × 844" : "1440 × 900";
+          caption.append(heading, dimensions);
+          const link = document.createElement("a"),
+            img = new Image();
+          img.alt = title + " · " + name;
+          link.href = img.src = [prefix, key, size, ending].join("-") + ".png";
+          link.append(img);
+          figure.append(caption, link);
+          screens.append(figure);
+        }
+      }
+      const selected = scenes.findIndex((scene) => scene[1] === location.hash.slice(1));
+      if (selected >= 0) step.selectedIndex = selected;
+      step.onchange = () => {
+        location.hash = scenes[step.selectedIndex][1];
+        render();
+      };
+      document.querySelectorAll("button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            mode = b.dataset.mode || mode;
+            width = b.dataset.width || width;
+            render();
+          }),
+      );
+      render();
+    </script>
+  </body>
+</html>

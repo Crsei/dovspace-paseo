@@ -1,0 +1,24 @@
+{
+  "release": "pm-project-desk-20261230-061048",
+  "basedOn": "pm-workbench-focus-20261230-055411",
+  "web": {
+    "3224": {
+      "added": 186,
+      "checked": 1029,
+      "index": "320d2e7f6f55513598ad70effd98f6a0b9ee7d3ba89157253e18a9ce671bde80",
+      "startup": 10
+    },
+    "3225": {
+      "added": 185,
+      "checked": 1026,
+      "index": "edb60b05d3a1dd33f244599b9831908726529c4251d3fd6d9b2782ab7de92a77",
+      "startup": 10
+    },
+    "8081": {
+      "added": 185,
+      "checked": 1026,
+      "index": "edb60b05d3a1dd33f244599b9831908726529c4251d3fd6d9b2782ab7de92a77",
+      "startup": 10
+    }
+  }
+}

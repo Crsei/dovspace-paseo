@@ -1,0 +1,47 @@
+{
+  "browser": "138.0.7204.92",
+  "checks": [
+    "pm-1440-after",
+    "switch, refresh and restore two source drafts",
+    "task-specific session and CI context, snooze/restore independent from unread",
+    "personal collection preference survives reload",
+    "expand, collection, project filter and back",
+    "double submit, exactly one persisted task comment; opening and replying leave two unread",
+    "unread 2→1→0→1, archive and undo",
+    "mobile drawer, editor shortcuts, source comment, return focus, filter and draft",
+    "changed source blocks stale response; failed draft backup sends nothing",
+    "lost response reconciled from one original command",
+    "late source cannot overwrite selected comment",
+    "hidden comment removes its preview and composer",
+    "two v1 releases: exact original link",
+    "a stale undo cannot overwrite another client's newer read state",
+    "read-only and revoked project clear reply and source"
+  ],
+  "timings": [
+    {
+      "label": "pm-1440-after",
+      "firstListMs": 1362,
+      "detailMs": 1177,
+      "commentRequests": 1,
+      "requests": 79,
+      "overflow": 0
+    }
+  ],
+  "previewComparison": [
+    {
+      "name": "task-and-reason",
+      "ms": 140,
+      "candidates": 2,
+      "wrongSelections": 1,
+      "extraCommentRequests": 0
+    },
+    {
+      "name": "authorized-excerpt",
+      "ms": 95,
+      "candidates": 1,
+      "wrongSelections": 0,
+      "extraCommentRequests": 0
+    }
+  ],
+  "errors": []
+}

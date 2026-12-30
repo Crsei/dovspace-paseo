@@ -1,0 +1,157 @@
+[
+  {
+    "tag": "paired-1440-collaboration",
+    "providerAndModel": true,
+    "requestBadges": true,
+    "configuredCopy": true,
+    "staleRevisionExcluded": true,
+    "recovered": true,
+    "migrated": true
+  },
+  {
+    "tag": "paired-1440",
+    "initial": {
+      "metrics": [0, 0, 8, 2],
+      "clock": [8, 0, 4, 3],
+      "tasks": [0, 2, 8, 6],
+      "timer": [8, 3, 4, 3],
+      "news": [8, 6, 4, 7],
+      "week": [0, 8, 8, 5],
+      "progress": [0, 13, 5, 4],
+      "milestones": [5, 13, 7, 4]
+    },
+    "edited": {
+      "metrics": [0, 0, 8, 2],
+      "tasks": [1, 2, 7, 5],
+      "week": [0, 8, 8, 5],
+      "clock": [8, 8, 4, 3],
+      "progress": [0, 13, 5, 4],
+      "milestones": [5, 13, 7, 4],
+      "documents": [0, 17, 7, 4],
+      "timer": [8, 17, 4, 3],
+      "news": [8, 20, 4, 7]
+    },
+    "clockCopy": true,
+    "timerRestored": true,
+    "newsRetried": true
+  },
+  {
+    "tag": "paired-390-collaboration",
+    "providerAndModel": true,
+    "requestBadges": true,
+    "configuredCopy": true,
+    "staleRevisionExcluded": true,
+    "recovered": true,
+    "migrated": true
+  },
+  {
+    "tag": "paired-390",
+    "initial": {
+      "metrics": [0, 0, 8, 2],
+      "clock": [8, 0, 4, 3],
+      "tasks": [0, 2, 8, 6],
+      "timer": [8, 3, 4, 3],
+      "news": [8, 6, 4, 7],
+      "week": [0, 8, 8, 5],
+      "progress": [0, 13, 5, 4],
+      "milestones": [5, 13, 7, 4]
+    },
+    "edited": {
+      "metrics": [0, 0, 8, 2],
+      "clock": [8, 0, 4, 3],
+      "tasks": [0, 2, 8, 6],
+      "timer": [8, 3, 4, 3],
+      "news": [8, 6, 4, 7],
+      "week": [0, 8, 8, 5],
+      "progress": [0, 13, 5, 4],
+      "milestones": [5, 13, 7, 4],
+      "documents": [0, 17, 7, 4]
+    },
+    "clockCopy": true,
+    "timerRestored": true,
+    "newsRetried": true
+  },
+  {
+    "tag": "host-390",
+    "resize": "touch",
+    "restoredHeight": 7
+  },
+  {
+    "tag": "host-1440",
+    "resize": "mouse",
+    "restoredHeight": 7
+  },
+  {
+    "tag": "pm-1440-collaboration",
+    "providerAndModel": true,
+    "requestBadges": true,
+    "configuredCopy": true,
+    "staleRevisionExcluded": true,
+    "recovered": true,
+    "migrated": true
+  },
+  {
+    "tag": "pm-1440",
+    "initial": {
+      "metrics": [0, 0, 8, 2],
+      "clock": [8, 0, 4, 3],
+      "tasks": [0, 2, 8, 6],
+      "timer": [8, 3, 4, 3],
+      "news": [8, 6, 4, 7],
+      "week": [0, 8, 8, 5],
+      "progress": [0, 13, 5, 4],
+      "milestones": [5, 13, 7, 4]
+    },
+    "edited": {
+      "metrics": [0, 0, 8, 2],
+      "tasks": [1, 2, 7, 5],
+      "week": [0, 8, 8, 5],
+      "clock": [8, 8, 4, 3],
+      "progress": [0, 13, 5, 4],
+      "milestones": [5, 13, 7, 4],
+      "documents": [0, 17, 7, 4],
+      "timer": [8, 17, 4, 3],
+      "news": [8, 20, 4, 7]
+    },
+    "clockCopy": true,
+    "timerRestored": true,
+    "newsRetried": true,
+    "publicStories": 5
+  },
+  {
+    "tag": "pm-390-collaboration",
+    "providerAndModel": true,
+    "requestBadges": true,
+    "configuredCopy": true,
+    "staleRevisionExcluded": true,
+    "recovered": true,
+    "migrated": true
+  },
+  {
+    "tag": "pm-390",
+    "initial": {
+      "metrics": [0, 0, 8, 2],
+      "clock": [8, 0, 4, 3],
+      "tasks": [0, 2, 8, 6],
+      "timer": [8, 3, 4, 3],
+      "news": [8, 6, 4, 7],
+      "week": [0, 8, 8, 5],
+      "progress": [0, 13, 5, 4],
+      "milestones": [5, 13, 7, 4]
+    },
+    "edited": {
+      "metrics": [0, 0, 8, 2],
+      "clock": [8, 0, 4, 3],
+      "tasks": [0, 2, 8, 6],
+      "timer": [8, 3, 4, 3],
+      "news": [8, 6, 4, 7],
+      "week": [0, 8, 8, 5],
+      "progress": [0, 13, 5, 4],
+      "milestones": [5, 13, 7, 4],
+      "documents": [0, 17, 7, 4]
+    },
+    "clockCopy": true,
+    "timerRestored": true,
+    "newsRetried": true
+  }
+]

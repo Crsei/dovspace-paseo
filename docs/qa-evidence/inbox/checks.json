@@ -1,0 +1,155 @@
+{
+  "browser": "138.0.7204.92",
+  "checks": [
+    "pm-1440-before",
+    "pm-1024-before",
+    "pm-390-before",
+    "embed-1440-before",
+    "embed-1024-before",
+    "embed-390-before",
+    "pm-1440-after",
+    "pm-1024-after",
+    "pm-390-after",
+    "embed-1440-after",
+    "embed-1024-after",
+    "embed-390-after",
+    "pm-1440-after-en-dark",
+    "pm-1440-after",
+    "switch, refresh and restore two source drafts",
+    "task-specific session and CI context, snooze/restore independent from unread",
+    "expand, collection, project filter and back",
+    "double submit, exactly one persisted task comment; opening and replying leave two unread",
+    "unread 2→1→0→1, archive and undo",
+    "mobile drawer, editor shortcuts, source comment, return focus, filter and draft",
+    "changed source blocks stale response; failed draft backup sends nothing",
+    "lost response reconciled from one original command",
+    "late source cannot overwrite selected comment",
+    "hidden comment removes its preview and composer",
+    "two v1 releases: exact original link",
+    "a stale undo cannot overwrite another client's newer read state",
+    "read-only and revoked project clear reply and source"
+  ],
+  "timings": [
+    {
+      "label": "pm-1440-before",
+      "firstListMs": 2011,
+      "detailMs": 49,
+      "commentRequests": 0,
+      "requests": 39,
+      "overflow": 0
+    },
+    {
+      "label": "pm-1024-before",
+      "firstListMs": 1614,
+      "detailMs": 48,
+      "commentRequests": 0,
+      "requests": 37,
+      "overflow": 0
+    },
+    {
+      "label": "pm-390-before",
+      "firstListMs": 1182,
+      "detailMs": 94,
+      "commentRequests": 0,
+      "requests": 33,
+      "overflow": 0
+    },
+    {
+      "label": "embed-1440-before",
+      "firstListMs": 4210,
+      "detailMs": 112,
+      "commentRequests": 0,
+      "requests": 42,
+      "overflow": 0
+    },
+    {
+      "label": "embed-1024-before",
+      "firstListMs": 3891,
+      "detailMs": 105,
+      "commentRequests": 0,
+      "requests": 42,
+      "overflow": 0
+    },
+    {
+      "label": "embed-390-before",
+      "firstListMs": 3472,
+      "detailMs": 122,
+      "commentRequests": 0,
+      "requests": 41,
+      "overflow": 0
+    },
+    {
+      "label": "pm-1440-after",
+      "firstListMs": 1227,
+      "detailMs": 1025,
+      "commentRequests": 1,
+      "requests": 79,
+      "overflow": 0
+    },
+    {
+      "label": "pm-1024-after",
+      "firstListMs": 1127,
+      "detailMs": 3440,
+      "commentRequests": 1,
+      "requests": 79,
+      "overflow": 0
+    },
+    {
+      "label": "pm-390-after",
+      "firstListMs": 1087,
+      "detailMs": 1427,
+      "commentRequests": 1,
+      "requests": 84,
+      "overflow": 0
+    },
+    {
+      "label": "embed-1440-after",
+      "firstListMs": 4562,
+      "detailMs": 1501,
+      "commentRequests": 1,
+      "requests": 87,
+      "overflow": 0
+    },
+    {
+      "label": "embed-1024-after",
+      "firstListMs": 4252,
+      "detailMs": 1089,
+      "commentRequests": 1,
+      "requests": 87,
+      "overflow": 0
+    },
+    {
+      "label": "embed-390-after",
+      "firstListMs": 3816,
+      "detailMs": 2515,
+      "commentRequests": 1,
+      "requests": 87,
+      "overflow": 0
+    },
+    {
+      "label": "pm-1440-after-en-dark",
+      "firstListMs": 1192,
+      "detailMs": 1395,
+      "commentRequests": 1,
+      "requests": 78,
+      "overflow": 0
+    }
+  ],
+  "previewComparison": [
+    {
+      "name": "task-and-reason",
+      "ms": 126,
+      "candidates": 2,
+      "wrongSelections": 1,
+      "extraCommentRequests": 0
+    },
+    {
+      "name": "authorized-excerpt",
+      "ms": 82,
+      "candidates": 1,
+      "wrongSelections": 0,
+      "extraCommentRequests": 0
+    }
+  ],
+  "errors": []
+}
