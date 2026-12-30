@@ -35,6 +35,17 @@ interface AttachedBrowserRegistration {
 
 contextBridge.exposeInMainWorld("paseoDesktop", {
   platform: process.platform,
+  account: {
+    invoke: (action: string, input?: unknown) =>
+      ipcRenderer.invoke("dovspace:account", action, input),
+    subscribe: (onChange: () => void) => {
+      const handler = () => onChange();
+      ipcRenderer.on("dovspace:account:changed", handler);
+      return () => {
+        ipcRenderer.removeListener("dovspace:account:changed", handler);
+      };
+    },
+  },
   windowChromeMode: readWindowChromeMode(),
   browserHostLabel: readArgValue("--paseo-browser-host-label="),
   browserHostInstanceId: readArgValue("--paseo-browser-host-instance-id="),

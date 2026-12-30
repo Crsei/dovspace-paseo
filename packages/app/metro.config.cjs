@@ -28,6 +28,12 @@ config.cacheVersion = [
   isWatchdogBuild ? "watchdog" : "standard",
   process.env.APP_VARIANT ?? "production",
   pmDevOrigin,
+  process.env.EXPO_PUBLIC_DOVSPACE_ACCOUNT_ENABLED ?? "",
+  process.env.EXPO_PUBLIC_DOVSPACE_ACCOUNT_ENVIRONMENT_ID ?? "",
+  process.env.EXPO_PUBLIC_DOVSPACE_ACCOUNT_ISSUER ?? "",
+  process.env.EXPO_PUBLIC_DOVSPACE_ACCOUNT_API_ORIGIN ?? "",
+  process.env.EXPO_PUBLIC_DOVSPACE_ACCOUNT_MOBILE_CLIENT_ID ?? "",
+  process.env.EXPO_PUBLIC_DOVSPACE_ACCOUNT_MOBILE_REDIRECT_ORIGIN ?? "",
 ].join(":");
 const defaultResolveRequest = config.resolver.resolveRequest ?? resolve;
 
@@ -130,24 +136,43 @@ if (process.env.PASEO_SERVE_SIM_PREVIEW === "1") {
   };
 }
 
-/** Same-origin PM under the Expo dev origin: `/pm` and `/pm-api` reach the PM gateway. */
-function createPmDevProxy(targetValue) {
+/** The account service is opt-in, gets only its own cookies and validates the browser's Origin. */
+function createDevProxy(targetValue, account = false) {
   const target = new URL(targetValue);
   const transport = target.protocol === "https:" ? https : http;
   return (req, res) => {
     const url = req.url ?? "/";
     const pathname = url.split("?", 1)[0];
     if (
-      pathname !== "/pm" &&
-      !pathname.startsWith("/pm/") &&
-      pathname !== "/pm-api" &&
-      !pathname.startsWith("/pm-api/")
+      account
+        ? !pathname.startsWith("/account-api/")
+        : pathname !== "/pm" &&
+          !pathname.startsWith("/pm/") &&
+          pathname !== "/pm-api" &&
+          !pathname.startsWith("/pm-api/")
     )
       return false;
-    const headers = { ...req.headers, host: target.host };
+    const headers = account ? { host: target.host } : { ...req.headers, host: target.host };
+    if (account) {
+      for (const key of [
+        "origin",
+        "content-type",
+        "content-length",
+        "user-agent",
+        "x-dovspace-account",
+        "x-dovspace-session",
+      ]) {
+        if (req.headers[key]) headers[key] = req.headers[key];
+      }
+      headers.cookie = (req.headers.cookie ?? "")
+        .split(";")
+        .map((item) => item.trim())
+        .filter((item) => item.startsWith("dsac_"))
+        .join("; ");
+    }
     // Dev only: PM validates Origin against its configured PUBLIC_ORIGIN. The
     // production edge never rewrites Origin; there it is set to the shared origin.
-    if (headers.origin) headers.origin = target.origin;
+    if (!account && headers.origin) headers.origin = target.origin;
     const upstream = transport.request(
       {
         protocol: target.protocol,
@@ -164,7 +189,10 @@ function createPmDevProxy(targetValue) {
     );
     upstream.on("error", () => {
       if (!res.headersSent) res.writeHead(502, { "content-type": "application/json" });
-      if (!res.destroyed) res.end('{"error":"pm_dev_edge_unavailable"}');
+      if (!res.destroyed)
+        res.end(
+          JSON.stringify({ error: account ? "account_unavailable" : "pm_dev_edge_unavailable" }),
+        );
     });
     res.on("close", () => {
       if (!res.writableFinished) upstream.destroy();
@@ -175,7 +203,13 @@ function createPmDevProxy(targetValue) {
 }
 
 {
-  const pmDevProxy = createPmDevProxy(pmDevOrigin);
+  const pmDevProxy = createDevProxy(pmDevOrigin);
+  const accountOrigin = process.env.DOVSPACE_ACCOUNT_DEV_ORIGIN;
+  const accountProxy =
+    process.env.EXPO_PUBLIC_DOVSPACE_ACCOUNT_ENABLED === "true" &&
+    /^http:\/\/(?:localhost|127\.0\.0\.1):\d{1,5}$/.test(accountOrigin ?? "")
+      ? createDevProxy(accountOrigin, true)
+      : null;
   const previousEnhanceMiddleware = config.server?.enhanceMiddleware;
   config.server = config.server ?? {};
   config.server.enhanceMiddleware = (metroMiddleware, server) => {
@@ -183,6 +217,7 @@ function createPmDevProxy(targetValue) {
       ? previousEnhanceMiddleware(metroMiddleware, server)
       : metroMiddleware;
     return (req, res, next) => {
+      if (accountProxy?.(req, res)) return;
       if (pmDevProxy(req, res)) return;
       middleware(req, res, next);
     };

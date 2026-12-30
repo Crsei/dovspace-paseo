@@ -173,6 +173,13 @@ export interface DesktopInvokeBridge {
 }
 
 export interface DesktopHostBridge {
+  account?: {
+    invoke: (
+      action: string,
+      input?: unknown,
+    ) => Promise<{ ok: boolean; value?: unknown; error?: string }>;
+    subscribe: (onChange: () => void) => () => void;
+  };
   platform?: string;
   windowChromeMode?: string;
   browserHostLabel?: string;

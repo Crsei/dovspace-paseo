@@ -98,6 +98,23 @@ const variants = {
 const variant = variants[appVariant] ?? variants.production;
 const nativeReleaseVersion = getNativeReleaseVersion(pkg.version);
 
+function accountRedirect() {
+  if (process.env.EXPO_PUBLIC_DOVSPACE_ACCOUNT_ENABLED !== "true") return undefined;
+  const origin = process.env.EXPO_PUBLIC_DOVSPACE_ACCOUNT_MOBILE_REDIRECT_ORIGIN;
+  if (!origin)
+    return appVariant === "development"
+      ? { uri: variant.packageId + "://dovspace/account/callback" }
+      : undefined;
+  try {
+    const url = new URL(origin);
+    if (url.protocol !== "https:" || url.origin !== origin || url.port) return undefined;
+    return { host: url.hostname, uri: origin + "/dovspace/account/callback" };
+  } catch {
+    return undefined;
+  }
+}
+const accountReturn = accountRedirect();
+
 export default {
   expo: {
     name: variant.name,
@@ -105,11 +122,12 @@ export default {
     version: nativeReleaseVersion.appVersion,
     orientation: "default",
     icon: "./assets/images/icon.png",
-    scheme: "paseo",
+    scheme: accountReturn && !accountReturn.host ? ["paseo", variant.packageId] : "paseo",
     userInterfaceStyle: "automatic",
     newArchEnabled: true,
     ios: {
       supportsTablet: true,
+      ...(accountReturn?.host ? { associatedDomains: ["applinks:" + accountReturn.host] } : {}),
       infoPlist: {
         NSMicrophoneUsageDescription: "This app needs access to the microphone for voice commands.",
         ITSAppUsesNonExemptEncryption: false,
@@ -132,6 +150,20 @@ export default {
       usesCleartextTraffic: true,
       permissions: buildProfile.androidPermissions,
       package: variant.packageId,
+      ...(accountReturn?.host
+        ? {
+            intentFilters: [
+              {
+                action: "VIEW",
+                autoVerify: true,
+                category: ["BROWSABLE", "DEFAULT"],
+                data: [
+                  { scheme: "https", host: accountReturn.host, path: "/dovspace/account/callback" },
+                ],
+              },
+            ],
+          }
+        : {}),
       versionCode: nativeReleaseVersion.androidVersionCode,
       ...(variant.googleServicesFile ? { googleServicesFile: variant.googleServicesFile } : {}),
     },
@@ -145,6 +177,7 @@ export default {
     plugins: [
       "./modules/paseo-hardware-keyboard/app.plugin",
       "expo-router",
+      ["expo-secure-store", { faceIDPermission: false, configureAndroidBackup: true }],
       withPasteInput,
       withAndroidScroll,
       withAndroidDisplayMetrics,
@@ -193,6 +226,7 @@ export default {
       autolinkingModuleResolution: true,
     },
     extra: {
+      accountRedirectUri: accountReturn?.uri,
       pmDevOrigin:
         appVariant === "development" && process.env.PASEO_PM_DEV_ORIGIN
           ? new URL(process.env.PASEO_PM_DEV_ORIGIN).origin

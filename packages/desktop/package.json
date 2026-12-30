@@ -16,6 +16,7 @@
   "main": "dist/main.js",
   "scripts": {
     "build": "npm --prefix ../.. run build:server:clean && npm run build:main && electron-builder --config electron-builder.yml",
+    "prebuild:main": "npm --prefix ../.. run build --workspace=@getpaseo/account-client",
     "build:main": "tsc -p tsconfig.json",
     "capture-harness": "npm run build:main && ./capture-harness/run.sh",
     "dev": "./scripts/dev.sh",
@@ -29,6 +30,7 @@
     "test:e2e:window-startup": "npm run build:main && node ./e2e/window-startup.e2e.mjs"
   },
   "dependencies": {
+    "@getpaseo/account-client": "*",
     "@getpaseo/cli": "*",
     "@getpaseo/server": "*",
     "electron-log": "^5.4.3",

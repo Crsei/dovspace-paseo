@@ -516,6 +516,7 @@ export function isPmSettingsSection(value: string): value is PmSettingsSection {
 
 export const SETTINGS_SECTION_SLUGS = [
   "general",
+  "dovspace-account",
   "appearance",
   "sidebar",
   "chat",

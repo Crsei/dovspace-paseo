@@ -1,0 +1,91 @@
+html,
+body,
+.pf-v5-c-login {
+  background: #f7f8fa;
+}
+.pf-v5-c-login .pf-v5-c-login__container {
+  width: min(100% - 28px, 516px);
+  margin-inline: auto;
+  min-width: 0;
+  max-width: 516px;
+}
+#kc-header #kc-header-wrapper.pf-v5-c-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  color: #15181f !important;
+  letter-spacing: -0.8px;
+  font-weight: 700;
+  text-transform: none;
+  gap: 10px;
+}
+#kc-header-wrapper::before {
+  content: "";
+  width: 34px;
+  height: 34px;
+  background: url("../img/dovspace-mark.svg") center / contain no-repeat;
+}
+.pf-v5-c-login__main {
+  border: 1px solid #dfe2e7;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px #10172808;
+  overflow: hidden;
+}
+#kc-page-title {
+  font-size: 23px;
+  letter-spacing: -0.6px;
+  font-weight: 600;
+}
+.pf-v5-c-button.pf-m-primary {
+  background: #202127;
+  border-radius: 8px;
+  min-height: 42px;
+}
+.pf-v5-c-button.pf-m-primary:hover {
+  background: #363945;
+}
+.pf-v5-c-form-control,
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after {
+  border-radius: 6px;
+}
+.pf-v5-c-login a {
+  color: #384ac9;
+}
+@media (prefers-color-scheme: dark) {
+  html.pf-v5-theme-dark,
+  .pf-v5-theme-dark body,
+  .pf-v5-theme-dark .pf-v5-c-login {
+    background: #17181a;
+  }
+  .pf-v5-theme-dark #kc-header #kc-header-wrapper.pf-v5-c-brand {
+    color: #f7f8fa !important;
+  }
+  .pf-v5-theme-dark .pf-v5-c-login__main {
+    border-color: #464750;
+  }
+  .pf-v5-theme-dark .pf-v5-c-button.pf-m-primary {
+    background: #424dd4;
+  }
+  .pf-v5-theme-dark .pf-v5-c-login a {
+    color: #b4bdff;
+  }
+}
+
+.pf-v5-c-login .pf-v5-c-login__main {
+  border-block-start: 1px solid #dfe2e7;
+}
+.pf-v5-c-login .pf-v5-c-login__main::before {
+  display: none;
+}
+.pf-v5-theme-dark .pf-v5-c-login .pf-v5-c-login__main {
+  border-block-start-color: #464750;
+}
+@media (max-width: 540px) {
+  .pf-v5-c-login .pf-v5-c-login__main-header,
+  .pf-v5-c-login .pf-v5-c-login__main-body,
+  .pf-v5-c-login .pf-v5-c-login__main-footer-band {
+    padding-inline: 22px;
+  }
+}

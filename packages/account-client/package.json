@@ -1,0 +1,20 @@
+{
+  "name": "@getpaseo/account-client",
+  "version": "0.17.4",
+  "private": true,
+  "description": "Dovspace public OAuth client for desktop and mobile",
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "react-native": "./src/index.ts",
+      "source": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsgo --noEmit"
+  }
+}

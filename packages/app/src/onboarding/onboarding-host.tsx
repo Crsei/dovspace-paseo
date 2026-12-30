@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
+import { usePathname } from "expo-router";
 import { useIsCompactFormFactor } from "@/constants/layout";
 import { isNative } from "@/constants/platform";
 import { useDirectoryDemand } from "@/hooks/use-directory-demand";
@@ -16,6 +17,7 @@ export function OnboardingHost() {
 }
 
 function OnboardingGate() {
+  const pathname = usePathname();
   const model = getOnboardingModel();
   const state = useSyncExternalStore(model.subscribe, model.getState, model.getState);
   const serverId = useSetupHostServerId();
@@ -35,6 +37,7 @@ function OnboardingGate() {
     );
   }, [model, serverId, isConnected, hasHydratedWorkspaces, hasProjects, isCompact]);
 
-  if (state.status !== "open") return null;
+  // Leave the account page visible after browser authorization, then resume setup.
+  if (state.status !== "open" || pathname === "/settings/dovspace-account") return null;
   return <OnboardingModal model={model} state={state} />;
 }

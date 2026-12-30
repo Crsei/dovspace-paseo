@@ -1,0 +1,40 @@
+services:
+  accounts:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: accounts
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres
+    secrets: [postgres]
+    ports: ["127.0.0.1:${ACCOUNT_DB_PORT}:5432"]
+    volumes: ["accounts:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "accounts"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  mail:
+    image: ${ACCOUNT_MAIL_IMAGE:-axllent/mailpit:v1.27.8}
+    ports: ["127.0.0.1:${ACCOUNT_MAIL_PORT}:8025"]
+  identity:
+    image: quay.io/keycloak/keycloak:26.4.7
+    command: ["start-dev", "--import-realm", "--hostname=http://127.0.0.1:${ACCOUNT_IDP_PORT}"]
+    volumes:
+      - "${ACCOUNT_DATA_DIR}realm.json:/opt/keycloak/data/import/dovspace-realm.json:ro"
+      - "./theme:/opt/keycloak/themes/dovspace:ro"
+      - "identity:/opt/keycloak/data"
+    ports: ["127.0.0.1:${ACCOUNT_IDP_PORT}:8080"]
+    environment:
+      JAVA_OPTS_KC_HEAP: "-Xms96m -Xmx512m"
+      JAVA_OPTS_APPEND: "-XX:ActiveProcessorCount=2"
+    depends_on: [mail]
+volumes:
+  accounts:
+  identity:
+secrets:
+  postgres:
+    file: ${ACCOUNT_DATA_DIR}database-password
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${ACCOUNT_DEV_SUBNET:-10.254.242.0/28}

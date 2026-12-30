@@ -1,4 +1,5 @@
 import { useAddHost } from "@/hosts/add-host";
+import { WelcomeAccount } from "@/features/account/account-section";
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View, ScrollView } from "react-native";
@@ -276,6 +277,7 @@ export function WelcomeScreen() {
           </View>
 
           <View style={styles.actions}>
+            <WelcomeAccount />
             {actions.map((action) => (
               <WelcomeActionButton key={action.key} action={action} />
             ))}

@@ -1,0 +1,23 @@
+{
+  "environmentId": "staging",
+  "development": false,
+  "port": 37421,
+  "issuer": "https://identity.example.invalid/realms/dovspace",
+  "webOrigin": "https://app.example.invalid",
+  "webClientId": "dovspace-web",
+  "webSecretFile": "/run/secrets/account-web-client",
+  "sessionKeyFile": "/run/secrets/account-session-key",
+  "database": {
+    "host": "database.example.invalid",
+    "port": 5432,
+    "user": "dovspace_account",
+    "database": "dovspace_account",
+    "passwordFile": "/run/secrets/account-database"
+  },
+  "clients": {
+    "dovspace-desktop": "Desktop",
+    "dovspace-pm-desktop": "PM Desktop",
+    "dovspace-mobile": "Mobile"
+  },
+  "services": []
+}
