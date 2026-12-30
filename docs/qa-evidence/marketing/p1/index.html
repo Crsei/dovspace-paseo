@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dovspace 官网 P1 · 桌面与手机实拍</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f7f7f8;
+      color: #202124;
+      font:
+        16px/1.65 system-ui,
+        "Noto Sans CJK SC",
+        sans-serif;
+    }
+    body > header,
+    section {
+      width: min(1560px, 94%);
+      margin: auto;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-block: 25px 20px;
+      border-bottom: 1px solid #dedee1;
+    }
+    h1,
+    h2,
+    p,
+    figure {
+      margin: 0;
+    }
+    h1 {
+      font-size: 21px;
+      letter-spacing: -0.04em;
+    }
+    h2 {
+      font-size: 27px;
+    }
+    h1 span {
+      font-weight: 400;
+      color: #60636b;
+      font-size: 16px;
+      margin-left: 16px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 14px;
+    }
+    a {
+      color: #96442d;
+      text-underline-offset: 4px;
+    }
+    nav a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      padding: 8px 15px;
+      color: #555960;
+      text-decoration: none;
+      border-radius: 7px;
+    }
+    nav a:hover {
+      background: #e9e9ed;
+    }
+    nav a[aria-current] {
+      background: #202124;
+      color: white;
+    }
+    a:focus-visible {
+      outline: 2px solid #a6533a;
+      outline-offset: 3px;
+    }
+    section {
+      padding-block: 22px 32px;
+    }
+    p,
+    figcaption,
+    footer {
+      color: #60636b;
+      font-size: 14px;
+    }
+    .pair {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: minmax(0, 3.46fr) minmax(0, 1fr);
+      margin-top: 16px;
+    }
+    figcaption,
+    footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    figcaption {
+      margin-bottom: 8px;
+    }
+    figcaption b {
+      color: #2a2b2c;
+      font-weight: 500;
+    }
+    figcaption span {
+      font-size: 13px;
+    }
+    figure > a {
+      display: block;
+      cursor: zoom-in;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      box-shadow: 0 0 0 1px #dedee1;
+      border-radius: 10px;
+    }
+    footer {
+      margin-top: 16px;
+      font-size: 13px;
+    }
+    .eyebrow {
+      color: #9b4a32;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 7px;
+      display: none;
+    }
+    @media screen and (max-width: 850px) {
+      .pair {
+        grid-template-columns: 100%;
+      }
+      figure + figure {
+        width: min(390px, 100%);
+        margin-inline: auto;
+      }
+      h1 span {
+        display: block;
+        margin: 5px 0 0;
+      }
+      nav a {
+        padding: 5px 10px;
+      }
+      header {
+        gap: 8px;
+      }
+      body > header,
+      section {
+        width: 92%;
+      }
+    }
+    @media print {
+      @page {
+        size: 1460px 974px;
+        margin: 0;
+      }
+      header {
+        display: none;
+      }
+      section,
+      section[hidden] {
+        display: block;
+        width: 100%;
+        height: 974px;
+        padding: 34px 45px;
+        break-after: page;
+        page-break-after: always;
+      }
+      section:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      body {
+        print-color-adjust: exact;
+      }
+      .eyebrow {
+        display: block;
+      }
+      figcaption a,
+      footer a {
+        display: none;
+      }
+      h2 {
+        font-size: 31px;
+      }
+      p {
+        font-size: 17px;
+      }
+      .pair {
+        margin-top: 22px;
+        gap: 28px;
+      }
+      figcaption,
+      footer {
+        font-size: 15px;
+      }
+      footer {
+        margin-top: 21px;
+      }
+    }
+  </style>
+  <header>
+    <h1>Dovspace<span>官网 P1 · 本地实拍</span></h1>
+    <nav aria-label="选择画面">
+      <a href="#workbench">Agent 工作台</a>
+      <a href="#draft">试写补测请求</a>
+      <a href="#retest">复验版</a>
+      <a href="#review">成果核对</a>
+      <a href="#conflict">首次交付的失败记录</a>
+      <a href="#change">代码差异</a>
+      <a href="#decision">审核与任务状态</a>
+      <a href="#method">怎样验收 Agent 的交付</a>
+      <a href="#integrations">集成中心</a>
+      <a href="#now">产品手记</a>
+      <a href="#about">关于 Dovspace</a>
+      <a href="#menu">产品导航</a>
+      <a href="#updates">更新日志中的本地预览</a>
+    </nav>
+  </header>
+  <main>
+    <section id="workbench">
+      <div class="eyebrow">Dovspace　/　官网 P1　/　本地实拍</div>
+      <h2>Agent 工作台</h2>
+      <p>同一项跨月周报交付两次。切换版本，核对页面、文件与测试结果。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b
+            ><a href="workbench-1440-full.png">查看长图</a>
+          </figcaption>
+          <a href="workbench-1440.png"
+            ><img alt="Agent 工作台 · 桌面" width="1440" height="900" src="workbench-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b
+            ><a href="workbench-390-full.png">查看长图</a>
+          </figcaption>
+          <a href="workbench-390.png"
+            ><img alt="Agent 工作台 · 手机" width="390" height="844" src="workbench-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>01　/　13</span>
+      </footer>
+    </section>
+    <section id="draft">
+      <div class="eyebrow">Dovspace　/　官网 P1　/　本地实拍</div>
+      <h2>试写补测请求</h2>
+      <p>从首次交付起草补测要求。草稿仅在页面中编辑，复制后也不会发送。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b>
+          </figcaption>
+          <a href="draft-1440.png"
+            ><img alt="试写补测请求 · 桌面" width="1440" height="900" src="draft-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b>
+          </figcaption>
+          <a href="draft-390.png"
+            ><img alt="试写补测请求 · 手机" width="390" height="844" src="draft-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>02　/　13</span>
+      </footer>
+    </section>
+    <section id="retest">
+      <div class="eyebrow">Dovspace　/　官网 P1　/　本地实拍</div>
+      <h2>复验版</h2>
+      <p>再次导出，3 月 1 日的 6 小时已补回。读者仍能沿链接回到第一份文件。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b>
+          </figcaption>
+          <a href="retest-1440.png"
+            ><img alt="复验版 · 桌面" width="1440" height="900" src="retest-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b>
+          </figcaption>
+          <a href="retest-390.png"
+            ><img alt="复验版 · 手机" width="390" height="844" src="retest-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>03　/　13</span>
+      </footer>
+    </section>
+    <section id="review">
+      <div class="eyebrow">Dovspace　/　官网 P1　/　本地实拍</div>
+      <h2>成果核对</h2>
+      <p>首版漏了一行，复验版与页面一致。两份 CSV 都能下载。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b
+            ><a href="review-1440-full.png">查看长图</a>
+          </figcaption>
+          <a href="review-1440.png"
+            ><img alt="成果核对 · 桌面" width="1440" height="900" src="review-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b
+            ><a href="review-390-full.png">查看长图</a>
+          </figcaption>
+          <a href="review-390.png"
+            ><img alt="成果核对 · 手机" width="390" height="844" src="review-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>04　/　13</span>
+      </footer>
+    </section>
+    <section id="conflict">
+      <div class="eyebrow">Dovspace　/　官网 P1　/　本地实拍</div>
+      <h2>首次交付的失败记录</h2>
+      <p>同一任务的第 2 条要求出现证据冲突，浏览器中的导出文件缺少结束日。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b>
+          </figcaption>
+          <a href="conflict-1440.png"
+            ><img alt="首次交付的失败记录 · 桌面" width="1440" height="900" src="conflict-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b>
+          </figcaption>
+          <a href="conflict-390.png"
+            ><img alt="首次交付的失败记录 · 手机" width="390" height="844" src="conflict-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>05　/　13</span>
+      </footer>
+    </section>
+    <section id="change">
+      <div class="eyebrow">Dovspace　/　官网 P1　/　本地实拍</div>
+      <h2>代码差异</h2>
+      <p>本地模型从两个比较符中选择修复值。脚本生成两版程序，按文件保存 Git 差异。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b>
+          </figcaption>
+          <a href="change-1440.png"
+            ><img alt="代码差异 · 桌面" width="1440" height="900" src="change-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b>
+          </figcaption>
+          <a href="change-390.png"
+            ><img alt="代码差异 · 手机" width="390" height="844" src="change-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>06　/　13</span>
+      </footer>
+    </section>
+    <section id="decision">
+      <div class="eyebrow">Dovspace　/　官网 P1　/　本地实拍</div>
+      <h2>审核与任务状态</h2>
+      <p>隔离演练由浏览器脚本操作测试账号。复验版审核通过后，任务仍在进行中。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b>
+          </figcaption>
+          <a href="decision-1440.png"
+            ><img alt="审核与任务状态 · 桌面" width="1440" height="900" src="decision-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b>
+          </figcaption>
+          <a href="decision-390.png"
+            ><img alt="审核与任务状态 · 手机" width="390" height="844" src="decision-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>07　/　13</span>
+      </footer>
+    </section>
+    <section id="method">
+      <div class="eyebrow">Dovspace　/　官网 P1　/　本地实拍</div>
+      <h2>怎样验收 Agent 的交付</h2>
+      <p>先做一道判断题，再用五个问题核对实际交付。选择与勾选不修改项目。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b
+            ><a href="method-1440-full.png">查看长图</a>
+          </figcaption>
+          <a href="method-1440.png"
+            ><img
+              alt="怎样验收 Agent 的交付 · 桌面"
+              width="1440"
+              height="900"
+              src="method-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b
+            ><a href="method-390-full.png">查看长图</a>
+          </figcaption>
+          <a href="method-390.png"
+            ><img alt="怎样验收 Agent 的交付 · 手机" width="390" height="844" src="method-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>08　/　13</span>
+      </footer>
+    </section>
+    <section id="integrations">
+      <div class="eyebrow">Dovspace　/　官网 P1　/　本地实拍</div>
+      <h2>集成中心</h2>
+      <p>六项工具分别列出配置入口、连接范围、实际操作和核对日期。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b
+            ><a href="integrations-1440-full.png">查看长图</a>
+          </figcaption>
+          <a href="integrations-1440.png"
+            ><img alt="集成中心 · 桌面" width="1440" height="900" src="integrations-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b
+            ><a href="integrations-390-full.png">查看长图</a>
+          </figcaption>
+          <a href="integrations-390.png"
+            ><img alt="集成中心 · 手机" width="390" height="844" src="integrations-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>09　/　13</span>
+      </footer>
+    </section>
+    <section id="now">
+      <div class="eyebrow">Dovspace　/　官网 P1　/　本地实拍</div>
+      <h2>产品手记</h2>
+      <p>从工作台、代码派工与项目进度谈产品设计。版本状态仍在更新日志中维护。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b
+            ><a href="now-1440-full.png">查看长图</a>
+          </figcaption>
+          <a href="now-1440.png"
+            ><img alt="产品手记 · 桌面" width="1440" height="900" src="now-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b
+            ><a href="now-390-full.png">查看长图</a>
+          </figcaption>
+          <a href="now-390.png"
+            ><img alt="产品手记 · 手机" width="390" height="844" src="now-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>10　/　13</span>
+      </footer>
+    </section>
+    <section id="about">
+      <div class="eyebrow">Dovspace　/　官网 P1　/　本地实拍</div>
+      <h2>关于 Dovspace</h2>
+      <p>从公开源码记录介绍项目沿革、维护与联系渠道。官网运营信息仍待确认。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b
+            ><a href="about-1440-full.png">查看长图</a>
+          </figcaption>
+          <a href="about-1440.png"
+            ><img alt="关于 Dovspace · 桌面" width="1440" height="900" src="about-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b
+            ><a href="about-390-full.png">查看长图</a>
+          </figcaption>
+          <a href="about-390.png"
+            ><img alt="关于 Dovspace · 手机" width="390" height="844" src="about-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>11　/　13</span>
+      </footer>
+    </section>
+    <section id="menu">
+      <div class="eyebrow">Dovspace　/　官网 P1　/　本地实拍</div>
+      <h2>产品导航</h2>
+      <p>沿用五个一级栏目。展开产品菜单进入工作台、成果核对和协作方法。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b>
+          </figcaption>
+          <a href="menu-1440.png"
+            ><img alt="产品导航 · 桌面" width="1440" height="900" src="menu-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b>
+          </figcaption>
+          <a href="menu-390.png"
+            ><img alt="产品导航 · 手机" width="390" height="844" src="menu-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>12　/　13</span>
+      </footer>
+    </section>
+    <section id="updates">
+      <div class="eyebrow">Dovspace　/　官网 P1　/　本地实拍</div>
+      <h2>更新日志中的本地预览</h2>
+      <p>新增一条官网预览记录，保留开发中、可预览与已发布三种状态。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b>
+          </figcaption>
+          <a href="updates-1440.png"
+            ><img
+              alt="更新日志中的本地预览 · 桌面"
+              width="1440"
+              height="900"
+              src="updates-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b>
+          </figcaption>
+          <a href="updates-390.png"
+            ><img alt="更新日志中的本地预览 · 手机" width="390" height="844" src="updates-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>13　/　13</span>
+      </footer>
+    </section>
+  </main>
+  <script>
+    const choices = [...document.querySelectorAll("nav a")];
+    function select() {
+      const current = choices.find((a) => a.hash === location.hash) || choices[0];
+      for (const choice of choices) {
+        document.getElementById(choice.hash.slice(1)).hidden = choice !== current;
+        if (choice === current) choice.setAttribute("aria-current", "location");
+        else choice.removeAttribute("aria-current");
+      }
+    }
+    select();
+    window.addEventListener("hashchange", () => {
+      select();
+      window.scrollTo(0, 0);
+    });
+  </script>
+</html>

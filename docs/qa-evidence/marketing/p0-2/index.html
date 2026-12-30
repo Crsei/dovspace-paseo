@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dovspace 官网第二批 · 桌面与手机实拍</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f7f7f8;
+      color: #202124;
+      font:
+        16px/1.65 system-ui,
+        "Noto Sans CJK SC",
+        sans-serif;
+    }
+    body > header,
+    section {
+      width: min(1560px, 94%);
+      margin: auto;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-block: 25px 20px;
+      border-bottom: 1px solid #dedee1;
+    }
+    h1,
+    h2,
+    p,
+    figure {
+      margin: 0;
+    }
+    h1 {
+      font-size: 21px;
+      letter-spacing: -0.04em;
+    }
+    h2 {
+      font-size: 27px;
+    }
+    h1 span {
+      font-weight: 400;
+      color: #60636b;
+      font-size: 16px;
+      margin-left: 16px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 14px;
+    }
+    a {
+      color: #96442d;
+      text-underline-offset: 4px;
+    }
+    nav a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      padding: 8px 15px;
+      color: #555960;
+      text-decoration: none;
+      border-radius: 7px;
+    }
+    nav a:hover {
+      background: #e9e9ed;
+    }
+    nav a[aria-current] {
+      background: #202124;
+      color: white;
+    }
+    a:focus-visible {
+      outline: 2px solid #a6533a;
+      outline-offset: 3px;
+    }
+    section {
+      padding-block: 22px 32px;
+    }
+    p,
+    figcaption,
+    footer {
+      color: #60636b;
+      font-size: 14px;
+    }
+    .pair {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: minmax(0, 3.46fr) minmax(0, 1fr);
+      margin-top: 16px;
+    }
+    figcaption,
+    footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    figcaption {
+      margin-bottom: 8px;
+    }
+    figcaption b {
+      color: #2a2b2c;
+      font-weight: 500;
+    }
+    figcaption span {
+      font-size: 13px;
+    }
+    figure > a {
+      display: block;
+      cursor: zoom-in;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      box-shadow: 0 0 0 1px #dedee1;
+      border-radius: 10px;
+    }
+    footer {
+      margin-top: 16px;
+      font-size: 13px;
+    }
+    .eyebrow {
+      color: #9b4a32;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 7px;
+      display: none;
+    }
+    @media screen and (max-width: 850px) {
+      .pair {
+        grid-template-columns: 100%;
+      }
+      figure + figure {
+        width: min(390px, 100%);
+        margin-inline: auto;
+      }
+      h1 span {
+        display: block;
+        margin: 5px 0 0;
+      }
+      nav a {
+        padding: 5px 10px;
+      }
+      header {
+        gap: 8px;
+      }
+      body > header,
+      section {
+        width: 92%;
+      }
+    }
+    @media print {
+      @page {
+        size: 1460px 974px;
+        margin: 0;
+      }
+      header {
+        display: none;
+      }
+      section,
+      section[hidden] {
+        display: block;
+        width: 100%;
+        height: 974px;
+        padding: 34px 45px;
+        break-after: page;
+        page-break-after: always;
+      }
+      section:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      body {
+        print-color-adjust: exact;
+      }
+      .eyebrow {
+        display: block;
+      }
+      figcaption a,
+      footer a {
+        display: none;
+      }
+      h2 {
+        font-size: 31px;
+      }
+      p {
+        font-size: 17px;
+      }
+      .pair {
+        margin-top: 22px;
+        gap: 28px;
+      }
+      figcaption,
+      footer {
+        font-size: 15px;
+      }
+      footer {
+        margin-top: 21px;
+      }
+    }
+  </style>
+  <header>
+    <h1>Dovspace<span>官网第二批 · 本地实拍</span></h1>
+    <nav aria-label="选择画面">
+      <a href="#changelog">更新日志</a>
+      <a href="#development">开发中</a>
+      <a href="#preview">可预览</a>
+      <a href="#released">已发布</a>
+      <a href="#legend">状态说明</a>
+      <a href="#nav">官网导航</a>
+    </nav>
+  </header>
+  <main>
+    <section id="changelog">
+      <div class="eyebrow">Dovspace　/　官网第二批　/　本地实拍</div>
+      <h2>更新日志</h2>
+      <p>按日期从新到旧浏览六条更新。每条可以复制独立链接，也能展开查看验证方法和限制。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b
+            ><a href="changelog-1440-full.png">查看长图</a>
+          </figcaption>
+          <a href="changelog-1440.png"
+            ><img alt="更新日志 · 桌面" width="1440" height="900" src="changelog-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b
+            ><a href="changelog-390-full.png">查看长图</a>
+          </figcaption>
+          <a href="changelog-390.png"
+            ><img alt="更新日志 · 手机" width="390" height="844" src="changelog-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>01　/　06</span>
+      </footer>
+    </section>
+    <section id="development">
+      <div class="eyebrow">Dovspace　/　官网第二批　/　本地实拍</div>
+      <h2>开发中</h2>
+      <p>三项改动可查阅公开提交。以手机项目表格为例，展开项目行查看已启用的字段。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b>
+          </figcaption>
+          <a href="development-1440.png"
+            ><img alt="开发中 · 桌面" width="1440" height="900" src="development-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b>
+          </figcaption>
+          <a href="development-390.png"
+            ><img alt="开发中 · 手机" width="390" height="844" src="development-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>02　/　06</span>
+      </footer>
+    </section>
+    <section id="preview">
+      <div class="eyebrow">Dovspace　/　官网第二批　/　本地实拍</div>
+      <h2>可预览</h2>
+      <p>任务导览随本地官网预览提供。历史桌面测试版单列，当前安装入口仍停用。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b>
+          </figcaption>
+          <a href="preview-1440.png"
+            ><img alt="可预览 · 桌面" width="1440" height="900" src="preview-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b>
+          </figcaption>
+          <a href="preview-390.png"
+            ><img alt="可预览 · 手机" width="390" height="844" src="preview-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>03　/　06</span>
+      </footer>
+    </section>
+    <section id="released">
+      <div class="eyebrow">Dovspace　/　官网第二批　/　本地实拍</div>
+      <h2>已发布</h2>
+      <p>已发布的范围仅限官网上的团队评估清单，指南的更新日期与在线复核日期分别注明。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b>
+          </figcaption>
+          <a href="released-1440.png"
+            ><img alt="已发布 · 桌面" width="1440" height="900" src="released-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b>
+          </figcaption>
+          <a href="released-390.png"
+            ><img alt="已发布 · 手机" width="390" height="844" src="released-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>04　/　06</span>
+      </footer>
+    </section>
+    <section id="legend">
+      <div class="eyebrow">Dovspace　/　官网第二批　/　本地实拍</div>
+      <h2>状态说明</h2>
+      <p>根据源码、可获得的预览和实际部署区分可用性。手机端点问号可查看说明。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b>
+          </figcaption>
+          <a href="legend-1440.png"
+            ><img alt="状态说明 · 桌面" width="1440" height="900" src="legend-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b>
+          </figcaption>
+          <a href="legend-390.png"
+            ><img alt="状态说明 · 手机" width="390" height="844" src="legend-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>05　/　06</span>
+      </footer>
+    </section>
+    <section id="nav">
+      <div class="eyebrow">Dovspace　/　官网第二批　/　本地实拍</div>
+      <h2>官网导航</h2>
+      <p>桌面和手机导航都能进入更新日志，页脚按「更新与支持」归类。</p>
+      <div class="pair">
+        <figure>
+          <figcaption>
+            <b>桌面　<span>1440 × 900</span></b>
+          </figcaption>
+          <a href="nav-1440.png"
+            ><img alt="官网导航 · 桌面" width="1440" height="900" src="nav-1440.png"
+          /></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <b>手机　<span>390 × 844</span></b>
+          </figcaption>
+          <a href="nav-390.png"
+            ><img alt="官网导航 · 手机" width="390" height="844" src="nav-390.png"
+          /></a>
+        </figure>
+      </div>
+      <footer>
+        <span>2026-12-26　·　Chrome 138　·　手机为浏览器模拟　·　未上线</span
+        ><a href="checks.json">操作与版本记录</a><span>06　/　06</span>
+      </footer>
+    </section>
+  </main>
+  <script>
+    const choices = [...document.querySelectorAll("nav a")];
+    function select() {
+      const current = choices.find((a) => a.hash === location.hash) || choices[0];
+      for (const choice of choices) {
+        document.getElementById(choice.hash.slice(1)).hidden = choice !== current;
+        if (choice === current) choice.setAttribute("aria-current", "location");
+        else choice.removeAttribute("aria-current");
+      }
+    }
+    select();
+    window.addEventListener("hashchange", () => {
+      select();
+      window.scrollTo(0, 0);
+    });
+  </script>
+</html>

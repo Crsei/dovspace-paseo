@@ -1,0 +1,1170 @@
+{
+  "date": "2026-12-26",
+  "pmBase": "6b8cb61e + local changes",
+  "deployed": false,
+  "environment": "Linux x64, zh-CN, light, DPR 1. Chrome local preview, 390 and 320 mobile emulation.",
+  "time": "2026-12-26T11:09:02.550Z",
+  "version": "138.0.7204.92",
+  "checks": [
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 7539,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 531.609375
+    },
+    {
+      "route": "/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 6398,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 458.390625
+    },
+    {
+      "route": "/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 5305,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 524.265625
+    },
+    {
+      "route": "/demo/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 5150,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 510.453125
+    },
+    {
+      "route": "/demo/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 3868,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 427.375
+    },
+    {
+      "route": "/demo/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 3984,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 499.25
+    },
+    {
+      "route": "/docs/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 2851,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/docs/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 2406,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/docs/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 1906,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 3169,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 2703,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 2469,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/support/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 2767,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/support/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 2265,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/support/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 1757,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 6800,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 8964,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 4788,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 6696,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 6325,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/download/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 5905,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 4775,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/download/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 8232,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/plans/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 3503,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/download/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 4003,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/plans/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 4299,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/plans/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 3339,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/security/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 5751,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/security/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 7606,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/security/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 5816,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 5082,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 475.640625
+    },
+    {
+      "route": "/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 5971,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 463.546875
+    },
+    {
+      "route": "/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 5129,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 467.609375
+    },
+    {
+      "route": "/demo/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 3611,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 458.421875
+    },
+    {
+      "route": "/demo/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 4113,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 427.375
+    },
+    {
+      "route": "/demo/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 3461,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 452.78125
+    },
+    {
+      "route": "/docs/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 1897,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/docs/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 2417,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/docs/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 2010,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 2432,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 2644,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 2478,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/support/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 1797,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/support/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 2008,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/support/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 1813,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 7069,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 7422,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 7314,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 5017,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 5198,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 5032,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/download/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 4190,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/download/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 5689,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/download/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 5526,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/plans/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 3517,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/plans/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 3698,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/plans/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 3532,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/security/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 6064,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/security/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 6274,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/security/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 6107,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 7720,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 515.515625
+    },
+    {
+      "route": "/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 5349,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 538.1875
+    },
+    {
+      "route": "/demo/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 4876,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 523.546875
+    },
+    {
+      "route": "/demo/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 3990,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 505.484375
+    },
+    {
+      "route": "/docs/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 3427,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/docs/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 1910,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 3334,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 2472,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/support/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 2932,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/support/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 1760,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 10276,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 6711,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 7398,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 4819,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/download/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 9023,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/download/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 4005,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/plans/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 4603,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/plans/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 3412,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/security/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 8754,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/security/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "height": 5860,
+      "navHeight": 69,
+      "mobile": false
+    }
+  ],
+  "errors": [],
+  "extra": [
+    {
+      "width": 768,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    },
+    {
+      "width": 390,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    },
+    {
+      "width": 1440,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    },
+    {
+      "width": 1024,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    },
+    {
+      "width": 900,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    },
+    {
+      "width": 901,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    },
+    "901 → 900 → 901 navigation reset",
+    {
+      "width": 320,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    },
+    {
+      "width": 1920,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    }
+  ],
+  "html": {
+    "/": "ce00e7febc381bbea0bcb2ab993ae8cda96b153c1615ec97dc2a3fe022c2699e",
+    "/demo/": "e43499f3dcaf279281bcbed7328254c04312b3d332a13c9f6e469814cd8fa80d",
+    "/docs/": "51b59a3b2542925557baf1318aec0b2a99e06eab9387976a53844b0a7b2431f8",
+    "/changelog/": "8ce92b6e8213c8ef4fa04d000cdc23b6d0aa9f2863c7176812cc599551a11ce5",
+    "/support/": "42b8eb62b534bdcb48e1004f5f7fcb1fa8705f22337ddb43645a9f192f660d05",
+    "/get-started/": "fdc6331d978279a51c92ed2b10efdc098c65e17f72169361136feca087f62329",
+    "/desktop/": "57fa7e0f31d8f8506263a4dbb77de8fedf0acab7e974f298b530949d0c5fe798",
+    "/download/": "18c35b5350864435838fb876551e4286a535ee89f849ff72c44fc8c7bc57cd10",
+    "/plans/": "0f39651e5dddb685e28e72ade71c3daf9a634b3f5100fe176958d56a59e755a0",
+    "/security/": "d236addd27263d8ac9e840c523612c6aac0f01a28135df9b0181ca9393a03427"
+  },
+  "snapshots": {
+    "support-390": "4f8e19607bbf54a512270dd70019ba0f3acc63418991a908a515c661921191e9",
+    "support-1440": "45638649a00879c7c1aff879e9fb1c63de9d333837dc5d6ef3d2e3ee53b47b45",
+    "support-390-full": "b00cc73b8ffead124268ea579f36b8d0321de55251bc3e323bbf675a0f28803b",
+    "support-1440-full": "0674ac028e8d624f6810bda0429dd9004446c96dfbe9764ffb625fc93a020f2c",
+    "feedback-390": "5ae0e6d1b5a84cf4c42071ad02d9cfc211c910e0568e1e2fc0713d1f73460a9a",
+    "feedback-1440": "fa50a69041de41568df437e755aeb7aa6015f05235c976e3543f10d398bc98ee",
+    "plans-1440": "6d25d14062f5a56dfd6a7e6d8ef37973eef6e00a98e34a3d91dba853d4e7a3d1",
+    "plans-390": "ba7ed312cef8e9a01ac7ce2c7156e76e5a71d35a70d78d8b290782f7a8c989c1",
+    "plans-390-full": "ab873e4dad345606f9dab2121b8e80c2c0761bc927e635b72f4f0c8649704f1e",
+    "plans-1440-full": "2ad73ae5c0e24b6a4555a2f1438b1a3df898c5fc69f7228f7d88b545fb38ea71",
+    "estimate-390": "68b9bde3d706407ba820c6698e9c89ad708837c12fd6061d0219e12ac96acc2a",
+    "estimate-1440": "2e16f30abe559e4e30d4a5f301060720d67b7047e03aff10eba518ae00735714",
+    "security-390": "b3e3fc0c5515400aa9dbd97130e5d0dac520ca6dae5ebf45acbbd9c8020d266c",
+    "security-1440": "5109817e3a80f51360b2599c28db38ba4bfd044d0e33709c48cac8f586db6cab",
+    "security-390-full": "42b44099a69eb4043659583c7a9a15c58e349ad79f90198c9362ba3b46e5b59b",
+    "privacy-390": "285611871392e1c5bd44f0aec86c309a8e311df593dbaf7c3e4ac1c4969d2d8b",
+    "models-390": "44ef73e36fdd0e340329530b8ed728707bfd77a85786d367684e2885f20061da",
+    "security-1440-full": "6a9f04e0863facabcc235ac23379e6864b4217ca208fc3181527e6447c2a715a",
+    "privacy-1440": "cf7dcedf503e5f07c1c3c2a0625a1dac5009a409eb2711bcc5d22b4be96d7653",
+    "models-1440": "9191302cd8d8cf135f0ea28fbec3cce31e86e1be24a340b368bbba21f075825b"
+  },
+  "interactions": [
+    ["1440 JS", "support via homepage, demo, docs, costs and security, back to initial position"],
+    ["390 no JS", "support via homepage, demo, docs, costs and security, back to initial position"],
+    [
+      "1440 no JS",
+      "support via homepage, demo, docs, costs and security, back to initial position"
+    ],
+    ["390 JS", "support via homepage, demo, docs, costs and security, back to initial position"],
+    ["390 no JS", "all 5 support questions with keyboard and 8 guide links"],
+    ["1440 JS", "all 5 support questions with keyboard and 8 guide links"],
+    ["390 JS", "all 5 support questions with keyboard and 8 guide links"],
+    ["1440 no JS", "all 5 support questions with keyboard and 8 guide links"],
+    ["390 no JS", "public Issues link, template content and no script manual selection"],
+    ["390 no JS", "security reports separated from public Issues; no feedback sent"],
+    ["1440 JS", "public Issues link, template content and clipboard success"],
+    ["1440 no JS", "public Issues link, template content and no script manual selection"],
+    ["390 JS", "public Issues link, template content and clipboard success"],
+    ["1440 JS", "security reports separated from public Issues; no feedback sent"],
+    ["390 no JS", "costs before cloud, actual CSV download matched, no checkout"],
+    ["390 JS", "security reports separated from public Issues; no feedback sent"],
+    ["1440 no JS", "security reports separated from public Issues; no feedback sent"],
+    ["1440 JS", "costs before cloud, actual CSV download matched, no checkout"],
+    ["390 no JS", "opened all eight plan questions without horizontal overflow"],
+    ["390 JS", "costs before cloud, actual CSV download matched, no checkout"],
+    ["1440 no JS", "costs before cloud, actual CSV download matched, no checkout"],
+    ["1440 JS", "opened all eight plan questions without horizontal overflow"],
+    ["390 JS", "opened all eight plan questions without horizontal overflow"],
+    ["1440 no JS", "opened all eight plan questions without horizontal overflow"],
+    [
+      "390 no JS",
+      "nine security sections, including model data, cancellation, recovery and privacy"
+    ],
+    [
+      "1440 no JS",
+      "nine security sections, including model data, cancellation, recovery and privacy"
+    ],
+    ["1440 JS", "nine security sections, including model data, cancellation, recovery and privacy"],
+    ["390 JS", "nine security sections, including model data, cancellation, recovery and privacy"],
+    [
+      "390 no JS",
+      "privacy from footer and guide, missing operations data explicit, security report route and reload"
+    ],
+    [
+      "1440 JS",
+      "privacy from footer and guide, missing operations data explicit, security report route and reload"
+    ],
+    [
+      "1440 no JS",
+      "privacy from footer and guide, missing operations data explicit, security report route and reload"
+    ],
+    [
+      "390 no JS",
+      "five primary items, four footer groups, keyboard to updates and both current-page links"
+    ],
+    [
+      "390 JS",
+      "privacy from footer and guide, missing operations data explicit, security report route and reload"
+    ],
+    [
+      "390 no JS",
+      "six dated entries and availability legend: 3 in development / 2 preview / 1 live guide"
+    ],
+    [
+      "1440 JS",
+      "five primary items, four footer groups, keyboard to updates and both current-page links"
+    ],
+    [
+      "1440 no JS",
+      "five primary items, four footer groups, keyboard to updates and both current-page links"
+    ],
+    [
+      "1440 JS",
+      "six dated entries and availability legend: 3 in development / 2 preview / 1 live guide"
+    ],
+    [
+      "390 JS",
+      "five primary items, four footer groups, keyboard to updates and both current-page links"
+    ],
+    [
+      "1440 no JS",
+      "six dated entries and availability legend: 3 in development / 2 preview / 1 live guide"
+    ],
+    [
+      "390 JS",
+      "six dated entries and availability legend: 3 in development / 2 preview / 1 live guide"
+    ],
+    ["1440 JS", "keyboard filters, direct status URL, reload, browser back, forward, reset"],
+    ["390 JS", "keyboard filters, direct status URL, reload, browser back, forward, reset"],
+    [
+      "390 no JS",
+      "six direct article links, evidence and keyboard expansion of verification/limits"
+    ],
+    ["1440 JS", "copy entry permalink while filtered"],
+    ["1440 JS", "direct jump to entry previously hidden by a different filter"],
+    ["390 JS", "copy entry permalink while filtered"],
+    ["390 JS", "direct jump to entry previously hidden by a different filter"],
+    [
+      "1440 no JS",
+      "six direct article links, evidence and keyboard expansion of verification/limits"
+    ],
+    ["1440 JS", "six direct article links, evidence and keyboard expansion of verification/limits"],
+    ["390 JS", "six direct article links, evidence and keyboard expansion of verification/limits"],
+    ["390 no JS", "actions: demo/docs, evaluation and historical release, back to same record"],
+    ["1440 no JS", "actions: demo/docs, evaluation and historical release, back to same record"],
+    ["390 no JS", "version inventory round trip and footer navigation"],
+    ["390 no JS", "menu and four weekly panels visible without scripts"],
+    ["1440 no JS", "version inventory round trip and footer navigation"],
+    ["390 JS", "actions: demo/docs, evaluation and historical release, back to same record"],
+    ["1440 JS", "actions: demo/docs, evaluation and historical release, back to same record"],
+    ["1440 no JS", "menu and four weekly panels visible without scripts"],
+    ["390 JS", "version inventory round trip and footer navigation"],
+    ["1440 JS", "version inventory round trip and footer navigation"],
+    ["390 no JS", "home: demo, evaluation, existing account, installation, rework, browser back"],
+    ["1440 no JS", "home: demo, evaluation, existing account, installation, rework, browser back"],
+    ["390 no JS", "product menu opens a specific chapter"],
+    ["1440 no JS", "product menu opens a specific chapter"],
+    ["1440 JS", "10 pages: skip link, current page, reduced motion, navigation and Escape focus"],
+    ["390 JS", "10 pages: skip link, current page, reduced motion, navigation and Escape focus"],
+    ["1440 JS", "weekly tabs, selection, list/card image and matching original"],
+    ["390 JS", "weekly tabs, selection, list/card image and matching original"],
+    ["390 no JS", "five Nova bookmarks, reload and back to original section"],
+    ["1440 JS", "home: demo, evaluation, existing account, installation, rework, browser back"],
+    ["1440 no JS", "five Nova bookmarks, reload and back to original section"],
+    ["390 JS", "home: demo, evaluation, existing account, installation, rework, browser back"],
+    ["1440 JS", "product menu opens a specific chapter"],
+    ["390 JS", "product menu opens a specific chapter"],
+    ["390 no JS", "chapter task: correct image, desktop and phone originals, scroll restored"],
+    ["1440 no JS", "chapter task: correct image, desktop and phone originals, scroll restored"],
+    ["390 no JS", "chapter reference: correct image, desktop and phone originals, scroll restored"],
+    [
+      "1440 no JS",
+      "chapter reference: correct image, desktop and phone originals, scroll restored"
+    ],
+    ["390 no JS", "chapter check: correct image, desktop and phone originals, scroll restored"],
+    ["1440 no JS", "chapter check: correct image, desktop and phone originals, scroll restored"],
+    ["390 no JS", "demo links to separate weekly case and verification"],
+    ["390 JS", "five Nova bookmarks, reload and back to original section"],
+    ["1440 no JS", "demo links to separate weekly case and verification"],
+    ["1440 JS", "five Nova bookmarks, reload and back to original section"],
+    ["390 no JS", "help links to installation, public issues and security policy"],
+    ["1440 no JS", "help links to installation, public issues and security policy"],
+    ["390 JS", "chapter task: correct image, desktop and phone originals, scroll restored"],
+    ["1440 JS", "chapter task: correct image, desktop and phone originals, scroll restored"],
+    ["390 JS", "chapter reference: correct image, desktop and phone originals, scroll restored"],
+    ["1440 JS", "chapter reference: correct image, desktop and phone originals, scroll restored"],
+    ["390 JS", "chapter check: correct image, desktop and phone originals, scroll restored"],
+    ["1440 JS", "chapter check: correct image, desktop and phone originals, scroll restored"],
+    ["390 JS", "copy link"],
+    ["1440 JS", "copy link"],
+    ["1440 JS", "demo links to separate weekly case and verification"],
+    ["390 JS", "demo links to separate weekly case and verification"],
+    ["390 JS", "help links to installation, public issues and security policy"],
+    ["1440 JS", "help links to installation, public issues and security policy"],
+    ["390 no JS", "docs: 28 internal links clicked, destinations and browser back"],
+    ["1440 no JS", "docs: 28 internal links clicked, destinations and browser back"],
+    ["390 no JS", "installation unavailable, cloud plan not for sale"],
+    ["1440 no JS", "installation unavailable, cloud plan not for sale"],
+    ["1440 JS", "docs: 28 internal links clicked, destinations and browser back"],
+    ["390 JS", "docs: 28 internal links clicked, destinations and browser back"],
+    ["1440 JS", "installation unavailable, cloud plan not for sale"],
+    ["390 JS", "installation unavailable, cloud plan not for sale"]
+  ],
+  "interactionErrors": [],
+  "previousLinkedFragments": 45,
+  "worksheet": {
+    "sha256": "1b2bea75a32310efa8e282933920d6f15f154197269341299b10558fb108049f",
+    "items": ["主机", "存储", "备份", "模型", "环境准备", "执行", "返工", "复核", "维护"],
+    "amountsAndHoursBlank": true
+  },
+  "publicPageReadback": {
+    "origin": "https://dovspace.cn",
+    "method": "GET",
+    "date": "2026-12-26",
+    "pages": {
+      "/": {
+        "http": 200,
+        "setCookie": false,
+        "forms": 0,
+        "remoteScriptTags": 0
+      },
+      "/get-started/": {
+        "http": 200,
+        "setCookie": false,
+        "forms": 0,
+        "remoteScriptTags": 0
+      },
+      "/desktop/": {
+        "http": 200,
+        "setCookie": false,
+        "forms": 0,
+        "remoteScriptTags": 0
+      },
+      "/download/": {
+        "http": 200,
+        "setCookie": false,
+        "forms": 0,
+        "remoteScriptTags": 0
+      },
+      "/plans/": {
+        "http": 200,
+        "setCookie": false,
+        "forms": 0,
+        "remoteScriptTags": 0
+      },
+      "/security/": {
+        "http": 200,
+        "setCookie": false,
+        "forms": 0,
+        "remoteScriptTags": 0
+      },
+      "/support/": {
+        "http": 404,
+        "setCookie": false,
+        "forms": 0,
+        "remoteScriptTags": 0
+      },
+      "/legal.html": {
+        "http": 200,
+        "setCookie": false,
+        "forms": 0,
+        "remoteScriptTags": 0
+      }
+    }
+  },
+  "publicLinks": {
+    "https://github.com/Crsei/project-management-agent-v4/issues": 200,
+    "https://github.com/Crsei/project-management-agent-v4/security": 200,
+    "https://github.com/Crsei/project-management-agent-v4/blob/main/SECURITY.md#报告问题": 200,
+    "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement": 200,
+    "https://github.com/Crsei/project-management-agent-v4/blob/main/docs/guides/agent-chat.md#agent-离线备份与恢复": 200,
+    "https://github.com/Crsei/project-management-agent-v4/blob/main/deploy/README.md": 200
+  },
+  "notVerified": [
+    "website operator",
+    "dedicated privacy contact",
+    "hosting and proxy log fields, access and retention",
+    "private vulnerability channel",
+    "real devices",
+    "provider accounts",
+    "backup restore drill",
+    "first-time visitors"
+  ]
+}

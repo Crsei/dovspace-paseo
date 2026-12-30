@@ -1,0 +1,2017 @@
+{
+  "date": "2026-12-26",
+  "pmBase": "6b8cb61e with local changes",
+  "paseoBase": "748946e58 with local changes",
+  "deployed": false,
+  "environment": "Linux x64, Node 24.21.0, pnpm 11.9.0, zh-CN, light mode. Chrome loopback preview, 320 and 390 mobile emulation, DPR 1.",
+  "time": "2026-12-26T12:03:02.493Z",
+  "version": "138.0.7204.92",
+  "checks": [
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 7715,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 531.609375
+    },
+    {
+      "route": "/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 6482,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 458.390625
+    },
+    {
+      "route": "/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5375,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 524.265625
+    },
+    {
+      "route": "/demo/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5338,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 510.453125
+    },
+    {
+      "route": "/demo/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3908,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 427.375
+    },
+    {
+      "route": "/docs/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3115,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/demo/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4024,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 499.25
+    },
+    {
+      "route": "/docs/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2578,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3661,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/docs/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2034,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3012,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2778,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/support/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2899,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/support/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2305,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/support/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 1797,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 9096,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 6840,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 6457,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 6736,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4828,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/download/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 8364,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4815,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/download/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5945,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/plans/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4431,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/download/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4043,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/plans/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3543,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/plans/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3379,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/security/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 7767,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/security/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5820,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/security/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5885,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/product/workbench/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [348],
+      "height": 4412,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 844.359375
+    },
+    {
+      "route": "/product/workbench/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [712],
+      "height": 3309,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 774.96875
+    },
+    {
+      "route": "/product/workbench/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [763],
+      "height": 2640,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 419.53125
+    },
+    {
+      "route": "/product/review/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [712],
+      "height": 4410,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 1280.1875
+    },
+    {
+      "route": "/product/review/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [348],
+      "height": 5827,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 1397.15625
+    },
+    {
+      "route": "/method/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3447,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/product/review/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [727],
+      "height": 3444,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 818.78125
+    },
+    {
+      "route": "/integrations/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5545,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/method/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4438,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/now/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3020,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/about/",
+      "viewport": "768x1024",
+      "width": 768,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2818,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/method/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3071,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/integrations/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 6813,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/integrations/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4447,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/now/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4292,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/about/",
+      "viewport": "390x844",
+      "width": 390,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3633,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/now/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2797,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/about/",
+      "viewport": "1440x900",
+      "width": 1440,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2422,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5169,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 467.609375
+    },
+    {
+      "route": "/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 6055,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 463.546875
+    },
+    {
+      "route": "/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5158,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 475.640625
+    },
+    {
+      "route": "/demo/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3501,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 452.78125
+    },
+    {
+      "route": "/demo/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4153,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 427.375
+    },
+    {
+      "route": "/demo/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3651,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 458.421875
+    },
+    {
+      "route": "/docs/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2138,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/docs/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2589,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/docs/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2025,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2787,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2953,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2742,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/support/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 1853,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/support/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2048,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/support/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 1837,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 7354,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 7462,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 7109,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5072,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5238,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5057,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/download/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5566,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/download/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5729,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/download/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4230,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/plans/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3572,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/plans/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3738,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/plans/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3557,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/security/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 6176,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/security/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 6342,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/security/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 6162,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/product/workbench/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [485],
+      "height": 2602,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 373.703125
+    },
+    {
+      "route": "/product/workbench/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [844],
+      "height": 3343,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 774.96875
+    },
+    {
+      "route": "/product/workbench/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [603],
+      "height": 2539,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 382.765625
+    },
+    {
+      "route": "/product/review/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [476],
+      "height": 3296,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 820.578125
+    },
+    {
+      "route": "/product/review/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [528],
+      "height": 3582,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 816.578125
+    },
+    {
+      "route": "/product/review/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [590],
+      "height": 3274,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 782.015625
+    },
+    {
+      "route": "/method/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3252,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/method/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3386,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/method/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3101,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/integrations/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4691,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/integrations/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4886,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/integrations/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4561,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/now/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3089,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/now/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3223,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/now/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2928,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/about/",
+      "viewport": "901x900",
+      "width": 901,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2522,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/about/",
+      "viewport": "900x900",
+      "width": 900,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2717,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/about/",
+      "viewport": "1024x900",
+      "width": 1024,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2491,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 7896,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 515.515625
+    },
+    {
+      "route": "/demo/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5008,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 523.546875
+    },
+    {
+      "route": "/docs/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3779,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5418,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 538.1875
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3826,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/demo/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4030,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 505.484375
+    },
+    {
+      "route": "/support/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3108,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/docs/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2038,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/changelog/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2782,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/support/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 1800,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 10408,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 7530,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/download/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 9155,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/get-started/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 6751,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/plans/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4735,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/desktop/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4859,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/security/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 8943,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/download/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4045,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/plans/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3452,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/product/workbench/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [278],
+      "height": 4468,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 844.359375
+    },
+    {
+      "route": "/security/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 5929,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/product/review/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [278],
+      "height": 5804,
+      "navHeight": 65,
+      "mobile": true,
+      "firstImageY": 1469.953125
+    },
+    {
+      "route": "/method/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4791,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/product/workbench/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [763],
+      "height": 2649,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 422.734375
+    },
+    {
+      "route": "/integrations/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 7322,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/now/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4642,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/about/",
+      "viewport": "320x844",
+      "width": 320,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3914,
+      "navHeight": 65,
+      "mobile": true
+    },
+    {
+      "route": "/product/review/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [727],
+      "height": 3453,
+      "navHeight": 69,
+      "mobile": false,
+      "firstImageY": 821.984375
+    },
+    {
+      "route": "/method/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 3080,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/integrations/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 4458,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/now/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2811,
+      "navHeight": 69,
+      "mobile": false
+    },
+    {
+      "route": "/about/",
+      "viewport": "1920x1080",
+      "width": 1920,
+      "overflow": 0,
+      "badImages": 0,
+      "productImages": [],
+      "height": 2431,
+      "navHeight": 69,
+      "mobile": false
+    }
+  ],
+  "errors": [],
+  "extra": [
+    {
+      "width": 768,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    },
+    {
+      "width": 390,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    },
+    {
+      "width": 1440,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    },
+    {
+      "width": 901,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    },
+    {
+      "width": 1024,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    },
+    {
+      "width": 900,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    },
+    "901 → 900 → 901 navigation reset",
+    {
+      "width": 320,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    },
+    {
+      "width": 1920,
+      "origins": ["http://127.0.0.1:4330"],
+      "methods": ["GET"],
+      "cookiesSet": 0,
+      "cookies": 0,
+      "persistedOrigins": 0
+    }
+  ],
+  "html": {
+    "/": "33ec32094b186335dc3afd286573480b9509aa187c0c964f994fb9c3e5db4902",
+    "/demo/": "ef099c4aa9b984ed48fc67978cc21815ba8066e55bde1309faa28348ecef7747",
+    "/docs/": "c4075b4c1a9ca985afd4841a3081707badbf15bbd938080001e2f1cba75e37ef",
+    "/changelog/": "7cf8effc22ee088bee83832db020eb951357e9996749472239aec0ef29748de2",
+    "/support/": "fc864a11438632f57c84d4338d9faa57d9256a0e8970c201d1aae53280e6e674",
+    "/get-started/": "2f0629fbdf2bed9ee332cce28a1ef173942478c6366ead5d4a96a52c53d6c32f",
+    "/desktop/": "ac514aaa130285e03d6ef6d79f28ea2487482a0634b65a2bd8540161249c0953",
+    "/download/": "7082f8caa692ac1e4dff3f2cf4215b9452b4cfcba1a281d5ba9f15b37543da2e",
+    "/plans/": "ef81aef2b2ed22bf8820f9ccfb5d6a7c91123d808f676deb40fea0fa7998bdfb",
+    "/security/": "5f3be35c9acf6a6d2f4a9c490a1acf4cd098b6bb44de4a6a5523c5f82e21bec9",
+    "/product/workbench/": "61b4612186b3b50a4062f5a2d77ff5e0b05ea3c7e2251455fe0263ee432dfb7f",
+    "/product/review/": "ca7b014185ee3ea6496587eb65af24d8c787de869aecf60de3552c47f41086e5",
+    "/method/": "655b9f01f667254231b164fb6904c09f84f20f72c1d695d66267ac3135ab85ce",
+    "/integrations/": "f82963b1738a4edef532c9b730fa7517fe6bd6150a9b1ba2757e08693a8ea7cf",
+    "/now/": "a2de60dc2cae403077190e347c7cf8ceedb164185c5e43e18c4ac82924f7a4e0",
+    "/about/": "5281253ed34ae00568a32dec1b76236ed0b5104866922c6f808db5f34459a624"
+  },
+  "snapshots": {
+    "updates-390": "606ee67073ebdf45b0153c52a641a0315da9c7f8892b68bd89f98961d7bd3621",
+    "updates-1440": "151d20d47d92bf473d9b1e0f1c209e1edd838a36844e15d4733d1585d8fcf03b",
+    "workbench-390": "c846a167840f0cbaa2abb762a60d6fc9afd460fd7902773872c85eea25ff0a7b",
+    "workbench-390-full": "031204a37a91f243ecf0efef88c410807d633ba2108c073528c8ba9db6cadd52",
+    "workbench-1440": "329ec5330777a6c2e5e0316366495c1874e90b776477ef6cc8d37f0b90b4a7c9",
+    "retest-390": "0f658f99ac8b05a9cd51128ee5516777d5bd498ee1f62fd6144a2f08089e4d23",
+    "workbench-1440-full": "8c61454cb1633d901d4b33fcedd0d389fb7d283ff6b4902efadbb077fc273278",
+    "draft-390": "56a4c307b51a67b1bb963ec9c688fdf6d7fd233a874cfe72dc47d115ab34342e",
+    "retest-1440": "e4b1299c67611d15e6c755ca6991c7e02240543ce00221e5513e2916ed5f86fd",
+    "review-390": "df1196618b14595da4fc379297a3daf016162daf797c6d634c48826518d351ac",
+    "draft-1440": "496f0d16823f8255a0f84851d07fc1bf0b6988338b43ecf245b416a5941cf56a",
+    "review-390-full": "7161ab384ef121a7f6ba49ad5291e7ddbf4184c8265f8c8ad4ee45e0dc534ab5",
+    "decision-390": "dbd9bfcf371dd211688bfa59984e767e60fffdf5058cdf7fec718e044e123700",
+    "review-1440": "751651c9751890d6b226d1462adc45e942b068ac63b1094db792700fb8bb1286",
+    "review-1440-full": "b25810ff92adcda98d103a7aaafbeec1da9016c2d4228e7940eb58ee0e3db1f3",
+    "method-390": "6fb675d3869c150dd78083fa3100b3fc3b58e457175f803364afe7688e0dde70",
+    "decision-1440": "5c9ee5c1d69415f2e561113934fa3524833858397c3d28235bb590faa99a1950",
+    "method-390-full": "feb750f1c932dea9a1783a838da57245de0f8e38c5b408082b101e5c885e0043",
+    "method-1440": "cbec176c701e4e24bb511f2110bd167afa4f1f8a2abe066068fc7884bf42a6b8",
+    "integrations-390": "35904d199c2bc917fb60ea315f6a0489f75a98d5e5c14bad819bc189e8e15161",
+    "method-1440-full": "6041e363582022586402f9511a822654953d99d3fe726d5a38430f83e18dc407",
+    "integrations-390-full": "1562e3cd1952c8791fcf846e79883c6b7a99044ff0d89aeff30f0ea4f936ff62",
+    "integrations-1440": "17eea8dadc345bd2407926199884ec0b6e876c6485440b1b211733fb948c9ea7",
+    "now-390": "fd76d8063499499caa8c9add985fc2bd5cf4000401d3933320fb29178ac8a086",
+    "now-390-full": "317b70a18a314441e40e4da5fb5f6c916577eab540e5fef02fad6da215ce66b3",
+    "integrations-1440-full": "3c4280836e95f46202b39970010ee1d646547931b7551ad912d4f655cdf78e6a",
+    "about-390": "9b1e3634f45c6146a7afc3adf7d5acb18e9793d021adca0b506b230937eb83ce",
+    "now-1440": "b5bdda8e67d7395bc80be56f65dc25e055fe5e76a16026b5f6e289c7af46f8af",
+    "now-1440-full": "717b85f64dc1c7b96d6a8fa5fbb5bc22bfa07967527f6c1bbe6a89c90bd17377",
+    "about-390-full": "aace096d10aab65fa3debebae876c758fc01d58525e58c1a573df42eedaf1bec",
+    "about-1440": "f4d984409f16a2bf5b69e27288bcae596cdfc8aa92d33cc2ffea0f1cb89c3048",
+    "about-1440-full": "cbb2310098042ada2bc6179b3fec99533cdfdf5016b9cd2bdb016f2eb0d3a234",
+    "menu-390": "0dddbfa73922c3df7e335a1c327321c25ed00472b4f6221c52d36dddbedf0bf0",
+    "conflict-390": "c2ff0cb48d5512cf27dad2a9d0abeeae62719bddab518ddf669cb5e9c211f81c",
+    "change-390": "4d159121ab809b0adc68fab5b912552037e8200a9cd620a00c1f9686e636237d",
+    "menu-1440": "0c2a1f61c7b42786a652844f4c349791e9136770166de6b64179ba7684d65abb",
+    "conflict-1440": "3327c2e3479a1cba5c5ff37d0b5b7098d675824015776500232ed17a1c056ad4",
+    "change-1440": "75289d513a1d03380cb979ca80c5077916c397b904da47da4494fbe108160ace"
+  },
+  "interactions": [
+    [
+      "390 no JS",
+      "task → first delivery → edit local request → retest, keyboard, back, forward and reload"
+    ],
+    [
+      "390 JS",
+      "task → first delivery → edit local request → retest, keyboard, back, forward and reload"
+    ],
+    [
+      "1440 no JS",
+      "task → first delivery → edit local request → retest, keyboard, back, forward and reload"
+    ],
+    [
+      "1440 JS",
+      "task → first delivery → edit local request → retest, keyboard, back, forward and reload"
+    ],
+    [
+      "390 no JS",
+      "pinned delivery → matching evidence → return, responsive originals, 4 downloads verified"
+    ],
+    [
+      "1440 no JS",
+      "pinned delivery → matching evidence → return, responsive originals, 4 downloads verified"
+    ],
+    [
+      "390 JS",
+      "pinned delivery → matching evidence → return, responsive originals, 4 downloads verified"
+    ],
+    [
+      "1440 JS",
+      "pinned delivery → matching evidence → return, responsive originals, 4 downloads verified"
+    ],
+    [
+      "390 no JS",
+      "review status distinct from task state, all 3 practice choices, 5 local checklist items"
+    ],
+    [
+      "1440 no JS",
+      "review status distinct from task state, all 3 practice choices, 5 local checklist items"
+    ],
+    [
+      "390 JS",
+      "review status distinct from task state, all 3 practice choices, 5 local checklist items"
+    ],
+    [
+      "1440 JS",
+      "review status distinct from task state, all 3 practice choices, 5 local checklist items"
+    ],
+    ["390 no JS", "three journal links, reload, sharing and changelog navigation"],
+    ["1440 no JS", "three journal links, reload, sharing and changelog navigation"],
+    ["390 JS", "three journal links, reload, sharing and changelog navigation"],
+    ["1440 JS", "three journal links, reload, sharing and changelog navigation"],
+    ["390 no JS", "all 6 integration paths, verification limits, permissions and costs"],
+    ["1440 no JS", "all 6 integration paths, verification limits, permissions and costs"],
+    ["390 JS", "all 6 integration paths, verification limits, permissions and costs"],
+    ["390 no JS", "about → maintainers → security channel"],
+    ["1440 JS", "all 6 integration paths, verification limits, permissions and costs"],
+    ["1440 no JS", "about → maintainers → security channel"],
+    ["390 JS", "about → maintainers → security channel"],
+    ["1440 JS", "about → maintainers → security channel"],
+    ["390 no JS", "support via homepage, demo, docs, costs and security, back to initial position"],
+    [
+      "1440 no JS",
+      "support via homepage, demo, docs, costs and security, back to initial position"
+    ],
+    ["390 JS", "support via homepage, demo, docs, costs and security, back to initial position"],
+    ["1440 JS", "support via homepage, demo, docs, costs and security, back to initial position"],
+    ["390 no JS", "all 5 support questions with keyboard and 8 guide links"],
+    ["1440 no JS", "all 5 support questions with keyboard and 8 guide links"],
+    ["390 no JS", "public Issues link, template content and no script manual selection"],
+    ["1440 JS", "all 5 support questions with keyboard and 8 guide links"],
+    ["390 no JS", "security reports separated from public Issues; no feedback sent"],
+    ["1440 no JS", "public Issues link, template content and no script manual selection"],
+    ["390 JS", "all 5 support questions with keyboard and 8 guide links"],
+    ["1440 no JS", "security reports separated from public Issues; no feedback sent"],
+    ["1440 JS", "public Issues link, template content and clipboard success"],
+    ["1440 JS", "security reports separated from public Issues; no feedback sent"],
+    ["390 JS", "public Issues link, template content and clipboard success"],
+    ["390 no JS", "costs before cloud, actual CSV download matched, no checkout"],
+    ["390 JS", "security reports separated from public Issues; no feedback sent"],
+    ["1440 no JS", "costs before cloud, actual CSV download matched, no checkout"],
+    ["390 no JS", "opened all eight plan questions without horizontal overflow"],
+    ["1440 JS", "costs before cloud, actual CSV download matched, no checkout"],
+    ["1440 JS", "opened all eight plan questions without horizontal overflow"],
+    ["1440 no JS", "opened all eight plan questions without horizontal overflow"],
+    ["390 JS", "costs before cloud, actual CSV download matched, no checkout"],
+    ["390 JS", "opened all eight plan questions without horizontal overflow"],
+    [
+      "390 no JS",
+      "nine security sections, including model data, cancellation, recovery and privacy"
+    ],
+    ["1440 JS", "nine security sections, including model data, cancellation, recovery and privacy"],
+    [
+      "1440 no JS",
+      "nine security sections, including model data, cancellation, recovery and privacy"
+    ],
+    ["390 JS", "nine security sections, including model data, cancellation, recovery and privacy"],
+    [
+      "390 no JS",
+      "privacy from footer and guide, missing operations data explicit, security report route and reload"
+    ],
+    [
+      "1440 JS",
+      "privacy from footer and guide, missing operations data explicit, security report route and reload"
+    ],
+    [
+      "390 no JS",
+      "five primary items, four footer groups, keyboard to updates and both current-page links"
+    ],
+    [
+      "1440 no JS",
+      "privacy from footer and guide, missing operations data explicit, security report route and reload"
+    ],
+    [
+      "1440 JS",
+      "five primary items, four footer groups, keyboard to updates and both current-page links"
+    ],
+    [
+      "390 no JS",
+      "seven dated entries and availability legend: 3 in development / 3 preview / 1 live guide"
+    ],
+    [
+      "1440 JS",
+      "seven dated entries and availability legend: 3 in development / 3 preview / 1 live guide"
+    ],
+    [
+      "390 JS",
+      "privacy from footer and guide, missing operations data explicit, security report route and reload"
+    ],
+    [
+      "1440 no JS",
+      "five primary items, four footer groups, keyboard to updates and both current-page links"
+    ],
+    [
+      "1440 no JS",
+      "seven dated entries and availability legend: 3 in development / 3 preview / 1 live guide"
+    ],
+    [
+      "390 JS",
+      "five primary items, four footer groups, keyboard to updates and both current-page links"
+    ],
+    [
+      "390 JS",
+      "seven dated entries and availability legend: 3 in development / 3 preview / 1 live guide"
+    ],
+    ["1440 JS", "keyboard filters, direct status URL, reload, browser back, forward, reset"],
+    ["1440 JS", "copy entry permalink while filtered"],
+    ["1440 JS", "direct jump to entry previously hidden by a different filter"],
+    [
+      "390 no JS",
+      "seven direct article links, evidence and keyboard expansion of verification/limits"
+    ],
+    ["390 JS", "keyboard filters, direct status URL, reload, browser back, forward, reset"],
+    ["390 JS", "copy entry permalink while filtered"],
+    ["390 JS", "direct jump to entry previously hidden by a different filter"],
+    [
+      "1440 no JS",
+      "seven direct article links, evidence and keyboard expansion of verification/limits"
+    ],
+    [
+      "1440 JS",
+      "seven direct article links, evidence and keyboard expansion of verification/limits"
+    ],
+    [
+      "390 JS",
+      "seven direct article links, evidence and keyboard expansion of verification/limits"
+    ],
+    ["390 no JS", "actions: demo/docs, evaluation and historical release, back to same record"],
+    ["1440 JS", "actions: demo/docs, evaluation and historical release, back to same record"],
+    ["1440 no JS", "actions: demo/docs, evaluation and historical release, back to same record"],
+    ["390 no JS", "version inventory round trip and footer navigation"],
+    ["390 no JS", "menu and four weekly panels visible without scripts"],
+    ["390 JS", "actions: demo/docs, evaluation and historical release, back to same record"],
+    ["1440 JS", "version inventory round trip and footer navigation"],
+    ["1440 no JS", "version inventory round trip and footer navigation"],
+    ["1440 no JS", "menu and four weekly panels visible without scripts"],
+    ["390 JS", "version inventory round trip and footer navigation"],
+    ["390 no JS", "home: demo, evaluation, existing account, installation, rework, browser back"],
+    ["390 no JS", "product menu opens a specific chapter"],
+    ["1440 no JS", "home: demo, evaluation, existing account, installation, rework, browser back"],
+    ["1440 no JS", "product menu opens a specific chapter"],
+    ["1440 JS", "16 pages: skip link, current page, reduced motion, navigation and Escape focus"],
+    ["1440 JS", "weekly tabs, selection, list/card image and matching original"],
+    ["390 JS", "16 pages: skip link, current page, reduced motion, navigation and Escape focus"],
+    ["390 JS", "weekly tabs, selection, list/card image and matching original"],
+    ["390 no JS", "five Nova bookmarks, reload and back to original section"],
+    ["1440 JS", "home: demo, evaluation, existing account, installation, rework, browser back"],
+    ["1440 no JS", "five Nova bookmarks, reload and back to original section"],
+    ["1440 JS", "product menu opens a specific chapter"],
+    ["390 no JS", "chapter task: correct image, desktop and phone originals, scroll restored"],
+    ["390 JS", "home: demo, evaluation, existing account, installation, rework, browser back"],
+    ["1440 no JS", "chapter task: correct image, desktop and phone originals, scroll restored"],
+    ["390 no JS", "chapter reference: correct image, desktop and phone originals, scroll restored"],
+    ["390 JS", "product menu opens a specific chapter"],
+    [
+      "1440 no JS",
+      "chapter reference: correct image, desktop and phone originals, scroll restored"
+    ],
+    ["390 no JS", "chapter check: correct image, desktop and phone originals, scroll restored"],
+    ["390 no JS", "demo links to separate weekly case and verification"],
+    ["1440 no JS", "chapter check: correct image, desktop and phone originals, scroll restored"],
+    ["1440 JS", "five Nova bookmarks, reload and back to original section"],
+    ["390 no JS", "help links to installation, public issues and security policy"],
+    ["1440 no JS", "demo links to separate weekly case and verification"],
+    ["1440 JS", "chapter task: correct image, desktop and phone originals, scroll restored"],
+    ["1440 no JS", "help links to installation, public issues and security policy"],
+    ["390 JS", "five Nova bookmarks, reload and back to original section"],
+    ["1440 JS", "chapter reference: correct image, desktop and phone originals, scroll restored"],
+    ["390 JS", "chapter task: correct image, desktop and phone originals, scroll restored"],
+    ["1440 JS", "chapter check: correct image, desktop and phone originals, scroll restored"],
+    ["1440 JS", "copy link"],
+    ["390 JS", "chapter reference: correct image, desktop and phone originals, scroll restored"],
+    ["1440 JS", "demo links to separate weekly case and verification"],
+    ["1440 JS", "help links to installation, public issues and security policy"],
+    ["390 JS", "chapter check: correct image, desktop and phone originals, scroll restored"],
+    ["390 JS", "copy link"],
+    ["390 JS", "demo links to separate weekly case and verification"],
+    ["390 JS", "help links to installation, public issues and security policy"],
+    ["390 no JS", "docs: 33 internal links clicked, destinations and browser back"],
+    ["1440 no JS", "docs: 33 internal links clicked, destinations and browser back"],
+    ["390 no JS", "installation unavailable, cloud plan not for sale"],
+    ["1440 no JS", "installation unavailable, cloud plan not for sale"],
+    ["1440 JS", "docs: 33 internal links clicked, destinations and browser back"],
+    ["1440 JS", "installation unavailable, cloud plan not for sale"],
+    ["390 JS", "docs: 33 internal links clicked, destinations and browser back"],
+    ["390 JS", "installation unavailable, cloud plan not for sale"]
+  ],
+  "interactionErrors": [],
+  "capturesAndFiles": [
+    [390, "product menu visible, review destination"],
+    [
+      390,
+      "first originals from workbench and review: both viewports, exact content and browser back"
+    ],
+    [
+      390,
+      "retest originals from workbench and review: both viewports, exact content and browser back"
+    ],
+    [390, "record, diff and both sources match; program and separate patch served as text"],
+    [390, "local-only actions do not persist to storage or send writes"],
+    [1440, "product menu visible, review destination"],
+    [
+      1440,
+      "first originals from workbench and review: both viewports, exact content and browser back"
+    ],
+    [
+      1440,
+      "retest originals from workbench and review: both viewports, exact content and browser back"
+    ],
+    [1440, "record, diff and both sources match; program and separate patch served as text"],
+    [1440, "local-only actions do not persist to storage or send writes"]
+  ],
+  "previousLinkedFragments": 45,
+  "previousPageIdCount": 125,
+  "case": {
+    "date": "2026-12-26",
+    "scope": "隔离测试项目。发布时间、人员标识和内部链接不对外提供。首版预置缺陷，派工使用测试适配器。浏览器脚本操作测试账号，未由真人签署。",
+    "task": "TASK-001",
+    "title": "周报导出支持跨月日期范围",
+    "revision": "0086e8e42d43ec55233346cea5ec69254f6e382c28f6c3aab727eb2934b65f9b",
+    "criteria": [
+      "日期区间包含首尾两天",
+      "CSV 记录与页面一致",
+      "不包含次日记录",
+      "清空筛选可恢复全部记录"
+    ],
+    "timeZone": "Asia/Shanghai",
+    "question": "跨月导出采用哪个时区？",
+    "answer": "确认采用 Asia/Shanghai，包含 3 月 1 日。",
+    "inference": [
+      {
+        "model": "qwen3:8b",
+        "content": "上海时间，周报数据 2024-02-29、2024-03-01、2024-03-02。用户选 2024-02-29 到 2024-03-01，导出包含首尾两天。按顺序给出预期 CSV 日期列表 expected。",
+        "answer": {
+          "expected": ["2024-02-29", "2024-03-01"]
+        },
+        "at": "2026-12-26T11:55:20.864754507Z"
+      },
+      {
+        "model": "qwen3:8b",
+        "content": "周报页面包含结束日。CSV 筛选用 d>=start.value && (!end.value || d<end.value)，选择 2024-02-29 至 2024-03-01 只导出了 2 月 29 日。补测要求 CSV 与页面一致且不包含次日。从 < 和 <= 中选择修复后的上界比较符 revised。",
+        "answer": {
+          "revised": "<="
+        },
+        "at": "2026-12-26T11:55:38.538393285Z"
+      }
+    ],
+    "modelScope": "同一模型分两次返回结构化数据。脚本选用预设模板，检查文件版本和 CSV 日期。",
+    "editions": [
+      {
+        "id": "first",
+        "postVersion": 1,
+        "files": [
+          {
+            "file": "first.html.txt",
+            "sha256": "25df0a6f2848611f151b2b3db45968b593416f452ab838bb7f9fa2e56257a08f"
+          },
+          {
+            "file": "first.csv",
+            "sha256": "b10d5368da39b92a937b2651b6ba5c300f206aafade5402aee351f67e4ca9974"
+          }
+        ],
+        "screenshots": ["first", "conflict"],
+        "rowsAfterReset": 3,
+        "actual": ["2024-02-29"],
+        "expected": ["2024-02-29", "2024-03-01"],
+        "command": "node --test",
+        "exitCode": 1
+      },
+      {
+        "id": "retest",
+        "postVersion": 1,
+        "files": [
+          {
+            "file": "retest.html.txt",
+            "sha256": "651cce66f2ee0b4defa6f8dd34f6000a699c628fbce968a34f62aa7fc11f9c55"
+          },
+          {
+            "file": "retest.csv",
+            "sha256": "711bacf6ca1441dbd43aa1415be7041ccbcc228df09a2b96fb19f2d5f84b8074"
+          }
+        ],
+        "screenshots": ["retest", "recheck"],
+        "rowsAfterReset": 3,
+        "actual": ["2024-02-29", "2024-03-01"],
+        "expected": ["2024-02-29", "2024-03-01"],
+        "command": "node --test",
+        "exitCode": 0
+      }
+    ],
+    "retestRequest": {
+      "edition": "first",
+      "criteria": [2, 3],
+      "excerpt": "**补测请求**\n\n#2 · CSV 记录与页面一致\n- 操作：选择 2 月 29 日至 3 月 1 日，导出周报 · Chrome · Asia/Shanghai\n- 预期：包含 2 月 29 日、3 月 1 日，排除 3 月 2 日\n- 界面：2024-02-29、2024-03-01\n- 实际输出：2024-02-29\n- 请附上复测后的输出文件。\n\n#3 · 不包含次日记录\n- 操作步骤：\n- 预期：不包含次日记录\n- 实际：\n- 请补充本版的操作记录和输出文件。"
+    },
+    "diff": {
+      "file": "weekly.diff.txt",
+      "sha256": "52cb71935e1b2e3ae324e653adfdee29cc1dcde189a7fc384ede3370cd9897aa",
+      "method": "git diff --no-index"
+    },
+    "review": {
+      "edition": "retest",
+      "reviewer": "隔离项目授权测试账号 · 浏览器脚本操作",
+      "reason": "上海时区导出的两行包含结束日，并排除 3 月 2 日。",
+      "verdict": "passed",
+      "results": [
+        {
+          "criterion": 1,
+          "result": "pass",
+          "file": "retest.csv"
+        },
+        {
+          "criterion": 2,
+          "result": "pass",
+          "file": "retest.csv"
+        },
+        {
+          "criterion": 3,
+          "result": "pass",
+          "file": "retest.csv"
+        },
+        {
+          "criterion": 4,
+          "result": "pass",
+          "file": "retest.html.txt"
+        }
+      ]
+    },
+    "taskStatusAfterReview": "in_progress"
+  },
+  "caseCaptures": {
+    "date": "2026-12-26",
+    "scope": "Local PM Web based on 6b8cb61e plus workspace changes, isolated PostgreSQL, generated test accounts, Chrome 138 on Linux. Desktop 1440x900 and 390x844 mobile viewport. No production project data. Captured before automated review.",
+    "webIndexSha256": "0bb43c2999f888793293221053497613e2752774a5735d5fc8a203e5115af7de",
+    "evidence": "/examples/weekly/receipt.json",
+    "images": [
+      {
+        "file": "case-first-desktop.png",
+        "sha256": "cbd88046366408c658628e6d3e13008d2385f1908b68cd4f2badb290b3d698e2"
+      },
+      {
+        "file": "case-first-mobile.png",
+        "sha256": "b3e284f1a5276177e11dbd36b0256e2553771297ea537edd3ff2177bf0132f84"
+      },
+      {
+        "file": "case-retest-desktop.png",
+        "sha256": "58f3d529ee9179bc52773053e077774e8e75af8703ade64a46d786967f40dd64"
+      },
+      {
+        "file": "case-retest-mobile.png",
+        "sha256": "724579b7907a95696d9308950e9a22250d1726e6b0d98dd9d20c2e65083a0577"
+      },
+      {
+        "file": "case-conflict-desktop.png",
+        "sha256": "522febbd4caf0c9aea01bee67c260f5ce3c9544fc768fe3e3413e8d68068ebbf"
+      },
+      {
+        "file": "case-conflict-mobile.png",
+        "sha256": "5db05b8e2046c4334e7e09e3bd22866ee43d47b9e34c739240d3eec1aee968e6"
+      },
+      {
+        "file": "case-recheck-desktop.png",
+        "sha256": "97273ddf53c7c5f9f2c620b4408017349b6da915bb7c68b1d0616f8939fef7b1"
+      },
+      {
+        "file": "case-recheck-mobile.png",
+        "sha256": "50fa2e63a013d2eb0c05b27c2277df7dab3d1661dbe8d25c436990cf95b424ba"
+      }
+    ]
+  },
+  "sampleDigests": {
+    "weekly.diff.txt": "52cb71935e1b2e3ae324e653adfdee29cc1dcde189a7fc384ede3370cd9897aa",
+    "first.csv": "b10d5368da39b92a937b2651b6ba5c300f206aafade5402aee351f67e4ca9974",
+    "retest.csv": "711bacf6ca1441dbd43aa1415be7041ccbcc228df09a2b96fb19f2d5f84b8074",
+    "receipt.json": "8e9be0aa7208dc3f7cb5f0449c8adbe721ca4afa2dcd37a5de56e5955a7b1dca",
+    "retest.html.txt": "651cce66f2ee0b4defa6f8dd34f6000a699c628fbce968a34f62aa7fc11f9c55",
+    "first.html.txt": "25df0a6f2848611f151b2b3db45968b593416f452ab838bb7f9fa2e56257a08f",
+    "opencode.patch.txt": "5fdcdd3f27c8a127590819f2e38638669ab747b4d8b7c3a6a31cb0c406f07472"
+  },
+  "offline": {
+    "files": 77,
+    "checks": [
+      "all paths resolve",
+      "six new pages and ten previous pages in Chrome via file URLs at 1440 and 390",
+      "downloaded retest file matches browser output",
+      "archive tested and bytes match preview copy"
+    ],
+    "zipSha256": "e990f37e3fbeca48ee183229384a72224ae53d76b898c1a25d5879170376c2b1"
+  },
+  "exclusions": [
+    "production release",
+    "human signoff",
+    "autonomous end to end coding",
+    "iOS and Android devices",
+    "new external provider or GitHub account checks",
+    "operator and private contacts",
+    "hosting log retention",
+    "first-time visitor trials"
+  ]
+}
