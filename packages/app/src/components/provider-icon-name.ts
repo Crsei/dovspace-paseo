@@ -7,7 +7,7 @@ export type ProviderIconName =
   | { kind: "builtin"; id: string }
   | { kind: "catalog"; id: string }
   | { kind: "svg"; svg: string }
-  | { kind: "bot" };
+  | { kind: "agent" };
 
 const BUILTIN_PROVIDER_IDS = new Set(BUILTIN_PROVIDER_ICON_NAMES);
 const KNOWN_PROVIDER_IDS = new Set(KNOWN_PROVIDER_ICON_NAMES);
@@ -21,5 +21,5 @@ export function resolveProviderIconName(provider: string, iconSvg?: string): Pro
   if (KNOWN_PROVIDER_IDS.has(provider)) {
     return { kind: "catalog", id: provider };
   }
-  return { kind: "bot" };
+  return { kind: "agent" };
 }

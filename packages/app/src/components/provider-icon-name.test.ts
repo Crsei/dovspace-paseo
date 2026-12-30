@@ -24,8 +24,8 @@ describe("resolveProviderIconName", () => {
     expect(resolveProviderIconName("traecli")).toEqual({ kind: "catalog", id: "traecli" });
   });
 
-  it("falls back to the bot icon for unknown custom providers", () => {
-    expect(resolveProviderIconName("custom-claude-profile")).toEqual({ kind: "bot" });
+  it("falls back to the Agent icon for unknown custom providers", () => {
+    expect(resolveProviderIconName("custom-claude-profile")).toEqual({ kind: "agent" });
   });
 
   it("resolves a snapshot SVG for a custom provider", () => {

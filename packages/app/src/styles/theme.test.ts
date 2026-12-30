@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { themeForScheme } from "@/appearance/system-themes";
+import { toPluginTheme } from "@/plugins/theme";
 import {
   darkPureBlackTheme,
   darkTheme,
@@ -6,6 +8,8 @@ import {
   getNextThemePreference,
   lightTheme,
   THEME_OPTIONS,
+  THEME_TO_UNISTYLES,
+  REGISTERED_THEMES,
 } from "./theme";
 
 describe("Typography scale", () => {
@@ -36,10 +40,40 @@ describe("Theme catalog", () => {
       "claude",
       "ghostty",
       "pureBlack",
+      "matchaLight",
+      "matchaDark",
+      "clayLight",
+      "clayDark",
     ]);
     expect(getNextThemePreference("dark")).toBe("auto");
-    expect(getNextThemePreference("pureBlack")).toBe("light");
+    expect(getNextThemePreference("pureBlack")).toBe("matchaLight");
+    expect(getNextThemePreference("clayDark")).toBe("light");
   });
+
+  it.each([
+    ["matchaLight", "light", "matcha", "#426d60", "#fffefa", "#f8f7f4"],
+    ["matchaDark", "dark", "matcha", "#c2d0ad", "#1f2d29", "#15201d"],
+    ["clayLight", "light", "clay", "#a05239", "#fffefa", "#f8f7f4"],
+    ["clayDark", "dark", "clay", "#e5c1ac", "#302824", "#241e1c"],
+  ] as const)(
+    "shares %s with system mode, plugin screens and Workbench",
+    (name, scheme, palette, accent, paper, shell) => {
+      const selected = REGISTERED_THEMES[THEME_TO_UNISTYLES[name]];
+      expect(themeForScheme(scheme, name, [])).toBe(name);
+      const other = scheme === "light" ? "dark" : "light";
+      expect(themeForScheme(other, name, [])).toBe(other);
+      expect(selected.pmPalette).toBe(palette);
+      expect(toPluginTheme(selected).colors).toMatchObject({ accent, surface0: paper });
+      expect(selected.colors).toMatchObject({
+        surfaceWorkbenchShell: shell,
+        surfaceWorkbench: paper,
+        surfaceWorkspace: paper,
+        primary: accent,
+        ring: accent,
+        terminal: { background: paper },
+      });
+    },
+  );
 });
 
 describe("Pure black theme", () => {

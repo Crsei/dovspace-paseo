@@ -177,6 +177,23 @@ describe.each(themes)("$name", ({ theme }) => {
   });
 });
 
+describe.each(themes.filter(({ theme }) => theme.pmPalette))("$name palette", ({ theme }) => {
+  it("keeps actions and metadata readable on the host and in the project reader", () => {
+    const { colors } = theme;
+    expect(contrastRatio(colors.accent, colors.accentForeground)).toBeGreaterThanOrEqual(4.5);
+    for (const surface of [
+      colors.surfaceSidebar,
+      colors.surface0,
+      colors.surface1,
+      colors.surface2,
+    ]) {
+      for (const ink of [colors.foregroundMuted, colors.accent]) {
+        expect(contrastRatio(ink, surface), ink + " on " + surface).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+});
+
 describe.each(themes.filter(({ name }) => name.startsWith("plugin ")))(
   "$name derived text",
   ({ theme }) => {

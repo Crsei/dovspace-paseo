@@ -9,11 +9,12 @@ import type { PluginThemeOption } from "@/plugins/themes";
 import {
   THEME_OPTIONS,
   PLUGIN_THEME_PREFERENCE,
-  darkTheme,
-  lightTheme,
+  REGISTERED_THEMES,
+  THEME_TO_UNISTYLES,
   type Theme,
 } from "@/styles/theme";
 import { useContributedThemes } from "./provider";
+import { themeForScheme } from "./system-themes";
 
 type BuiltInThemePreference = Exclude<AppSettings["theme"], typeof PLUGIN_THEME_PREFERENCE>;
 
@@ -190,12 +191,24 @@ function ThemePreview({ theme }: { theme: Theme }) {
 
 /** "System" follows the OS: light on the left half, dark on the right. */
 function SystemThemePreview() {
+  const { settings } = useAppSettings();
+  const { options } = useContributedThemes();
+  const light = themeForScheme("light", settings.autoLightTheme, options);
+  const dark = themeForScheme("dark", settings.autoDarkTheme, options);
   return (
     <View style={styles.preview}>
-      <ThemePreview theme={lightTheme} />
+      <ThemePreview
+        theme={
+          typeof light === "string" ? REGISTERED_THEMES[THEME_TO_UNISTYLES[light]] : light.theme
+        }
+      />
       <View style={styles.systemDarkHalf}>
         <View style={styles.systemDarkOffset}>
-          <ThemePreview theme={darkTheme} />
+          <ThemePreview
+            theme={
+              typeof dark === "string" ? REGISTERED_THEMES[THEME_TO_UNISTYLES[dark]] : dark.theme
+            }
+          />
         </View>
       </View>
     </View>

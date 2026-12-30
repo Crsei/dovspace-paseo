@@ -10,6 +10,13 @@ type PluginSurfaceRoute<Kind extends PluginSurfaceContributionIdentity["kind"]> 
  */
 const SCREEN_PARAM_PREFIX = "param.";
 
+export const BOTS_INSTALLATIONS: readonly string[] = ["dovspace-bots", "dovspace-bots-dev"];
+
+export function isBotsSurface(path: string): boolean {
+  const route = parsePluginSurfaceRoute(path.split("?", 1)[0]!);
+  return !!route && BOTS_INSTALLATIONS.includes(route.pluginId);
+}
+
 // PM uses the same URL for native chat and task handoff. Only plain home is
 // chat: even malformed or repeated task parameters belong to the plugin.
 export function isWorkbenchChatRoute(

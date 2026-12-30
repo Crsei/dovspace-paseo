@@ -25,6 +25,7 @@ import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { Switch } from "@/components/ui/switch";
 import { AdaptiveModalSheet, type SheetHeader } from "@/components/adaptive-modal-sheet";
 import { ProjectEditSheet } from "@/components/project-edit-sheet";
+import { ToolbarButton, paneContentToolbarIconSize } from "@/components/ui/pane-content-toolbar";
 import { EditingTextInput as TextInput } from "@/components/ui/text-input";
 import { SettingsTextAreaCard } from "@/components/settings-textarea";
 import { SettingsGroup } from "@/components/settings/headings/settings-group";
@@ -496,6 +497,7 @@ function ProjectConfigForm({
   onRegisterBeforeLeave,
 }: ProjectConfigFormProps) {
   const { t } = useTranslation();
+  const isCompact = useIsCompactFormFactor();
   const queryClient = useQueryClient();
   const toast = useToast();
 
@@ -659,18 +661,17 @@ function ProjectConfigForm({
 
   const scriptsTrailing = useMemo(
     () => (
-      <Pressable
+      <ToolbarButton
         onPress={handleAddScript}
-        hitSlop={8}
-        style={settingsStyles.sectionHeaderLink}
-        accessibilityRole="button"
-        accessibilityLabel={t("settings.project.scripts.actions.add")}
+        compact={isCompact}
+        style={styles.addScript}
+        label={t("settings.project.scripts.actions.add")}
         testID="scripts-add-button"
       >
-        <Plus size={ICON_SIZE} color={styles.iconColor.color} />
-      </Pressable>
+        <Plus size={paneContentToolbarIconSize(isCompact)} color={styles.iconColor.color} />
+      </ToolbarButton>
     ),
-    [handleAddScript, t],
+    [handleAddScript, isCompact, t],
   );
 
   const setupDocsLink = useMemo(
@@ -1140,6 +1141,12 @@ const styles = StyleSheet.create((theme) => ({
   },
   iconColor: {
     color: theme.colors.foregroundMuted,
+  },
+  addScript: {
+    minWidth: theme.spacing[7],
+    minHeight: theme.spacing[7],
+    borderWidth: 1,
+    borderColor: theme.colors.border,
   },
   centered: {
     flex: 1,

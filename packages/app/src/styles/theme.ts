@@ -5,6 +5,7 @@ import { deriveSurfaceStates } from "./derive-colors";
 import {
   PM_DARK_COLORS,
   PM_LIGHT_COLORS,
+  PM_PALETTES,
   PM_STATUS_COLORS,
   PM_STATUS_TINT_ALPHA,
 } from "./pm-tokens.gen";
@@ -682,9 +683,15 @@ const darkShadow = {
   },
 } as const;
 
-export function buildDarkTheme(semanticColors: ReturnType<typeof buildDarkSemanticColors>) {
+type Palette = keyof typeof PM_PALETTES;
+
+export function buildDarkTheme(
+  semanticColors: ReturnType<typeof buildDarkSemanticColors>,
+  pmPalette: Palette | "" = "",
+) {
   return {
     colorScheme: "dark" as const,
+    pmPalette,
     colors: {
       ...semanticColors,
       palette: baseColors,
@@ -745,9 +752,13 @@ const lightShadow = {
   },
 } as const;
 
-export function buildLightTheme(semanticColors: ReturnType<typeof buildLightSemanticColors>) {
+export function buildLightTheme(
+  semanticColors: ReturnType<typeof buildLightSemanticColors>,
+  pmPalette: Palette | "" = "",
+) {
   return {
     colorScheme: "light" as const,
+    pmPalette,
     colors: {
       ...semanticColors,
       palette: baseColors,
@@ -759,6 +770,36 @@ export function buildLightTheme(semanticColors: ReturnType<typeof buildLightSema
 }
 
 export const lightTheme = buildLightTheme(lightSemanticColors);
+
+function palettePair(palette: Palette) {
+  const { light, dark } = PM_PALETTES[palette];
+  return {
+    light: buildLightTheme(
+      buildLightSemanticColors({
+        ...light,
+        foregroundSidebarSelected: light.foregroundMuted,
+        foregroundSidebarHover: light.foregroundMuted,
+        destructiveForeground: light.surfaceSidebar,
+        terminalBlack: light.foreground,
+        terminalBrightBlack: light.foregroundMuted,
+      }),
+      palette,
+    ),
+    dark: buildDarkTheme(
+      buildDarkSemanticColors({
+        ...dark,
+        surfaceWorkspace: dark.surface0,
+        destructiveForeground: dark.surfaceSidebar,
+        terminalBlack: dark.surfaceSidebar,
+        terminalBrightBlack: dark.foregroundMuted,
+      }),
+      palette,
+    ),
+  };
+}
+
+const matcha = palettePair("matcha");
+const clay = palettePair("clay");
 
 // Keep compatibility with existing code
 export const theme = darkTheme;
@@ -813,6 +854,34 @@ export const THEME_OPTIONS = [
     unistylesName: "darkPureBlack",
     theme: darkPureBlackTheme,
     swatch: "#000000",
+  },
+  {
+    name: "matchaLight",
+    group: "variant",
+    unistylesName: "lightMatcha",
+    theme: matcha.light,
+    swatch: matcha.light.colors.accent,
+  },
+  {
+    name: "matchaDark",
+    group: "variant",
+    unistylesName: "darkMatcha",
+    theme: matcha.dark,
+    swatch: matcha.dark.colors.accent,
+  },
+  {
+    name: "clayLight",
+    group: "variant",
+    unistylesName: "lightClay",
+    theme: clay.light,
+    swatch: clay.light.colors.accent,
+  },
+  {
+    name: "clayDark",
+    group: "variant",
+    unistylesName: "darkClay",
+    theme: clay.dark,
+    swatch: clay.dark.colors.accent,
   },
 ] as const;
 

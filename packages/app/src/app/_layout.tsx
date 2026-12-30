@@ -14,6 +14,7 @@ import { useIsExplorerSidebarOpen } from "@/workspace-tabs/explorer-sidebar";
 import { ComposerEditingSessionsProvider } from "@/composer/editing-session";
 import { SheetHostScope } from "@/components/ui/isolated-bottom-sheet-modal";
 import "@/styles/unistyles";
+import "@/styles/workspace-frame.css";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { PortalProvider } from "@gorhom/portal";
 import { LucideProvider } from "lucide-react-native";
@@ -51,6 +52,7 @@ import { AppearanceStyleBoundary } from "@/components/appearance-style-boundary"
 import { LeftSidebar } from "@/components/left-sidebar";
 import { WorkbenchNavigation, WorkbenchPageBar } from "@/features/pm-container/page-bar";
 import { useWorkbenchNavigation } from "@/features/pm-container/page-store";
+import { isBotsSurface } from "@/plugins/routes";
 import { ScreenSidebarProvider } from "@/plugins/sidebar-view/screen-sidebar";
 import { WindowSidebarMenuToggle } from "@/components/headers/sidebar-menu-toggle";
 import { DesktopWindowControls } from "@/components/desktop/window-controls";
@@ -383,23 +385,48 @@ export function useHostRuntimeBootstrapState(): HostRuntimeBootstrapState {
 
 const rowStyle = { flex: 1, flexDirection: "row" } as const;
 const flexStyle = { flex: 1 } as const;
+const framedWorkspace = { framedWorkspace: "" };
+const workspaceViewport = { workspaceViewport: "" };
 const MOBILE_WEB_GESTURE_TOUCH_ACTION = isWeb ? "auto" : "pan-y";
 
-interface AppContainerProps {
-  children: ReactNode;
-  chromeEnabled?: boolean;
+function useAppChrome(compact: boolean) {
+  const pathname = usePathname();
+  const hosts = useHosts();
+  const storeReady = useStoreReady();
+  const workbench = useWorkbenchNavigation();
+  const focusMode = usePanelStore((state) => state.desktop.focusModeEnabled);
+  const routeServerId = useMemo(() => parseServerIdFromPathname(pathname), [pathname]);
+  const routeHasKnownHost =
+    routeServerId !== null && hosts.some((host) => host.serverId === routeServerId);
+  const isWorkspaceRoute = parseHostWorkspaceRouteFromPathname(pathname) !== null;
+  const isWorkspaceFocusModeEnabled = isWorkspaceRoute && focusMode;
+  const globalPage =
+    pathname === "/open-project" ||
+    pathname === "/new" ||
+    pathname === "/sessions" ||
+    pathname === "/schedules";
+  const chromeEnabled =
+    (storeReady && (globalPage || routeHasKnownHost)) ||
+    (workbench && pathname === "/project-management");
+
+  // Embedded PM draws its own frame inside the iframe.
+  const framed =
+    isWeb &&
+    chromeEnabled &&
+    !compact &&
+    !isWorkspaceFocusModeEnabled &&
+    (isWorkspaceRoute || globalPage || isBotsSurface(pathname));
+  return { pathname, chromeEnabled, isWorkspaceRoute, isWorkspaceFocusModeEnabled, framed };
 }
 
 const WINDOW_SIDEBAR_TOGGLE_HORIZONTAL_PADDING = 12;
 
-function AppContainer({ children, chromeEnabled: chromeEnabledOverride }: AppContainerProps) {
+function AppContainer({ children }: { children: ReactNode }) {
   const keyboardActionDispatcher = useKeyboardActionDispatcher();
-  const daemons = useHosts();
   const { settings, updateSettings } = useAppSettings();
   const toggleMobileAgentList = usePanelStore((state) => state.toggleMobileAgentList);
   const toggleDesktopAgentList = usePanelStore((state) => state.toggleDesktopAgentList);
   const exitFocusMode = usePanelStore((state) => state.exitFocusMode);
-  const isFocusModeEnabled = usePanelStore((state) => state.desktop.focusModeEnabled);
   const isDesktopAgentListOpen = usePanelStore((state) => state.desktop.agentListOpen);
   const sidebarWidth = usePanelStore((state) => state.sidebarWidth);
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
@@ -419,13 +446,8 @@ function AppContainer({ children, chromeEnabled: chromeEnabledOverride }: AppCon
 
   const isCompactLayout = useIsCompactFormFactor();
   useCompactWebViewportZoomLock(isCompactLayout);
-  const pathname = usePathname();
-  const isWorkspaceRoute = parseHostWorkspaceRouteFromPathname(pathname) !== null;
-  const isWorkspaceFocusModeEnabled = isWorkspaceRoute && isFocusModeEnabled;
-  const workbench = useWorkbenchNavigation();
-  const chromeEnabled =
-    (chromeEnabledOverride ?? daemons.length > 0) ||
-    (workbench && pathname === "/project-management");
+  const { pathname, chromeEnabled, isWorkspaceRoute, isWorkspaceFocusModeEnabled, framed } =
+    useAppChrome(isCompactLayout);
   const hasMountedDesktopSidebar = useLatchedBoolean(chromeEnabled);
   const toggleAgentList = isCompactLayout ? toggleMobileAgentList : toggleDesktopAgentList;
   const toggleDesktopSidebars = useCallback(() => {
@@ -532,7 +554,9 @@ function AppContainer({ children, chromeEnabled: chromeEnabledOverride }: AppCon
         <WindowChromeRegion
           corners={isCompactLayout && chromeEnabled ? "both" : appChromeLayout.contentCorners}
         >
-          <View style={flexStyle}>{children}</View>
+          <View style={flexStyle} dataSet={isWeb ? workspaceViewport : undefined}>
+            {isWeb ? <View style={flexStyle}>{children}</View> : children}
+          </View>
         </WindowChromeRegion>
       </WorkspaceExplorerOpenGesture>
     </WindowLayoutSurface>
@@ -541,7 +565,10 @@ function AppContainer({ children, chromeEnabled: chromeEnabledOverride }: AppCon
   // Native panel gesture hosts outlive appearance keys, like native navigators.
   // Their tracked styles update in place; web numeric styles still need remounting.
   const surface = (
-    <View style={layoutStyles.surfaceFill}>
+    <View
+      style={[layoutStyles.surfaceFill, framed && layoutStyles.workspaceShell]}
+      dataSet={framed ? framedWorkspace : undefined}
+    >
       <WorkbenchPageBar chromeEnabled={chromeEnabled} focusMode={isWorkspaceFocusModeEnabled} />
       {workspaceChrome}
       <AddHostFlowHost />
@@ -898,21 +925,7 @@ function OpenProjectListener() {
 
 function AppWithSidebar({ children }: { children: ReactNode }) {
   useSettingsRouteEntry();
-  const pathname = usePathname();
-  const hosts = useHosts();
-  const storeReady = useStoreReady();
-  const routeServerId = useMemo(() => parseServerIdFromPathname(pathname), [pathname]);
-  const routeHasKnownHost =
-    routeServerId !== null && hosts.some((host) => host.serverId === routeServerId);
-  const shouldShowAppChrome =
-    storeReady &&
-    (pathname === "/open-project" ||
-      pathname === "/new" ||
-      pathname === "/sessions" ||
-      pathname === "/schedules" ||
-      routeHasKnownHost);
-
-  const app = <AppContainer chromeEnabled={shouldShowAppChrome}>{children}</AppContainer>;
+  const app = <AppContainer>{children}</AppContainer>;
   return isWeb ? <WorkbenchNavigation>{app}</WorkbenchNavigation> : app;
 }
 
@@ -1077,6 +1090,9 @@ const layoutStyles = StyleSheet.create((theme) => ({
   surfaceFill: {
     flex: 1,
     backgroundColor: theme.colors.surface0,
+  },
+  workspaceShell: {
+    backgroundColor: theme.colors.surfaceWorkbenchShell,
   },
   windowSidebarToggle: {
     position: "absolute",

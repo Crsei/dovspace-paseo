@@ -1,6 +1,6 @@
 import { useStore } from "zustand";
 import { providerSnapshotIcons } from "@/data/provider-icons";
-import { Bot } from "lucide-react-native";
+import { Sparkle } from "lucide-react-native";
 import { createElement, useCallback, type ComponentType } from "react";
 import { SvgXml } from "react-native-svg";
 import { TERMINAL_PROFILE_ICON_NAMES } from "@getpaseo/protocol/provider-icon-names";
@@ -71,7 +71,7 @@ function getCatalogProviderIcon(provider: string): ProviderIconComponent {
   }
   const iconSvg = CATALOG_ICON_SVGS.get(provider);
   if (!iconSvg) {
-    return Bot;
+    return Sparkle;
   }
   const icon = createSvgIcon(provider, iconSvg);
   catalogIconComponents.set(provider, icon);
@@ -97,7 +97,7 @@ function resolveProviderIcon(provider: string, svg?: string): ProviderIconCompon
   if (name.kind === "svg") {
     return getSnapshotProviderIcon(provider, name.svg);
   }
-  return Bot;
+  return Sparkle;
 }
 
 export function useProviderIcon(provider: string, serverId?: string | null): ProviderIconComponent {

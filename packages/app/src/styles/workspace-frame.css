@@ -1,0 +1,20 @@
+[data-framed-workspace] [data-docked-sidebar] {
+  background-color: transparent;
+  border-right-width: 0;
+}
+
+[data-framed-workspace] [data-workspace-viewport] {
+  container: workspace-viewport / inline-size;
+}
+
+/* Match PM's .framed [data-workspace-main] at the width of its embedded viewport. */
+@container workspace-viewport (min-width: 768px) {
+  [data-workspace-viewport] > div {
+    margin: 8px;
+    overflow: clip;
+    border: 1px solid color-mix(in srgb, var(--colors-border) 65%, transparent);
+    border-radius: 16px;
+    background-color: var(--colors-surface0);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 5%);
+  }
+}

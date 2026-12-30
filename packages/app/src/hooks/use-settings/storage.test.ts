@@ -178,6 +178,14 @@ describe("loadAppSettingsFromStorage", () => {
     expect(result.theme).toBe(name);
   });
 
+  it("restores both system palette choices independently of a fixed theme", async () => {
+    const stored = { theme: "clayLight", autoLightTheme: "matchaLight", autoDarkTheme: "clayDark" };
+    const deps = makeDeps({
+      storage: createInMemoryKeyValueStorage({ [APP_SETTINGS_KEY]: JSON.stringify(stored) }),
+    });
+    expect(await loadAppSettingsFromStorage(deps)).toMatchObject(stored);
+  });
+
   it("seeds storage with the client defaults when nothing is persisted", async () => {
     const deps = makeDeps();
 

@@ -167,6 +167,14 @@ function findUntranslatedConnectionErrors(): string[] {
 }
 
 describe("translation resources", () => {
+  it("distinguishes both palette names and their modes in the appearance picker", () => {
+    for (const resource of [en, zhCN, ar, es, fr, ja, ko, ptBR, ru]) {
+      const { matchaLight, matchaDark, clayLight, clayDark } =
+        resource.settings.appearance.theme.options;
+      expect(new Set([matchaLight, matchaDark, clayLight, clayDark]).size).toBe(4);
+    }
+  });
+
   it("keeps all supported language keys in sync with English", () => {
     const englishKeys = canonicalKeys(en);
     expect(canonicalKeys(ar)).toEqual(englishKeys);
@@ -397,6 +405,8 @@ describe("translation resources", () => {
 
   it("includes workspace and panel keys for the Batch 4A migration", () => {
     expect(en.importSession.title).toBe("Import session");
+    expect(en.importSession.destination.restore).toBe("Resume original session");
+    expect(en.importSession.destination.bots).toBe("Save history in Bots");
     expect(en.importSession.chooseHostTitle).toBe("Import from host");
     expect(en.importSession.status.connectHost).toBe("Connect to a host to import sessions");
     expect(en.importSession.actions.refresh).toBe("Refresh sessions");

@@ -2,11 +2,28 @@ import { describe, expect, it } from "vitest";
 import {
   buildLegacyPluginSurfaceRedirectRoute,
   buildPluginSurfaceRoute,
+  isBotsSurface,
   isWorkbenchChatRoute,
   parsePluginSurfaceRoute,
   pluginScreenParamsFromRoute,
   usesWorkbenchRail,
 } from "./routes";
+
+it("recognizes the Bots installation on tabs with or without screen params", () => {
+  for (const id of ["dovspace-bots", "dovspace-bots-dev"]) {
+    const path = buildPluginSurfaceRoute(
+      "host/one",
+      id,
+      { kind: "surface", id: "bots" },
+      {
+        botId: "dev",
+      },
+    );
+    expect(isBotsSurface(path)).toBe(true);
+    expect(isBotsSurface(`/h/local/plugin/${id}/surface/import-history`)).toBe(true);
+  }
+  expect(isBotsSurface("/h/local/plugin/other/surface/bots?param.name=dovspace-bots")).toBe(false);
+});
 
 describe("buildPluginSurfaceRoute", () => {
   it("keeps direct surfaces and sidebar contributions in separate route namespaces", () => {

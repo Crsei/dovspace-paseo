@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, renderHook } from "@testing-library/react";
-import { Bot, PackagePlus } from "lucide-react-native";
+import { Sparkle, PackagePlus } from "lucide-react-native";
 import { SvgXml } from "react-native-svg";
 import { afterEach, describe, expect, it } from "vitest";
 import { replaceProviderSnapshotIcons } from "@/data/provider-icons";
@@ -21,7 +21,7 @@ describe("useProviderIcon", () => {
     "#7087: %s has a provider mark before a host snapshot arrives",
     (provider) => {
       const Icon = renderHook(() => useProviderIcon(provider)).result.current;
-      expect(Icon).not.toBe(Bot);
+      expect(Icon).not.toBe(Sparkle);
       expect(Icon).not.toBe(PackagePlus);
       expect(typeof Icon).toBe("function");
     },
@@ -41,11 +41,11 @@ describe("useProviderIcon", () => {
     });
   });
 
-  it("uses the normal Bot fallback without snapshot SVG metadata", () => {
+  it("uses the normal Sparkle fallback without snapshot SVG metadata", () => {
     replaceProviderSnapshotIcons("server-1", [{ provider: "plain-provider" }]);
 
     expect(renderHook(() => useProviderIcon("plain-provider", "server-1")).result.current).toBe(
-      Bot,
+      Sparkle,
     );
   });
 });
@@ -56,7 +56,7 @@ it("updates a mounted consumer when the plugin snapshot arrives after mount", ()
   const svg = '<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z" /></svg>';
   replaceProviderSnapshotIcons(serverId, []);
   const { result, unmount } = renderHook(() => useProviderIcon(provider, serverId));
-  expect(result.current).toBe(Bot);
+  expect(result.current).toBe(Sparkle);
   act(() => replaceProviderSnapshotIcons(serverId, [{ provider, iconSvg: svg }]));
   expect(renderIcon(result.current)).toMatchObject({
     type: SvgXml,
@@ -80,7 +80,7 @@ it("keeps host SVGs isolated, updates replacements, and clears removed icons", (
   expect(renderIcon(second.result.current)).toMatchObject({ props: { xml: firstSvg } });
   expect(first.result.current).toBe(firstIcon);
   act(() => replaceProviderSnapshotIcons("second-host", []));
-  expect(second.result.current).toBe(Bot);
+  expect(second.result.current).toBe(Sparkle);
   expect(first.result.current).toBe(firstIcon);
 });
 
@@ -90,7 +90,7 @@ it("updates collection consumers when their host snapshot arrives", () => {
   const svg = '<svg id="collection" />';
   replaceProviderSnapshotIcons(serverId, []);
   const { result } = renderHook(() => useProviderIcons(serverId));
-  expect(result.current(provider)).toBe(Bot);
+  expect(result.current(provider)).toBe(Sparkle);
   act(() => replaceProviderSnapshotIcons(serverId, [{ provider, iconSvg: svg }]));
   expect(renderIcon(result.current(provider))).toMatchObject({ props: { xml: svg } });
 });
