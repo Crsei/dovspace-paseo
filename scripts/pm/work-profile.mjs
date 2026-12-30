@@ -8,9 +8,9 @@ export const cli = new URL(
 );
 const directory = path.join(homedir(), ".pm-cli-sessions", "dovspace-paseo");
 
-export async function workProfile(login = false) {
+export async function workSettings() {
   const { readPrivateFile } = await import(new URL("private-files.ts", cli));
-  const { savedSession, serviceOrigin, loginCli } = await import(new URL("auth.ts", cli));
+  const { serviceOrigin } = await import(new URL("auth.ts", cli));
   const file = path.join(directory, "work.json");
   const data = await readPrivateFile(file);
   if (!data) throw new Error(`Configure the local PM operator in ${file} first.`);
@@ -28,6 +28,13 @@ export async function workProfile(login = false) {
   if (process.env.PM_SESSION_TOKEN || process.env.PM_PASSWORD || process.env.PM_EMAIL) {
     throw new Error("Remove ambient PM credentials before using the work profile.");
   }
+  return { origin, actorId, email, workspaceId, projectId, directory };
+}
+
+export async function workProfile(login = false) {
+  const settings = await workSettings();
+  const { origin, actorId, email } = settings;
+  const { savedSession, loginCli } = await import(new URL("auth.ts", cli));
   if (login) {
     await loginCli(email, { PM_API_URL: origin, PM_CLI_SESSION_DIR: directory });
   }
@@ -43,5 +50,5 @@ export async function workProfile(login = false) {
   if (actor?.id !== actorId || actor.email !== email) {
     throw new Error("The signed-in account does not match the PM work profile. No command sent.");
   }
-  return { origin, actorId, email, workspaceId, projectId, directory, token: session.token };
+  return { ...settings, token: session.token };
 }

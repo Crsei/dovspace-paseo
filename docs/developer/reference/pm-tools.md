@@ -1,0 +1,242 @@
+# PM 工具索引
+
+[返回指南](../capability-mapping.md) · 由 `npm run pm:docs:sync` 生成，请在来源处修改。
+
+静态注册表共有 228 个工具。按范围和名称排序。每行依次列出读写标记、声明的能力和 `arguments` 字段。? 表示可省略，可空字段仍可能必填。用 `pnpm run pm plugin tools` 查询当前身份实际可用的工具。
+
+## 项目
+
+- `pm_accept_intent` · 写 · domain.read + intent.decide · `projectId, targetId, expectedVersions, payload`
+- `pm_acknowledge_changes` · 写 · domain.read · `target, through, observationToken`
+- `pm_add_artifact_version` · 写 · domain.read + delivery.write · `projectId, artifactId, expectedVersion, uploadId, uploadVersion`
+- `pm_add_relation` · 写 · domain.read + planning.edit · `sourceId, targetId, relation, revision, targetRevision`
+- `pm_append_conversation_message` · 写 · domain.read + intent.propose · `projectId, targetId, expectedVersions, payload`
+- `pm_archive_entity` · 写 · domain.read + planning.lifecycle · `id, revision`
+- `pm_archive_task` · 写 · domain.read + planning.lifecycle · `id, revision`
+- `pm_artifact_copy_origin` · 读 · domain.read · `projectId, artifactVersionId`
+- `pm_automation_bundle_receipt` · 读 · domain.read · `projectId, requestId`
+- `pm_automation_bundle_upload` · 写 · domain.read + planning.edit · `projectId, filename, archiveBase64`
+- `pm_automation_cancel` · 写 · domain.read + planning.edit · `projectId, executionId`
+- `pm_automation_candidate_apply` · 写 · domain.read · `expectedRevision, selectedItemIds?, previewToken, projectId, executionId, candidateId`
+- `pm_automation_candidate_edit` · 写 · domain.read · `expectedRevision, candidate, projectId, executionId, candidateId`
+- `pm_automation_candidate_ignore` · 写 · domain.read · `expectedRevision, projectId, executionId, candidateId`
+- `pm_automation_candidate_preview` · 读 · domain.read · `expectedRevision, selectedItemIds?, projectId, executionId, candidateId`
+- `pm_automation_capabilities` · 读 · domain.read · `projectId, actionKind?`
+- `pm_automation_create` · 写 · domain.read + planning.edit · `config, projectId`
+- `pm_automation_definition` · 读 · domain.read · `projectId, definitionId`
+- `pm_automation_definitions` · 读 · domain.read · `projectId, cursor?, quickAccess?`
+- `pm_automation_execution` · 读 · domain.read · `projectId, executionId`
+- `pm_automation_executions` · 读 · domain.read · `projectId, definitionId?, cursor?`
+- `pm_automation_export` · 读 · domain.read · `projectId, definitionId, format`
+- `pm_automation_git_check` · 读 · domain.read + planning.edit · `projectId, config`
+- `pm_automation_git_receipt` · 读 · domain.read · `projectId, requestId`
+- `pm_automation_git_reconcile` · 写 · domain.read + planning.edit · `projectId, expectedRevision`
+- `pm_automation_git_save` · 写 · domain.read + planning.edit · `projectId, expectedRevision, config`
+- `pm_automation_git_status` · 读 · domain.read · `projectId`
+- `pm_automation_git_sync` · 写 · domain.read + planning.edit · `projectId, expectedRevision`
+- `pm_automation_import` · 写 · domain.read + planning.edit · `projectId, document, providerInstanceId?, model?`
+- `pm_automation_import_preview` · 读 · domain.read · `projectId, document, providerInstanceId?, model?`
+- `pm_automation_import_receipt` · 读 · domain.read · `projectId, requestId`
+- `pm_automation_logs` · 读 · domain.read · `projectId, executionId, cursor?`
+- `pm_automation_query` · 写 · domain.read + planning.edit · `projectId, executionId`
+- `pm_automation_receipt` · 读 · domain.read · `projectId, requestId`
+- `pm_automation_remove` · 写 · domain.read + planning.edit · `expectedRevision, projectId, definitionId`
+- `pm_automation_result` · 读 · domain.read · `projectId, executionId`
+- `pm_automation_review_receipt` · 读 · domain.read · `projectId, requestId`
+- `pm_automation_run` · 写 · domain.read + planning.edit · `expectedRevision, payload?, projectId, definitionId`
+- `pm_automation_snapshot` · 读 · domain.read · `projectId, executionId`
+- `pm_automation_status` · 写 · domain.read + planning.edit · `expectedRevision, status, projectId, definitionId`
+- `pm_automation_templates` · 读 · domain.read · `projectId, templateId?, source?`
+- `pm_automation_test` · 写 · domain.read + planning.edit · `expectedRevision, payload?, projectId, definitionId`
+- `pm_automation_timezones` · 读 · domain.read · `projectId, search?, after?`
+- `pm_automation_update` · 写 · domain.read + planning.edit · `expectedRevision, config, projectId, definitionId`
+- `pm_automation_validate` · 读 · domain.read · `projectId, config`
+- `pm_cancel_project_meeting` · 写 · domain.read + planning.edit · `projectId, targetId, expectedVersions, payload`
+- `pm_compare_changes` · 读 · domain.read · `target, fromMode, fromChangeId, toChangeId, through, offset, limit`
+- `pm_complete_private_note` · 写 · domain.read · `projectId, targetId, expectedVersions, payload`
+- `pm_copy_artifact_version` · 写 · domain.read + delivery.write · `projectId, projectVersion, sourceProjectId, sourceArtifactId, sourceArtifactVersion, artifactVersionId, artifactVersion, title, artifactKind`
+- `pm_correct_project_spend` · 写 · domain.read + planning.edit · `projectId, targetId, expectedVersions, payload`
+- `pm_create_comment` · 写 · domain.read + intent.propose · `projectId, taskId, content`
+- `pm_create_conversation` · 写 · domain.read + intent.propose · `projectId, targetId, expectedVersions, payload`
+- `pm_create_document` · 写 · domain.read + planning.edit · `projectId, title, body`
+- `pm_create_entity` · 写 · domain.read + planning.edit · `entity, projectId, title, body, fields`
+- `pm_create_private_note` · 写 · domain.read · `projectId, targetId, expectedVersions, payload`
+- `pm_create_project` · 写 · domain.read + planning.edit · `title, description, goal`
+- `pm_create_project_meeting` · 写 · domain.read + planning.edit · `projectId, targetId, expectedVersions, payload`
+- `pm_create_task` · 写 · domain.read + planning.edit · `projectId, title, description, assigneeId, priority, startDate, dueDate, labels`
+- `pm_create_task_from_intent` · 写 · domain.read + planning.edit · `projectId, targetId, expectedVersions, payload`
+- `pm_delete_comment` · 写 · domain.read + intent.propose · `projectId, taskId, commentId, version`
+- `pm_delete_entity` · 写 · domain.read + planning.lifecycle · `id, revision`
+- `pm_delete_private_note` · 写 · domain.read · `projectId, targetId, expectedVersions, payload`
+- `pm_delete_task` · 写 · domain.read + planning.lifecycle · `id, revision`
+- `pm_edit_comment` · 写 · domain.read + intent.propose · `projectId, taskId, commentId, version, content`
+- `pm_heartbeat_presence` · 写 · domain.read · `projectId, targetId, expectedVersions, payload`
+- `pm_hide_artifact` · 写 · domain.read + delivery.write · `projectId, artifactId, expectedVersion`
+- `pm_knowledge_context` · 读 · domain.read · `basis, preview?, projectId`
+- `pm_knowledge_deliver` · 读 · domain.read · `basis, sessionId, fingerprint, projectId`
+- `pm_knowledge_get` · 读 · domain.read · `id, projectId`
+- `pm_knowledge_inspect` · 读 · domain.read · `taskId, paths, projectId`
+- `pm_knowledge_list` · 读 · domain.read · `query?, folder?, projectId`
+- `pm_knowledge_propose` · 写 · domain.read + intent.propose · `id, version, sourceRevision, draft, reason, taskId, projectId`
+- `pm_link_display_contribution` · 写 · domain.read + delivery.write · `projectId, payload`
+- `pm_list_artifact_versions` · 读 · domain.read · `projectId, after, limit, visibility`
+- `pm_list_artifacts` · 读 · domain.read · `projectId, after, limit, visibility`
+- `pm_list_endpoint_events` · 读 · domain.read · `projectId, id, cursor`
+- `pm_list_event_endpoints` · 读 · domain.read · `projectId, after, limit`
+- `pm_list_integration_definitions` · 读 · domain.read · `projectId, after, limit`
+- `pm_list_integrations` · 读 · domain.read · `projectId, after, limit`
+- `pm_list_planning_records` · 读 · domain.read · `resource, projectId, limit, after`
+- `pm_list_uploads` · 读 · domain.read · `projectId, after, limit`
+- `pm_list_views` · 读 · domain.read · `after, limit`
+- `pm_materialize_roadmap` · 写 · domain.read + planning.edit · `projectId, releaseId, nodeIds, confirm`
+- `pm_propose_intent` · 写 · domain.read + intent.propose · `projectId, targetId, expectedVersions, payload`
+- `pm_publish_roadmap` · 写 · domain.read + planning.edit · `projectId, revision, releaseId, confirm`
+- `pm_query` · 读 · domain.read · `entity, projectId, query, after, limit`
+- `pm_query_view` · 读 · domain.read · `view, archived, after, limit`
+- `pm_read` · 读 · domain.read · `id, bodyOffset, bodyLimit`
+- `pm_read_account_profile` · 读 · 无静态要求 · `workspaceId`
+- `pm_read_artifact` · 读 · domain.read · `projectId, artifactId`
+- `pm_read_artifact_version` · 读 · domain.read · `projectId, artifactVersionId`
+- `pm_read_change_detail` · 读 · domain.read · `changeId, offset, limit`
+- `pm_read_change_history` · 读 · domain.read · `target, includeRelated, cursor, head, limit`
+- `pm_read_comment_history` · 读 · domain.read · `projectId, taskId, commentId, after, limit`
+- `pm_read_comments` · 读 · domain.read · `taskId, after, limit`
+- `pm_read_configuration` · 读 · domain.read · `{}`
+- `pm_read_critical_path` · 读 · domain.read · `projectId, section, after, limit`
+- `pm_read_gallery` · 读 · domain.read · `projectId, taskId, entryId, section, cursor, limit`
+- `pm_read_integration_operation` · 读 · domain.read · `projectId, id`
+- `pm_read_integration_receipt` · 读 · domain.read · `projectId, requestId`
+- `pm_read_meeting_participants` · 读 · domain.read · `projectId, after, limit`
+- `pm_read_members` · 读 · 无静态要求 · `workspaceId, after, limit`
+- `pm_read_planning` · 读 · domain.read · `projectId, section, after, limit`
+- `pm_read_planning_record` · 读 · domain.read · `resource, id, messageOffset, messageLimit`
+- `pm_read_portfolio` · 读 · domain.read · `projectId, section, after, limit`
+- `pm_read_presence` · 读 · domain.read · `after, limit`
+- `pm_read_private_notes` · 读 · domain.read · `after, limit`
+- `pm_read_project_audit` · 读 · domain.read + audit.read · `projectId, cursor, limit, commandId, operationId`
+- `pm_read_project_directory` · 读 · 无静态要求 · `workspaceId, after, limit`
+- `pm_read_project_directory_reference` · 读 · domain.read · `workspaceId, projectId`
+- `pm_read_project_extras` · 读 · domain.read · `workspaceId, after, limit`
+- `pm_read_project_meetings` · 读 · domain.read · `projectId, after, limit`
+- `pm_read_relations` · 读 · domain.read · `id, after, limit`
+- `pm_read_review_state` · 读 · domain.read · `projectId, taskIds, afterTaskId`
+- `pm_read_roadmap` · 读 · domain.read · `projectId`
+- `pm_read_sprint_metrics` · 读 · domain.read · `projectId, sprintId, section, after, limit`
+- `pm_read_task_state` · 读 · domain.read · `projectId, taskIds, detail, preview`
+- `pm_read_task_watches` · 读 · domain.read · `projectId, after, limit`
+- `pm_read_teams` · 读 · 无静态要求 · `workspaceId, after, limit`
+- `pm_read_timer` · 读 · domain.read · `{}`
+- `pm_read_upload` · 读 · domain.read · `projectId, uploadId`
+- `pm_read_view` · 读 · domain.read · `id`
+- `pm_read_workflow` · 读 · domain.read · `projectId`
+- `pm_read_workload` · 读 · domain.read · `workspaceId, after, limit, section`
+- `pm_read_worklogs` · 读 · domain.read · `projectId, after, limit`
+- `pm_read_workspace_identity` · 读 · 无静态要求 · `workspaceId`
+- `pm_record_decision` · 写 · domain.read + intent.decide · `projectId, targetId, expectedVersions, payload`
+- `pm_record_evidence` · 写 · domain.read + delivery.write · `projectId, targetId, expectedVersions, payload`
+- `pm_record_manual_worklog` · 写 · domain.read · `projectId, targetId, expectedVersions, payload`
+- `pm_record_project_spend` · 写 · domain.read + planning.edit · `projectId, targetId, expectedVersions, payload`
+- `pm_register_artifact` · 写 · domain.read + delivery.write · `projectId, uploadId, uploadVersion, title, artifactKind`
+- `pm_reject_intent` · 写 · domain.read + intent.decide · `projectId, targetId, expectedVersions, payload`
+- `pm_remove_relation` · 写 · domain.read + planning.edit · `sourceId, targetId, relation, revision, targetRevision`
+- `pm_rename_artifact` · 写 · domain.read + delivery.write · `projectId, artifactId, expectedVersion, title`
+- `pm_reopen_private_note` · 写 · domain.read · `projectId, targetId, expectedVersions, payload`
+- `pm_report_progress` · 写 · domain.read + intent.propose · `projectId, taskId, stage, summary, next, previous`
+- `pm_restore_artifact` · 写 · domain.read + delivery.write · `projectId, artifactId, expectedVersion`
+- `pm_restore_comment` · 写 · domain.read + intent.propose · `projectId, taskId, commentId, version`
+- `pm_restore_entity` · 写 · domain.read + planning.lifecycle · `id, revision`
+- `pm_restore_task` · 写 · domain.read + planning.lifecycle · `id, revision`
+- `pm_return_work_item_for_changes` · 写 · domain.read + delivery.submit · `projectId, targetId, expectedVersions, payload`
+- `pm_revise_intent` · 写 · domain.read + intent.propose · `projectId, targetId, expectedVersions, payload`
+- `pm_revoke_event_endpoint` · 写 · domain.read + planning.edit · `projectId, id, expectedRevision`
+- `pm_revoke_integration` · 写 · domain.read + planning.edit · `projectId, id, expectedRevision`
+- `pm_save_document` · 写 · domain.read + planning.edit · `id, revision, body`
+- `pm_save_entity_body` · 写 · domain.read + planning.edit · `id, revision, body`
+- `pm_save_entity_source` · 写 · domain.read + planning.edit · `id, revision, raw`
+- `pm_save_roadmap` · 写 · domain.read + planning.edit · `projectId, revision, plan`
+- `pm_search_knowledge` · 读 · domain.read · `projectId, taskId, revision, query, projectIds, limit, cursor`
+- `pm_set_presence_preference` · 写 · domain.read · `projectId, targetId, expectedVersions, payload`
+- `pm_set_project_budget` · 写 · domain.read + planning.edit · `projectId, targetId, expectedVersions, payload`
+- `pm_set_project_cover` · 写 · domain.read + planning.edit · `workspaceId, expectedVersions, projectId, payload`
+- `pm_set_project_dependencies` · 写 · domain.read + planning.edit · `projectId, targetId, expectedVersions, payload`
+- `pm_set_project_favorite` · 写 · domain.read · `workspaceId, expectedVersions, projectId, payload`
+- `pm_set_project_health` · 写 · domain.read + planning.edit · `projectId, targetId, expectedVersions, payload`
+- `pm_set_project_remaining_estimate` · 写 · domain.read + planning.edit · `projectId, targetId, expectedVersions, payload`
+- `pm_set_project_scope` · 写 · domain.read + planning.edit · `workspaceId, expectedVersions, projectId, payload`
+- `pm_set_task_checklist` · 写 · domain.read + planning.edit · `id, projectId, revision, items, checked`
+- `pm_stage_upload` · 写 · domain.read + delivery.write · `projectId, fileName, mediaType, contentBase64`
+- `pm_start_timer` · 写 · domain.read · `projectId, targetId, expectedVersions, payload`
+- `pm_stop_timer` · 写 · domain.read · `projectId, targetId, expectedVersions, payload`
+- `pm_submit_work_item_result` · 写 · domain.read + delivery.submit · `projectId, targetId, expectedVersions, payload`
+- `pm_task_brief` · 读 · domain.read · `projectId, taskId, revision, stage, bodyOffset, bodyLimit`
+- `pm_transition_entity` · 写 · domain.read · `id, revision, status`
+- `pm_transition_task` · 写 · domain.read · `id, revision, status`
+- `pm_unwatch_task` · 写 · domain.read · `projectId, targetId, expectedVersions, payload`
+- `pm_update_entity` · 写 · domain.read + planning.edit · `id, revision, fields`
+- `pm_update_planning_milestone` · 写 · domain.read + planning.edit · `projectId, targetId, expectedVersions, payload`
+- `pm_update_private_note` · 写 · domain.read · `projectId, targetId, expectedVersions, payload`
+- `pm_update_project` · 写 · domain.read + planning.edit · `id, revision, title, goal, description, startDate, dueDate`
+- `pm_update_project_meeting` · 写 · domain.read + planning.edit · `projectId, targetId, expectedVersions, payload`
+- `pm_update_task` · 写 · domain.read + planning.edit · `id, revision, title, description, assigneeId, priority, startDate, dueDate, labels`
+- `pm_update_task_duration` · 写 · domain.read + planning.edit · `projectId, targetId, expectedVersions, payload`
+- `pm_verify_integration` · 写 · domain.read + planning.edit · `projectId, id, expectedRevision`
+- `pm_void_project_spend` · 写 · domain.read + planning.edit · `projectId, targetId, expectedVersions, payload`
+- `pm_watch_task` · 写 · domain.read · `projectId, targetId, expectedVersions, payload`
+- `pm_withdraw_intent` · 写 · domain.read · `projectId, targetId, expectedVersions, payload`
+
+## 工作区管理
+
+- `pm_apply_migration` · 写 · domain.read + planning.lifecycle · `id, revision, after, limit`
+- `pm_archive_team` · 写 · access.manage · `workspaceId, expectedVersions, targetId, payload`
+- `pm_configure_document_sources` · 写 · domain.read + planning.edit + access.manage · `projectId, expectedRevision, sourceIds`
+- `pm_create_invitation` · 写 · access.manage · `workspaceId, expectedVersions, payload`
+- `pm_create_team` · 写 · access.manage · `workspaceId, expectedVersions, payload`
+- `pm_create_webhook_endpoint` · 写 · access.manage + domain.read + audit.read · `targetKey, projectIds, eventTypes`
+- `pm_list_migrations` · 读 · domain.read + planning.lifecycle · `after, limit`
+- `pm_list_webhook_deliveries` · 读 · access.manage + domain.read + audit.read · `endpointId, cursor, limit`
+- `pm_preview_migration` · 写 · domain.read + planning.lifecycle · `kind, config, changes`
+- `pm_read_invitations` · 读 · access.manage · `workspaceId, after, limit`
+- `pm_read_migration` · 读 · domain.read + planning.lifecycle · `id, after, limit`
+- `pm_read_webhook_delivery` · 读 · access.manage + domain.read + audit.read · `id, afterAttemptNo, afterReceiptId, limit`
+- `pm_read_webhooks` · 读 · access.manage + domain.read + audit.read · `after, afterTargetKey, limit`
+- `pm_reauthorize_webhook_endpoint` · 写 · access.manage + domain.read + audit.read · `id, expectedVersion`
+- `pm_reconcile_webhook_delivery` · 写 · access.manage + domain.read + audit.read · `id, expectedVersion`
+- `pm_rename_team` · 写 · access.manage · `workspaceId, expectedVersions, targetId, payload`
+- `pm_resend_invitation` · 写 · access.manage · `workspaceId, expectedVersions, targetId, payload`
+- `pm_restore_migration` · 写 · domain.read + planning.lifecycle · `id, revision, after, limit`
+- `pm_resume_webhook_delivery` · 写 · access.manage + domain.read + audit.read · `id, expectedVersion, receiptId`
+- `pm_revoke_invitation` · 写 · access.manage · `workspaceId, expectedVersions, targetId, payload`
+- `pm_revoke_member` · 写 · access.manage · `workspaceId, expectedVersions, payload`
+- `pm_save_configuration` · 写 · domain.read + planning.edit · `config, revision`
+- `pm_save_view` · 写 · domain.read + planning.edit · `id, name, view, revision`
+- `pm_set_member` · 写 · access.manage · `workspaceId, expectedVersions, payload`
+- `pm_set_member_capacity` · 写 · access.manage · `workspaceId, expectedVersions, targetId, payload`
+- `pm_set_member_role` · 写 · access.manage · `workspaceId, expectedVersions, payload`
+- `pm_set_project_teams` · 写 · access.manage + domain.read · `workspaceId, expectedVersions, projectId, payload`
+- `pm_set_team_maintainers` · 写 · access.manage · `workspaceId, expectedVersions, targetId, payload`
+- `pm_set_team_members` · 写 · access.manage · `workspaceId, expectedVersions, targetId, payload`
+- `pm_set_webhook_endpoint_signing_key` · 写 · access.manage + domain.read + audit.read · `id, expectedVersion, keyId`
+- `pm_set_webhook_endpoint_state` · 写 · access.manage + domain.read + audit.read · `id, expectedVersion, state`
+- `pm_update_team_details` · 写 · access.manage · `workspaceId, expectedVersions, targetId, payload`
+- `pm_update_workspace_identity` · 写 · access.manage · `workspaceId, expectedVersions, payload`
+
+## 工作区
+
+- `pm_create_external_file` · 写 · domain.read + planning.edit · `sourceId, sourceRevision, path, content`
+- `pm_delete_external_file` · 写 · domain.read + planning.edit · `sourceId, sourceRevision, path, expectedRevision`
+- `pm_duplicate_project` · 写 · domain.read + planning.edit · `workspaceId, expectedVersions, projectId, name, includeTasks`
+- `pm_external_file_result` · 读 · domain.read + planning.edit · `sourceId, operationId`
+- `pm_list_document_sources` · 读 · domain.read · `projectId, offset, limit`
+- `pm_list_external_files` · 读 · domain.read · `sourceId, cursor, limit`
+- `pm_move_external_file` · 写 · domain.read + planning.edit · `sourceId, sourceRevision, path, expectedRevision, targetSourceId, targetSourceRevision, targetPath`
+- `pm_read_changes` · 读 · domain.read · `projectId, after`
+- `pm_read_external_file` · 读 · domain.read · `sourceId, path, expectedRevision, contentOffset, contentLimit`
+- `pm_read_im_settings` · 读 · domain.read · `after, limit`
+- `pm_read_notifications` · 读 · domain.read · `origin, after, through`
+- `pm_rename_external_file` · 写 · domain.read + planning.edit · `sourceId, sourceRevision, path, expectedRevision, targetPath`
+- `pm_revoke_im_binding` · 写 · domain.read · `bindingId`
+- `pm_save_external_file` · 写 · domain.read + planning.edit · `sourceId, sourceRevision, path, expectedRevision, content`
+- `pm_set_im_notifications` · 写 · domain.read · `bindingId, notifyEnabled`
+- `pm_set_notification_archived` · 写 · domain.read · `eventId, projectId, cursor, version, archived`
+- `pm_set_notification_read` · 写 · domain.read · `eventId, projectId, cursor, version, read`
+- `pm_set_project_order` · 写 · domain.read · `workspaceId, expectedVersions, payload`

@@ -26,6 +26,12 @@ function wantsHelp(args) {
 }
 
 async function work(args) {
+  if (args[0] === "workbench" && wantsHelp(args)) {
+    console.log(
+      "pm:work -- workbench draft --task TASK-ID --revision SOURCE_SHA256 [--kind KIND] [--file MATERIAL.json] [--title TITLE] [--note NOTE] (read only)",
+    );
+    return;
+  }
   // Help has no business target and must work before a profile or session exists.
   if (wantsHelp(args)) {
     const { runCli } = await import(new URL("index.ts", cli));
@@ -36,6 +42,10 @@ async function work(args) {
   const { origin, workspaceId, projectId, directory, token } = await workProfile(login);
   if (login) args = ["account", "me"];
   selectProject(args, projectId);
+  if (args[0] === "workbench" && args[1] === "draft") {
+    const { candidate } = await import("./workbench-candidate.mjs");
+    return candidate(args.slice(2), { origin, workspaceId, projectId, token });
+  }
   // Pin the exact session just checked, even if another login replaces the saved file.
   process.env.PM_API_URL = origin;
   process.env.PM_AGENT_URL = `${origin}/agent`;

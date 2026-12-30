@@ -258,6 +258,10 @@ async function checkBrief(
   assert.ok(brief.acceptanceCriteria.some((item) => item.text.includes(criterion)));
   assert.ok(brief.constraints.some((item) => item.text.includes(constraint)));
   await page.goto(taskUrl);
+  await page
+    .getByRole("group", { name: "任务操作", exact: true })
+    .getByRole("button", { name: "更多任务操作", exact: true })
+    .click();
   await click("知识候选");
   await see(revision);
   await see(criterion);
@@ -303,7 +307,7 @@ async function checkKnowledge({ f, workspaceId, cli, input, tool, page, project,
   return id;
 }
 
-async function checkProgress({ cli, input, tool, save, comments, page, taskUrl, see }) {
+async function checkProgress({ cli, input, tool, save, comments, page, taskUrl }) {
   const report = (previous, summary) =>
     input("pm_report_progress", {
       ...taskTarget,
@@ -341,8 +345,8 @@ async function checkProgress({ cli, input, tool, save, comments, page, taskUrl, 
     (await comments()).items.filter((item) => item.id === previous.id && item.version === 2).length,
     1,
   );
-  await page.goto(taskUrl);
-  await see("已核对上海时区");
+  await page.goto(taskUrl + "#comment-" + previous.id);
+  await page.locator(`[id="comment-${previous.id}"]`).getByText("已核对上海时区").first().waitFor();
   console.log("R2/R3: one progress comment v1 to v2, replay recovered, stale update rejected");
 }
 
@@ -410,7 +414,7 @@ async function checkGallery({ cli, input, tool }, post, id) {
 }
 
 async function answerQuestion(
-  { f, apiClient, workspaceId, cli, input, tool, page, origin, click, see, capture, comments },
+  { f, apiClient, workspaceId, cli, input, tool, page, origin, capture, comments },
   user,
 ) {
   const { personalMentionToken } = await pm("packages/pm-markdown/mentions.ts");
@@ -434,18 +438,21 @@ async function answerQuestion(
   );
   assert.deepEqual(questionItem(notices.result.page).state, item.state);
   await page.goto(origin + "/pm/" + workspaceId + "/notifications");
-  await page.getByRole("button").filter({ hasText: taskId }).first().click();
-  await see("打开关联对象");
+  await page.locator(`[data-notification-id="${item.event.eventId}"]`).click();
+  const reader = page.locator("[data-inbox-detail]");
+  await reader.getByText("跨月导出采用哪个时区", { exact: false }).first().waitFor();
   await capture("inbox");
-  await click("打开关联对象");
-  await see("跨月导出采用哪个时区");
+  await reader.getByLabel("新评论 Markdown").fill(answer);
+  await reader.getByRole("button", { name: "发布评论" }).click();
+  await reader.getByText(answer, { exact: true }).waitFor();
+  await reader.getByRole("button", { name: "在任务中看原评论" }).click();
+  await page.locator(`[id="comment-${question.id}"]`).waitFor();
   assert.equal(new URL(page.url()).hash, "#comment-" + question.id);
-  await click("添加评论");
-  await page.getByLabel("新评论 Markdown").fill(answer);
-  await click("发布评论");
-  await see(answer);
   assert.deepEqual(questionItem(await inbox()).state, item.state);
-  assert.ok((await comments()).items.some((row) => row.content === answer));
+  const replies = (await comments()).items.filter((row) => row.content === answer);
+  assert.equal(replies.length, 1);
+  assert.equal(replies[0].authorId, user.id);
+  await page.locator(`[id="comment-${replies[0].id}"]:visible`).getByText(answer).waitFor();
   console.log("R2: Inbox linked to question, Web answer read by CLI, unread state unchanged");
 }
 

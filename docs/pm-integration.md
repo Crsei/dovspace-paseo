@@ -1,5 +1,10 @@
 # PM integration
 
+Use the [Chinese developer handbook](developer/README.md) to choose a Skill, CLI command
+or HTTP operation. Its [isolated example](developer/examples/README.md) compares the same
+task revision across all three data access paths. Run `npm run pm:docs:check` to check
+the local reference against the current PM checkout.
+
 Paseo links to a separately deployed Project Management service. PM owns accounts,
 sessions, workspaces, projects, Markdown, attachments, commands, and SSE; Paseo owns the
 entry point, workspace mapping, and status surface. The services keep separate storage.
@@ -55,8 +60,9 @@ are built and installed independently.
 
 ## Dedicated local stack
 
-The Paseo integration runs its own PM entry on `3225`, separate from the legacy
-`3224` gateway:
+Use the repository launcher for the PM stack managed by the persistent terminal.
+By default it runs PM on `3225` with its private API on `4195`. The paired release
+mode below also serves the public PM installation at `3224`.
 
 ```bash
 npm run pm:local:start   # API, worker, Agent API and gateway; logs in .dev/pm-integration
@@ -66,8 +72,7 @@ npm run pm:local:stop
 
 Use Linux with Node 24 in the PM checkout. Build the PM backend and web first.
 Keep `.env`, `.env.worker` and `.env.agent` in that checkout. Run only one API
-and worker against the same database and data root. The launcher leaves
-`3224`/`4194` alone. For the local Paseo task connector, keep `task-sessions.json`
+and worker against the same database and data root. Default mode leaves `3224`/`4194` alone. For the local Paseo task connector, keep `task-sessions.json`
 and its private `paseo-host-credential` in `.dev/pm-integration/deployed-config/`.
 Do not commit either file.
 
@@ -95,6 +100,50 @@ diagnostics page to locate a failed storage check. Deleting a project in PM
 does not release its registered storage: keep the project directory and its
 `.dovspace` metadata, even when cleaning up test data.
 
+### Paired PM release
+
+Use this mode only for a reviewed local PM release. Both gateways run in one
+process. A single PM API serves `4194` and `4195` with the corresponding loopback
+origins. The two entries share the worker, the Agent service on `4325`, storage
+and the session database. The integration entry keeps its existing PM Web assets.
+Do not start a separate PM stack with `services:start` against those resources.
+
+1. Check `dovspace-paseo status`, the PID and cwd for each PM role and active
+   generations. Build the selected PM sources and frozen dependencies under
+   `PM/.local/releases/<name>`. Keep the two Web builds, compiled API, worker,
+   Agent, gateway sources and installed dependencies together. Verify the
+   provenance of the actual distribution. Do not replace a running release.
+2. Build the [Agent SDK](developer/agent-sdk.md) and extract the archive into
+   `<name>/sdk`. Check `manifest.json` against each installed file. Keep this
+   folder writable only by the operator. The manifest detects drift within a
+   trusted installation. It does not authenticate the publisher.
+3. Back up the Agent store and retain the old release and configuration. During a
+   controlled stop of the four PM roles, set the private file
+   `.dev/pm-integration/deployed-config/paired-release` to the release directory
+   name using lowercase letters, numbers and hyphens. The sibling
+   `agent-sdk-mode` defaults to `read`. Setting it to `write` exposes the SDK
+   write tool under the current PM permissions and approval policy. Do not put
+   credentials in either file. Switch only after the old processes exit.
+4. Use `npm run pm:local:start` and `npm run pm:local:status`. Check both
+   gateways, including PM and Agent Web. To roll back, stop the owned roles,
+   check the old Agent against a private copy of the current store, restore
+   the selector and mode, and restart via the same launcher. Older builds may
+   reject the `pm-sdk:journal-v1` namespace after a session writes a checkpoint.
+   Keep the current store intact. Use a compatible Agent or a reviewed recovery
+   plan that accounts for new conversations and pending operations.
+   Without a selector the launcher uses its original checkout entries. The
+   persistent terminal may start missing roles automatically. Hold the stack
+   lock during the switch and check the selected release before restart.
+
+Run `PM_SDK_RELEASE=/absolute/release PM_SDK_CLIENTS=1 npm run pm:sdk:session`
+to exercise the PM generation bridge in a disposable fixture. See
+[session verification](qa-evidence/pm-agent-sdk/session-parity.md) for the inputs
+and verification boundaries. The host's write switch does not change the PM
+workspace policy. Check the acting member's project access and the live tool
+catalog before executing any steps.
+
+### Bots room identity
+
 The Bots directory plugin can use the same-user PM Unix socket without a PM
 login. Workspace integration policy still applies. A chat linked to one task
 can read its current decision excerpts and refresh them with `read_task_decisions`.
@@ -104,23 +153,90 @@ write access. The gateway and PM TCP API still require their usual sessions.
 If you override the default API port `4195`, set `PM_BOOTS_LOCAL_API_PORT` in
 the Paseo daemon environment.
 
+In a [Bots team conversation](developer/bots.md#什么时候会启动助手), **Room identity → Use PM account**
+requires a signed-in browser and the local PM service on the same host. PM issues
+a 15-minute handle for that host, team, workspace, project and membership version.
+The daemon receives no browser cookie. Reading requires `domain.read`, posting a
+discussion requires `intent.propose`, and assigning work requires `planning.edit`.
+Reconnect after expiry or changing accounts. Already admitted work rechecks the
+member's current grant independently of the browser session. This identifies the
+requester on a trusted host; it does not restrict the host operator's own tools
+or filesystem access.
+
+### Storyboard
+
 The Storyboard product partner shows questions and options in the embedded
 chat. Reviewing a candidate does not share it. The project receives only the
 proposal you submit, not the chat or personal notes.
 
 ## Project work
 
-Use `npm run pm:work -- account me` before working on live PM data. Keep the
-operator's `origin` (the local gateway), `actorId`, `email`, `workspaceId` and
+Follow the [development scope](../CLAUDE.md#pm-development-scope) before using live
+PM data. Keep the operator's `origin` (the local gateway), `actorId`, `email`, `workspaceId` and
 `projectId` in `~/.pm-cli-sessions/dovspace-paseo/work.json` (0600, directory
 0700). Never put a password or token in that file. Run `npm run pm:work -- login`
 to renew the private CLI session. The page verifier's account is only for QA.
 
-`npm run pm:work -- task list` and `npm run pm:work -- knowledge list` use that
-project. Task creation defaults to it too. Use the same workspace in the browser:
-a project grant does not move the project into your original workspace.
+Match the workspace ID returned by `workspace identity` to its row in `workspace list`.
+Check the row's project grants against `npm run pm:work -- entity list --entity project`.
+Project IDs can repeat across workspaces. A project grant gives no access to sibling
+projects. Check both IDs again when changing tasks or resuming a session.
+
+`npm run pm:work -- task list`, `task create` and knowledge commands default to the pinned
+project. The wrapper checks both `--project ID` and `--project=ID`. Use a PM checkout with
+`runProjectCli`. It checks task and entity ownership on ID-based edits and checks the
+parsed target of `plugin call` and `plugin result` before dispatch. Workspace discovery and
+the personal notification inbox retain their native scope.
+
+For `task update` and `entity update`, pass the reviewed `--revision` even outside the
+wrapper. Use `data.sourceRevision` from `task read` for a task. If it changed, compare
+the new content with your intended edit before writing. Keep the original key after
+an uncertain create and query `creation-attempt get KEY --kind task`. For tool calls,
+use `plugin result --file ORIGINAL` and validate the returned projection with `plugin check`.
+
+Use `npm run pm:work -- --help` for local help without logging in. The profile also
+supplies the project for `task brief`, `gallery list|get` and `progress get|report|result`.
+For machine-readable failures put `--json-errors` before the command. Read the last
+stderr line for `error.code`, `error.status` and `error.message`. Keep the original
+checkpoint file and request ID for `progress result`. A stale gallery cursor requires
+a new read from the first page.
+
+The browser session, the CLI operator, the built-in PM plugin and the Workbench
+directory plugin authenticate separately. A healthy gateway or an open page cannot
+confirm the actor. For Agent execution, also match the host, PM workspace, project,
+actor grant and destination Paseo workspace in the task connector. The Workbench
+plugin uses its own project mappings for delivery. Never copy sessions between them.
+
 After changing `task-sessions.json`, check for active Agent runs, then use
 `scripts/pm/start-local.sh restart-agent` to reload only the PM Agent API.
+
+### Dedicated PM browser
+
+For [方式 A](../CLAUDE.md#pm-development-scope), run these commands from the Paseo root
+on the development host under the same OS user as the Agent. The local gateway,
+Chrome and the [private CLI profile](#project-work) must be available.
+
+1. **First sign-in or expired browser session.** In your own SSH terminal, run
+   `npm run pm:browser -- login`. Check the displayed account and gateway. At
+   `PM password (hidden):`, enter the PM password. The command fills the PM sign-in
+   form in headless Chrome. With a graphical display, use
+   `npm run pm:browser -- login --headed` to type directly into the Chrome window.
+   Chrome closes and reopens to verify persistence. Never send credentials in chat.
+2. **Each invocation.** The Agent runs `npm run pm:browser -- check`. It runs the
+   `pm:work` account, workspace, grant and project reads, then independently checks
+   the browser session, workspace identity, project grant and the PRJ-004 overview.
+   The browser blocks writes including project visit automation. Only explicit sign-in
+   permits a login submission. Success prints `PM_BROWSER_OK` and exits 0.
+3. **If blocked.** For `PM_BROWSER_LOGIN_REQUIRED`, repeat step 1. For CLI errors,
+   check `npm run pm:work -- account me` and renew the CLI separately if needed.
+   Resolve mismatches or service errors before retrying. Wait for any other check or
+   sign-in to close the profile. Never remove a running browser's lock.
+
+The [browser command](../scripts/pm/work-browser.mjs) uses the configured loopback
+gateway and a private Chrome profile under
+`~/.pm-cli-sessions/dovspace-paseo/agent-browser/<port>/` (0700). Keep it on the
+host. It contains a signed-in session. This check does not grant write permission,
+verify task revisions or change how standalone `pm:work` commands run.
 
 ## Adapter
 
@@ -199,6 +315,7 @@ See [Better Paseo Tasks vs. PM](better-paseo-tasks-vs-pm.md) for the separate Ag
 board's source inventory and how its interactions and state differ from PM work items.
 The [PM experience roadmap](pm-experience-roadmap.md) lists the workspace and review
 flows, their acceptance criteria, and the planned Agent analysis features.
+See the [plugin and automation plan](pm-plugin-automation-plan.md) for the changes by page.
 
 The host's integration credentials stay in the daemon environment. They are not a web login:
 
@@ -307,6 +424,15 @@ Paseo's container:
   Team writes run as the publishing administrator. Inbox alerts work without
   email. To receive mail, verify your recovery address and opt in. The worker
   needs SMTP and `NOTIFICATION_MAIL_ENABLED=true`.
+- Open **Integration catalog** in Settings or select a project in **Project
+  Management status** and open **Project integrations**. A verified automation
+  connection does not turn on general issue sync. Select a project to check
+  GitHub task links and review recent receipts for each provider's event endpoints.
+  **Connections & events** and
+  **Project run history** open Agent Web outside the PM frame. For the shared
+  production origin, set `EXPO_PUBLIC_PM_URL` to the public HTTPS PM gateway
+  that serves `/agent/` for this same deployment. Development uses the configured
+  PM gateway. Sign in on that origin if prompted.
 - **Authorized applications** separates personal connections and OAuth grants
   from workspace limits. PM tools start read-only. To use an outbound provider,
   approve its HTTPS origin and access level. The project connection and existing
@@ -316,21 +442,48 @@ Paseo's container:
   the export and confirm your password. Cancel on the same page within 30 days.
   This retires access, not source files, backups or retained audit records.
 - **Inbox** contains your notifications. Use **Activity** for workspace changes.
+  Open **Page notices** in the inbox to check connection warnings and action
+  results from the current PM page. These notices have a separate unread
+  indicator. Reading them leaves your personal notifications unchanged.
   With a notification focused, press **M** to toggle read, **E** to archive or
   return it, or **O** to open its target. **Ctrl/Cmd+Z** undoes the last change.
-- Drag a top tab to move it. Right-click to pin it, close others or close tabs
-  to its right. Pinned tabs stay open. Use **+ → Reopen closed page** or
-  **Alt+Shift+R** to restore the last group. On the web, **Alt+Shift+W** closes
+  **Delivery alerts** counts tasks, not unread messages. A **+** marks a partial
+  count. Open it to check current PR, test and Agent issues by task. Choose
+  **For me** for assignments, watches and response requests, or **All accessible**
+  to include other tasks. Opening an alert doesn't change notification state.
+- The top tabs switch between open pages. Standalone PM shows the current
+  workspace's pages. In Paseo, the window's tab bar also includes Agent and
+  plugin pages. The project name, views and member controls share one row
+  inside the rounded content panel. On wide screens, click the project name
+  to switch projects.
+  Drag a tab to move it. Right-click to pin it, close others or close tabs
+  to its right. Pinned tabs stay open. Use **+ → Reopen closed page** to
+  restore the last group. In Paseo, **Alt+Shift+R** restores it and **Alt+Shift+W** closes
   a page; browsers can reserve **Ctrl/Cmd+W** for the whole window tab.
   Closing an Agent page doesn't stop its sessions.
-- Board, List, Table and other project views share a tab. Return to that tab
-  for the last view and filters. A task's Back button returns to the originating
-  view. Reloading restores tabs in this window for the same account, subject to
+- In integrated PM, choose **Ask Agent** on a work page. Check the Paseo host,
+  workspace and model. The selected page chip attaches the title and path.
+  Deselect it to omit both. The message excludes URL parameters and page contents.
+  Each send starts a visible Agent conversation in the chosen workspace.
+  **Open chat** shows the source page alongside the chat on wide screens.
+  **Run in background** keeps PM open. Use **View chat** to read the reply or
+  respond to a permission request. The Agent sidebar links back to the source
+  and lists up to three other recent PM conversations. This window remembers
+  up to 20 links for the same PM account and checks page access on reload.
+  Creating a conversation leaves PM task assignment and status unchanged.
+- Select a task's **Delivery (PR / CI)** badge to check the linked PRs and sessions.
+  **Project Management status** also links to **Task board** and **Project delivery
+  alerts** when a project is selected. Opening those pages doesn't contact GitHub.
+- Overview, Workbench, Storyboard, Board and other project views share a tab.
+  The underline marks the current view. Return to the tab for the last view
+  and filters. A task's Back button returns to the originating view.
+  Reloading restores tabs in this window for the same account, subject to
   current access. Select the Agent header's project to check the execution
   directory, open its linked task or jump to **Task results**, **Product storyboard**
   or **Result library**.
-- **Project → Workbench** opens the delivery overview. **Results** opens the
-  same collection by recent update. See the [Workbench guide](workbench.md)
+- **Project → Workbench** opens Pending on first visit. Use **Deliveries**
+  for the queue or recent releases and **Scenarios** for product stories.
+  Saved Results and Storyboard links still open their targets. See the [Workbench guide](workbench.md)
   for Agent handoff, evidence, sign-off, panels, presentations and exports.
 - **Knowledge base → Session notes** collects deliberately
   shared recaps. `pm_read_gallery` reads those notes and current publications
@@ -338,7 +491,7 @@ Paseo's container:
   never dispatches work.
 - Switch between **Auto**, **Guided** and **Expert** anywhere in a project. The
   choice changes the level of explanation, not permissions or approval requirements.
-- In **Project → Storyboard**, use the [product map](storyboard-refactor.md)
+- In **Workbench → Scenarios**, use the [product map](storyboard-refactor.md)
   to browse the story tree by topic or find shared notes and decisions by tag
   or task. Numbered links open the same reader. Open a cited version in
   Workbench or copy a handoff. Pins and unread markers are personal.
@@ -413,7 +566,9 @@ Paseo's container:
   that surface in the same tab. Other PM deployments, protected account flows and
   standalone Agent pages use the external opener. On native, the sidebar opens `/pm/` at the
   plugin's configured Base URL in the browser.
-- On Web and Electron, open the gear → **Settings** from Agent or PM. **Agent + PM**
+- In standalone PM, open **Settings** at the bottom of the sidebar. Choose
+  **Interface & appearance** for theme, language and page layouts.
+- In Paseo Web and Electron, open **Settings** from Agent or PM. **Agent + PM**
   contains **General** (interface language) and **Appearance** (theme and fonts).
   PM supports Simplified Chinese and English. Other languages show PM, including
   project drafting, in English without changing the language of Agent.
@@ -445,21 +600,61 @@ The plan and its verification record are in `docs/refactors/pm-style-alignment.m
 
 ## Verification
 
+Check the local contract and compile the plugin without starting a service.
+
 ```bash
 npm run pm:contract:check
-npm run pm:probe
-npm run pm:pages:verify     # Playwright route matrix; requires PM test credentials
-npm run pm:plugin:check     # compile the built-in plugin with the daemon compiler
-npm run pm:plugin:rpc       # call pm.status/pm.session/pm.workspaces on a running daemon (PASEO_RPC_URL)
+npm run pm:plugin:check
 ```
 
-The page matrix treats a page as passing only when the routed app renders without the
-login redirect, the not-found page, or the bootstrap error boundary. PM readiness is
-separate: `/health/ready` must be 200 for writes and page data to be trusted.
+Run `npm run pm:work:verify` to compare one task revision in PM Web, the CLI, the PM
+tool catalog and the host client. Use Node 24, Chrome, Docker and the sibling PM
+checkout with its dependencies installed. Build PM Web for `/pm/` with the
+`/pm-api` proxy. The check serves `apps/web/dist` by default. Set `PM_FLOW_WEB`
+to select a separate build and `PM_FLOW_EVIDENCE` to save screenshots locally.
+It creates a disposable PostgreSQL 16 database, worker, API and private CLI home.
+The test revokes access in that fixture only. See the [recorded run](qa-evidence/pm-project-flow/README.md)
+for coverage and limitations.
+
+For the [publishing Run check](qa-evidence/pm-publication/README.md), run
+`npm run pm:publication:verify`. This starts two real Pi runs against a local
+`qwen3:8b` model on Ollama at `127.0.0.1:11434`. Install Pi and load the model
+before the check. To exercise a second local model, set `PM_FLOW_MODEL=qwen3.6:27b`.
+The check uses a temporary home, a new PM account, a loopback Agent
+service and the same Web build options as the previous check. It opens the exact
+publication and version in Chrome, compares the PM and Agent receipts, then
+edits one publication and revokes access in the fixture. A failed generation or
+an ordinary text reply without a complete display fails this check. Review the
+content separately before accepting any deliverable.
+
+When consuming `subscribeEvents`, retain only complete frames. A transient
+interruption resumes from the last delivered cursor. A revoked grant or expired
+cursor stops the stream. Clear inaccessible data, obtain a fresh authorized
+snapshot and subscribe with its cursor. Never replay a write during recovery.
+
+Use an isolated PM deployment and test account for live checks. Point
+`PM_INTEGRATION_BASE_URL` at the test gateway and `PASEO_RPC_URL` at the test daemon.
+The [route probe](#live-route-probe) exercises the full contract. Use the page ID
+for the flow you changed in the browser check.
+
+```bash
+npm run pm:probe
+npm run pm:pages:verify -- --only project-workbench
+npm run pm:plugin:rpc
+```
+
+Check the selected IDs and the passed, failed and skipped counts in
+`artifacts/pm-pages-report.json`. Each run replaces this file. A successful exit can include
+skipped pages or an empty selection. Record the tested IDs and build with the results.
+The page check detects login redirects, missing pages and bootstrap failures. Exercise
+the affected interactions separately. Verify that `/health/ready` returns 200 before
+trusting writes or page data.
 
 ## Historical verification
 
-Recorded on 2026-11-26 against the local PM gateway (`:3225`) and the rebuilt PM API:
+These results cover the 2026-11-26 build on the local PM gateway (`:3225`) and the rebuilt
+PM API. For later work, check the [current scope and evidence](dovspace-tasks.md#开发进度)
+against the [contract baseline](pm-integration-baseline.json) and page registry.
 
 | Check                           | Result                                                                                                                                                                                                |
 | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

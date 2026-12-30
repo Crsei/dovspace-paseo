@@ -43,6 +43,7 @@ await build({
   legalComments: "inline",
 });
 const resources = [
+  ["python/README.md", "README.md"],
   ["python/dovspace/__init__.py", "dovspace/__init__.py"],
   ["python/dovspace/__main__.py", "dovspace/__main__.py"],
   ["python/dovspace/workflows.py", "dovspace/workflows.py"],
