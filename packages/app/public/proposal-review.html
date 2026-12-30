@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    />
+    <title>方案评审 · Dovspace</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="proposal-review/style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" class="symbols" aria-hidden="true">
+      <defs>
+        <linearGradient id="dawn" x2="0" y2="1">
+          <stop stop-color="var(--sky)" />
+          <stop offset=".72" stop-color="#fddeaf" />
+        </linearGradient>
+        <symbol id="horizon" viewBox="0 0 360 123" preserveAspectRatio="none">
+          <rect width="360" height="123" fill="url(#dawn)" />
+          <circle cx="254" cy="59" r="26" fill="#ffad62" />
+          <path
+            fill="#b4c5ed"
+            d="M0 51 43 32 67 43 83 39 130 67 154 61 181 71 213 52 231 49 266 62 314 37 337 42 360 31V123H0Z"
+          />
+          <path
+            fill="#839bd5"
+            d="M0 65 36 43 57 55 79 52 98 64 118 65 161 81 190 85 220 71 251 67 282 73 330 58 360 68V123H0Z"
+          />
+          <path fill="#dbe3f5" d="M126 80H301V123H104Z" />
+          <path fill="#fff4d9" d="M245 81h23l-9 1 11 1-31 1 20 2-28 1 6-3-4-1Z" />
+          <path
+            fill="#526fbc"
+            d="M0 46 26 57 58 62 100 81 147 87 164 91 217 93 168 97 0 113ZM360 55 314 69 278 80 238 83 303 89 360 88Z"
+          />
+          <path
+            fill="#304b94"
+            d="M0 73Q49 75 101 101L190 110Q140 110 57 123H0ZM360 69Q302 78 280 89L232 95Q284 95 305 105L360 101Z"
+          />
+          <path
+            fill="#1b3067"
+            d="M0 89Q59 97 98 116L134 123H0ZM360 84Q311 93 265 107L176 123H360Z"
+          />
+          <defs>
+            <path
+              id="fir"
+              fill="#1b3067"
+              d="M0 0 -4 13 -2 12 -7 22 -4 21 -10 31 -1 29 -1 36 1 36 1 29 10 31 4 21 7 22 2 12 4 13Z"
+            />
+          </defs>
+          <use href="#fir" transform="translate(11 46) scale(1.42)" />
+          <use href="#fir" transform="translate(31 60) scale(1.1)" />
+          <use href="#fir" transform="translate(49 81) scale(.6)" />
+          <use href="#fir" transform="translate(56 78) scale(.82)" />
+          <use href="#fir" transform="translate(320 66) scale(.87)" />
+          <use href="#fir" transform="translate(340 39) scale(1.53)" />
+          <use href="#fir" transform="translate(357 60)" />
+          <path
+            stroke="#425984"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            fill="none"
+            d="M160 33q5-1 8 4 2-5 7-6m8-9q4-1 7 3 1-4 5-4m-59 2q4 0 6 3 2-4 5-4"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <header id="bar" class="bar"></header>
+    <main id="review"></main>
+    <dialog id="modal" aria-labelledby="modal-title"></dialog>
+    <div id="status" aria-live="polite" role="status"></div>
+    <noscript>请启用 JavaScript 后试用方案评审。</noscript>
+    <script src="proposal-review/samples.js"></script>
+    <script src="proposal-review/review.js"></script>
+  </body>
+</html>

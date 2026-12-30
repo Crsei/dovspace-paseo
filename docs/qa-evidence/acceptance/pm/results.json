@@ -1,0 +1,66 @@
+{
+  "scope": "Disposable PM with actual browser output, isolated Node checks and a simulated Agent session board. No shared project records or real models.",
+  "web": {
+    "3224": {
+      "indexSha256": "78298cd1b766d50bd46b57211ff1941f4454cb17b647fada843a95d41933654b",
+      "files": 1031,
+      "page": {
+        "assets/ProjectAcceptance--bdLb24N.css": "bb2e1dc39eccfc0d041719933f95d6761194654c8817ae44802e98113b7a99d2",
+        "assets/ProjectAcceptance-B0vINOV8.js": "f04cbff7ee5bbffce9497608227deac8756fe4a9c323113dc03ab8538d277806"
+      },
+      "checked": [
+        "overview adjacency, actual failed CSV and run, isolated Agent exit without transcript",
+        "background update includes the new delivery without paste or manual refresh",
+        "evidence sheet and linked session round trip",
+        "task round trip, eight dimensions and directed downstream impact",
+        "fixed run, exact CSV original and previous revision isolation",
+        "pinned Workbench round trip and hard reload",
+        "earlier failure and conflicting claim preserved",
+        "exact HTML original in Workbench and return to artifact, independent of sibling posts",
+        "390px, nonexistent edition and foreign task are handled"
+      ],
+      "errors": []
+    },
+    "3225": {
+      "indexSha256": "8da2bbfb7dd95a3f5e87dcce815848d7a799304a9ea7c94e7e797bfc4ae6b802",
+      "files": 1030,
+      "page": {
+        "assets/ProjectAcceptance--bdLb24N.css": "bb2e1dc39eccfc0d041719933f95d6761194654c8817ae44802e98113b7a99d2",
+        "assets/ProjectAcceptance-nAf8HBek.js": "cabafc937fa078b9118778a3fd097dcdafe680adc7351e25f9f13ca6ee825ada"
+      },
+      "checked": [
+        "overview adjacency, actual failed CSV and run, isolated Agent exit without transcript",
+        "background update includes the new delivery without paste or manual refresh",
+        "evidence sheet and linked session round trip",
+        "task round trip, eight dimensions and directed downstream impact",
+        "fixed run, exact CSV original and previous revision isolation",
+        "pinned Workbench round trip and hard reload",
+        "earlier failure and conflicting claim preserved",
+        "exact HTML original in Workbench and return to artifact, independent of sibling posts",
+        "390px, nonexistent edition and foreign task are handled",
+        "Paseo project-management container, pinned edition, task and return"
+      ],
+      "errors": []
+    }
+  },
+  "paseo": {
+    "indexSha256": "cf887bbbf646ce221d17909504a8657a535270ab215075f068148671d8e9bdfa",
+    "embedded": true
+  },
+  "control": {
+    "expected": ["2024-02-29", "2024-03-01"],
+    "actual": ["2024-02-29"],
+    "command": "node --test",
+    "exitCode": 1,
+    "buildSha256": "25df0a6f2848611f151b2b3db45968b593416f452ab838bb7f9fa2e56257a08f",
+    "claim": "pass"
+  },
+  "retest": {
+    "expected": ["2024-02-29", "2024-03-01"],
+    "actual": ["2024-02-29", "2024-03-01"],
+    "command": "node --test",
+    "exitCode": 0,
+    "buildSha256": "651cce66f2ee0b4defa6f8dd34f6000a699c628fbce968a34f62aa7fc11f9c55",
+    "claim": "pass"
+  }
+}

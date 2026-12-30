@@ -1,0 +1,154 @@
+{
+  "title": "统一验收标准 v1",
+  "localDay": "2026-12-30",
+  "baseline": "105d53142",
+  "scope": "工作树含并行改动。上轮记录摘录，未重新读取当前部署。",
+  "bindings": {
+    "PM": "6b8cb61e",
+    "Bots": "5095363",
+    "Node": "24.21.0"
+  },
+  "smoke": [
+    {
+      "id": "G01",
+      "kind": "scripted-bots-control",
+      "steps": ["parallel", "waiting", "returned", "retest", "completed"],
+      "attempts": 7,
+      "final": "completed",
+      "spentUsd": 0.005699999999999999,
+      "priceSource": "synthetic",
+      "missingCost": false,
+      "sha256": "62b24226b433457b3fde7ac9abb8e599e136a01ff9fd7e3ce59489d22c88b9ba"
+    },
+    {
+      "id": "G02",
+      "kind": "scripted-bots-control",
+      "steps": ["unknown", "completed"],
+      "attempts": 2,
+      "final": "completed",
+      "spentUsd": 0.0021,
+      "priceSource": "synthetic",
+      "missingCost": false,
+      "sha256": "375a6c83be4d684345db1e275b9a0e02b6c8acc53ebd2c36cd446544ec888745"
+    },
+    {
+      "id": "G03",
+      "kind": "scripted-bots-control",
+      "steps": ["missing"],
+      "attempts": 1,
+      "final": "attention",
+      "spentUsd": null,
+      "priceSource": "synthetic",
+      "missingCost": true,
+      "sha256": "96452ab4b9ecac86cd6613f475db1d18bb3866e12f92c8a17eacdcc075cb2385"
+    },
+    {
+      "id": "G04",
+      "kind": "scripted-bots-control",
+      "steps": ["paused", "changed"],
+      "attempts": 2,
+      "final": "attention",
+      "spentUsd": 0.0021,
+      "priceSource": "synthetic",
+      "missingCost": false,
+      "sha256": "1ec98df9a69fee8a5ce162983e1f22871dbf57fc5fba4d4ac9321310dcca52fb"
+    },
+    {
+      "id": "G05",
+      "kind": "scripted-bots-control",
+      "steps": ["rejected"],
+      "attempts": 6,
+      "final": "attention",
+      "spentUsd": 0.006299999999999999,
+      "priceSource": "synthetic",
+      "missingCost": false,
+      "sha256": "118fc07017e9323576c0e5797b2f1ff001fbc7e2f2188ca9c816196f6640641d"
+    },
+    {
+      "id": "G06",
+      "kind": "scripted-bots-control",
+      "steps": ["capped"],
+      "attempts": 2,
+      "final": "attention",
+      "spentUsd": 0.0021,
+      "priceSource": "synthetic",
+      "missingCost": false,
+      "sha256": "4644635c7ec8f2b8501cf61d91a6455032707a6c9a8e2d6eb02770a51a530cba"
+    }
+  ],
+  "lint": {
+    "designs/workbench/industry/r2-r6-blender.mjs": ["17:21"],
+    "designs/workbench/industry/shell.mjs": ["53:8"],
+    "designs/workbench/industry/r2.mjs": ["97:1"],
+    "designs/workbench/industry/r2-r6-editor.mjs": ["75:8"],
+    "designs/workbench/industry/r6.mjs": ["311:19"],
+    "designs/workbench/motion-study/director.mjs": ["57:28", "57:39"],
+    "designs/workbench/motion-study/renderer.mjs": ["197:18", "206:18", "126:9", "160:21"],
+    "designs/workbench/pen-spin/scheduler.mjs": ["13:17", "14:17", "15:17"],
+    "designs/workbench/motion-study/sheet.mjs": [
+      "137:10",
+      "79:13",
+      "80:5",
+      "81:5",
+      "82:5",
+      "85:13",
+      "143:20",
+      "143:53",
+      "152:65"
+    ],
+    "designs/workbench/industry/verify-ux.mjs": ["87:1"],
+    "designs/workbench/motion-study/board.mjs": [
+      "24:1",
+      "147:8",
+      "91:31",
+      "45:21",
+      "76:16",
+      "76:43",
+      "127:16",
+      "136:14",
+      "115:9",
+      "149:9",
+      "279:21",
+      "279:19",
+      "279:21",
+      "6:24",
+      "191:30",
+      "208:45"
+    ],
+    "designs/workbench/pen-spin/worker.mjs": ["18:6", "13:29"],
+    "designs/workbench/industry/sessions.mjs": ["69:77"],
+    "designs/workbench/industry/r5.mjs": ["252:1"],
+    "designs/workbench/industry/client.mjs": ["388:3", "299:11"],
+    "designs/workbench/industry/r1.mjs": ["265:1"],
+    "designs/workbench/industry/r7.mjs": ["226:6", "254:7"],
+    "designs/workbench/industry/r3.mjs": ["468:6"]
+  },
+  "summary": "Found 0 warnings and 50 errors.",
+  "typecheck": "> paseo@0.17.4 typecheck\n> @getpaseo/builtin-plugins@0.17.4 typecheck\n> tsgo -p tsconfig.json --noEmit\n> @getpaseo/expo-two-way-audio@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/highlight@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/plugin@0.17.4 typecheck\n> @getpaseo/plugin@0.17.4 typecheck:examples\n> @getpaseo/protocol@0.17.4 pretypecheck\n> @getpaseo/protocol@0.17.4 generate:validators\n> node scripts/generate-validation-aot.mjs\n> @getpaseo/protocol@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/client@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/account-client@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/server@0.17.4 typecheck\n> tsgo -p tsconfig.server.typecheck.json --noEmit\n> @getpaseo/app@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/relay@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/website@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/desktop@0.17.4 typecheck\n> tsgo --noEmit -p tsconfig.json\n> @getpaseo/cli@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/pm-integration@0.17.4 typecheck\n> tsc -p tsconfig.json --noEmit",
+  "docs": "PM contract is current: 209 operations, 193 paths, 728324eb965e.\nChecked 5 developer references.\nError: bots.md invalid anchor ../qa-evidence/bots-collaboration/main-page/index.html#team\nbots.md invalid anchor ../qa-evidence/bots-collaboration/main-page/index.html#answer\nbots.md invalid anchor ../qa-evidence/bots-collaboration/main-page/index.html#start",
+  "links": {
+    "files": 14,
+    "added": 84,
+    "local": 796,
+    "missing": 0
+  },
+  "review": [
+    "通用模板 2 criteria → checklist, task brief, review page, core projection agree, stale revision refused",
+    "周报样例 4 criteria → checklist, task brief, review page, core projection agree, stale revision refused",
+    "Workbench · recorded, conflict, failed, stale, missing file, same version twice, unsupported field and inconclusive checked",
+    "Independent review · matching runs, missing test, stale commit, same model and conflicting claim checked"
+  ],
+  "ui": {
+    "browser": "Chrome 138.0.7204.92",
+    "viewport": "1440 × 900",
+    "original": ["1B", "2B", "3B"],
+    "current": ["1A", "2B", "3B"],
+    "matched": "移动端开发",
+    "favorites": [true, false, false],
+    "scenes": {
+      "team": "R3 群聊分工",
+      "answer": "R5 待答问题",
+      "start": "R1 新会话"
+    }
+  }
+}

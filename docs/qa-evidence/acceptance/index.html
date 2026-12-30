@@ -1,0 +1,5179 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>验收与影响 · Dovspace</title>
+    <style>
+      body {
+        margin: 0;
+        background: light-dark(#f1f1ef, #171718);
+        padding: clamp(0px, 2.5vw, 34px);
+      }
+      #da-review {
+        max-width: 1280px;
+        margin: auto;
+      }
+      @media (max-width: 680px) {
+        body {
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body data-dovspace-library>
+    <!-- Lucide icons · ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+    <div id="da-review" lang="zh-CN" aria-label="Dovspace 验收与影响">
+      <style>
+        #da-review {
+          --bg: light-dark(#fff, #212122);
+          --ink: light-dark(#232324, #f4f4f3);
+          --weak: light-dark(#676865, #adadab);
+          --edge: light-dark(#e5e5e3, #3d3d3f);
+          --nav: light-dark(#fafaf9, #1c1c1d);
+          --hover: light-dark(#f4f4f2, #2d2d2f);
+          --active: light-dark(#ebebe8, #343437);
+          --pass: light-dark(#16704e, #79d7a7);
+          --fail: light-dark(#b23126, #ffa39b);
+          --warn: light-dark(#945707, #eec078);
+          --accent: light-dark(#4451b0, #b1b8ff);
+          --gap: clamp(16px, 2.5cqi, 32px);
+          --unit: 13px;
+          color: var(--ink);
+          background: var(--bg);
+          font:
+            400 var(--unit)/1.55 -apple-system,
+            BlinkMacSystemFont,
+            "Segoe UI",
+            "PingFang SC",
+            "Microsoft YaHei",
+            "Noto Sans CJK SC",
+            sans-serif;
+          font-variant-numeric: tabular-nums;
+          box-sizing: border-box;
+          container-type: inline-size;
+          overflow-wrap: anywhere;
+          isolation: isolate;
+          border: 1px solid var(--edge);
+          border-radius: 15px;
+        }
+        #da-review * {
+          box-sizing: border-box;
+        }
+        #da-review [hidden] {
+          display: none !important;
+        }
+        #da-review .da-sprite {
+          position: absolute;
+          overflow: hidden;
+        }
+        #da-review :is(h1, h2, h3, p, pre, table, summary, button, select, input, label) {
+          margin: 0;
+          font: inherit;
+          color: inherit;
+        }
+        #da-review :is(h1, h2, h3, b, strong, th) {
+          font-weight: 600;
+        }
+        #da-review button,
+        #da-review select {
+          border: 0;
+          padding: 0;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          background: none;
+          line-height: 1.5;
+          min-height: 30px;
+          gap: 6px;
+          border-radius: 6px;
+          font-weight: 500;
+          cursor: pointer;
+        }
+        #da-review :is(button, select, summary, input):focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 2px;
+        }
+        #da-review button:hover {
+          background: var(--hover);
+          color: var(--ink);
+        }
+        #da-review .da-announce {
+          position: absolute;
+          clip-path: inset(50%);
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          white-space: nowrap;
+        }
+        #da-review .da-icon {
+          flex: none;
+          width: 16px;
+          height: 16px;
+          overflow: visible;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 1.7;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+        #da-review
+          :where(
+            .da-head,
+            .da-word,
+            .da-quiet,
+            .da-nav,
+            .da-tab,
+            .da-title,
+            .da-project-info,
+            .da-figure,
+            .da-key,
+            .da-key > span,
+            .da-bar-head,
+            .da-bar-head > span,
+            .da-roll,
+            .da-pager,
+            .da-list-title,
+            .da-minor,
+            .da-switch,
+            .da-status,
+            .da-detail-top,
+            .da-subnav,
+            .da-related,
+            .da-actions,
+            .da-dimension,
+            .da-runs > div,
+            .da-trial-head,
+            .da-range,
+            .da-sub,
+            .da-select
+          ) {
+          display: flex;
+          align-items: center;
+        }
+        #da-review
+          :is(
+            .da-head,
+            .da-title,
+            .da-project-info,
+            .da-trial-head,
+            .da-list-title,
+            .da-minor,
+            .da-detail-top,
+            .da-bar-head
+          ) {
+          justify-content: space-between;
+        }
+        #da-review .da-head {
+          padding: 16px var(--gap) 9px;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+        #da-review .da-word {
+          gap: 8px;
+          line-height: 1.4;
+        }
+        #da-review .da-word img {
+          width: 23px;
+          height: 23px;
+          display: block;
+          border-radius: 6px;
+        }
+        #da-review .da-word b {
+          font-size: 18px;
+          letter-spacing: -0.7px;
+          font-weight: 720;
+        }
+        #da-review .da-word > span {
+          font-weight: 400;
+          color: var(--weak);
+          padding-inline: 6px;
+        }
+        #da-review .da-word h1 {
+          font-size: 15px;
+          letter-spacing: 0.02em;
+        }
+        #da-review .da-quiet {
+          margin-right: -5px;
+          padding: 0 6px;
+          color: var(--weak);
+          font-size: 12px;
+        }
+        #da-review .da-quiet .da-icon {
+          width: 14px;
+          height: 14px;
+        }
+        #da-review .da-quiet[aria-expanded="true"] .da-icon:last-child {
+          transform: rotate(180deg);
+        }
+        #da-review #da-origin {
+          padding: 10px var(--gap) 15px;
+          background: var(--nav);
+          border-top: 1px solid var(--edge);
+          border-bottom: 1px solid var(--edge);
+        }
+        #da-review #da-origin > div {
+          max-width: 790px;
+        }
+        #da-review .da-nav {
+          padding: 0 var(--gap);
+          gap: 24px;
+          border-bottom: 1px solid var(--edge);
+        }
+        #da-review .da-tab {
+          border-radius: 0;
+          position: relative;
+          gap: 6px;
+          min-height: 43px;
+          padding: 6px 0 9px;
+          color: var(--weak);
+        }
+        #da-review .da-tab[aria-pressed="true"],
+        #da-review .da-tab:hover {
+          background: none;
+          color: var(--ink);
+        }
+        #da-review .da-tab[aria-pressed="true"]:after {
+          background: var(--ink);
+          bottom: -1px;
+          content: "";
+          width: 100%;
+          height: 2px;
+          position: absolute;
+          left: 0;
+        }
+        #da-review .da-tab:last-child {
+          margin-left: auto;
+          background: var(--ink);
+          color: var(--bg);
+          min-height: 31px;
+          padding: 4px 12px;
+          margin-bottom: 9px;
+          border-radius: 6px;
+        }
+        #da-review .da-tab:last-child[aria-pressed="true"] {
+          background: var(--active);
+          color: var(--ink);
+        }
+        #da-review .da-tab:last-child:after {
+          display: none;
+        }
+        #da-review .da-tab i {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: light-dark(#ffb79d, #b23126);
+          margin-left: 2px;
+        }
+        #da-review .da-tab:last-child[aria-pressed="true"] i {
+          background: var(--fail);
+        }
+        #da-review .da-title,
+        #da-review .da-project-info {
+          padding: 18px var(--gap);
+          border-bottom: 1px solid var(--edge);
+          gap: 28px;
+          min-height: 100px;
+        }
+        #da-review .da-title h2 {
+          font-size: 20px;
+          letter-spacing: -0.3px;
+          margin-bottom: 4px;
+          line-height: 1.4;
+        }
+        #da-review .da-title .da-select {
+          max-width: 46%;
+        }
+        #da-review .da-title select {
+          border: 1px solid var(--edge);
+          padding-inline: 10px 31px;
+          min-height: 34px;
+        }
+        #da-review .da-roll {
+          gap: 12px;
+          flex: none;
+          color: var(--weak);
+          font-size: 12px;
+        }
+        #da-review .da-sub,
+        #da-review .da-key,
+        #da-review .da-bar-head,
+        #da-review .da-id,
+        #da-review small,
+        #da-review .da-notice {
+          font-size: 12px;
+          color: var(--weak);
+          line-height: 1.55;
+        }
+        #da-review .da-sub {
+          gap: 6px;
+          flex-wrap: wrap;
+        }
+        #da-review .da-run {
+          flex: none;
+          min-width: clamp(200px, 27cqi, 300px);
+        }
+        #da-review .da-figure {
+          gap: 7px;
+          align-items: baseline;
+          line-height: 1.3;
+          color: var(--weak);
+        }
+        #da-review .da-figure b {
+          font-size: 32px;
+          font-weight: 630;
+          letter-spacing: -0.95px;
+          color: var(--ink);
+        }
+        #da-review .da-figure span {
+          font-size: 15px;
+        }
+        #da-review .da-figure em {
+          font-weight: 600;
+          font-style: normal;
+          font-size: 13px;
+          color: var(--pass);
+        }
+        #da-review .da-summary {
+          flex: 1;
+          min-width: 0;
+        }
+        #da-review .da-bar-head {
+          gap: 3px 10px;
+          flex-wrap: wrap;
+        }
+        #da-review .da-bar-head > span {
+          gap: 7px;
+          flex-wrap: wrap;
+        }
+        #da-review .da-bar-head button {
+          color: var(--ink);
+          min-height: 24px;
+          font-size: 12px;
+          gap: 4px;
+        }
+        #da-review .da-bar-head button .da-icon {
+          width: 14px;
+          height: 14px;
+        }
+        #da-review .da-key button {
+          font-size: 12px;
+          color: var(--weak);
+          min-height: 24px;
+          gap: 5px;
+        }
+        #da-review .da-key button[aria-pressed="true"] {
+          color: var(--ink);
+          font-weight: 600;
+        }
+        #da-review .da-key button:hover,
+        #da-review .da-bar-head button:hover {
+          background: transparent;
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
+        #da-review .da-key {
+          gap: 20px;
+          flex-wrap: wrap;
+        }
+        #da-review .da-bar {
+          display: flex;
+          gap: 3px;
+          height: 7px;
+          margin: 6px 0;
+        }
+        #da-review .da-bar span {
+          display: block;
+          border-radius: 2px;
+        }
+        #da-review .da-good {
+          background: light-dark(#318662, #5eba92);
+        }
+        #da-review .da-part {
+          background: light-dark(#c28a30, #e0ac50);
+        }
+        #da-review .da-block {
+          background: light-dark(#888983, #9b9b97);
+        }
+        #da-review .da-bad {
+          background: var(--fail);
+        }
+        #da-review .da-key > span {
+          gap: 5px;
+        }
+        #da-review .da-key i {
+          width: 7px;
+          height: 7px;
+          border-radius: 2px;
+        }
+        #da-review .da-frame {
+          display: grid;
+          grid-template-columns: clamp(260px, 32%, 348px) minmax(0, 1fr);
+          min-height: 446px;
+        }
+        #da-review .da-menu {
+          min-width: 0;
+          border-right: 1px solid var(--edge);
+          border-bottom-left-radius: 14px;
+          padding: 15px 12px 16px;
+          background: var(--nav);
+        }
+        #da-review .da-detail {
+          min-width: 0;
+          padding: 21px var(--gap) 26px;
+          scroll-margin-top: 12px;
+        }
+        #da-review .da-list-title {
+          gap: 4px;
+          margin: 0 2px 7px;
+        }
+        #da-review .da-select {
+          position: relative;
+          min-width: 0;
+          max-width: 100%;
+        }
+        #da-review select {
+          padding: 4px 25px 4px 7px;
+          text-overflow: ellipsis;
+          -webkit-appearance: none;
+          appearance: none;
+          display: block;
+          min-width: 0;
+          max-width: 100%;
+          background: var(--bg);
+          border: 1px solid var(--edge);
+          line-height: 1.45;
+        }
+        #da-review .da-select .da-icon {
+          position: absolute;
+          right: 8px;
+          pointer-events: none;
+          width: 14px;
+          height: 14px;
+          color: var(--weak);
+        }
+        #da-review .da-pager {
+          gap: 2px;
+          flex: none;
+        }
+        #da-review .da-pager > span {
+          color: var(--weak);
+          font-size: 12px;
+          min-width: 29px;
+          text-align: center;
+        }
+        #da-review .da-square {
+          width: 27px;
+          padding: 0;
+        }
+        #da-review .da-pager .da-icon {
+          width: 15px;
+          height: 15px;
+        }
+        #da-review .da-list {
+          display: grid;
+          gap: 2px;
+        }
+        #da-review .da-entry {
+          width: 100%;
+          text-align: left;
+          justify-content: space-between;
+          padding: 9px 10px;
+          gap: 5px;
+          min-width: 0;
+          border-radius: 8px;
+          position: relative;
+        }
+        #da-review .da-entry[aria-pressed="true"] {
+          background: var(--active);
+        }
+        #da-review .da-entry > .da-icon {
+          width: 14px;
+          height: 14px;
+          visibility: hidden;
+        }
+        #da-review .da-entry[aria-pressed="true"] > .da-icon,
+        #da-review .da-entry:hover > .da-icon {
+          visibility: visible;
+        }
+        #da-review .da-row-copy {
+          display: block;
+          min-width: 0;
+          flex: 1;
+        }
+        #da-review .da-row-copy strong {
+          display: block;
+          font-weight: 500;
+          line-height: 1.5;
+        }
+        #da-review .da-entry[aria-pressed="true"] strong {
+          font-weight: 600;
+        }
+        #da-review .da-row-copy > span {
+          display: flex;
+          gap: 7px;
+          align-items: center;
+          flex-wrap: wrap;
+          font-size: 12px;
+          color: var(--weak);
+          margin-top: 3px;
+          line-height: 1.4;
+        }
+        #da-review .da-code {
+          font-variant-numeric: tabular-nums;
+        }
+        #da-review .da-switch {
+          gap: 5px;
+        }
+        #da-review .da-switch > .da-icon {
+          width: 12px;
+          height: 12px;
+        }
+        #da-review .da-list-footer {
+          padding-top: 10px;
+          margin: 5px 5px 0;
+          border-top: 1px solid var(--edge);
+        }
+        #da-review .da-link {
+          color: var(--weak);
+          font-size: 12px;
+          padding: 2px 5px;
+        }
+        #da-review .da-link .da-icon {
+          width: 13px;
+          height: 13px;
+        }
+        #da-review .da-status {
+          display: inline-flex;
+          white-space: nowrap;
+          gap: 4px;
+          font-size: 12px;
+          line-height: 1.55;
+          font-weight: 500;
+        }
+        #da-review .da-status .da-icon {
+          width: 14px;
+          height: 14px;
+          stroke-width: 2;
+        }
+        #da-review .da-pass {
+          color: var(--pass);
+        }
+        #da-review .da-fail {
+          color: var(--fail);
+        }
+        #da-review .da-warn {
+          color: var(--warn);
+        }
+        #da-review .da-stop,
+        #da-review .da-idle {
+          color: var(--weak);
+        }
+        #da-review .da-detail-top {
+          gap: 10px;
+          margin-bottom: 5px;
+        }
+        #da-review .da-detail-top .da-status {
+          font-size: 13px;
+        }
+        #da-review .da-id {
+          line-height: 1.5;
+        }
+        #da-review .da-detail h3 {
+          font-size: 19px;
+          line-height: 1.45;
+          letter-spacing: -0.15px;
+          margin: 0 0 5px;
+        }
+        #da-review p {
+          line-height: 1.65;
+        }
+        #da-review .da-intent {
+          color: var(--weak);
+        }
+        #da-review .da-subnav {
+          gap: 6px;
+          margin: 16px 0 15px;
+          flex-wrap: wrap;
+        }
+        #da-review .da-subnav button {
+          padding: 5px 10px;
+          color: var(--weak);
+        }
+        #da-review .da-subnav button[aria-pressed="true"] {
+          color: var(--ink);
+          background: var(--active);
+        }
+        #da-review .da-pair {
+          border: 1px solid var(--edge);
+          border-radius: 9px;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          margin-bottom: 13px;
+          line-height: 1.6;
+        }
+        #da-review .da-pair section {
+          min-width: 0;
+          padding: 14px;
+        }
+        #da-review .da-pair section + section {
+          border-left: 1px solid var(--edge);
+        }
+        #da-review .da-pair p {
+          margin-top: 7px;
+        }
+        #da-review .da-pair .da-sub {
+          justify-content: space-between;
+        }
+        #da-review .da-dl {
+          display: grid;
+          grid-template-columns: 68px minmax(0, 1fr);
+          gap: 8px;
+          padding: 7px 0;
+          line-height: 1.68;
+        }
+        #da-review .da-dl > span {
+          color: var(--weak);
+        }
+        #da-review .da-dl code,
+        #da-review .da-runs code {
+          font:
+            12px/1.6 ui-monospace,
+            Consolas,
+            monospace;
+          color: var(--weak);
+          overflow-wrap: anywhere;
+          background: none;
+          white-space: normal;
+          padding: 0;
+        }
+        #da-review .da-trail {
+          display: grid;
+          grid-template-columns: 20px 1fr;
+          gap: 8px;
+          border-top: 1px solid var(--edge);
+          padding-top: 13px;
+          margin-top: 8px;
+        }
+        #da-review .da-trail > .da-icon {
+          margin-top: 2px;
+          color: var(--weak);
+        }
+        #da-review .da-trail p {
+          margin-top: 4px;
+        }
+        #da-review .da-related {
+          display: flex;
+          align-items: center;
+          gap: 3px 8px;
+          flex-wrap: wrap;
+          margin: 9px 0;
+        }
+        #da-review .da-related > span {
+          font-size: 12px;
+          color: var(--weak);
+        }
+        #da-review .da-hop {
+          font-size: 12px;
+          gap: 4px;
+          padding: 2px 5px;
+          min-height: 27px;
+          background: var(--nav);
+        }
+        #da-review .da-hop span {
+          color: var(--weak);
+        }
+        #da-review .da-hop .da-icon {
+          height: 12px;
+          width: 12px;
+        }
+        #da-review .da-actions {
+          gap: 8px;
+          flex-wrap: wrap;
+          margin-top: 13px;
+        }
+        #da-review .da-action {
+          font-size: 13px;
+          line-height: 1.5;
+          min-height: 32px;
+          padding: 4px 9px;
+          background: var(--bg);
+          border: 1px solid var(--edge);
+          gap: 6px;
+        }
+        #da-review .da-action .da-icon {
+          width: 14px;
+          height: 14px;
+        }
+        #da-review .da-tag {
+          font-weight: 400;
+          font-size: 12px;
+          color: var(--weak);
+        }
+        #da-review .da-record {
+          padding: 12px 14px;
+          margin: 9px 0;
+          background: var(--nav);
+          border-radius: 7px;
+        }
+        #da-review .da-record p {
+          margin-top: 5px;
+        }
+        #da-review .da-record b {
+          font-size: 12px;
+        }
+        #da-review .da-raw {
+          border-top: 1px solid var(--edge);
+          padding: 4px 0;
+        }
+        #da-review .da-actions + .da-raw {
+          margin-top: 14px;
+        }
+        #da-review .da-coverage {
+          padding: 18px var(--gap) 22px;
+        }
+        #da-review .da-coverage h3 {
+          font-size: 16px;
+          margin-bottom: 5px;
+        }
+        #da-review .da-coverage > div {
+          display: grid;
+          grid-template-columns: minmax(85px, 1fr) 1.6fr minmax(0, 4fr) 110px;
+          align-items: center;
+          gap: 14px;
+          padding: 11px 0;
+          border-top: 1px solid var(--edge);
+        }
+        #da-review .da-coverage .da-sub {
+          margin-bottom: 15px;
+        }
+        #da-review .da-coverage .da-hop {
+          justify-self: end;
+        }
+        #da-review .da-coverage .da-now {
+          font-size: 14px;
+        }
+        #da-review .da-origin-link {
+          display: block;
+          text-decoration: none;
+          color: var(--accent);
+          margin-top: 8px;
+          font-size: 12px;
+        }
+        #da-review .da-origin-link:hover {
+          text-decoration: underline;
+        }
+        #da-review .da-origin-link .da-icon {
+          width: 14px;
+          height: 14px;
+          vertical-align: middle;
+        }
+        #da-review .da-carry {
+          margin: 4px 2px 10px;
+        }
+        #da-review .da-raw summary {
+          display: flex;
+          align-items: center;
+          gap: 7px;
+          min-height: 35px;
+          font-weight: 500;
+          cursor: pointer;
+        }
+        #da-review .da-raw summary::-webkit-details-marker {
+          display: none;
+        }
+        #da-review .da-raw summary .da-icon {
+          color: var(--weak);
+        }
+        #da-review .da-raw summary .da-icon:last-child {
+          margin-left: auto;
+        }
+        #da-review .da-raw[open] summary .da-icon:last-child {
+          transform: rotate(180deg);
+        }
+        #da-review .da-raw pre {
+          font-family: ui-monospace, Consolas, monospace;
+          font-size: 12px;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          background: var(--hover);
+          line-height: 1.7;
+          border-radius: 6px;
+          padding: 11px;
+          margin: 5px 0 9px;
+          overflow: visible;
+        }
+        #da-review .da-matrix > div {
+          display: grid;
+          grid-template-columns: 89px 79px minmax(0, 1fr);
+          gap: 6px;
+          align-items: baseline;
+          border-top: 1px solid var(--edge);
+          padding: 10px 0;
+          line-height: 1.65;
+        }
+        #da-review .da-dimension {
+          gap: 6px;
+          font-weight: 500;
+        }
+        #da-review .da-dimension .da-icon {
+          color: var(--weak);
+          width: 15px;
+        }
+        #da-review .da-value {
+          min-width: 0;
+        }
+        #da-review .da-minor {
+          padding: 6px 8px 12px;
+          margin-bottom: 3px;
+          gap: 4px;
+        }
+        #da-review .da-detail .da-minor {
+          padding-inline: 0;
+        }
+        #da-review .da-side-note {
+          border-top: 1px solid var(--edge);
+          margin: 14px 7px 0;
+          padding: 16px 4px;
+        }
+        #da-review .da-side-note p {
+          font-size: 12px;
+          color: var(--weak);
+          margin: 6px 0 11px;
+        }
+        #da-review .da-checks {
+          margin: 12px 0;
+        }
+        #da-review .da-check-row {
+          display: grid;
+          grid-template-columns: 0.8fr repeat(5, 1fr);
+          align-items: center;
+          text-align: center;
+          font-size: 12px;
+          gap: 4px;
+          padding: 5px 0;
+        }
+        #da-review .da-check-row:first-child {
+          color: var(--weak);
+        }
+        #da-review .da-check-row span {
+          display: flex;
+          justify-content: center;
+        }
+        #da-review .da-runs > div {
+          display: grid;
+          grid-template-columns: 1.2fr 1.4fr 1.4fr 1.1fr 1fr;
+          gap: 6px;
+          padding: 7px 0;
+          border-top: 1px solid var(--edge);
+          font-size: 12px;
+          min-width: 0;
+        }
+        #da-review .da-runs time {
+          color: var(--weak);
+        }
+        #da-review .da-runs > div > * {
+          min-width: 0;
+        }
+        #da-review .da-artifact,
+        #da-review .da-material {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 11px 8px;
+        }
+        #da-review .da-material {
+          cursor: pointer;
+          border-radius: 6px;
+        }
+        #da-review .da-material:hover {
+          background: var(--hover);
+        }
+        #da-review .da-material input {
+          width: 16px;
+          height: 16px;
+          flex: none;
+          accent-color: var(--ink);
+        }
+        #da-review .da-material small,
+        #da-review .da-artifact small {
+          display: block;
+          margin-top: 3px;
+        }
+        #da-review .da-material b,
+        #da-review .da-artifact b {
+          font-weight: 500;
+        }
+        #da-review .da-bars {
+          display: flex;
+          gap: 3px;
+          margin: 13px 0 9px;
+        }
+        #da-review .da-bars i {
+          height: 6px;
+          flex: 1;
+          border-radius: 2px;
+          background: currentColor;
+        }
+        #da-review .da-trial-head {
+          gap: 7px;
+          flex-wrap: wrap;
+          margin: 0 0 10px;
+        }
+        #da-review .da-range {
+          gap: 6px;
+          flex-wrap: wrap;
+        }
+        #da-review .da-range button {
+          font-size: 12px;
+          min-height: 28px;
+          padding: 3px 8px;
+          border: 1px solid var(--edge);
+        }
+        #da-review .da-range button[aria-pressed="true"] {
+          border-color: var(--ink);
+        }
+        #da-review table {
+          font-size: 13px;
+          border-collapse: collapse;
+          width: 100%;
+          table-layout: fixed;
+        }
+        #da-review .da-local :is(th, td) {
+          text-align: right;
+          line-height: 1.5;
+          padding: 10px 3px;
+          border: 0;
+          border-bottom: 1px solid var(--edge);
+          font-variant-numeric: tabular-nums;
+        }
+        #da-review .da-local th {
+          font-size: 12px;
+          color: var(--weak);
+          font-weight: 500;
+        }
+        #da-review .da-local tr > :first-child {
+          width: 33%;
+          text-align: left;
+        }
+        #da-review .da-local tfoot > *:last-child * {
+          border: 0;
+          font-weight: 600;
+        }
+        #da-review .da-notice {
+          margin: 10px 0 14px;
+        }
+        #da-review .da-verdict {
+          margin: 12px 0 6px;
+        }
+        #da-review .da-check-list .da-entry {
+          padding: 7px 9px;
+        }
+        #da-review .da-check-list .da-row-copy > span {
+          margin-top: 1px;
+        }
+
+        #da-review .da-compact {
+          display: none;
+        }
+        @container (max-width:800px) {
+          #da-review .da-pair section {
+            padding: 12px;
+          }
+          #da-review .da-nav {
+            gap: 16px;
+          }
+          #da-review .da-title,
+          #da-review .da-project-info {
+            gap: 18px;
+          }
+        }
+        @container (max-width:700px) {
+          #da-review .da-head {
+            padding-top: 12px;
+            padding-bottom: 6px;
+          }
+          #da-review .da-nav {
+            gap: 13px;
+            justify-content: space-between;
+          }
+          #da-review .da-tab {
+            font-size: 12px;
+            min-height: 42px;
+            gap: 4px;
+          }
+          #da-review .da-tab:last-child {
+            min-height: 32px;
+            margin: 0 0 4px auto;
+          }
+          #da-review .da-frame {
+            display: block;
+            min-height: 0;
+          }
+          #da-review .da-menu {
+            padding: 10px var(--gap);
+            border-right: 0;
+            border-bottom: 1px solid var(--edge);
+            border-radius: 0;
+          }
+          #da-review .da-list,
+          #da-review .da-pager,
+          #da-review .da-list-footer,
+          #da-review .da-side-note,
+          #da-review .da-menu > .da-minor {
+            display: none;
+          }
+          #da-review .da-compact {
+            display: block;
+            min-width: 0;
+          }
+          #da-review .da-list-title {
+            margin: 0;
+          }
+          #da-review .da-menu:has(.da-list-title) {
+            display: grid;
+            grid-template-columns: 35% minmax(0, 1fr);
+            gap: 8px;
+          }
+          #da-review .da-carry {
+            grid-column: 1/-1;
+            margin: 0;
+          }
+          #da-review .da-menu .da-select,
+          #da-review .da-menu select {
+            width: 100%;
+          }
+          #da-review .da-title {
+            gap: 9px;
+            align-items: start;
+            flex-direction: column;
+          }
+          #da-review .da-title h2 {
+            font-size: 18px;
+          }
+          #da-review .da-title .da-select,
+          #da-review .da-title select {
+            max-width: 100%;
+            width: 100%;
+          }
+          #da-review .da-detail {
+            padding-top: 15px;
+            padding-bottom: 16px;
+          }
+          #da-review .da-detail h3 {
+            font-size: 18px;
+          }
+          #da-review .da-title,
+          #da-review .da-project-info {
+            padding-block: 12px;
+            min-height: 0;
+          }
+          #da-review .da-material {
+            display: inline-flex;
+            min-height: 38px;
+            margin-right: 6px;
+            padding-block: 4px;
+          }
+          #da-review .da-material small,
+          #da-review .da-artifact {
+            display: none;
+          }
+          #da-review .da-side-note:has(.da-bars) {
+            display: flex;
+            margin: 0;
+            padding: 5px 7px;
+            align-items: center;
+            gap: 10px;
+            border: 0;
+            font-size: 12px;
+          }
+          #da-review .da-side-note:has(.da-bars) p,
+          #da-review .da-side-note:has(.da-bars) button {
+            display: none;
+          }
+          #da-review .da-bars {
+            flex: 1;
+            margin: 0;
+          }
+          #da-review .da-subnav {
+            margin: 12px 0;
+            gap: 4px;
+          }
+          #da-review .da-subnav button {
+            font-size: 13px;
+            padding-inline: 8px;
+          }
+          #da-review .da-coverage > div {
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 5px;
+          }
+          #da-review .da-coverage .da-impact {
+            grid-column: 1/-1;
+          }
+          #da-review .da-coverage .da-hop {
+            grid-column: 1/-1;
+            justify-self: start;
+          }
+          #da-review button,
+          #da-review select,
+          #da-review .da-nav button,
+          #da-review .da-range button,
+          #da-review .da-action,
+          #da-review .da-hop,
+          #da-review .da-material,
+          #da-review .da-raw summary,
+          #da-review .da-key button,
+          #da-review .da-bar-head button,
+          #da-review .da-head button {
+            min-height: 44px;
+          }
+        }
+        @container (max-width:550px) {
+          #da-review .da-head {
+            gap: 4px;
+          }
+          #da-review .da-word {
+            gap: 5px;
+          }
+          #da-review .da-word b {
+            font-size: 15px;
+          }
+          #da-review .da-word > span {
+            padding-inline: 1px;
+          }
+          #da-review .da-word h1 {
+            font-size: 14px;
+          }
+          #da-review .da-quiet {
+            font-size: 11px;
+            gap: 3px;
+          }
+          #da-review .da-tab > .da-icon,
+          #da-review .da-quiet .da-icon:first-child {
+            display: none;
+          }
+          #da-review .da-nav {
+            gap: 5px;
+          }
+          #da-review .da-tab:last-child {
+            margin-left: 0;
+            padding: 4px 7px;
+          }
+          #da-review .da-tab i {
+            margin-left: 0;
+            width: 5px;
+            height: 5px;
+          }
+          #da-review .da-project-info {
+            display: block;
+          }
+          #da-review .da-run {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+          }
+          #da-review .da-figure b {
+            font-size: 24px;
+          }
+          #da-review .da-figure span {
+            font-size: 13px;
+          }
+          #da-review .da-figure {
+            gap: 4px;
+          }
+          #da-review .da-bar-head {
+            margin-top: 4px;
+          }
+          #da-review .da-key {
+            gap: 12px;
+          }
+          #da-review .da-menu:has(.da-list-title) {
+            grid-template-columns: 37% minmax(0, 1fr);
+            gap: 5px;
+          }
+          #da-review .da-pair {
+            grid-template-columns: minmax(0, 1fr);
+          }
+          #da-review .da-pair section + section {
+            border-left: 0;
+            border-top: 1px solid var(--edge);
+          }
+          #da-review .da-pair p {
+            margin-top: 3px;
+          }
+          #da-review .da-matrix > div {
+            grid-template-columns: 1fr auto;
+            gap: 4px;
+          }
+          #da-review .da-value {
+            grid-column: 1/-1;
+          }
+          #da-review .da-dl {
+            grid-template-columns: 56px minmax(0, 1fr);
+            gap: 4px;
+          }
+          #da-review .da-trail {
+            grid-template-columns: 16px 1fr;
+            gap: 6px;
+          }
+          #da-review .da-runs > div {
+            grid-template-columns: 1.1fr 1.15fr 1.1fr 1fr;
+          }
+          #da-review .da-runs code {
+            grid-column: 2/-1;
+          }
+          #da-review .da-check-row {
+            font-size: 11px;
+          }
+          #da-review .da-local tr > :first-child {
+            width: 26%;
+          }
+          #da-review .da-local td:first-child span {
+            display: block;
+            font-size: 11px;
+          }
+          #da-review .da-local th {
+            font-size: 11px;
+          }
+          #da-review .da-local td {
+            font-size: 12px;
+          }
+          #da-review .da-hop {
+            min-height: 30px;
+          }
+          #da-review .da-range {
+            gap: 4px;
+          }
+        }
+        @container (max-width:345px) {
+          #da-review .da-word b {
+            display: none;
+          }
+          #da-review .da-word > span {
+            display: none;
+          }
+          #da-review .da-tab {
+            font-size: 11px;
+          }
+          #da-review .da-tab:last-child {
+            padding-inline: 5px;
+          }
+          #da-review .da-subnav button {
+            font-size: 12px;
+            padding-inline: 6px;
+          }
+          #da-review .da-run {
+            flex-wrap: wrap;
+          }
+          #da-review .da-menu:has(.da-list-title) {
+            display: flex;
+            flex-direction: column;
+          }
+          #da-review .da-list-title .da-select {
+            flex: 1;
+          }
+        }
+        @media (pointer: coarse) {
+          #da-review button,
+          #da-review select,
+          #da-review .da-nav button,
+          #da-review .da-range button,
+          #da-review .da-action,
+          #da-review .da-hop,
+          #da-review .da-material,
+          #da-review .da-raw summary {
+            min-height: 44px;
+          }
+          #da-review .da-tab:last-child {
+            margin-bottom: 4px;
+          }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          #da-review button {
+            transition:
+              background 0.12s,
+              color 0.12s;
+          }
+        }
+        #da-review .da-pickset {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          max-width: 52%;
+          flex-shrink: 0;
+        }
+        #da-review .da-title .da-pickset .da-select {
+          max-width: 100%;
+          min-width: 0;
+        }
+        #da-review .da-pickset .da-action {
+          flex: none;
+          min-height: 34px;
+        }
+        #da-review .da-paste {
+          grid-template-columns: 35% minmax(0, 1fr);
+        }
+        #da-review .da-paste .da-menu {
+          padding: 18px var(--gap);
+        }
+        #da-review .da-inputs {
+          display: grid;
+          gap: 15px;
+        }
+        #da-review .da-inputs label {
+          display: grid;
+          gap: 6px;
+        }
+        #da-review .da-inputs textarea {
+          display: block;
+          box-sizing: border-box;
+          resize: vertical;
+          min-height: 102px;
+          max-width: 100%;
+          width: 100%;
+          min-width: 0;
+          font: inherit;
+          line-height: 1.6;
+          background: var(--bg);
+          color: var(--ink);
+          border-radius: 7px;
+          border: 1px solid var(--edge);
+          padding: 9px;
+        }
+        #da-review .da-inputs textarea:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 1px;
+        }
+        #da-review .da-inputs textarea::placeholder {
+          color: var(--weak);
+        }
+        #da-review .da-buttons {
+          display: flex;
+          gap: 6px;
+          align-items: center;
+          flex-wrap: wrap;
+        }
+        #da-review .da-buttons .da-primary {
+          background: var(--ink);
+          color: var(--bg);
+          padding: 6px 10px;
+        }
+        #da-review .da-status.da-notice {
+          color: var(--accent);
+          margin: 0;
+        }
+        @container (min-width:701px) and (max-width:900px) {
+          #da-review .da-title:has(.da-pickset) {
+            align-items: flex-start;
+            gap: 9px;
+            flex-direction: column;
+          }
+          #da-review .da-pickset {
+            max-width: 100%;
+          }
+          #da-review .da-paste {
+            grid-template-columns: 38% minmax(0, 1fr);
+          }
+        }
+        @container (max-width:700px) {
+          #da-review .da-pickset {
+            max-width: 100%;
+            width: 100%;
+          }
+          #da-review .da-pickset .da-action {
+            min-height: 44px;
+          }
+          #da-review .da-inputs textarea {
+            font-size: 16px;
+          }
+          #da-review .da-select select {
+            font-size: 14px;
+          }
+          #da-review .da-head .da-word img {
+            width: 20px;
+            height: 20px;
+          }
+          #da-review .da-nav .da-tab:last-child {
+            min-height: 38px;
+          }
+        }
+        @container (max-width:440px) {
+          #da-review .da-pickset .da-action {
+            padding-inline: 6px;
+          }
+          #da-review .da-pickset .da-action .da-icon {
+            display: none;
+          }
+          #da-review .da-title .da-pickset .da-select select {
+            padding-inline-start: 6px;
+          }
+        }
+      </style>
+      <svg class="da-sprite" aria-hidden="true" width="0" height="0">
+        <symbol id="da-icon-Layers3" viewBox="0 0 24 24">
+          <path
+            d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+          ></path>
+          <path
+            d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+          ></path>
+          <path
+            d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+          ></path>
+        </symbol>
+        <symbol id="da-icon-LayoutDashboard" viewBox="0 0 24 24">
+          <rect width="7" height="9" x="3" y="3" rx="1"></rect>
+          <rect width="7" height="5" x="14" y="3" rx="1"></rect>
+          <rect width="7" height="9" x="14" y="12" rx="1"></rect>
+          <rect width="7" height="5" x="3" y="16" rx="1"></rect>
+        </symbol>
+        <symbol id="da-icon-ClipboardCheck" viewBox="0 0 24 24">
+          <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+          <path d="m9 14 2 2 4-4"></path>
+        </symbol>
+        <symbol id="da-icon-PanelsTopLeft" viewBox="0 0 24 24">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M3 9h18"></path>
+          <path d="M9 21V9"></path>
+        </symbol>
+        <symbol id="da-icon-FileText" viewBox="0 0 24 24">
+          <path
+            d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+          ></path>
+          <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+          <path d="M10 9H8"></path>
+          <path d="M16 13H8"></path>
+          <path d="M16 17H8"></path>
+        </symbol>
+        <symbol id="da-icon-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+        <symbol id="da-icon-ChevronUp" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"></path></symbol>
+        <symbol id="da-icon-ChevronRight" viewBox="0 0 24 24">
+          <path d="m9 18 6-6-6-6"></path>
+        </symbol>
+        <symbol id="da-icon-ChevronLeft" viewBox="0 0 24 24">
+          <path d="m15 18-6-6 6-6"></path>
+        </symbol>
+        <symbol id="da-icon-ArrowRight" viewBox="0 0 24 24">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </symbol>
+        <symbol id="da-icon-ArrowUpRight" viewBox="0 0 24 24">
+          <path d="M7 7h10v10"></path>
+          <path d="M7 17 17 7"></path>
+        </symbol>
+        <symbol id="da-icon-ArrowLeft" viewBox="0 0 24 24">
+          <path d="m12 19-7-7 7-7"></path>
+          <path d="M19 12H5"></path>
+        </symbol>
+        <symbol id="da-icon-CircleCheck" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="m9 12 2 2 4-4"></path>
+        </symbol>
+        <symbol id="da-icon-CircleX" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="m15 9-6 6"></path>
+          <path d="m9 9 6 6"></path>
+        </symbol>
+        <symbol id="da-icon-CircleDashed" viewBox="0 0 24 24">
+          <path d="M10.1 2.182a10 10 0 0 1 3.8 0"></path>
+          <path d="M13.9 21.818a10 10 0 0 1-3.8 0"></path>
+          <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"></path>
+          <path d="M2.182 13.9a10 10 0 0 1 0-3.8"></path>
+          <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"></path>
+          <path d="M21.818 10.1a10 10 0 0 1 0 3.8"></path>
+          <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"></path>
+          <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"></path>
+        </symbol>
+        <symbol id="da-icon-CircleMinus" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M8 12h8"></path>
+        </symbol>
+        <symbol id="da-icon-CircleAlert" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" x2="12" y1="8" y2="12"></line>
+          <line x1="12" x2="12.01" y1="16" y2="16"></line>
+        </symbol>
+        <symbol id="da-icon-CircleDot" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <circle cx="12" cy="12" r="1"></circle>
+        </symbol>
+        <symbol id="da-icon-CircleHelp" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <path d="M12 17h.01"></path>
+        </symbol>
+        <symbol id="da-icon-Clock3" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 6v6h4"></path>
+        </symbol>
+        <symbol id="da-icon-TriangleAlert" viewBox="0 0 24 24">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
+          <path d="M12 9v4"></path>
+          <path d="M12 17h.01"></path>
+        </symbol>
+        <symbol id="da-icon-SquareCheckBig" viewBox="0 0 24 24">
+          <path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"></path>
+          <path d="m9 11 3 3L22 4"></path>
+        </symbol>
+        <symbol id="da-icon-GitCompareArrows" viewBox="0 0 24 24">
+          <circle cx="5" cy="6" r="3"></circle>
+          <path d="M12 6h5a2 2 0 0 1 2 2v7"></path>
+          <path d="m15 9-3-3 3-3"></path>
+          <circle cx="19" cy="18" r="3"></circle>
+          <path d="M12 18H7a2 2 0 0 1-2-2V9"></path>
+          <path d="m9 15 3 3-3 3"></path>
+        </symbol>
+        <symbol id="da-icon-ListChecks" viewBox="0 0 24 24">
+          <path d="M13 5h8"></path>
+          <path d="M13 12h8"></path>
+          <path d="M13 19h8"></path>
+          <path d="m3 17 2 2 4-4"></path>
+          <path d="m3 7 2 2 4-4"></path>
+        </symbol>
+        <symbol id="da-icon-RotateCcw" viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </symbol>
+        <symbol id="da-icon-Database" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+          <path d="M3 5V19A9 3 0 0 0 21 19V5"></path>
+          <path d="M3 12A9 3 0 0 0 21 12"></path>
+        </symbol>
+        <symbol id="da-icon-FolderOpen" viewBox="0 0 24 24">
+          <path
+            d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"
+          ></path>
+        </symbol>
+        <symbol id="da-icon-FileSearch" viewBox="0 0 24 24">
+          <path
+            d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+          ></path>
+          <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+          <circle cx="11.5" cy="14.5" r="2.5"></circle>
+          <path d="M13.3 16.3 15 18"></path>
+        </symbol>
+        <symbol id="da-icon-GitBranch" viewBox="0 0 24 24">
+          <path d="M15 6a9 9 0 0 0-9 9V3"></path>
+          <circle cx="18" cy="6" r="3"></circle>
+          <circle cx="6" cy="18" r="3"></circle>
+        </symbol>
+        <symbol id="da-icon-Bug" viewBox="0 0 24 24">
+          <path d="M12 20v-9"></path>
+          <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"></path>
+          <path d="M14.12 3.88 16 2"></path>
+          <path d="M21 21a4 4 0 0 0-3.81-4"></path>
+          <path d="M21 5a4 4 0 0 1-3.55 3.97"></path>
+          <path d="M22 13h-4"></path>
+          <path d="M3 21a4 4 0 0 1 3.81-4"></path>
+          <path d="M3 5a4 4 0 0 0 3.55 3.97"></path>
+          <path d="M6 13H2"></path>
+          <path d="m8 2 1.88 1.88"></path>
+          <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"></path>
+        </symbol>
+        <symbol id="da-icon-FileSpreadsheet" viewBox="0 0 24 24">
+          <path
+            d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+          ></path>
+          <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+          <path d="M8 13h2"></path>
+          <path d="M14 13h2"></path>
+          <path d="M8 17h2"></path>
+          <path d="M14 17h2"></path>
+        </symbol>
+        <symbol id="da-icon-History" viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+          <path d="M12 7v5l4 2"></path>
+        </symbol>
+        <symbol id="da-icon-ScanEye" viewBox="0 0 24 24">
+          <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+          <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+          <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+          <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+          <circle cx="12" cy="12" r="1"></circle>
+          <path
+            d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"
+          ></path>
+        </symbol>
+        <symbol id="da-icon-BookOpen" viewBox="0 0 24 24">
+          <path d="M12 7v14"></path>
+          <path
+            d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+          ></path>
+        </symbol>
+        <symbol id="da-icon-Workflow" viewBox="0 0 24 24">
+          <rect width="8" height="8" x="3" y="3" rx="2"></rect>
+          <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
+          <rect width="8" height="8" x="13" y="13" rx="2"></rect>
+        </symbol>
+        <symbol id="da-icon-Eye" viewBox="0 0 24 24">
+          <path
+            d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+          ></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </symbol>
+        <symbol id="da-icon-X" viewBox="0 0 24 24">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </symbol>
+        <symbol id="da-icon-Info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16v-4"></path>
+          <path d="M12 8h.01"></path>
+        </symbol>
+        <symbol id="da-icon-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol>
+        <symbol id="da-icon-Table2" viewBox="0 0 24 24">
+          <path
+            d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"
+          ></path>
+        </symbol>
+        <symbol id="da-icon-PanelRight" viewBox="0 0 24 24">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M15 3v18"></path>
+        </symbol>
+        <symbol id="da-icon-ReceiptText" viewBox="0 0 24 24">
+          <path d="M13 16H8"></path>
+          <path d="M14 8H8"></path>
+          <path d="M16 12H8"></path>
+          <path
+            d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"
+          ></path>
+        </symbol>
+        <symbol id="da-icon-Monitor" viewBox="0 0 24 24">
+          <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+          <line x1="8" x2="16" y1="21" y2="21"></line>
+          <line x1="12" x2="12" y1="17" y2="21"></line>
+        </symbol>
+        <symbol id="da-icon-FileCode2" viewBox="0 0 24 24">
+          <path
+            d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35"
+          ></path>
+          <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+          <path d="m5 16-3 3 3 3"></path>
+          <path d="m9 22 3-3-3-3"></path>
+        </symbol>
+        <symbol id="da-icon-Activity" viewBox="0 0 24 24">
+          <path
+            d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
+          ></path>
+        </symbol>
+        <symbol id="da-icon-Link2" viewBox="0 0 24 24">
+          <path d="M9 17H7A5 5 0 0 1 7 7h2"></path>
+          <path d="M15 7h2a5 5 0 1 1 0 10h-2"></path>
+          <line x1="8" x2="16" y1="12" y2="12"></line>
+        </symbol>
+        <symbol id="da-icon-CornerDownRight" viewBox="0 0 24 24">
+          <path d="m15 10 5 5-5 5"></path>
+          <path d="M4 4v7a4 4 0 0 0 4 4h12"></path>
+        </symbol>
+        <symbol id="da-icon-FlaskConical" viewBox="0 0 24 24">
+          <path
+            d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"
+          ></path>
+          <path d="M6.453 15h11.094"></path>
+          <path d="M8.5 2h7"></path>
+        </symbol>
+        <symbol id="da-icon-Waypoints" viewBox="0 0 24 24">
+          <path d="m10.586 5.414-5.172 5.172"></path>
+          <path d="m18.586 13.414-5.172 5.172"></path>
+          <path d="M6 12h12"></path>
+          <circle cx="12" cy="20" r="2"></circle>
+          <circle cx="12" cy="4" r="2"></circle>
+          <circle cx="20" cy="12" r="2"></circle>
+          <circle cx="4" cy="12" r="2"></circle>
+        </symbol>
+        <symbol id="da-icon-ListFilter" viewBox="0 0 24 24">
+          <path d="M2 5h20"></path>
+          <path d="M6 12h12"></path>
+          <path d="M9 19h6"></path>
+        </symbol>
+        <symbol id="da-icon-Files" viewBox="0 0 24 24">
+          <path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"></path>
+          <path
+            d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"
+          ></path>
+          <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"></path>
+        </symbol>
+        <symbol id="da-icon-Box" viewBox="0 0 24 24">
+          <path
+            d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"
+          ></path>
+          <path d="m3.3 7 8.7 5 8.7-5"></path>
+          <path d="M12 22V12"></path>
+        </symbol>
+        <symbol id="da-icon-Search" viewBox="0 0 24 24">
+          <path d="m21 21-4.34-4.34"></path>
+          <circle cx="11" cy="11" r="8"></circle>
+        </symbol>
+      </svg>
+      <header class="da-head">
+        <div class="da-word">
+          <img
+            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImRvdnNwYWNlLXRpdGxlIGRvdnNwYWNlLWRlc2NyaXB0aW9uIj4KICA8dGl0bGUgaWQ9ImRvdnNwYWNlLXRpdGxlIj5Eb3ZzcGFjZTwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRvdnNwYWNlLWRlc2NyaXB0aW9uIj5BcHByb3ZlZCB2aXN1YWwgcmVjb25zdHJ1Y3Rpb24gb2YgdGhlIHN1cHBsaWVkIHZhbGlkYXRpb24gYm9hcmQ6IGEgYmx1ZS12aW9sZXQgRCBhbmQgYSBwYWxlIHdpbmcgb24gYSBkYXJrIHJvdW5kZWQgdGlsZS4gQXBwcm92ZWQgMjAyNi0xMS0xNSB3aXRoIG5vIGV4dHJhIHdpbmctZm9sZC48L2Rlc2M+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImRvdnNwYWNlLXRpbGUiIHgxPSI0MCIgeTE9IjI0IiB4Mj0iNDY0IiB5Mj0iNDk2IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMxQjIyMzEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjQ4IiBzdG9wLWNvbG9yPSIjMTExNjIyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBEMTExQiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZG92c3BhY2UtbGV0dGVyIiB4MT0iMTQ4IiB5MT0iMTEyIiB4Mj0iMzY2IiB5Mj0iMzk2IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM1Mjc2RkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiM0OTQ1RjUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzc3OEZGIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJkb3ZzcGFjZS13aW5nIiB4MT0iMTU2IiB5MT0iMjc0IiB4Mj0iMjYzIiB5Mj0iMzk2IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNFRUVGRkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNEOEQ4RkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQjdCNUZBIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8IS0tIFRpbGU6IHJlbW92ZSB0aGlzIGdyb3VwIGZvciBhIHRyYW5zcGFyZW50LWJhY2tncm91bmQgbWFyay4gLS0+CiAgPGcgaWQ9InRpbGUiPgogICAgPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgcng9IjExNiIgZmlsbD0idXJsKCNkb3ZzcGFjZS10aWxlKSIvPgogIDwvZz4KICA8IS0tIExldHRlciBhbmQgd2luZyB1c2UgZXhwbGljaXQgcGF0aHM7IG5vIGZvbnRzIG9yIGVtYmVkZGVkIHJhc3RlciBpbWFnZXMuIC0tPgogIDxnIGlkPSJtYXJrIj4KICAgIDxwYXRoIGlkPSJsZXR0ZXItZCIgZD0iTTE2NCAxMjBIMjY3QzM1NCAxMjAgNDE4IDE3NiA0MTggMjU0QzQxOCAzMzMgMzU0IDM5MiAyNjcgMzkySDE0NFYxNDBDMTQ0IDEyNiAxNTAgMTIwIDE2NCAxMjBaIiBmaWxsPSJ1cmwoI2RvdnNwYWNlLWxldHRlcikiLz4KICAgIDxwYXRoIGlkPSJ3aW5nLWZhY2UiIGQ9Ik0xNTEgMjkxTDMwMiAyMzNDMzA4IDIzMSAzMTIgMjM0IDMxMCAyNDFMMjY1IDM4MUMyNjMgMzg4IDI1OSAzOTIgMjUxIDM5Mkg4OUM4NCAzOTIgODIgMzg5IDg1IDM4NEwxMzkgMzAyQzE0MiAyOTcgMTQ2IDI5MyAxNTEgMjkxWiIgZmlsbD0idXJsKCNkb3ZzcGFjZS13aW5nKSIvPgogICAgPHBhdGggaWQ9IndpbmctZWRnZSIgZD0iTTkxIDM4OUgyNTFDMjU3IDM4OSAyNjEgMzg2IDI2MyAzODBMMzA4IDI0MEMzMDkgMjM2IDMwNyAyMzQgMzAzIDIzNkwxNTIgMjk0QzE0NyAyOTYgMTQ0IDI5OSAxNDEgMzA0IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPC9nPgo8L3N2Zz4K"
+            width="23"
+            height="23"
+            alt=""
+          />
+          <b>Dovspace</b>
+          <span aria-hidden="true">/</span>
+          <h1>验收与影响</h1>
+        </div>
+        <button
+          class="da-quiet"
+          type="button"
+          data-act="source"
+          aria-expanded="false"
+          aria-controls="da-origin"
+        >
+          <svg class="da-icon" aria-hidden="true"><use href="#da-icon-Database"></use></svg>
+          <span>本地快照</span>
+          <svg class="da-icon" aria-hidden="true"><use href="#da-icon-ChevronDown"></use></svg>
+        </button>
+      </header>
+      <div hidden id="da-origin"></div>
+      <nav class="da-nav" aria-label="分析范围"></nav>
+      <div class="da-content"></div>
+      <div class="da-announce" aria-live="polite" aria-atomic="true"></div>
+      <script type="application/json" id="da-model">
+        {
+          "list": [
+            {
+              "id": "R1.1",
+              "branch": false,
+              "name": "注册账号",
+              "action": "在已初始化实例打开 /pm，点「注册账号」，填姓名、邮箱并确认密码",
+              "expect": "建立普通会话，未获邀的已有工作区不可访问。",
+              "line": 32,
+              "old": {
+                "state": "通过",
+                "detail": "在登录页注册，HTTP 200。新浏览器会话能读回本人，原实例已有的工作区不在列表中。",
+                "line": 99
+              },
+              "current": {
+                "state": "通过",
+                "detail": "浏览器注册普通测试账号，接口成功。会话读回本人，未显示预置的其他工作区。",
+                "line": 87
+              }
+            },
+            {
+              "id": "R1.2",
+              "branch": false,
+              "name": "新建工作区",
+              "action": "在选择页新建测试工作区，不添加示例",
+              "expect": "记下工作区 ID，重新打开只出现一份，项目列表为空。",
+              "line": 33,
+              "old": {
+                "state": "通过",
+                "detail": "不勾选示例项目，创建「周报验收空间」。服务读回 0 个文件，刷新后工作区只有 1 个。",
+                "line": 100
+              },
+              "current": {
+                "state": "通过",
+                "detail": "未选示例，重开仅有「周报复测空间」一份，初始项目文件数为 0。",
+                "line": 88
+              }
+            },
+            {
+              "id": "R1.3",
+              "branch": false,
+              "name": "完成引导",
+              "action": "核对工作区，保存个人资料，选择「稍后配置 AI」并进入首页",
+              "expect": "再打开可读回资料，引导未私自配置模型。",
+              "line": 34,
+              "old": {
+                "state": "通过",
+                "detail": "岗位填「产品核查」并保存，选稍后配置 AI。重新打开引导，岗位仍在，未发送 Provider 配置写入。",
+                "line": 101
+              },
+              "current": {
+                "state": "通过",
+                "detail": "保存「产品核查」后跳过 AI 设置。重新读取档案一致，AI 未启用。",
+                "line": 89
+              }
+            },
+            {
+              "id": "R1.4",
+              "branch": false,
+              "name": "退出再登录",
+              "action": "退出后访问原页面，先输错密码，再用正确账号登录",
+              "expect": "错误时不显示项目，成功后能回到原工作区，刷新仍是本人。",
+              "line": 35,
+              "old": {
+                "state": "通过",
+                "detail": "注销后原链接要求登录。输错一次返回 401，正确密码返回 200。刷新后账号和工作区 ID 都相同。",
+                "line": 102
+              },
+              "current": {
+                "state": "通过",
+                "detail": "注销后登录。错误密码返回 401，正确密码返回 200，刷新后仍是同一账号和工作区。",
+                "line": 90
+              }
+            },
+            {
+              "id": "R1.5",
+              "branch": true,
+              "name": "首次部署",
+              "action": "仅在全新空实例按首次设置页输入管理员资料、工作区和一次性令牌",
+              "expect": "初始化一次，能看到示例项目。已有实例和服务故障均不重复初始化。",
+              "line": 36
+            },
+            {
+              "id": "R1.6",
+              "branch": true,
+              "name": "接受邀请",
+              "action": "用不匹配的账号打开测试邀请，再切换到受邀账号，核对范围并明确接受、登录",
+              "expect": "错误身份不能接受，正确身份只获得所列权限。",
+              "line": 37
+            },
+            {
+              "id": "R1.7",
+              "branch": true,
+              "name": "找回密码",
+              "action": "在启用邮件的环境使用测试邮箱完成验证和重置，再试旧链接",
+              "expect": "新密码可登录，失效链接不可复用。未启用时单记提示和返回入口，邮件链路留待验证。",
+              "line": 38
+            },
+            {
+              "id": "R2.1",
+              "branch": false,
+              "name": "连接主机",
+              "action": "在 Paseo 选择目标主机，首次连接从「设置 → 添加主机」连接或配对，打开测试仓库",
+              "expect": "核对主机、工作区、目录与 Git 分支，重连后仍指向原位置。",
+              "line": 42,
+              "old": {
+                "state": "通过",
+                "detail": "用「直接连接」接入隔离主机，打开 repo 和 qa-weekly 分支。重载后仍能回到同一工作区。首次用未获准的来源被 CORS 拒绝，改用测试主机允许的 localhost。",
+                "line": 108
+              },
+              "current": {
+                "state": "通过",
+                "detail": "连接隔离主机 weekly-qa，打开 $QA/repo 的 qa-weekly 分支。首次连接中断，按本机地址重连后恢复原工作区。",
+                "line": 96
+              }
+            },
+            {
+              "id": "R2.2",
+              "branch": false,
+              "name": "准备模型",
+              "action": "在执行主机按提供商说明安装并登录所选 CLI，在新会话查看模型",
+              "expect": "能选到指定 Provider 和模型，缺配置时有明确提示。",
+              "line": 43,
+              "old": {
+                "state": "通过",
+                "detail": "测试主机的 Pi 识别本地 Ollama 提供的 Qwen 3 8B，模型选择器显示 Local Qwen，已用它实际推理。",
+                "line": 109
+              },
+              "current": {
+                "state": "通过",
+                "detail": "复用主机已安装的 Pi 与本机 Ollama。新会话能选 Local Qwen，运行记录为 qwen3:8b，无云账号登录。",
+                "line": 97
+              }
+            },
+            {
+              "id": "R2.3",
+              "branch": false,
+              "name": "保存配置",
+              "action": "在「设置 → 目标主机 → Agents → Agent 配置」新建「周报核查」，选择可用的模型、模式和思考级别，填写适用场景",
+              "expect": "新会话选择该配置后各项一致，修改配置不改写已启动的会话。",
+              "line": 44,
+              "old": {
+                "state": "通过",
+                "detail": "从 Pi 模型创建配置，改为「周报核查」，保存用途，新会话选用成功。修改说明后，原会话仍在原模型。此模型未提供独立的思考级别选项。",
+                "line": 110
+              },
+              "current": {
+                "state": "通过",
+                "detail": "新建「周报核查」，用它发起会话。修改用途后，已启动会话继续沿用原模型和历史。",
+                "line": 98
+              }
+            },
+            {
+              "id": "R2.4",
+              "branch": false,
+              "name": "接入 Agent Chat",
+              "action": "从 PM 应用菜单进入 Agent Chat，按主机要求完成独立验证，在 Provider 设置中选好提供商并打开测试目录",
+              "expect": "能选择可用模型，返回 PM 保留工作区。分别记录 Agent Chat 和 Paseo 的执行目录。",
+              "line": 45,
+              "old": {
+                "state": "失败",
+                "detail": "Agent Chat 能打开测试目录和选模型。从 PM 应用菜单进入再点「返回 PM」两次均显示 404。地址仍是原工作区，直接重载可恢复。仅在本轮混合构建确认。",
+                "line": 111
+              },
+              "current": {
+                "state": "通过",
+                "detail": "从独立 PM 的切换应用菜单打开 Agent Chat，在同一测试目录切回原对话。带和不带 returnTo 均回到原工作区首页。未发送草稿触发离开保护，取消后内容仍在。",
+                "line": 99
+              }
+            },
+            {
+              "id": "R2.5",
+              "branch": false,
+              "name": "检查插件",
+              "action": "在目标主机「设置 → 插件」核对内置 PM 入口及获准的 Workbench 和 Bots 目录插件。缺失时按安装指南审阅并安装",
+              "expect": "记下来源和版本，所用插件正在运行，实际能打开项目导航和助手页。启动会话后再查任务面板。",
+              "line": 46,
+              "old": {
+                "state": "部分验证",
+                "detail": "CLI 确认 Workbench、Bots、Intelligent UI 运行，打开助手、任务面板和项目导航。内置 PM 导航可见，未从独立插件清单确认其版本。",
+                "line": 112
+              },
+              "current": {
+                "state": "通过",
+                "detail": "主机 0.17.4，两个本地目录插件均为 0.1.0，CLI 显示运行中。核对内置 PM 注册、清单及编译，实际打开项目、助手和会话任务面板。内置 PM 没有独立版本号。",
+                "line": 100
+              }
+            },
+            {
+              "id": "R2.6",
+              "branch": true,
+              "name": "断连恢复",
+              "action": "在测试客户端断开连接后重连，返回原会话",
+              "expect": "能区分主机不可达、需要验证和模型不可用。恢复后无重复发送或额外授权。",
+              "line": 47
+            },
+            {
+              "id": "R3.1",
+              "branch": false,
+              "name": "第一次提问",
+              "action": "在 Paseo 用「周报核查」新建会话，输入「跨月周报为什么少一天？先列三项检查，不改文件」",
+              "expect": "收到可读回复，能辨认执行模型、目录和会话，仓库未改动。",
+              "line": 51,
+              "old": {
+                "state": "通过",
+                "detail": "真实回复列出日期边界、月份天数和临界日三项。会话指向测试仓库，Git 工作树检查无变更。",
+                "line": 118
+              },
+              "current": {
+                "state": "通过",
+                "detail": "使用预设提问，得到三项检查建议。确认测试目录、分支和回复，临时仓库最终无文件改动。",
+                "line": 106
+              }
+            },
+            {
+              "id": "R3.2",
+              "branch": false,
+              "name": "追问并切换",
+              "action": "追问「第二项怎么验证？」，切到新会话再回原会话",
+              "expect": "追问沿用原上下文，新会话无原消息，历史顺序正确。",
+              "line": 52,
+              "old": {
+                "state": "通过",
+                "detail": "追问第二项，回复沿用闰年语境。切换到任务会话，确认没有原问题，再切回可找回追问和原答复。",
+                "line": 119
+              },
+              "current": {
+                "state": "通过",
+                "detail": "追问第二项，切到另一个会话，再返回原会话。新会话没有原提问，旧会话保留上下文和顺序。",
+                "line": 107
+              }
+            },
+            {
+              "id": "R3.3",
+              "branch": false,
+              "name": "停止与恢复",
+              "action": "停止一次长回复，刷新并从历史继续提问",
+              "expect": "原会话仍可用，已发消息各一份，停止的回合未显示为成功。",
+              "line": 53,
+              "old": {
+                "state": "通过",
+                "detail": "在长回复生成时停止，刷新后新问题能得到「29 天」答复，原长回合没有完成结果。后续回复仍夹带上题示例，记录为模型质量观察。",
+                "line": 120
+              },
+              "current": {
+                "state": "通过",
+                "detail": "中止长回复。刷新恢复记录后继续提问，得到闰年二月 29 天，能区分停止与完成。",
+                "line": 108
+              }
+            },
+            {
+              "id": "R3.4",
+              "branch": false,
+              "name": "检查独立对话",
+              "action": "在 Agent Chat 选择同一测试目录，发送只读问题并核对回复",
+              "expect": "能回到该会话，普通对话没有自动创建 PM 任务。",
+              "line": 54,
+              "old": {
+                "state": "通过",
+                "detail": "Agent Chat 在 qa-weekly 只读问答返回「3月1日」。重载后可回查，核心记录仍只含项目，未生成任务。",
+                "line": 121
+              },
+              "current": {
+                "state": "通过",
+                "detail": "Agent Chat 对只读问题回答 0301。刷新及重开均能回到相同记录，随后起草前任务数为 0。",
+                "line": 109
+              }
+            },
+            {
+              "id": "R3.5",
+              "branch": true,
+              "name": "工具审批",
+              "action": "在支持逐次审批的模式下请求一次无害操作，先拒绝，再单独批准新请求",
+              "expect": "首次未执行，第二次能核对工具、目标和退出结果。普通问答不会批准工具。",
+              "line": 55
+            },
+            {
+              "id": "R3.6",
+              "branch": true,
+              "name": "长文与附件",
+              "action": "附脱敏样本，请助手对照日期并给出表格。切走再返回",
+              "expect": "样本只在所选会话，长回复完整，窄屏可读表格和代码，输入框仍可用。",
+              "line": 56
+            },
+            {
+              "id": "R3.7",
+              "branch": false,
+              "name": "从 PM 问智能体",
+              "action": "在内嵌项目页点「问智能体」，核对工作区和模型，选「进入对话」发送 → 宽屏右侧可查看来源页面，点左侧来源能回到原页。从任务详情选「后台运行」发送另一条消息",
+              "expect": "页面保持打开，刷新后点「查看对话」能读到第二条消息及答复，第一段对话仍可单独打开。页面信息与会话范围",
+              "line": 57
+            },
+            {
+              "id": "R4.1",
+              "branch": false,
+              "name": "创建项目",
+              "action": "从 PM「项目 → 新建项目」填写「周报系统」和目标，在启用本地模式时核对项目位置",
+              "expect": "确认后拿到唯一项目 ID，在独立 PM 和 Paseo 内嵌 PM 都能打开同一项目。",
+              "line": 61,
+              "old": {
+                "state": "通过",
+                "detail": "在 PM 新建「周报系统」并填目标。独立页、Paseo 工作台均显示测试项目 PRJ-001 和主任务。",
+                "line": 127
+              },
+              "current": {
+                "state": "通过",
+                "detail": "新建「周报系统」得到 PRJ-001。独立页和内嵌页均在同一工作区打开该项目及主任务。",
+                "line": 115
+              }
+            },
+            {
+              "id": "R4.2",
+              "branch": false,
+              "name": "安排成员",
+              "action": "把测试执行者、审核人和只读成员分配到目标项目，分别登录检查",
+              "expect": "编辑、提交和审核入口符合实际授权，只读成员无法保存修改。",
+              "line": 62,
+              "old": {
+                "state": "通过",
+                "detail": "通过正式 PM 命令配置执行、审核和只读测试角色，分别登录读取权限。只读页不能编辑，执行者能发布，独立审核员可签核。",
+                "line": 128
+              },
+              "current": {
+                "state": "通过",
+                "detail": "分别授予执行、审核和只读成员项目权限。只读账号打开任务显示不可编辑。执行者上传，审核者另行完成正式审核。",
+                "line": 116
+              }
+            },
+            {
+              "id": "R4.3",
+              "branch": false,
+              "name": "建立资料",
+              "action": "在项目中新建「跨月周报样本」文档，写明三条数据、问题和四条标准，保存再打开",
+              "expect": "项目归属、正文、版本可核对，能从任务引用。",
+              "line": 63,
+              "old": {
+                "state": "通过",
+                "detail": "新建并重开 DOC-001。检查三天样本和四条标准，任务简报实际带入文档 ID 和版本。",
+                "line": 129
+              },
+              "current": {
+                "state": "通过",
+                "detail": "保存并重开「跨月周报样本」DOC-001，含三条日期数据和四条标准。主任务创建时已关联。",
+                "line": 117
+              }
+            },
+            {
+              "id": "R4.4",
+              "branch": false,
+              "name": "核对执行目标",
+              "action": "检查 PM 工作区、项目与 Paseo 主机、执行工作区的映射及服务账号权限",
+              "expect": "读者可浏览项目，执行者可定位测试仓库，缺映射时不得派发到同名目录。",
+              "line": 64,
+              "old": {
+                "state": "通过",
+                "detail": "无映射时交接停止，未执行。写入隔离主机专用映射后需重载 Workbench 插件，才识别项目、目录和分支。读者未取得主机凭据。",
+                "line": 130
+              },
+              "current": {
+                "state": "通过",
+                "detail": "缺映射时拒绝派发。为测试写入者配置明确的工作区、项目和目录后，在同一进程重试成功。后续重启测试主机仅用于更正 Bots 网关。",
+                "line": 118
+              }
+            },
+            {
+              "id": "R4.5",
+              "branch": true,
+              "name": "保存可复用 Agent",
+              "action": "在 Agent 的 Agents 页面点「创建 Agent」，填名称、角色、指令、执行器、模型、只读限制和项目引用，保存并发布新版本",
+              "expect": "能重开指定版本，引用未扩大 PM 权限。",
+              "line": 65
+            },
+            {
+              "id": "R4.6",
+              "branch": true,
+              "name": "切换范围",
+              "action": "换到另一测试项目或无权账号，访问原项目链接后返回",
+              "expect": "目录、搜索、最近记录只显示可访问内容，不按同名或同编号替换目标。",
+              "line": 66
+            },
+            {
+              "id": "R5.1",
+              "branch": false,
+              "name": "从问题起草",
+              "action": "在首页输入样例问题、标准和一行私人备注。只选可共享内容，指定「周报系统」转为任务草稿",
+              "expect": "项目和选段正确，未保存前列表无新任务，草稿不含私人备注。",
+              "line": 70,
+              "old": {
+                "state": "通过",
+                "detail": "首页输入问题、标准、私人备注，只选可共享部分。创建页保留项目和标题，未带入私注，保存前无任务记录。",
+                "line": 136
+              },
+              "current": {
+                "state": "通过",
+                "detail": "从首页按选段起草，私人备注未进入共享内容，保存前任务数仍为 0。",
+                "line": 124
+              }
+            },
+            {
+              "id": "R5.2",
+              "branch": false,
+              "name": "保存主任务",
+              "action": "填标题、目标、范围外事项、负责人、优先级、截止日期和四条验收标准，关联样本文档，确认创建一次",
+              "expect": "记录主任务 ID 和修订，重开后四条标准可逐项核对。",
+              "line": 71,
+              "old": {
+                "state": "部分验证",
+                "detail": "只创建 1 条 TASK-001，回读负责人、优先级、到期日和 4 条标准。首次保存的正文只有问题，目标、范围外事项和 DOC-001 关联在 R6 补齐。",
+                "line": 137
+              },
+              "current": {
+                "state": "通过",
+                "detail": "单次创建 TASK-001，初始内容修订 715147880。已有目标、范围外事项、负责人、常规优先级、1 月 8 日截止、四条标准和 DOC-001 关联。",
+                "line": 125
+              }
+            },
+            {
+              "id": "R5.3",
+              "branch": false,
+              "name": "拆成可执行列表",
+              "action": "从项目任务页再建「整理三行样本」「核验 CSV」两项，分别分配负责人，并按实际顺序关联主任务",
+              "expect": "按标题搜索或用本轮标签找回三项，编号不同，打开关联能回到主任务。",
+              "line": 72,
+              "old": {
+                "state": "通过",
+                "detail": "用 PM 命令创建 TASK-002、TASK-003，分配不同成员。三条任务同板可查，补建辅助任务关系后从关系图节点回到主任务。",
+                "line": 138
+              },
+              "current": {
+                "state": "通过",
+                "detail": "用 PM 命令创建 TASK-002、TASK-003 并分配给不同成员。列表找回三项，从「核验 CSV」的主任务链接打开 TASK-001。",
+                "line": 126
+              }
+            },
+            {
+              "id": "R5.4",
+              "branch": false,
+              "name": "切换视图",
+              "action": "在列表和看板之间切换，按负责人、状态筛选，再搜索主任务编号并清除筛选",
+              "expect": "命中同一任务，空结果有提示，清除后全部恢复，没有重复卡片。",
+              "line": 73,
+              "old": {
+                "state": "通过",
+                "detail": "列表与看板均有 3 项。搜索编号及组合负责人和状态后只剩 1 项，清除恢复 3 项。筛选菜单对部分成员显示 UUID。",
+                "line": 139
+              },
+              "current": {
+                "state": "通过",
+                "detail": "列表和看板均显示三个不同编号。筛选人名和状态后仅余一项，搜索主编号命中，无结果有提示，清除后恢复三项。",
+                "line": 127
+              }
+            },
+            {
+              "id": "R5.5",
+              "branch": true,
+              "name": "父子与依赖",
+              "action": "在辅助任务下添加子任务，设置前置依赖，切到树形视图",
+              "expect": "层级和依赖方向正确，反向成环不能保存。按工作流处理前置项后再核对阻塞状态。",
+              "line": 74
+            },
+            {
+              "id": "R5.6",
+              "branch": true,
+              "name": "让 Agent 建板",
+              "action": "在独立测试项目打开 Agent Chat「自动化 → 项目流程 → 选择项目与任务引用 → 盘点并建板」",
+              "expect": "先得到可编辑草稿。核对目录、已有任务和授权后才发送，读回新增 ID，重复盘点不重复建单。",
+              "line": 75
+            },
+            {
+              "id": "R5.7",
+              "branch": true,
+              "name": "找下一项任务",
+              "action": "在「项目流程」选「寻找下一项任务」，核对草稿后发送",
+              "expect": "有依据地列出推荐与阻塞，未改代码或状态。执行前仍需明确选择任务。",
+              "line": 76
+            },
+            {
+              "id": "R6.1",
+              "branch": false,
+              "name": "改正文和标准",
+              "action": "在主任务补充「CSV 不含表头共两行」，明确不改导出格式。先取消一次，再编辑保存",
+              "expect": "取消未落库，保存后编号不变、修订更新，旧版差异可追溯。",
+              "line": 80,
+              "old": {
+                "state": "部分验证",
+                "detail": "源码模式输入后出现草稿提示，随后自动 PUT。追加不含表头两行、范围和文档成功，修订变化。未验证手动保存前取消，现有步骤和自动保存路径不一致。",
+                "line": 145
+              },
+              "current": {
+                "state": "通过",
+                "detail": "在自动保存前按 Ctrl+Z 撤回，重读未变化。再补充「不含表头共两行」，自动 PUT 成功，编号不变、修订更新。",
+                "line": 133
+              }
+            },
+            {
+              "id": "R6.2",
+              "branch": false,
+              "name": "调整安排",
+              "action": "修改负责人、日期、优先级和标签，按项目工作流转为进行中",
+              "expect": "详情、列表、看板和负责人视图一致，辅助任务未被一起修改。",
+              "line": 81,
+              "old": {
+                "state": "通过",
+                "detail": "把主任务转为进行中，改负责人、优先级、标签和截止日。读回及看板相符，辅助项当时仍待办。后续「我的任务」显示相同负责人、日期和高优先级。",
+                "line": 146
+              },
+              "current": {
+                "state": "通过",
+                "detail": "主任务改为进行中，负责人改为建单人，调整至 1 月 10 日、高优先级、周报验收标签。辅助任务未联动。完成后在我的任务再次核对。",
+                "line": 134
+              }
+            },
+            {
+              "id": "R6.3",
+              "branch": false,
+              "name": "评论与回复",
+              "action": "在主任务 @ 测试成员确认样本，由对方从收件箱打开并回复",
+              "expect": "通知回到原任务和评论，读回回复及作者，已读操作不推进任务。",
+              "line": 82,
+              "old": {
+                "state": "通过",
+                "detail": "执行者用 PM 评论提及负责人。通知打开命中原评论，双方均可读回答复。标为已读后通知有 readAt，任务状态未变。",
+                "line": 147
+              },
+              "current": {
+                "state": "通过",
+                "detail": "执行者提及负责人，通知回到原评论。负责人标为已读并答复。重读只有一条对应答复，内容修订不变。",
+                "line": 135
+              }
+            },
+            {
+              "id": "R6.4",
+              "branch": false,
+              "name": "刷新简报",
+              "action": "重开主任务，核对最新正文、四条标准、样本文档与依赖",
+              "expect": "记录即将派工的任务修订，旧简报不能直接发起新工作。",
+              "line": 83,
+              "old": {
+                "state": "通过",
+                "detail": "重开指派简报，见 4 项更新标准及 DOC-001。交接链接、工作卡和实际执行记录使用同一份 1fa5f55efc5f… 修订。",
+                "line": 148
+              },
+              "current": {
+                "state": "通过",
+                "detail": "重开简报看到修改后的标准和关联资料。派工绑定 9ce464e3ac94 开头的修订，旧简报没有直接执行。",
+                "line": 136
+              }
+            },
+            {
+              "id": "R6.5",
+              "branch": true,
+              "name": "并发编辑",
+              "action": "用两页打开同一修订，甲先保存，乙再提交相冲突的正文",
+              "expect": "乙能看到冲突并保留输入，读回甲的改动后再合并。CLI 编辑使用审阅过的 sourceRevision。",
+              "line": 84
+            },
+            {
+              "id": "R6.6",
+              "branch": true,
+              "name": "异常恢复",
+              "action": "用隔离环境中断一次保存响应，再查原操作和任务历史",
+              "expect": "结果已知才继续，成功写入只出现一次，无法确认时保留受阻记录。",
+              "line": 85
+            },
+            {
+              "id": "R7.1",
+              "branch": false,
+              "name": "找到集成",
+              "action": "打开 PM「设置 → 集成 → 集成目录」，选择项目并搜索 GitHub，进入「连接与事件」",
+              "expect": "带入正确工作区、项目和服务，能看出未配置、待验证或已验证。",
+              "line": 91,
+              "old": {
+                "state": "通过",
+                "detail": "按项目搜索 GitHub，看到未配置及关联的 PR，进入「连接与事件」预选同一项目和 GitHub。",
+                "line": 154
+              },
+              "current": {
+                "state": "通过",
+                "detail": "从集成目录按项目搜索 GitHub，打开连接与事件。服务、项目和待配置状态可见。",
+                "line": 142
+              }
+            },
+            {
+              "id": "R7.2",
+              "branch": false,
+              "name": "配置连接",
+              "action": "点「新增连接」，选 GitHub 和「仅原生 API」，命名，填写获批的 API 地址、仓库范围与私有 Headers，保持 allowWrites 为 false，保存私有配置",
+              "expect": "重开能认出连接和范围，记录中无凭据，尚未运行规则。",
+              "line": 92,
+              "old": {
+                "state": "部分验证",
+                "detail": "默认策略拒绝保存。核对无新连接后，仅对隔离工作区允许只读 GitHub 和 API 来源。无私有授权头时仍可保存到 configured r1，未验证认证材料的持久化。",
+                "line": 155
+              },
+              "current": {
+                "state": "部分验证",
+                "detail": "保存原生 API 只读配置并重开，仓库范围可核对，写权限关闭。未提供私有授权头，无法验证凭据保存和回读。",
+                "line": 143
+              }
+            },
+            {
+              "id": "R7.3",
+              "branch": false,
+              "name": "显式验证",
+              "action": "点「显式验证连接」，回集成目录刷新",
+              "expect": "原生 API 显示已验证，可核对范围和最近验证时间。失败时记录原因，不能据此推断 MCP 已验证或 Issue 已同步。",
+              "line": 93,
+              "old": {
+                "state": "受阻",
+                "detail": "点显式验证，操作有回执，连接本身变为 error r2，原因 integration_authentication_required。没有借用其他账号的令牌。",
+                "line": 156
+              },
+              "current": {
+                "state": "受阻",
+                "detail": "点显式验证。HTTP 200，业务结果为 error，r2 记录 integration_authentication_required。页面提示补充认证，未获得已验证连接。",
+                "line": 144
+              }
+            },
+            {
+              "id": "R7.4",
+              "branch": false,
+              "name": "关联已有 PR",
+              "action": "从主任务「交付核对 → GitHub → 关联 PR」粘贴获准的测试 PR 地址，选「引用」并保存",
+              "expect": "重开可见仓库、编号与关系，主任务正文修订不变。",
+              "line": 94,
+              "old": {
+                "state": "通过",
+                "detail": "只向隔离任务关联上游 getpaseo/paseo#15078，关系为引用。重开仍有 1 条，主任务修订保持不变。",
+                "line": 157
+              },
+              "current": {
+                "state": "通过",
+                "detail": "仅在隔离任务中引用 getpaseo/paseo#15078，未向 GitHub 写入。重开能看到 PR 关联，任务来源修订未被改写。",
+                "line": 145
+              }
+            },
+            {
+              "id": "R7.5",
+              "branch": false,
+              "name": "核对远端",
+              "action": "对该 PR 点「核对 GitHub」，与仓库对照 HEAD、状态、检查、评审要求和时间",
+              "expect": "记录实际结果和提交号。只点「刷新记录」不能算远端验证。",
+              "line": 95,
+              "old": {
+                "state": "受阻",
+                "detail": "任务内核对请求返回 503。独立匿名 GET 可读到 PR 已关闭、未合并及 HEAD d7b274e5，检查接口 403 限流，评审请求 TLS 失败。未确认 CI。",
+                "line": 158
+              },
+              "current": {
+                "state": "受阻",
+                "detail": "匿名读取公开 PR、检查和评审均返回 200。HEAD 为 d7b274e5aa6c，关闭且未合并。插件端未取得授权，无法比对已验证的远端快照。",
+                "line": 146
+              }
+            },
+            {
+              "id": "R7.6",
+              "branch": true,
+              "name": "验证 MCP 连接",
+              "action": "选择当前项目已批准的统一 MCP 定义，只允许所需读取工具，保存后显式验证",
+              "expect": "工具目录可核对，未授予外部写权限。定义变化后重新验证并更新规则引用。",
+              "line": 96
+            },
+            {
+              "id": "R7.7",
+              "branch": true,
+              "name": "变更与移除",
+              "action": "核对含失败检查或 HEAD 已变化的测试 PR，再移除一条临时关联",
+              "expect": "不沿用旧的通过结果，其他关联仍在，远端 PR 未被关闭。",
+              "line": 97
+            },
+            {
+              "id": "R8.1",
+              "branch": false,
+              "name": "检查助手入口",
+              "action": "在 Paseo「助手 → 会话」打开「PM 连接」，核对服务、身份、可访问项目和调度状态",
+              "expect": "记录插件实例，缺项目权限时仍能用普通助手私聊，不能冒用项目派工。",
+              "line": 101,
+              "old": {
+                "state": "通过",
+                "detail": "从助手打开 PM 连接，项目服务已连接、调度器可用。插件专用成员的项目授权仅覆盖本轮 PRJ-001。",
+                "line": 164
+              },
+              "current": {
+                "state": "通过",
+                "detail": "在 Bots 核对 PM 连接、服务身份、项目范围和调度。普通助手也可在未绑定任务时私聊。",
+                "line": 152
+              }
+            },
+            {
+              "id": "R8.2",
+              "branch": false,
+              "name": "新建助手",
+              "action": "点「新建助手 → 模板」，预览开发角色和示例问题，点「使用模板」。改名为「周报开发」，核对职责、长期指令、提供方、模型及写入策略",
+              "expect": "点「创建」前列表不变，创建后只新增一位，重开档案设置一致。",
+              "line": 102,
+              "old": {
+                "state": "通过",
+                "detail": "按后端工程师预设创建「周报开发」，核对职责、长期指令、预设提问、只读策略和 Pi 模型，重开设置后项目与档案仍在。",
+                "line": 165
+              },
+              "current": {
+                "state": "通过",
+                "detail": "通过职责模板创建「周报开发」。重开档案核对指令、模型和只读策略，仅创建一位。",
+                "line": 153
+              }
+            },
+            {
+              "id": "R8.3",
+              "branch": false,
+              "name": "配置核查助手",
+              "action": "点「新建助手」，直接填写「周报核查员」和职责「独立比较页面和 CSV，列出差异，不修改实现」。检查能力、工具、记忆和权限",
+              "expect": "两位助手各有独立档案，核查员仅具所需权限。",
+              "line": 103,
+              "old": {
+                "state": "部分验证",
+                "detail": "以「描述工作」创建不同的核查员，指定只读和 Pi。两份档案及会话独立。未逐项验证工具与记忆的隔离效果。",
+                "line": 166
+              },
+              "current": {
+                "state": "通过",
+                "detail": "通过描述工作另建「周报核查员」，重开检查技能、工具、记忆、权限及只读策略。未配置额外 MCP 或 Composio 账号。",
+                "line": 154
+              }
+            },
+            {
+              "id": "R8.4",
+              "branch": false,
+              "name": "试聊与关联",
+              "action": "先用示例问题试聊。再新建会话，首条消息前关联工作区、项目和主任务，请助手复述标准",
+              "expect": "能追溯到主任务，切换助手后草稿、历史和项目未串用。",
+              "line": 104,
+              "old": {
+                "state": "部分验证",
+                "detail": "示例提问能编辑并得到回复，另一位助手首条消息前可绑定任务并读取标准。项目选择器显示「未命名项目」，回复夹带分段标记，未核实草稿跨助手隔离。",
+                "line": 167
+              },
+              "current": {
+                "state": "部分验证",
+                "detail": "首条消息前关联主任务，「周报系统」正常显示。示例问答和第 2 条核查成功，开发草稿切换后仍在且核查员不可见。未要求助手逐条复述全部四项标准。",
+                "line": 155
+              }
+            },
+            {
+              "id": "R8.5",
+              "branch": false,
+              "name": "组建团队",
+              "action": "在「团队 → 新建团队」建「周报交付组」，加入两位助手，指定有效负责人并为其选择 PM 项目。设置核查员仅在被提及时参与",
+              "expect": "重开群聊能核对成员、分工和默认接收人，PM 负责人未改变。",
+              "line": 105,
+              "old": {
+                "state": "通过",
+                "detail": "创建「周报交付组」，负责人为周报开发，核查员关闭主动参与。重开可见两名成员，PM 负责人未变化。",
+                "line": 168
+              },
+              "current": {
+                "state": "通过",
+                "detail": "创建「周报交付组」，指定开发负责人、核查员仅被提及时参与。重开能核对成员及项目。PM 主任务负责人不变。",
+                "line": 156
+              }
+            },
+            {
+              "id": "R8.6",
+              "branch": false,
+              "name": "验证路由",
+              "action": "在本地同源 Web 核对「会话身份」。先打开「仅讨论」并 @ 核查员，再关闭它，点名核查员发一条只读问题",
+              "expect": "第一次只存消息，第二次只有所选助手收到，回复可回原线程。",
+              "line": 106,
+              "old": {
+                "state": "通过",
+                "detail": "以隔离主机操作者发言。「仅讨论」保留点名文本，不派工。关闭后从 @ 菜单点名，只有核查员作答，答复关联原消息。回答误加年份另记。",
+                "line": 169
+              },
+              "current": {
+                "state": "通过",
+                "detail": "仅讨论时保存消息。关闭后点名核查员，只有目标成员作答。缺少年份和完整样本时，回复要求补充信息。",
+                "line": 157
+              }
+            },
+            {
+              "id": "R8.7",
+              "branch": true,
+              "name": "从预设批量创建",
+              "action": "在「预设团队」预览成员、调整负责人后取消，再用不同名称确认一次",
+              "expect": "取消不创建，确认只产生一组团队和独立助手。",
+              "line": 107
+            },
+            {
+              "id": "R8.8",
+              "branch": true,
+              "name": "复制与修改",
+              "action": "复制普通助手，改名称和指令并重新检查权限",
+              "expect": "原助手未变，副本未继承私聊、记忆、凭据、项目授权或自动任务。",
+              "line": 108
+            },
+            {
+              "id": "R8.9",
+              "branch": true,
+              "name": "个人代码助手",
+              "action": "新建「PR 构建与审查」，在档案配置获准的公开仓库与本人用户名，新会话附一个 PR 链接",
+              "expect": "可核对来源和只读分析，初始自动任务暂停，未创建或合并 PR。详见个人代码助手。",
+              "line": 109
+            },
+            {
+              "id": "R9.1",
+              "branch": false,
+              "name": "从讨论开始",
+              "action": "在群聊用「仅讨论」发起跨月周报问题，关联主任务，保存为话题。点原消息「开始工作」",
+              "expect": "预览能核对目标、任务、负责人和修订，返回不派工。",
+              "line": 113,
+              "old": {
+                "state": "通过",
+                "detail": "从 TASK-001 的讨论保存话题并预览，预览显示目标与负责人。在 TASK-002 单独验证放弃草稿，未新增团队工作。",
+                "line": 175
+              },
+              "current": {
+                "state": "通过",
+                "detail": "原讨论关联 TASK-001，预览后取消无执行。重新核对负责人和修订，选择仅分析后确认一次。",
+                "line": 163
+              }
+            },
+            {
+              "id": "R9.2",
+              "branch": false,
+              "name": "确认分工",
+              "action": "让开发助手先复现并保留首版，核查员独立核对。确认一次，刷新原消息",
+              "expect": "工作卡显示接收人和进度，「查看工作」回到同一项，未重复派工。",
+              "line": 114,
+              "old": {
+                "state": "通过",
+                "detail": "确认一次，任务卡绑定原修订；补充要求后可看到实施与独立核查两步。同任务再次讨论显示「查看工作」，项目工作记录仍只有 1 条。仅判定派工与去重。",
+                "line": 176
+              },
+              "current": {
+                "state": "通过",
+                "detail": "重开同一工作卡，记录只有 1 条。核查员完成 3 个调研步骤，负责人汇总 1 次。该项只判定派工和去重，汇总有范围误报。",
+                "line": 164
+              }
+            },
+            {
+              "id": "R9.3",
+              "branch": false,
+              "name": "从 PM 交接",
+              "action": "在已保存主任务点「指派 Agent」，核对简报、角色、主机、目录和模型",
+              "expect": "打开链接不会执行。已有实现会话时复用原会话，需要另派时仅确认一个不冲突的只读核查角色。",
+              "line": 115,
+              "old": {
+                "state": "通过",
+                "detail": "在包含交接地址的 PM 构建中点击指派。打开只显示简报，选 Pi、核对 repo 与分支后，明确启动 1 个只读角色。",
+                "line": 177
+              },
+              "current": {
+                "state": "通过",
+                "detail": "从 PM 指派入口先看简报，明确确认 Pi、目录和分支后才启动一个只读角色。",
+                "line": 165
+              }
+            },
+            {
+              "id": "R9.4",
+              "branch": false,
+              "name": "回答时区问题",
+              "action": "让执行者在主任务评论中 @ 负责人询问时区。负责人从 PM 收件箱打开原问题，回复「按上海时区，包含 3 月 1 日」",
+              "expect": "原任务有一条答复，执行者可读取。若还有会话提问，另回原会话作答。",
+              "line": 116,
+              "old": {
+                "state": "通过",
+                "detail": "执行成员提及时区，收件箱定位原评论，负责人回复上海时区并包含 3 月 1 日。执行者读回，只有一条答复。",
+                "line": 178
+              },
+              "current": {
+                "state": "通过",
+                "detail": "收件箱打开时区问题。执行者读到负责人答复「确认采用 Asia/Shanghai，包含 3 月 1 日」。双方可追溯原评论。",
+                "line": 166
+              }
+            },
+            {
+              "id": "R9.5",
+              "branch": false,
+              "name": "跟踪执行",
+              "action": "从工作卡和任务面板回到会话，查看运行、待输入或待授权状态，记录实际执行者、会话与运行 ID",
+              "expect": "能找到本轮操作和测试结果，结束或失败未自动标为验收通过。",
+              "line": 117,
+              "old": {
+                "state": "通过",
+                "detail": "工作卡可查失败步骤、历史、执行会话。主机的只读运行 8675b7cd 已发布，变更 0 个文件，明确标出未记录测试，未推进验收。",
+                "line": 179
+              },
+              "current": {
+                "state": "通过",
+                "detail": "跟踪工作卡和运行会话，运行 048caec9 已发布。没有代码变更，未记录测试，未自动签核。",
+                "line": 167
+              }
+            },
+            {
+              "id": "R9.6",
+              "branch": true,
+              "name": "从已有聊天关联",
+              "action": "在输入框上方选「任务」，按编号查找并预览后关联",
+              "expect": "后续工作指向选定任务，旧证据未迁移。回传失败时只重试原发布，不重跑 Agent。",
+              "line": 118
+            },
+            {
+              "id": "R9.7",
+              "branch": true,
+              "name": "从私聊交接",
+              "action": "在未绑任务的本机私聊选「交给编程会话」，核对原话、执行目录和模式后确认一次",
+              "expect": "工作卡可回执行会话，追加要求沿用原会话。正式 PM 任务沿用任务页交接。",
+              "line": 119
+            },
+            {
+              "id": "R10.1",
+              "branch": false,
+              "name": "创建规则",
+              "action": "从 PM「Agent 助手 → 新增自动化」或 Agent Chat「自动化」选择「PR 验收覆盖缺口」，绑定 R7 已验证的只读连接、测试仓库与 PR，选「仅手动」，保存草稿",
+              "expect": "重开核对项目、执行环境与规则版本，未产生运行。",
+              "line": 125,
+              "old": {
+                "state": "受阻",
+                "detail": "在 PR 验收覆盖缺口模板填仓库和编号，保存手动草稿 v1、无运行。连接下拉仅有「不使用外部连接」，没有可绑定的已验证连接。",
+                "line": 185
+              },
+              "current": {
+                "state": "受阻",
+                "detail": "保存「PR 验收覆盖缺口」草稿 v1。找不到已验证的 GitHub 连接，无法完成绑定。",
+                "line": 173
+              }
+            },
+            {
+              "id": "R10.2",
+              "branch": false,
+              "name": "验证后试运行",
+              "action": "完成配置校验，对已保存版本试运行一次",
+              "expect": "从项目运行历史打开该次运行，核对触发方式、连接版本、仓库、PR、提交号及覆盖缺口。来源不可读应有说明，未取得远端数据不勾选。",
+              "line": 126,
+              "old": {
+                "state": "受阻",
+                "detail": "重开同一草稿后「试运行」仍禁用，无法取得目标 PR 的运行快照。页面未明确指出全部禁用原因。",
+                "line": 186
+              },
+              "current": {
+                "state": "受阻",
+                "detail": "重开草稿，试运行仍禁用，已提示缺少的连接条件。没有目标 PR 运行记录或快照。",
+                "line": 174
+              }
+            },
+            {
+              "id": "R10.3",
+              "branch": false,
+              "name": "设置定时执行",
+              "action": "新建「任务长期无进展」，选择只读分析，按时间设置上海时区和便于观察的周期，保存并启用",
+              "expect": "核对下次执行时间。到点后有独立的计划运行，能区分无发现、失败与跳过。",
+              "line": 127,
+              "old": {
+                "state": "通过",
+                "detail": "设置「任务长期无进展」每分钟、上海时区。22:55 到期并完成一次 scheduled v2。摘要指出来源不完整，未写业务对象，仅证明定时执行。",
+                "line": 187
+              },
+              "current": {
+                "state": "通过",
+                "detail": "「任务长期无进展」按每分钟、上海时区执行。07:19 仅一次 scheduled v2，5 秒后完成。摘要明确资料不完整，业务写入为零。",
+                "line": 175
+              }
+            },
+            {
+              "id": "R10.4",
+              "branch": false,
+              "name": "暂停并复查",
+              "action": "暂停测试计划，等过下一个原定时间再查历史",
+              "expect": "无新增定时运行，已产生的记录仍可查看。等待期间可继续 R11。",
+              "line": 128,
+              "old": {
+                "state": "通过",
+                "detail": "暂停后跨过下一次到期点再查，下次触发为空，直至清理执行表仍仅有 1 条 scheduled 记录。",
+                "line": 188
+              },
+              "current": {
+                "state": "通过",
+                "detail": "暂停后为 v3。跨过下次到期点并在清理前再查，仍仅有原来的一次定时执行。",
+                "line": 176
+              }
+            },
+            {
+              "id": "R10.5",
+              "branch": false,
+              "name": "创建 Bot 自动任务",
+              "action": "在普通助手「助手设置 → 自动任务 → 新建自动任务」选择核查员、时间、项目和「只读汇总本次周报缺口」指令，结果只留测试会话，先保持暂停",
+              "expect": "预览时间正确，保存后未自动派工。",
+              "line": 129,
+              "old": {
+                "state": "失败",
+                "detail": "普通核查助手的表单明确提示保存即启用，没有先保存为暂停的入口。保存后读回已启用，随即暂停，未在暂停前触发。",
+                "line": 189
+              },
+              "current": {
+                "state": "通过",
+                "detail": "核查员计划先保存为暂停。跨过 07:23 未执行。重开并核对时区、会话去向和写入范围后才试跑。",
+                "line": 177
+              }
+            },
+            {
+              "id": "R10.6",
+              "branch": false,
+              "name": "核对 Bot 结果",
+              "action": "试运行一次，从历史打开结果会话，再启用并观察一次计划执行后暂停",
+              "expect": "试跑和定时各有记录，结果只到指定位置，没有额外 PM 评论或外发。",
+              "line": 130,
+              "old": {
+                "state": "通过",
+                "detail": "暂停时试跑，随后启用一次再暂停。手动 23:01:08 和定时 23:03:24 均有独立成功记录，PM 写入各为 0。打开了结果会话，内容可信度另计。",
+                "line": 190
+              },
+              "current": {
+                "state": "通过",
+                "detail": "07:23:17 手动、07:25:00 定时各成功一次。两个运行 ID 不同。会话指出漏了 3 月 1 日，两次 PM 写入均为 0，随后暂停。",
+                "line": 178
+              }
+            },
+            {
+              "id": "R10.7",
+              "branch": true,
+              "name": "处理候选",
+              "action": "用「需求完整性提醒」分析缺少范围说明的辅助任务，在运行详情预览补全提议，先取消，再按授权确认一次",
+              "expect": "预览不写入，确认后原任务仅出现一笔预期变更。源版本已变时重新核对。",
+              "line": 131
+            },
+            {
+              "id": "R10.8",
+              "branch": true,
+              "name": "接收 GitHub 事件",
+              "action": "在支持事件的规则选择 github 和 pull_request，在「连接与事件」绑定经批准的测试 Webhook 与签名验证，启用后投递测试事件",
+              "expect": "接收记录和执行历史可关联，相同投递 ID 重送不重复执行，错误签名被拒绝。",
+              "line": 132
+            },
+            {
+              "id": "R10.9",
+              "branch": true,
+              "name": "Paseo 定时任务",
+              "action": "在主机定时任务选择仓库、Agent 配置、周期和只读提示词，运行一次再暂停",
+              "expect": "可打开新 Agent 会话，记录与 PM 规则及 Bot 自动任务分开。",
+              "line": 133
+            },
+            {
+              "id": "R11.1",
+              "branch": false,
+              "name": "打开项目工作台",
+              "action": "在「项目 → 工作台 → 按交付 → 待处理」搜索主任务，确认项目、负责人和状态",
+              "expect": "尚无成果时可定位任务或缺口，未把其他任务的成果带进来。",
+              "line": 137,
+              "old": {
+                "state": "通过",
+                "detail": "在周报项目的待处理队列直接定位 TASK-001。首版发布前有 3 个待处理任务，主任务提示待补充发布材料。",
+                "line": 196
+              },
+              "current": {
+                "state": "通过",
+                "detail": "在项目工作台待处理队列定位主任务。首版前没有错带其他任务的交付。",
+                "line": 184
+              }
+            },
+            {
+              "id": "R11.2",
+              "branch": false,
+              "name": "组合面板",
+              "action": "从「工具 → 组合面板」聚焦主任务，添加「Agent 会话」「任务展示」「验收与证据」「文档与知识」，调序和调整尺寸",
+              "expect": "各面板跟随同一任务，刷新后本浏览器可恢复布局，切换项目不串用资料。",
+              "line": 138,
+              "old": {
+                "state": "部分验证",
+                "detail": "组合面板聚焦 TASK-001，可见会话、展示、验收、文档。键盘调序并将会话宽度调到 6，刷新保留。未在第二个项目比对布局隔离。",
+                "line": 197
+              },
+              "current": {
+                "state": "通过",
+                "detail": "聚焦主任务，组合五个面板并调序。会话宽度改为 6，刷新后保留。另一个项目仍用默认顺序。",
+                "line": 185
+              }
+            },
+            {
+              "id": "R11.3",
+              "branch": false,
+              "name": "准备首版",
+              "action": "让开发助手交出可试用的旧版及 CSV 原件。在任务「审阅 → PM 提交、证据与正式审核」上传并登记文件版本，按核对记录格式关联构建、输出及第 2 条标准",
+              "expect": "原件可下载，观察结果指向首版。",
+              "line": 139,
+              "old": {
+                "state": "通过",
+                "detail": "通过执行成员的 PM 命令上传受控旧版和 CSV，登记第 2 条 fail。重新下载两份原件，摘要与登记版本一致。",
+                "line": 198
+              },
+              "current": {
+                "state": "通过",
+                "detail": "浏览器运行受控旧版，由执行成员通过 PM 命令上传 HTML 和 CSV 并记录第 2 条失败。下载原件后逐份核对 SHA-256。",
+                "line": 186
+              }
+            },
+            {
+              "id": "R11.4",
+              "branch": false,
+              "name": "发布展示",
+              "action": "让获授权的执行者在主任务用展示内容发布首版，在同一展示中引用构建、CSV 版本和操作步骤对应的证据 ID。在「按交付 → 最近发布」打开",
+              "expect": "记录发布 ID、版本和证据 ID，能回原任务，尚未正式验收。",
+              "line": 140,
+              "old": {
+                "state": "部分验证",
+                "detail": "执行成员通过 PM 评论发布含构建、CSV、步骤和证据的展示，精确版本链接可读，未签核。未从「最近发布」重新查找，未证明展示由模型自动回传。",
+                "line": 199
+              },
+              "current": {
+                "state": "通过",
+                "detail": "执行成员发布首版 55587ba2 v1。在最近发布打开同一版，含两份文件、步骤和证据 40775f7c，当时未签核。",
+                "line": 187
+              }
+            },
+            {
+              "id": "R11.5",
+              "branch": false,
+              "name": "实际试用",
+              "action": "先确认隔离样本来源，在「试用」按样例选日期并导出。打开「核对结果」中的原始 CSV",
+              "expect": "能复核页面两行、CSV 仅一行，定位第 2 条不通过。此处勾选表示成功识别缺陷。",
+              "line": 141,
+              "old": {
+                "state": "通过",
+                "detail": "实际运行隔离 HTML，页面有 2 月 29 日、3 月 1 日，首版 CSV 仅 2 月 29 日，核对区报告失败。此项验证缺陷识别。",
+                "line": 200
+              },
+              "current": {
+                "state": "通过",
+                "detail": "实际运行周报并导出。页面有 2 月 29 日、3 月 1 日，CSV 只有 2 月 29 日，核对区定位到第 2 条冲突。通过指成功复现缺陷。",
+                "line": 188
+              }
+            },
+            {
+              "id": "R11.6",
+              "branch": false,
+              "name": "发起补测",
+              "action": "只选第 2 条，点「起草补测单」，检查步骤、预期、实测、首版链接，点「核对请求 → 确认发布评论」",
+              "expect": "原任务仅多一条补测评论，可返回首版，未自动启动修复或签核。",
+              "line": 142,
+              "old": {
+                "state": "通过",
+                "detail": "只勾第 2 条，核对草稿后确认发布。PM 回读仅 1 条补测请求，含原发布 ID，任务未自动推进。",
+                "line": 201
+              },
+              "current": {
+                "state": "通过",
+                "detail": "仅选第 2 条，检查步骤与链接后发布补测单。仅新增评论 5f7917df，保留首版 ID。再次预览未重复提交。",
+                "line": 189
+              }
+            },
+            {
+              "id": "R11.7",
+              "branch": true,
+              "name": "核对发布来源",
+              "action": "在受信任的 Agent 发布上打开「发布运行 → 查看发布回执」",
+              "expect": "任务修订、执行版本、运行和原操作可相互核对。人工发布或缺失来源不标为已验证的 Agent 执行。",
+              "line": 143
+            },
+            {
+              "id": "R11.8",
+              "branch": true,
+              "name": "正式退回",
+              "action": "需要覆盖退回时，在首版补测后、修复前先提交首版，由审核人按失败证据记录 changes_requested",
+              "expect": "保留原提交和理由，返工后重新提交和审核，旧结论不套用到新提交。",
+              "line": 144
+            },
+            {
+              "id": "R12.1",
+              "branch": false,
+              "name": "安排返工",
+              "action": "从工作卡交回首版输出和补测评论，让开发助手修复。核对修订后再启动，由另一位助手独立复测",
+              "expect": "两次运行可区分，原需求和首版失败记录都能找回。",
+              "line": 150,
+              "old": {
+                "state": "部分验证",
+                "detail": "工作卡首次规划失败。补充要求后分出两步，实施因缺候选文件失败，独立步骤未自动执行。改由两位助手私聊提出修复和独立复核，未证明自动返工。",
+                "line": 207
+              },
+              "current": {
+                "state": "部分验证",
+                "detail": "只读工作完成。把原补测编号和表达式交给开发助手，核查员独立推导日期。可写自动返工通过临时文件调度测试，真实模型未从原卡自动写文件并交接复验。",
+                "line": 195
+              }
+            },
+            {
+              "id": "R12.2",
+              "branch": false,
+              "name": "发布修复版",
+              "action": "按 R11.3–R11.4 另存新构建、CSV、证据并再次发布，切换两份成果",
+              "expect": "两次发布 ID 不同，即使都叫 v1 也能分别打开。首版仍能看到漏日，历史内容只读。",
+              "line": 151,
+              "old": {
+                "state": "通过",
+                "detail": "按开发助手建议将结束日比较改为包含等号，经隔离发布脚本生成修复版，下载后比对内容。两份发布各为 v1，ID 不同，历史首版只读。",
+                "line": 208
+              },
+              "current": {
+                "state": "通过",
+                "detail": "采用开发助手给出的闭区间判断，在受控样本生成修复版 713d227c v1。下载后核对文件，切回首版仍可读且只读。",
+                "line": 196
+              }
+            },
+            {
+              "id": "R12.3",
+              "branch": false,
+              "name": "逐项复验",
+              "action": "在修复版重复相同输入，实际打开新 CSV 并清空筛选",
+              "expect": "页面与 CSV 均为 2 月 29 日和 3 月 1 日各一行，无 3 月 2 日，清空后恢复三行。四条标准逐一留证。",
+              "line": 152,
+              "old": {
+                "state": "通过",
+                "detail": "浏览器复跑相同日期，页面与下载 CSV 逐行一致，两天各一行，均排除 3 月 2 日，清空后 3 行。独立记录四项依据。",
+                "line": 209
+              },
+              "current": {
+                "state": "通过",
+                "detail": "重跑相同输入。页面与下载的 CSV 均为 2 月 29 日、3 月 1 日各一行，均无 3 月 2 日。清空后恢复三行。四条标准分别留证。",
+                "line": 197
+              }
+            },
+            {
+              "id": "R12.4",
+              "branch": false,
+              "name": "提交验收",
+              "action": "核对当前任务内容修订，选修复版文件及对应证据，点「提交当前工作范围及成果快照」",
+              "expect": "记下提交 ID、内容修订和待审状态，所选材料与首版没有混用。",
+              "line": 153,
+              "old": {
+                "state": "通过",
+                "detail": "在任务审阅页仅选修复版本 2 份和 4 条对应证据，正式提交返回 committed。回读版本与所选 ID 全匹配。",
+                "line": 210
+              },
+              "current": {
+                "state": "通过",
+                "detail": "通过任务审阅页选择两份修复版文件和四条证据。提交 370e01a9 已提交成功，修订 484730083，回读六个 ID 与选择完全一致。",
+                "line": 198
+              }
+            },
+            {
+              "id": "R12.5",
+              "branch": false,
+              "name": "正式审核",
+              "action": "由有权审核人打开当前修订最新提交，逐条核对依据，填写结论和理由。四项均通过才选通过，核对正式审核后确认记录",
+              "expect": "重开可查审核人、提交 ID 和 passed，任务仍需单独完成。",
+              "line": 154,
+              "old": {
+                "state": "通过",
+                "detail": "另一测试账号经浏览器逐条选通过并填理由，正式审核 committed。服务读回 4 条 pass、整体 passed，任务仍为进行中。本项为自动化模拟审核。",
+                "line": 211
+              },
+              "current": {
+                "state": "通过",
+                "detail": "另一测试账号浏览器逐项选择并填理由。回读审核 fe0450e7，四项 pass 且每项有两份依据，整体 passed。任务仍为进行中。",
+                "line": 199
+              }
+            },
+            {
+              "id": "R12.6",
+              "branch": false,
+              "name": "完成任务",
+              "action": "检查前置任务、阻塞项和工作流允许的转换，明确完成主任务并读回",
+              "expect": "列表、看板和详情状态一致，审核记录可追溯。合并 PR 与生产上线仍需各自证据。",
+              "line": 155,
+              "old": {
+                "state": "失败",
+                "detail": "点「标记完成」后，列表、看板、详情均显示完成，但工作台改称未签核。对照任务仅变更 status 也复现。两份通过记录都还在，当前版本归属变化。",
+                "line": 212
+              },
+              "current": {
+                "state": "通过",
+                "detail": "点击完成后列表、看板、详情一致。工作台刷新仍显示已验收。对照任务只改状态保留签核，再改标准显示未签核，旧审核仍可读。",
+                "line": 200
+              }
+            },
+            {
+              "id": "R13.1",
+              "branch": false,
+              "name": "建立故事",
+              "action": "从「故事上下文 → 整理为故事」选取共享纪要和两次发布，说明时区与结束日选择，明确引用原版和修复版。从「按场景 → 产品地图」回看",
+              "expect": "在故事板点「查看依据」可打开指定版本，返回原章节，未混入私人消息。",
+              "line": 159,
+              "old": {
+                "state": "部分验证",
+                "detail": "用知识接口保存一条共享纪要，明确引用两版。从故事逐个打开依据并返回原章节。未通过「整理为故事」表单创建。",
+                "line": 218
+              },
+              "current": {
+                "state": "通过",
+                "detail": "从知识库新建共享纪要，通过故事上下文选择纪要及两次发布，预览确认后共享。产品地图两次查看依据均命中原版本并返回同一章节。",
+                "line": 206
+              }
+            },
+            {
+              "id": "R13.2",
+              "branch": false,
+              "name": "回原讨论",
+              "action": "在原工作卡、PM 收件箱和工作台回查",
+              "expect": "同一主任务能找到时区答复、首版缺陷、修复输出和正式审核。Bots 提醒已阅与 PM 通知已读彼此独立。",
+              "line": 160,
+              "old": {
+                "state": "部分验证",
+                "detail": "从工作卡可回原消息，收件箱能回时区评论，工作台可回查两次交付和审核。Bots 交付页仍为空，未独立完成风险提醒与 PM 已读状态的交叉验证。",
+                "line": 219
+              },
+              "current": {
+                "state": "通过",
+                "detail": "从工作卡经网关在内嵌 PM 打开原任务，两版和答复可见。巡检产生一条修订变化提醒，标为已阅后 PM 的一条已读时间和一条未读状态均未变化。",
+                "line": 207
+              }
+            },
+            {
+              "id": "R13.3",
+              "branch": false,
+              "name": "复查页面",
+              "action": "在独立 PM 与 Paseo 内嵌页重开主任务，分别用桌面及 390 px 窄屏检查列表、对话、补测与历史返回",
+              "expect": "编号、版本、选中项一致，关键按钮可达，关闭标签不终止会话。",
+              "line": 161,
+              "old": {
+                "state": "部分验证",
+                "detail": "独立 PM 和内嵌 PM 都能重开任务和成果。390 px 列表无横向溢出，核对历史首版时两端都提示已过期。未在两端完整重复补测、关标签和对话接续。",
+                "line": 220
+              },
+              "current": {
+                "state": "通过",
+                "detail": "独立与内嵌 PM 在桌面及 390 像素检查列表、评论、补测草稿和历史返回。四次均回原时区答复。关闭并重开空闲会话仍有历史，未测生成中关页。",
+                "line": 208
+              }
+            },
+            {
+              "id": "R13.4",
+              "branch": true,
+              "name": "跨设备接续",
+              "action": "在已授权手机打开指定版本通知，核对旧版后用接续链接回桌面",
+              "expect": "能回原证据和评论。分别记录浏览器窄屏、Electron、iOS 和 Android 的实际结果，真机冷启动与推送单列。",
+              "line": 162
+            },
+            {
+              "id": "R13.5",
+              "branch": true,
+              "name": "撤权复查",
+              "action": "在隔离项目移除测试读者权限，再从旧链接打开项目、任务和附件",
+              "expect": "原内容不可再读，旧页面不继续提交。恢复权限后重新核对范围。",
+              "line": 163
+            },
+            {
+              "id": "R13.6",
+              "branch": false,
+              "name": "清理本轮配置",
+              "action": "停用本轮创建的定时任务、事件入口和自动规则，核对在途运行，撤销专用测试连接与临时授权",
+              "expect": "再查执行历史无意外派发，其他人的配置未动，本轮证据和遗留问题已登记。",
+              "line": 164,
+              "old": {
+                "state": "通过",
+                "detail": "暂停两种计划，撤销只读连接至 r3，取消未结束的团队目标。12 个会话均空闲，随后回收测试主机、服务和数据库。原开发栈仍可用。",
+                "line": 221
+              },
+              "current": {
+                "state": "通过",
+                "detail": "PM 计划和 Bot 计划已暂停，移除临时巡检，连接撤销至 r3。主机 13 个会话中 10 个关闭、3 个空闲。测试进程、库和主机已回收。",
+                "line": 209
+              }
+            },
+            {
+              "id": "R13.7",
+              "branch": false,
+              "name": "注销并复核",
+              "action": "退出测试账号，重新打开受保护链接",
+              "expect": "需重新登录，私有内容不再显示。另查主机，确认没有遗漏的测试会话或后台工作。",
+              "line": 165,
+              "old": {
+                "state": "通过",
+                "detail": "分别在两个本地浏览器入口注销，重开受保护链接均要求登录且不显示任务。用原会话回查返回 401。",
+                "line": 222
+              },
+              "current": {
+                "state": "通过",
+                "detail": "分别注销审核人和负责人，重新打开受保护链接都出现登录页，未显示任务。旧会话请求返回 401。",
+                "line": 210
+              }
+            }
+          ],
+          "sections": {
+            "R1": "注册与登录",
+            "R2": "设置 Agent",
+            "R3": "发起和恢复对话",
+            "R4": "建立 PM 项目",
+            "R5": "建立任务列表",
+            "R6": "修改任务与协作",
+            "R7": "连接 GitHub 与核对 PR",
+            "R8": "创建 Bots 和团队",
+            "R9": "派工与处理收件箱",
+            "R10": "配置和运行自动化",
+            "R11": "搭建 Workbench 并核查首版",
+            "R12": "返工复验与正式审核",
+            "R13": "回查与收尾"
+          },
+          "history": {
+            "title": "统一验收标准 v1",
+            "localDay": "2026-12-30",
+            "baseline": "105d53142",
+            "scope": "工作树含并行改动。上轮记录摘录，未重新读取当前部署。",
+            "bindings": { "PM": "6b8cb61e", "Bots": "5095363", "Node": "24.21.0" },
+            "smoke": [
+              {
+                "id": "G01",
+                "kind": "scripted-bots-control",
+                "steps": ["parallel", "waiting", "returned", "retest", "completed"],
+                "attempts": 7,
+                "final": "completed",
+                "spentUsd": 0.005699999999999999,
+                "priceSource": "synthetic",
+                "missingCost": false,
+                "sha256": "62b24226b433457b3fde7ac9abb8e599e136a01ff9fd7e3ce59489d22c88b9ba"
+              },
+              {
+                "id": "G02",
+                "kind": "scripted-bots-control",
+                "steps": ["unknown", "completed"],
+                "attempts": 2,
+                "final": "completed",
+                "spentUsd": 0.0021,
+                "priceSource": "synthetic",
+                "missingCost": false,
+                "sha256": "375a6c83be4d684345db1e275b9a0e02b6c8acc53ebd2c36cd446544ec888745"
+              },
+              {
+                "id": "G03",
+                "kind": "scripted-bots-control",
+                "steps": ["missing"],
+                "attempts": 1,
+                "final": "attention",
+                "spentUsd": null,
+                "priceSource": "synthetic",
+                "missingCost": true,
+                "sha256": "96452ab4b9ecac86cd6613f475db1d18bb3866e12f92c8a17eacdcc075cb2385"
+              },
+              {
+                "id": "G04",
+                "kind": "scripted-bots-control",
+                "steps": ["paused", "changed"],
+                "attempts": 2,
+                "final": "attention",
+                "spentUsd": 0.0021,
+                "priceSource": "synthetic",
+                "missingCost": false,
+                "sha256": "1ec98df9a69fee8a5ce162983e1f22871dbf57fc5fba4d4ac9321310dcca52fb"
+              },
+              {
+                "id": "G05",
+                "kind": "scripted-bots-control",
+                "steps": ["rejected"],
+                "attempts": 6,
+                "final": "attention",
+                "spentUsd": 0.006299999999999999,
+                "priceSource": "synthetic",
+                "missingCost": false,
+                "sha256": "118fc07017e9323576c0e5797b2f1ff001fbc7e2f2188ca9c816196f6640641d"
+              },
+              {
+                "id": "G06",
+                "kind": "scripted-bots-control",
+                "steps": ["capped"],
+                "attempts": 2,
+                "final": "attention",
+                "spentUsd": 0.0021,
+                "priceSource": "synthetic",
+                "missingCost": false,
+                "sha256": "4644635c7ec8f2b8501cf61d91a6455032707a6c9a8e2d6eb02770a51a530cba"
+              }
+            ],
+            "lint": {
+              "designs/workbench/industry/r2-r6-blender.mjs": ["17:21"],
+              "designs/workbench/industry/shell.mjs": ["53:8"],
+              "designs/workbench/industry/r2.mjs": ["97:1"],
+              "designs/workbench/industry/r2-r6-editor.mjs": ["75:8"],
+              "designs/workbench/industry/r6.mjs": ["311:19"],
+              "designs/workbench/motion-study/director.mjs": ["57:28", "57:39"],
+              "designs/workbench/motion-study/renderer.mjs": [
+                "197:18",
+                "206:18",
+                "126:9",
+                "160:21"
+              ],
+              "designs/workbench/pen-spin/scheduler.mjs": ["13:17", "14:17", "15:17"],
+              "designs/workbench/motion-study/sheet.mjs": [
+                "137:10",
+                "79:13",
+                "80:5",
+                "81:5",
+                "82:5",
+                "85:13",
+                "143:20",
+                "143:53",
+                "152:65"
+              ],
+              "designs/workbench/industry/verify-ux.mjs": ["87:1"],
+              "designs/workbench/motion-study/board.mjs": [
+                "24:1",
+                "147:8",
+                "91:31",
+                "45:21",
+                "76:16",
+                "76:43",
+                "127:16",
+                "136:14",
+                "115:9",
+                "149:9",
+                "279:21",
+                "279:19",
+                "279:21",
+                "6:24",
+                "191:30",
+                "208:45"
+              ],
+              "designs/workbench/pen-spin/worker.mjs": ["18:6", "13:29"],
+              "designs/workbench/industry/sessions.mjs": ["69:77"],
+              "designs/workbench/industry/r5.mjs": ["252:1"],
+              "designs/workbench/industry/client.mjs": ["388:3", "299:11"],
+              "designs/workbench/industry/r1.mjs": ["265:1"],
+              "designs/workbench/industry/r7.mjs": ["226:6", "254:7"],
+              "designs/workbench/industry/r3.mjs": ["468:6"]
+            },
+            "summary": "Found 0 warnings and 50 errors.",
+            "typecheck": "> paseo@0.17.4 typecheck\n> @getpaseo/builtin-plugins@0.17.4 typecheck\n> tsgo -p tsconfig.json --noEmit\n> @getpaseo/expo-two-way-audio@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/highlight@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/plugin@0.17.4 typecheck\n> @getpaseo/plugin@0.17.4 typecheck:examples\n> @getpaseo/protocol@0.17.4 pretypecheck\n> @getpaseo/protocol@0.17.4 generate:validators\n> node scripts/generate-validation-aot.mjs\n> @getpaseo/protocol@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/client@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/account-client@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/server@0.17.4 typecheck\n> tsgo -p tsconfig.server.typecheck.json --noEmit\n> @getpaseo/app@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/relay@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/website@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/desktop@0.17.4 typecheck\n> tsgo --noEmit -p tsconfig.json\n> @getpaseo/cli@0.17.4 typecheck\n> tsgo --noEmit\n> @getpaseo/pm-integration@0.17.4 typecheck\n> tsc -p tsconfig.json --noEmit",
+            "docs": "PM contract is current: 209 operations, 193 paths, 728324eb965e.\nChecked 5 developer references.\nError: bots.md invalid anchor ../qa-evidence/bots-collaboration/main-page/index.html#team\nbots.md invalid anchor ../qa-evidence/bots-collaboration/main-page/index.html#answer\nbots.md invalid anchor ../qa-evidence/bots-collaboration/main-page/index.html#start",
+            "links": { "files": 14, "added": 84, "local": 796, "missing": 0 },
+            "review": [
+              "通用模板 2 criteria → checklist, task brief, review page, core projection agree, stale revision refused",
+              "周报样例 4 criteria → checklist, task brief, review page, core projection agree, stale revision refused",
+              "Workbench · recorded, conflict, failed, stale, missing file, same version twice, unsupported field and inconclusive checked",
+              "Independent review · matching runs, missing test, stale commit, same model and conflicting claim checked"
+            ],
+            "ui": {
+              "browser": "Chrome 138.0.7204.92",
+              "viewport": "1440 × 900",
+              "original": ["1B", "2B", "3B"],
+              "current": ["1A", "2B", "3B"],
+              "matched": "移动端开发",
+              "favorites": [true, false, false],
+              "scenes": { "team": "R3 群聊分工", "answer": "R5 待答问题", "start": "R1 新会话" }
+            }
+          },
+          "displays": [
+            {
+              "post": "55587ba2-233e-4fed-96f2-1053b1b11714",
+              "buildId": "3f1fffaa-edb0-4a03-ba8d-32fd8bd143c8",
+              "outputId": "616afa34-eda9-4842-ac9a-54d773c56f1a",
+              "evidence": "40775f7c-973c-4530-8a1f-6fb41f7e79eb",
+              "passed": false,
+              "buildHash": "25df0a6f2848611f151b2b3db45968b593416f452ab838bb7f9fa2e56257a08f",
+              "outputHash": "b10d5368da39b92a937b2651b6ba5c300f206aafade5402aee351f67e4ca9974"
+            },
+            {
+              "post": "713d227c-2c83-4679-8348-a086539242ac",
+              "buildId": "1507a196-7f28-4a8b-93c2-43c74a85d4e6",
+              "outputId": "3fecf717-5cae-4fc2-a523-faaaa57bb4a1",
+              "evidence": "25bb11d6-cda3-4973-bb28-4e8d45d6f591",
+              "passed": true,
+              "buildHash": "651cce66f2ee0b4defa6f8dd34f6000a699c628fbce968a34f62aa7fc11f9c55",
+              "outputHash": "711bacf6ca1441dbd43aa1415be7041ccbcc228df09a2b96fb19f2d5f84b8074"
+            }
+          ],
+          "pilot": {
+            "card": "87c4d696-b780-46b6-88b7-dd8c4574299a",
+            "revision": "95387df95798",
+            "runs": [
+              {
+                "role": "plan",
+                "id": "cac60a8f-1b1f-49e5-af31-5b54116108de",
+                "model": "qwen3:8b",
+                "startedAt": "2026-12-27T21:36:11.434Z",
+                "finishedAt": "2026-12-27T21:36:15.998Z",
+                "initial": "157132e1a3e3f5875d2b4938f78a445b9d6a8b62c907581784a66583483ae1d0",
+                "final": "157132e1a3e3f5875d2b4938f78a445b9d6a8b62c907581784a66583483ae1d0"
+              },
+              {
+                "role": "implement",
+                "id": "e64bdceb-19d5-43e9-91bf-d81701b2e7e0",
+                "model": "qwen3:8b",
+                "startedAt": "2026-12-27T21:36:16.970Z",
+                "finishedAt": "2026-12-27T21:36:45.261Z",
+                "initial": "157132e1a3e3f5875d2b4938f78a445b9d6a8b62c907581784a66583483ae1d0",
+                "final": "157132e1a3e3f5875d2b4938f78a445b9d6a8b62c907581784a66583483ae1d0"
+              },
+              {
+                "role": "verify",
+                "id": "17b98d41-8cf0-4f8b-aff6-e3f5015ac6c0",
+                "model": "Codex CLI",
+                "startedAt": "2026-12-27T21:36:46.193Z",
+                "finishedAt": "2026-12-27T21:37:00.396Z",
+                "initial": "157132e1a3e3f5875d2b4938f78a445b9d6a8b62c907581784a66583483ae1d0",
+                "final": "157132e1a3e3f5875d2b4938f78a445b9d6a8b62c907581784a66583483ae1d0",
+                "actual": {
+                  "exitCode": 1,
+                  "observation": {
+                    "expected": ["2024-02-29", "2024-03-01"],
+                    "actual": ["2024-02-29"],
+                    "checks": [true, false, true, true, false]
+                  }
+                }
+              },
+              {
+                "role": "implement",
+                "id": "93139699-c6f0-4c39-ac64-7b0a4e1c4787",
+                "model": "qwen3:8b",
+                "startedAt": "2026-12-27T21:37:01.532Z",
+                "finishedAt": "2026-12-27T21:37:15.343Z",
+                "initial": "157132e1a3e3f5875d2b4938f78a445b9d6a8b62c907581784a66583483ae1d0",
+                "final": "e17be3590183db2ae48eff8f824416c0428394ae31b2b2c1d64477e2be380a78"
+              },
+              {
+                "role": "verify",
+                "id": "93f8fef8-10e7-4fcf-a4db-25c506213a22",
+                "model": "Codex CLI",
+                "startedAt": "2026-12-27T21:37:16.171Z",
+                "finishedAt": "2026-12-27T21:37:28.462Z",
+                "initial": "e17be3590183db2ae48eff8f824416c0428394ae31b2b2c1d64477e2be380a78",
+                "final": "e17be3590183db2ae48eff8f824416c0428394ae31b2b2c1d64477e2be380a78",
+                "actual": {
+                  "exitCode": 0,
+                  "observation": {
+                    "expected": ["2024-02-29", "2024-03-01"],
+                    "actual": ["2024-02-29", "2024-03-01"],
+                    "checks": [true, true, true, true, true]
+                  }
+                }
+              },
+              {
+                "role": "report",
+                "id": "fcf3748b-2cf2-4a7a-bef6-79828c22c2a8",
+                "model": "qwen3:8b",
+                "startedAt": "2026-12-27T21:37:29.845Z",
+                "finishedAt": "2026-12-27T21:37:42.925Z",
+                "initial": "e17be3590183db2ae48eff8f824416c0428394ae31b2b2c1d64477e2be380a78",
+                "final": "e17be3590183db2ae48eff8f824416c0428394ae31b2b2c1d64477e2be380a78"
+              }
+            ],
+            "test": "bbb81e5b1611ee2e5863d36800c5870dd27405f930ec2569cc6fde0324077f17",
+            "events": [
+              "started",
+              "offered",
+              "running",
+              "planned",
+              "offered",
+              "running",
+              "completed",
+              "offered",
+              "running",
+              "failed",
+              "rework",
+              "offered",
+              "running",
+              "completed",
+              "offered",
+              "running",
+              "completed",
+              "offered",
+              "running",
+              "completed"
+            ],
+            "mutation": [
+              {
+                "exitCode": 0,
+                "observation": {
+                  "expected": ["2024-02-29", "2024-03-01"],
+                  "actual": ["2024-02-29", "2024-03-01"],
+                  "checks": [true, true, true, true, true]
+                }
+              },
+              {
+                "exitCode": 1,
+                "observation": {
+                  "expected": ["2024-02-29", "2024-03-01"],
+                  "actual": ["2024-02-29"],
+                  "checks": [true, false, true, true, false]
+                }
+              },
+              {
+                "exitCode": 0,
+                "observation": {
+                  "expected": ["2024-02-29", "2024-03-01"],
+                  "actual": ["2024-02-29", "2024-03-01"],
+                  "checks": [true, true, true, true, true]
+                }
+              }
+            ],
+            "html": "c80672b876cecad0e2909b4e4a0cc87e2e6c5f973692edc2d0c28726b0647f42"
+          },
+          "weekly": ["2024-02-29,设计评审,4", "2024-02-29,设计评审,4\n2024-03-01,跨月验证,6"],
+          "timing": [
+            {
+              "version": "before",
+              "continuous": 470,
+              "cold": 1059,
+              "warm": [
+                470, 34, 421, 65, 36, 458, 59, 31, 368, 65, 26, 373, 61, 29, 410, 70, 20, 352, 90,
+                23, 327, 53, 29, 447, 71, 23, 446, 81, 26, 480
+              ],
+              "startup": [
+                707, 54, 1273, 75, 58, 487, 1059, 59, 673, 96, 56, 602, 774, 57, 953, 107, 56, 704,
+                672, 54, 1037, 127, 39, 523, 718, 56, 474, 71, 54, 473
+              ]
+            },
+            {
+              "version": "after",
+              "continuous": 95,
+              "cold": 539,
+              "warm": [
+                54, 30, 89, 55, 24, 94, 48, 23, 92, 62, 20, 93, 37, 26, 73, 59, 24, 96, 48, 29, 95,
+                55, 23, 88, 37, 21, 69, 46, 20, 77
+              ],
+              "startup": [
+                88, 56, 108, 571, 43, 539, 68, 48, 213, 80, 45, 122, 79, 43, 218, 61, 62, 125, 80,
+                54, 227, 155, 37, 123, 73, 51, 108, 94, 57, 138
+              ]
+            }
+          ],
+          "context": {
+            "run": "2026-12-27 07:08–07:54",
+            "platform": "Chrome 138 / Linux / Node 24.21.0 / PostgreSQL 16 / Pi + Ollama qwen3:8b",
+            "versions": {
+              "paseo": "105d53142",
+              "pm": "6b8cb61e",
+              "bots": "5095363",
+              "workbench": "0.1.0 (uncommitted)"
+            },
+            "project": "PRJ-001",
+            "task": "TASK-001",
+            "criteria": [
+              "日期区间包含首尾两天",
+              "CSV 记录与页面一致",
+              "不包含次日记录",
+              "清空筛选可恢复全部记录"
+            ],
+            "approval": {
+              "submission": "370e01a9-9bd8-4463-bb99-79e445bf1b60",
+              "review": "fe0450e7-73a4-4665-b40e-e798db8cf653",
+              "submissionResult": "committed",
+              "reviewResult": "committed",
+              "reviewerIsAudit": true,
+              "approval": "passed",
+              "criteria": [
+                [
+                  "TASK-001-AC-1",
+                  "pass",
+                  ["1507a196-7f28-4a8b-93c2-43c74a85d4e6", "1683d877-5c4f-4ea2-b521-095b309ad94d"]
+                ],
+                [
+                  "TASK-001-AC-2",
+                  "pass",
+                  ["3fecf717-5cae-4fc2-a523-faaaa57bb4a1", "25bb11d6-cda3-4973-bb28-4e8d45d6f591"]
+                ],
+                [
+                  "TASK-001-AC-3",
+                  "pass",
+                  ["1507a196-7f28-4a8b-93c2-43c74a85d4e6", "13349335-b21d-4ccf-99f9-b17e80d611e9"]
+                ],
+                [
+                  "TASK-001-AC-4",
+                  "pass",
+                  ["1507a196-7f28-4a8b-93c2-43c74a85d4e6", "60a8cfcc-a902-44a8-8544-dceb65d12524"]
+                ]
+              ],
+              "revisions": [484730083, 2011610826],
+              "unchangedAfterCompletion": true,
+              "status": "done"
+            },
+            "control": {
+              "submission": "8cf4e787-5732-4ae5-bbb7-6534ec26e666",
+              "review": "2fa8e415-7365-4ac8-a54a-6ee1974afc04",
+              "statusOnly": true,
+              "stages": ["已验收", "已验收", "已完成 · 未签核"],
+              "revisions": [1697419955, 382497446, 1882481401],
+              "reviewPreserved": "passed"
+            }
+          }
+        }
+      </script>
+    </div>
+    <script>
+      (() => {
+        const root = document.getElementById("da-review");
+        const db = JSON.parse(root.querySelector("#da-model").textContent);
+        const { list, sections, pilot, history: prior, context: ctx } = db;
+        const first = pilot.runs[2],
+          fixed = pilot.runs[4];
+        const duration = (a, b) =>
+          ((Date.parse(b.finishedAt) - Date.parse(a.startedAt)) / 1000).toFixed(3);
+        const span = duration(pilot.runs[0], pilot.runs.at(-1));
+        const main = list.filter((i) => i.current);
+        const previous = main.filter((i) => i.old.state === "通过").length;
+        const passed = main.filter((i) => i.current.state === "通过").length;
+        const partial = main.filter((i) => i.current.state === "部分验证").length;
+        const blocked = main.filter((i) => i.current.state === "受阻").length;
+        const fresh = list.filter((i) => !i.current);
+        const phases = Object.keys(sections);
+        const byId = Object.fromEntries(list.map((i) => [i.id, i]));
+        const codeOf = (r) => r.id.split(".")[0];
+        const changeSet = main.filter((i) => i.current.state !== i.old.state);
+        const gaps = main.filter((i) => i.current.state !== "通过");
+        const top = ["R12.6", "R2.4", "R10.5", "R11.4", "R13.2", "R11.2"];
+        const changes = top
+          .map((key) => byId[key])
+          .filter((i) => changeSet.includes(i))
+          .concat(changeSet.filter((i) => !top.includes(i.id)));
+        const counts = {
+          change: changes,
+          open: gaps,
+          missing: fresh,
+          main,
+          ...Object.fromEntries(phases.map((key) => [key, list.filter((i) => codeOf(i) === key)])),
+        };
+        for (const [key, kind] of Object.entries({
+          good: "通过",
+          part: "部分验证",
+          block: "受阻",
+          bad: "失败",
+        })) {
+          counts[key] = main.filter((i) => i.current.state === kind);
+          if (!counts[key].length) delete counts[key];
+        }
+        counts.recovered = main.filter((i) => i.old.state === "失败" && i.current.state === "通过");
+        const perPage = 6;
+        const dimensions = [
+          "用户目标",
+          "体验步骤",
+          "正确结果",
+          "失败反例",
+          "原始证据",
+          "修复复验",
+          "版本历史",
+          "资源成本",
+        ];
+        const icons = [
+          "Box",
+          "Monitor",
+          "SquareCheckBig",
+          "Bug",
+          "FileSearch",
+          "RotateCcw",
+          "History",
+          "Clock3",
+        ];
+        const scopeNames = {
+          project: "项目总览",
+          task: "单项任务",
+          work: "工作台成果",
+          checks: "上轮验证",
+        };
+        const scopeIcons = {
+          project: "Layers3",
+          task: "ClipboardCheck",
+          work: "PanelsTopLeft",
+          checks: "ReceiptText",
+        };
+        const versions = [first.initial.slice(0, 8), fixed.initial.slice(0, 8)];
+        const choiceTitles = ["两天都显示", "导出与页面一致", "排除次日数据", "清空后恢复"];
+        const esc = (v) =>
+          String(v)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;");
+        const icon = (name) =>
+          `<svg class="da-icon" aria-hidden="true"><use href="#da-icon-${name}"></use></svg>`;
+        const tone = (s) =>
+          ({
+            通过: "pass",
+            已核对: "pass",
+            已恢复: "pass",
+            满足: "pass",
+            有记录: "pass",
+            有复验依据: "pass",
+            材料不全: "warn",
+            首版冲突: "fail",
+            待核对: "warn",
+            已验证: "pass",
+            已整理: "notice",
+            已观察: "notice",
+            失败: "fail",
+            未通过: "fail",
+            有线索: "notice",
+            未找到: "warn",
+            冲突: "fail",
+            受阻: "stop",
+            部分验证: "warn",
+            部分: "warn",
+            未计量: "warn",
+            缺少: "warn",
+            待复核: "warn",
+          })[s] || "idle";
+        const statusIcon = (s) =>
+          ({
+            notice: "FileSearch",
+            pass: "CircleCheck",
+            fail: "CircleX",
+            warn: "CircleDot",
+            stop: "CircleMinus",
+            idle: "CircleDashed",
+          })[tone(s)];
+        const status = (s) =>
+          `<span class="da-status da-${tone(s)}">${icon(statusIcon(s))}${esc(s)}</span>`;
+        const btn = (key, value, html, cls = "", picked, label) =>
+          `<button type="button" class="${cls}" data-act="${key}" data-key="${esc(value)}"${picked === undefined ? "" : ' aria-pressed="' + picked + '"'}${label ? ' aria-label="' + esc(label) + '"' : ""}>${html}</button>`;
+        const pickWithDraft = (field, value, options, label) =>
+          `<div class="da-pickset">${picker(field, value, options, label)}${btn("view", "paste", icon("ClipboardCheck") + "粘贴核对", "da-action")}</div>`;
+        const picker = (key, value, options, label) =>
+          `<label class="da-select"><select aria-label="${esc(label)}" data-field="${key}">${options.map(([id, s]) => `<option value="${esc(id)}" ${String(id) === String(value) ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>${icon("ChevronDown")}</label>`;
+        const range = (field, current, options, label) =>
+          `<div class="da-range" role="group" aria-label="${label}">${options.map(([id, text]) => btn(field, id, text, "", String(id) === String(current))).join("")}</div>`;
+        const title = (text, meta, extra = "") =>
+          `<div class="da-title"><div><h2>${esc(text)}</h2><div class="da-sub">${esc(meta)}</div></div>${extra}</div>`;
+        const dataLine = (label, html) =>
+          `<div class="da-dl"><span>${esc(label)}</span><div>${html}</div></div>`;
+        const raw = (label, value, expand = false) =>
+          `<details class="da-raw" ${expand ? "open" : ""}><summary>${icon("FileCode2")}${esc(label)}${icon("ChevronDown")}</summary><pre>${esc(typeof value === "string" ? value : JSON.stringify(value, null, 2))}</pre></details>`;
+        const frame = (summary, menu, mainView, label) =>
+          summary +
+          `<div class="da-frame"><div class="da-menu" role="region" aria-label="${label}">${menu}</div><article class="da-detail" aria-label="核对详情">${mainView}</article></div>`;
+        const labelBar = (id, name, state) =>
+          `<div class="da-detail-top"><div class="da-id">${esc(id)}</div>${status(state)}</div><h3>${esc(name)}</h3>`;
+        const smallTitle = (name, tail = "") =>
+          `<div class="da-minor"><strong>${esc(name)}</strong>${tail}</div>`;
+        const tag = (name) => `<span class="da-tag">${esc(name)}</span>`;
+        const trail = (text, follow = "") =>
+          `<div class="da-trail">${icon("GitBranch")}<div><strong>影响范围</strong><p>${esc(text)}</p>${follow}</div></div>`;
+        const grid = (rows) =>
+          `<div class="da-matrix">${rows.map(([s, value], i) => `<div> <span class="da-dimension">${icon(icons[i])}${dimensions[i]}</span>${status(s)}<span class="da-value">${esc(value)}</span></div>`).join("")}</div>`;
+        const diff = (before, after) =>
+          `<div class="da-pair">${[before, after].map(([label, state, text]) => `<section><div class="da-sub">${esc(label)} ${status(state)}</div><p>${esc(text)}</p></section>`).join("")}</div>`;
+        const subnav = (current, items) =>
+          `<div class="da-subnav" role="group" aria-label="查看维度">${items.map(([id, label]) => btn("view", id, label, "", id === current)).join("")}</div>`;
+        const compact = (key, current, options, label) =>
+          '<div class="da-compact">' + picker(key, current, options, label) + "</div>";
+        const action = (key, id, text, ico = "ArrowUpRight") =>
+          btn(key, id, esc(text) + icon(ico), "da-action");
+        const more = (body) => `<div class="da-actions">${body}</div>`;
+        const readLine = (file, source) =>
+          dataLine("记录位置", `<code>${esc(file)}</code> ${esc(source || "")}`);
+        const localFiles =
+          Boolean(root.closest("[data-dovspace-library]")) && location.protocol === "file:";
+        const sourceLink = (url, label) =>
+          localFiles
+            ? `<a class="da-origin-link" target="_blank" rel="noopener noreferrer" href="${url}">${esc(label)} ${icon("ArrowUpRight")}</a>`
+            : "";
+        const projectSources = {
+          "R2.4": [["R2.4-menu-back", "返回工作区"]],
+          "R10.5": [["R10.5-no-tick", "暂停期间零触发"]],
+          "R12.6": [
+            ["R12.6-control-before", "完成前"],
+            ["R12.6-control-after", "仅标记完成"],
+            ["R12.6-control-edited", "修改标准后"],
+          ],
+          "R13.2": [
+            ["R13.2-unread", "未读提醒"],
+            ["R13.2-seen", "标为已阅后"],
+          ],
+        };
+        function openSources(id) {
+          const links = projectSources[id] || [];
+          return links
+            .map(([file, label]) =>
+              sourceLink("../usage-mainline/retest/" + file + ".png", "浏览器实拍 · " + label),
+            )
+            .join("");
+        }
+        const modelReceipt = () => raw("核查回执 · receipt.json", pilot);
+        const checks = lastRound();
+        const defaults = {
+          scope: "project",
+          filter: "change",
+          feature: "R12.6",
+          task: "pilot",
+          criterion: 1,
+          work: "pilot",
+          period: "both",
+          selection: "weekly",
+          useTask: true,
+          useRun: true,
+          view: "result",
+        };
+        const state = { ...defaults };
+        const returnStack = [];
+        const rootView = root.querySelector(".da-content");
+        const nav = root.querySelector(".da-nav");
+        const source = root.querySelector("#da-origin");
+        const notice = root.querySelector(".da-announce");
+        const menuEntry = (field, key, label, line, selected, side = "") =>
+          btn(
+            field,
+            key,
+            `<span class="da-row-copy"><strong>${esc(label)}</strong><span>${line}</span></span>${side}${icon("ChevronRight")}`,
+            "da-entry",
+            selected,
+          );
+        const statusPair = (i) => {
+          if (!i.current) return tag(i.branch ? "分支" : "新增主线");
+          if (i.current.state === i.old.state) return status(i.current.state);
+          return `<span class="da-switch">${status(i.old.state)}${icon("ArrowRight")}${status(i.current.state)}</span>`;
+        };
+        const focusTitle = {
+          "R12.6": "完成任务后保留原签核",
+          "R10.5": "保存暂停计划不触发执行",
+          "R2.4": "从 Agent Chat 返回 PM",
+          "R7.3": "验证 GitHub 只读连接",
+          "R7.5": "核对远端 PR 状态",
+          "R10.1": "创建 PR 检查规则",
+          "R10.2": "试跑已验证的规则",
+          "R11.4": "发布工作台展示",
+          "R11.5": "复现首版导出漏日",
+          "R12.1": "在原工作卡上安排返工",
+          "R3.7": "从 PM 页面发起对话",
+        };
+        const functionName = (i) => focusTitle[i.id] || i.name;
+        const groups = {
+          R1: [
+            "新成员能进入正确的工作区，退出后不再看到私人内容。",
+            "登录和成员授权决定后续项目、附件和会话的可见范围。",
+            ["R4.6", "R13.7"],
+          ],
+          R2: [
+            "开发者能从项目进入正确的 Agent 会话并继续工作。",
+            "主机、会话和页面入口发生变化时，需要复查原工作区和对话的归属。",
+            ["R3.4", "R9.3"],
+          ],
+          R3: [
+            "切换、重连或中止对话后，用户能分清已执行的内容和草稿。",
+            "恢复出错可能重复执行指令，或把草稿送入另一段对话。",
+            ["R2.4", "R9.5"],
+          ],
+          R4: [
+            "把人、执行位置和共享资料限定在授权项目。",
+            "项目归属和访问范围会影响任务分派、知识引用与执行目录。",
+            ["R5.2", "R9.3"],
+          ],
+          R5: [
+            "让一项需求变成可分配、可复核的任务。",
+            "范围和依赖会改变后续执行顺序。跨视图操作后还要查回原任务。",
+            ["R6.4", "R9.2"],
+          ],
+          R6: [
+            "协作者依据最新的要求和讨论继续开发。",
+            "要求变化可能使会话简报、历史测试和原验收失效。",
+            ["R9.3", "R12.5"],
+          ],
+          R7: [
+            "从任务查明代码改动、远端检查和评审是否对应同一提交。",
+            "连接范围变动会影响 PR 读取和依赖该连接的规则。",
+            ["R7.5", "R10.1"],
+          ],
+          R8: [
+            "不同助手能在约定范围内分工，并保持各自上下文。",
+            "成员、模型和角色变化会影响派工与独立核查。",
+            ["R9.2", "R12.1"],
+          ],
+          R9: [
+            "把讨论交给正确的执行者，让答复回到原工作。",
+            "身份或工作卡绑定变化会影响后续派工、提醒和复验。",
+            ["R11.4", "R12.1"],
+          ],
+          R10: [
+            "规则只在授权的时点和范围内执行一次。",
+            "触发、暂停和恢复的变化可能造成重复派工、写入和费用。",
+            ["R9.5", "R13.6"],
+          ],
+          R11: [
+            "验收人能试用实际成果并指出哪一项不符合要求。",
+            "切换版本后要检查原件、证据和补测单是否仍指向同一版。",
+            ["R12.1", "R12.3"],
+          ],
+          R12: [
+            "修复交给另一位核查人验证，保留原失败和决定。",
+            "候选版本、签核和完成状态会影响交付回查与项目回顾。",
+            ["R13.1", "R13.2"],
+          ],
+          R13: [
+            "从原讨论或回顾查到当时的交付，结束后收回临时权限。",
+            "清理与撤权会影响链接、通知和仍在运行的计划。",
+            ["R4.6", "R10.4"],
+          ],
+        };
+        const focus = {
+          "R12.6": [
+            "审核人完成任务后，仍能确认签过哪一版。",
+            "只改变完成状态时保留签核。修改验收标准后旧审核仅供回查，新版需要重新审核。",
+            ["R12.5", "R13.1", "R13.2"],
+            "完成任务后，工作台把已通过的提交显示成了「未签核」。",
+            "完成后仍显示「已验收」。再改验收标准，当前版本显示「已完成 · 未签核」。",
+          ],
+          "R2.4": [
+            "在项目和对话之间切换，回到原处并保留未发草稿。",
+            "菜单返回和未发草稿都受路由变化影响。还应检查从项目页面直接发起的会话。",
+            ["R3.4", "R3.7"],
+            "从菜单进入 Agent Chat 后，两次返回 PM 都出现 404。",
+            "带或不带返回地址都回到原工作区。取消离开后草稿仍在。",
+          ],
+          "R10.5": [
+            "配置计划时不会意外启动助手。",
+            "保存、启用与暂停决定是否产生额外执行。试跑与定时运行需要不同回执。",
+            ["R10.6", "R13.6"],
+          ],
+          "R2.5": [
+            "安装后能在宿主打开插件，对照来源和实际运行版本。",
+            "安装成功还要检查同一个运行实例能否打开 PM、Bots 和会话任务面板。",
+            ["R8.1", "R9.3"],
+          ],
+          "R5.2": [
+            "负责人保存后的主任务可以从原项目找回，重试不会重复创建。",
+            "新任务的修订用于简报和工作台定位。重复创建会造成执行和成果分散。",
+            ["R6.4", "R11.1"],
+          ],
+          "R6.1": [
+            "协作者能识别验收要求何时更新，避免沿用历史结论。",
+            "条目顺序或内容变化后重新核对编号、简报和旧证据。",
+            ["R6.4", "R12.5", "R12.6"],
+          ],
+          "R7.2": [
+            "按仓库限定只读连接，确认哪些权限已经生效。",
+            "保存不代表连接验证通过。依赖身份验证的远端检查和规则都应继续显示缺口。",
+            ["R7.3", "R7.5", "R10.1"],
+          ],
+          "R7.5": [
+            "能分清公开 PR 信息与当前项目连接实际取到的检查。",
+            "没有插件身份回执时，公开快照不能作为自动化通过的证明。",
+            ["R7.3", "R10.2"],
+          ],
+          "R8.3": [
+            "核查人需要明确职责和可用工具，且不能改动候选。",
+            "助手角色和权限会影响是否能做独立复验。需要核对实际可见的工具。",
+            ["R8.4", "R9.2", "R12.1"],
+          ],
+          "R8.4": [
+            "在正确的项目会话里询问助手，并保留彼此独立的草稿。",
+            "仅答对一条标准不足以证明助手理解完整要求。建议再查四条和缺年份输入。",
+            ["R6.4", "R9.4", "R12.1"],
+          ],
+          "R10.1": [
+            "使用已经验证的只读连接创建 PR 检查规则。",
+            "连接未就绪时，草稿可以保留，试运行与自动执行无法据此确认。",
+            ["R7.3", "R10.2"],
+          ],
+          "R10.2": [
+            "规则试跑后能回查目标 PR、执行结果和未覆盖范围。",
+            "没有真实试跑回执，不能确认规则读取到了当前提交或生成过提醒。",
+            ["R10.1", "R7.5"],
+          ],
+          "R11.2": [
+            "按任务安排检查面板，切换项目时保留各自布局。",
+            "面板组合需要复查任务切换、窄屏操作和刷新恢复。",
+            ["R11.1", "R13.3"],
+          ],
+          "R11.4": [
+            "验收人可以打开一份固定版本，看到它引用的构建和输出。",
+            "首版展示是补测和两版对照的来源。后续发布不得覆盖首版原件。",
+            ["R11.5", "R11.6", "R12.2"],
+          ],
+          "R13.1": [
+            "从产品故事中回查当时的选择和实际结果。",
+            "故事引用的版本要固定，原文件不可见时不能静默替换。",
+            ["R12.2", "R13.5"],
+          ],
+          "R13.2": [
+            "在原讨论、工作台和收件箱找回答复与对应版本。",
+            "一个入口标为已阅，不应使其他人的待答项消失。",
+            ["R9.4", "R13.3"],
+          ],
+          "R13.3": [
+            "从独立与内嵌入口都能回到原来的任务和评论位置。",
+            "路由、视口或历史页改变时要验证选中项、补测草稿和返回位置。",
+            ["R2.4", "R3.7", "R13.4"],
+          ],
+          "R7.3": [
+            "确认项目能否在获准的仓库范围内读取 PR。",
+            "缺少验证过的连接，不能确认远端检查，也不能完成依赖该连接的规则试跑。",
+            ["R7.2", "R7.5", "R10.2"],
+          ],
+          "R3.7": [
+            "从当前项目发起对话，回来时不丢页面位置。",
+            "新入口需要单独核查页面来源、后台答复以及前后两段对话的边界。",
+            ["R2.4", "R3.4", "R13.3"],
+          ],
+          "R11.5": [
+            "让验收人识别页面和导出内容不一致的地方。",
+            "成功发现漏日说明核对流程有效。首版 CSV 仍然有缺陷，需补测并返工。",
+            ["R11.6", "R12.3"],
+          ],
+          "R12.1": [
+            "原作者接到反例后修复，另一位助手用同一条检查复验。",
+            "12 月 28 日另有一次隔离试点。它能补充方法证据，但不会改写本轮结果。",
+            ["R11.6", "R12.3"],
+          ],
+        };
+
+        function projectHeader() {
+          const steps = [
+            [passed, "通过", "good"],
+            [partial, "部分验证", "part"],
+            [blocked, "受阻", "block"],
+            [main.length - passed - partial - blocked, "失败", "bad"],
+          ].filter((row) => row[0] > 0);
+          return `<div class="da-project-info">
+      <div class="da-run">
+        <div class="da-sub">Dovspace 使用主线 · 隔离复测</div>
+        <div class="da-figure"><b>${passed}</b><span>/ ${main.length} 项通过</span><em>+${passed - previous}</em></div>
+      </div>
+      <div class="da-summary">
+        <div class="da-bar-head">
+          <span>12 月 26 日首测 ${previous} 项通过 ${icon("ArrowRight")} 12 月 27 日复测</span>
+          ${btn("view", state.view === "coverage" ? "result" : "coverage", icon("ListChecks") + (state.view === "coverage" ? "返回逐项查看" : "核对全部 " + list.length + " 项"), "da-link")}
+        </div>
+        <div class="da-bar" aria-hidden="true">${steps.map(([n, , name]) => `<span class="da-${name}" style="flex:${n}"></span>`).join("")}</div>
+        <div class="da-key">${steps.map(([n, text, name]) => btn("filter", name, `<i class="da-${name}"></i>${text} ${n}`, "", name === state.filter)).join("")}</div>
+      </div>
+    </div>`;
+        }
+        function coverage() {
+          const branches = fresh.filter((i) => i.branch).length;
+          const extra = fresh
+            .filter((i) => !i.branch)
+            .map((i) => i.id)
+            .join("、");
+          const rows = [
+            [
+              phases.length + " 组功能",
+              "按使用场景整理目标。项目走查与单项任务的范围分开统计。",
+              "R1",
+              "从注册开始",
+            ],
+            [
+              list.filter((i) => i.action).length + " 项有操作",
+              "操作清单包含主线和分支。步骤齐全不能证明已经执行。",
+              "R11",
+              "看工作台操作",
+            ],
+            [
+              list.filter((i) => i.expect).length + " 项有判据",
+              "每个条目都有预期。缺少本轮记录的项目不能沿用其他版本结论。",
+              "missing",
+              "查覆盖缺口",
+            ],
+            [
+              counts.recovered.length + " 项由失败转通过",
+              "完成后签核消失、返回 PM 出错、暂停计划提前执行，均留有首测记录。",
+              "recovered",
+              "看首测失败",
+            ],
+            [
+              main.length + " 项有两轮记录",
+              branches +
+                " 项分支及 " +
+                extra +
+                " 未纳入该轮。清单和记录按编号关联，当前构建仍需单验。",
+              "main",
+              "看全部主线",
+            ],
+            [
+              gaps.length + " 项未完全通过",
+              "需核对 GitHub 授权、助手日期理解和同卡返工。优先处理会阻塞后续工作的连接。",
+              "open",
+              "看待补验",
+            ],
+            [
+              changes.length + " 项结论变化",
+              "首测 " +
+                previous +
+                " 项通过，复测 " +
+                passed +
+                " 项通过。状态变化不等于每项都修改了代码。",
+              "change",
+              "看版本变化",
+            ],
+            [
+              "单项费用未知",
+              "主线没有逐项账单。12/28 单独试点有派工和用时，完整模型费用未知。",
+              "pilot",
+              "看试点用时",
+            ],
+          ];
+          return (
+            projectHeader() +
+            `<section class="da-coverage"><h3>项目材料覆盖了哪些维度？</h3>
+      <p class="da-sub">当前清单 ${list.length} 项 · 按编号对应 12/26 和 12/27 的隔离验证记录</p>
+      ${rows
+        .map(
+          ([value, label, key, name], i) => `<div>
+        <span class="da-dimension">${icon(icons[i])}${dimensions[i]}</span>
+        <strong class="da-now">${esc(value)}</strong><span class="da-impact">${esc(label)}</span>
+        ${btn(key === "pilot" ? "time" : "filter", key, name + icon("ChevronRight"), "da-hop")}
+      </div>`,
+        )
+        .join("")}</section>`
+          );
+        }
+        function impact(item) {
+          const info = focus[item.id] || groups[codeOf(item)];
+          const next = info[2].filter((id) => id !== item.id && byId[id]);
+          const rel = next
+            .map((id) =>
+              btn(
+                "jump",
+                id,
+                `<span>${id}</span> ${esc(byId[id].name)}${icon("ChevronRight")}`,
+                "da-hop",
+              ),
+            )
+            .join("");
+          return trail(info[1], `<div class="da-related"><span>建议复查</span>${rel}</div>`);
+        }
+        function projectDetail(item) {
+          const info = focus[item.id] || groups[codeOf(item)];
+          const stage = codeOf(item);
+          const { id, old, current } = item;
+          const live = current?.state || "未纳入";
+          const head =
+            labelBar(id + "  /  " + sections[stage], functionName(item), live) +
+            `<p class="da-intent">${esc(info[0])}</p>` +
+            subnav(state.view, [
+              ["result", "变化与影响"],
+              ["audit", "八维核对"],
+              ["proof", "实测依据"],
+            ]);
+          if (state.view === "audit") return head + projectMatrix(item, info, live);
+          if (state.view === "proof") return head + projectEvidence(item);
+          const compare = current
+            ? diff(
+                ["12/26 首测", old.state, info[3] || old.detail],
+                ["12/27 复测", live, info[4] || current.detail],
+              )
+            : `<div class="da-record"><b>${item.branch ? "分支检查" : "本轮之外的主线项"}</b><p>12 月 27 日的 64 项中没有这条记录。是否在其他版本验证过仍需查证。</p></div>${dataLine("体验步骤", esc(item.action))}`;
+          let target = "";
+          if (id === "R12.1") target = action("task", "pilot", "看 12/28 单项复验");
+          else if (stage === "R11" || stage === "R12")
+            target = action("task", "trial", "查看隔离任务");
+          return (
+            head +
+            compare +
+            dataLine("验收标准", esc(item.expect)) +
+            impact(item) +
+            more(
+              action("view", "proof", current ? "查看实测记录" : "查看清单来源", "FileText") +
+                target,
+            )
+          );
+        }
+
+        function projectMatrix(item, info, live) {
+          const { old, current } = item;
+
+          const failed = old?.state === "失败";
+          return grid([
+            ["已整理", info[0]],
+            ["有记录", item.action],
+            ["有记录", item.expect],
+            [
+              failed ? "有记录" : "待核对",
+              failed ? old.detail : "本轮记录未单列可稳定重现的失败样本。",
+            ],
+            [current ? "有记录" : "缺少", current?.detail || "该轮没有这项的实测记录。"],
+            [
+              live,
+              current
+                ? "仅代表隔离构建。" +
+                  (live === "受阻" ? "需解除阻塞再重验。" : "变更后按本项判据另行核对。")
+                : "按本项操作在目标版本补测。",
+            ],
+            [
+              old ? "有记录" : "缺少",
+              old ? "12/26 " + old.state + " → 12/27 " + live : "无本轮可比版本。",
+            ],
+            ["未计量", "现有记录没有单项耗时、Token 和费用。"],
+          ]);
+        }
+        function projectEvidence(item) {
+          const { id, old, current } = item;
+
+          return (
+            dataLine("体验步骤", esc(item.action)) +
+            dataLine("通过条件", esc(item.expect)) +
+            (current
+              ? `<div class="da-record"><b>12/27 · 复测原文</b><p>${esc(current.detail)}</p></div>
+         <div class="da-record"><b>12/26 · 首测原文</b><p>${esc(old.detail)}</p></div>
+         ${dataLine("复测环境", esc(ctx.platform))}
+         ${readLine("docs/qa-evidence/usage-mainline/", "两轮 README.md 第 " + old.line + "、" + current.line + " 行")}
+         ${raw("来源与版本 · " + id, { id, initial: old, retest: current, run: ctx.run, versions: ctx.versions })}`
+              : `<div class="da-record">本项没有该轮回执。当前清单仅描述要验证的动作。</div>`) +
+            (id === "R12.6" ? raw("对照任务 · 状态与修订", ctx.control) : "") +
+            readLine("docs/developer/usage-checklist.md", "第 " + item.line + " 行") +
+            openSources(id)
+          );
+        }
+
+        function project() {
+          if (state.view === "coverage") return coverage();
+          const opts = [
+            ["change", "变化项 · " + changes.length],
+            ["open", "待补验 · " + gaps.length],
+            ["missing", "未纳入 · " + fresh.length],
+            ["main", "全部主线 · " + main.length],
+          ];
+          for (const [key, label] of Object.entries({
+            good: "通过",
+            part: "部分验证",
+            block: "受阻",
+            bad: "失败",
+            recovered: "修复回归",
+          })) {
+            if (counts[key]) opts.push([key, label + " · " + counts[key].length]);
+          }
+          for (const key of phases) opts.push([key, key + " " + sections[key]]);
+          const items = counts[state.filter];
+          const chosen = items.find((i) => i.id === state.feature) || items[0];
+          const pg = Math.floor(items.indexOf(chosen) / perPage),
+            pages = Math.ceil(items.length / perPage);
+          const pager =
+            pages > 1
+              ? `<div class="da-pager">${btn("page", -1, icon("ChevronLeft"), "da-square", undefined, "上一页")}
+      <span>${pg + 1} / ${pages}</span>${btn("page", 1, icon("ChevronRight"), "da-square", undefined, "下一页")}</div>`
+              : "";
+          const m = `${returnStack.length ? btn("back", "", icon("ArrowLeft") + "返回 " + returnStack.at(-1).id, "da-carry da-link") : ""}<div class="da-list-title">${picker("filter", state.filter, opts, "选择核查范围或功能组")}${pager}</div>
+      ${compact(
+        "feature",
+        chosen.id,
+        items.map((r) => [r.id, r.id + " " + functionName(r)]),
+        "核查项",
+      )}
+      <div class="da-list">${items
+        .slice(pg * perPage, (pg + 1) * perPage)
+        .map((item) =>
+          menuEntry(
+            "feature",
+            item.id,
+            functionName(item),
+            `<span class="da-code">${item.id}</span> ${statusPair(item)}`,
+            chosen === item,
+          ),
+        )
+        .join("")}</div>
+      <div class="da-list-footer">${btn("filter", state.filter === "missing" ? "change" : "missing", state.filter === "missing" ? "返回变化项" : `另有 ${fresh.length} 项未纳入复测` + icon("ArrowUpRight"), "da-link")}</div>`;
+          return frame(projectHeader(), m, projectDetail(chosen), "功能核查清单");
+        }
+
+        const workspaceSources = [
+          ["pilot", "TASK-060 · 返工与复验"],
+          ["trial", ctx.task + " · 隔离周报任务"],
+        ];
+
+        const basePath = "docs/qa-evidence/r121/";
+        const taskExpect = [
+          "按上海自然日选取 2024 年 2 月 29 日至 3 月 1 日。两天各一行，按日期排列。",
+          "导出 CSV。日期、任务、工时和行序与页面逐行一致，包含所选结束日。",
+          "选择跨月的前两天。页面和文件均不应出现 3 月 2 日的下周计划。",
+          "清空日期筛选，页面恢复原有三行，仍能再次选择日期范围。",
+        ];
+        const taskImpacts = [
+          "筛选决定页面可见行，也决定下游导出的输入。换时区或改筛选时，复查单日和跨月两种范围。",
+          "样本中补回 3 月 1 日的 6 小时，合计从 4 小时恢复到 10 小时。依赖该 CSV 的汇总需要重算。",
+          "如果多带入次日数据，选区会多出 2 小时。需复查按日汇总以及边界日期。",
+          "清空后再选一天，检查旧条件是否残留，避免下一次导出仍沿用上次日期。",
+        ];
+        const taskNext = [
+          "两天分别出现",
+          "逐行一致，单日也要有结果",
+          "范围外记录为零",
+          "清空后恢复三行",
+        ];
+        const readouts = [
+          ["两个目标日期各有一行", "2 月 29 日和 3 月 1 日各一行"],
+          ["仅 2 月 29 日，文件少了 6 小时", "两行齐全，工时依次为 4 和 6"],
+          ["没有 3 月 2 日", "没有 3 月 2 日，工时未多计"],
+          ["清空后显示三行", "恢复三行，日期顺序一致"],
+        ];
+        function trialResult(isPilot, index, side) {
+          if (isPilot)
+            return [first, fixed][side].actual.observation.checks[index] ? "通过" : "失败";
+          if (!side) return ["已观察", "失败", "已观察", "待核对"][index];
+          const record = ctx.approval.criteria[index];
+          return record[1] === "pass" ? "通过" : "待复核";
+        }
+        function costs(isPilot) {
+          if (!isPilot) return "没有按此任务归集耗时和模型费用。";
+          return `${pilot.runs.length} 次派工 · ${span} 秒 · 费用未知`;
+        }
+        function csvView(index) {
+          const rows = db.weekly[index];
+          return raw(
+            (index ? "fixed" : "first") +
+              ".csv · " +
+              rows.split(String.fromCharCode(10)).length +
+              " 行",
+            rows,
+            true,
+          );
+        }
+        function timeLabel(value) {
+          return new Date(Date.parse(value) + 8 * 3600000).toISOString().slice(11, 19);
+        }
+        function runLog() {
+          const actions = ["拆分工作", "首版交付", "独立核查", "修复边界", "再次核查", "汇报结果"];
+          return (
+            smallTitle("同一工作卡的 6 次派工", tag("上海时间")) +
+            `<div class="da-runs">${pilot.runs
+              .map(
+                (
+                  r,
+                  i,
+                ) => `<div><time>${timeLabel(r.startedAt)}</time><b>${actions[i]}</b><span>${esc(r.model)}</span>
+      <span>${r.actual ? status(r.actual.exitCode ? "失败" : "通过") : esc(duration(r, r) + " s")}</span><code>${r.id.slice(0, 8)}</code></div>`,
+              )
+              .join("")}</div>` +
+            dataLine("时间与成本", esc(costs(true))) +
+            modelReceipt() +
+            sourceLink("../r121/receipt.json", "打开完整核查回执") +
+            sourceLink("../r121/weekly-replay.html", "查看周报返工回放")
+          );
+        }
+        function task() {
+          const isPilot = state.task === "pilot";
+          const index = state.criterion;
+          const summary = title(
+            "周报导出支持跨月日期范围",
+            isPilot
+              ? "12/28 · 同卡自动返工试点 · 独立核查通过，未做正式签核"
+              : "12/27 · 隔离 PM · 测试账号已审核，任务已完成",
+            pickWithDraft("task", state.task, workspaceSources, "选择任务"),
+          );
+          const menu =
+            compact(
+              "criterion",
+              index,
+              choiceTitles.map((name, i) => [i, "第 " + (i + 1) + " 条 · " + name]),
+              "验收标准",
+            ) +
+            smallTitle("验收标准", tag("4 条")) +
+            `<div class="da-list">${choiceTitles
+              .map((label, i) =>
+                menuEntry(
+                  "criterion",
+                  i,
+                  label,
+                  `<span class="da-code">第 ${i + 1} 条</span>${status(trialResult(isPilot, i, 1))}`,
+                  i === index,
+                ),
+              )
+              .join("")}</div>` +
+            `<div class="da-side-note"><b>${isPilot ? "同卡返工 1 次" : "独立测试账号签核"}</b>
+       <p>${isPilot ? "第 2 条有两个失败用例。四条标准和五个用例分别计数。" : "仅对这份隔离任务有效，不能沿用到 TASK-060。"}</p></div>`;
+          const earlier = trialResult(isPilot, index, 0);
+          const live = trialResult(isPilot, index, 1);
+          const head =
+            labelBar(
+              "第 " + (index + 1) + " 条 / " + (isPilot ? "TASK-060" : ctx.task),
+              ctx.criteria[index],
+              live,
+            ) +
+            `<p class="da-intent">${esc(taskExpect[index])}</p>` +
+            subnav(state.view, [
+              ["result", "两版对照"],
+              ["audit", "八维核对"],
+              ["proof", "实测依据"],
+            ]);
+          let content;
+          if (state.view === "proof") {
+            content =
+              csvView(0) +
+              csvView(1) +
+              (isPilot
+                ? runLog() + readLine(basePath + "receipt.json", "")
+                : dataLine(
+                    "签核依据",
+                    esc(ctx.approval.criteria[index][0] + " · " + ctx.approval.criteria[index][1]),
+                  ) +
+                  raw("两次发布 · 不同的 v1", db.displays) +
+                  raw("隔离审核快照", ctx.approval) +
+                  readLine("docs/qa-evidence/usage-mainline/retest/evidence.json", ""));
+          } else if (state.view === "audit") {
+            content = grid([
+              ["有记录", "填报人可以按自然日导出完整周报。"],
+              ["有记录", taskExpect[index]],
+              ["有记录", taskNext[index]],
+              [
+                index === 1 ? "有记录" : "待核对",
+                index === 1 ? "首版 CSV 漏了 3 月 1 日。" : "本条没有单独的历史失败样本。",
+              ],
+              [
+                "有记录",
+                isPilot ? "固定数据、核查回执和两份 CSV。" : "两次发布均有独立文件版本与依据。",
+              ],
+              [
+                live,
+                isPilot
+                  ? "在相同用例上独立复验。本次检验样本逻辑，不含真实时区转换。"
+                  : "隔离 Web 实测和测试账号审核。",
+              ],
+              [
+                "有记录",
+                isPilot
+                  ? versions.join(" → ")
+                  : db.displays.map((d) => d.post.slice(0, 8) + " v1").join(" → "),
+              ],
+              ["部分", costs(isPilot)],
+            ]);
+          } else {
+            const ids = isPilot ? versions : db.displays.map((d) => d.post.slice(0, 8));
+            content =
+              diff(
+                [
+                  "首版 · " + ids[0],
+                  earlier,
+                  earlier === "待核对" ? "首版未单列这项结果" : readouts[index][0],
+                ],
+                ["修复 · " + ids[1], live, readouts[index][1]],
+              ) +
+              (isPilot && index === 1 ? miniChecks() : "") +
+              trail(taskImpacts[index]) +
+              dataLine(
+                "适用范围",
+                isPilot
+                  ? "隔离主机与预设缺陷。未测生产导出、真机或时区换算。"
+                  : "独立 PM 的隔离任务。修复文件由受控脚本生成。",
+              ) +
+              more(
+                action("work", isPilot ? "pilot" : "fixed", "试用交付") +
+                  action("view", "proof", "查看实测记录", "FileText"),
+              );
+          }
+          return frame(summary, menu, head + content, "任务验收标准");
+        }
+        function miniChecks() {
+          const labels = ["选区", "CSV", "排除次日", "清空", "仅结束日"];
+          const marks = (name, record) =>
+            `<div class="da-check-row"><b>${name}</b>${record.actual.observation.checks.map((ok, i) => `<span class="${ok ? "da-pass" : "da-fail"}" aria-label="${labels[i]}${ok ? "通过" : "失败"}">${icon(ok ? "CircleCheck" : "CircleX")}</span>`).join("")}</div>`;
+          return `<div class="da-checks"><div class="da-check-row"><b>用例</b>${labels.map((l) => "<span>" + l + "</span>").join("")}</div>${marks("首版", first)}${marks("修复", fixed)}</div>`;
+        }
+
+        const materialNames = {
+          pilot: "TASK-060 · 两版交付与核查回执",
+          initial: "TASK-001 · 首版发布 55587ba2",
+          fixed: "TASK-001 · 修复发布 713d227c",
+        };
+        function workRows() {
+          const isPilot = state.work === "pilot";
+          const i = state.work === "initial" ? 0 : 1;
+          const pick = (enabled, yes, no) => (enabled ? ["有记录", yes] : ["缺少", no]);
+          const gate = state.useTask && state.useRun;
+          const linked = gate && i === 1;
+          return [
+            pick(
+              state.useTask,
+              "填报人导出选中自然日的全部记录。",
+              "加入原任务，确认导出对象和日期边界。",
+            ),
+            ["有记录", "选择跨月两天，打开文件并核对原始行。"],
+            pick(
+              state.useTask,
+              "与任务第 2 条逐行比较，结束日也要导出。",
+              "只有文件时无法判断应有几行。",
+            ),
+            pick(isPilot || !i, "首版缺失 3 月 1 日。", "当前材料仅有修复版。请对照首版。"),
+            pick(
+              state.useRun,
+              "保留文件摘要和对应检查记录。",
+              "已有文件，缺少对应的运行或发布记录。",
+            ),
+            pick(
+              linked,
+              isPilot
+                ? "原用例在修复版通过，恢复缺陷后再次失败。"
+                : "对应隔离任务的复测和签核已记录。",
+              i ? "请同时核对任务及回执。" : "首版只有失败依据。",
+            ),
+            pick(
+              isPilot && state.useRun,
+              "两个候选、一次退回、两次独立运行。",
+              "还需比对同一要求下的两个版本和退回记录。",
+            ),
+            [
+              isPilot && state.useRun ? "部分" : "未计量",
+              isPilot && state.useRun ? costs(true) : "没有可归属本次交付的费用。",
+            ],
+          ];
+        }
+        function workPreview() {
+          const both = state.work === "pilot";
+          const showFirst = state.work !== "fixed";
+          const records = db.weekly[1].split(String.fromCharCode(10)).map((s) => s.split(","));
+          const sample = [...records, ["2024-03-02", "下周计划", "2"]];
+          const selected = { both: records, single: [records[1]], all: sample }[state.period];
+          const old = state.period === "all" ? sample : selected.filter((r) => r[0] < "2024-03-01");
+          const total = (rows) => rows.reduce((sum, item) => sum + Number(item[2]), 0);
+          const cells = (i) => {
+            if (!i) return `<span class="da-fail">漏行</span>`;
+            return `<span>${esc(i[2])} 小时</span>`;
+          };
+          const preview = `<div class="da-local">
+       <div class="da-trial-head"><b>周报 · 2024 年</b>${range(
+         "period",
+         state.period,
+         [
+           ["both", "跨月两天"],
+           ["single", "只查结束日"],
+           ["all", "清空筛选"],
+         ],
+         "试用日期范围",
+       )}</div>
+       <table aria-label="页面和导出内容对照"><thead><tr><th>日期与任务</th><th>页面</th>${showFirst ? "<th>首版 CSV</th>" : ""}${state.work !== "initial" ? "<th>修复版 CSV</th>" : ""}</tr></thead>
+       <tbody>${selected.map((r) => `<tr><td>${esc(r[0].slice(5))} <span>${esc(r[1])}</span></td><td>${cells(r)}</td>${showFirst ? "<td>" + cells(old.find((x) => x[0] === r[0])) + "</td>" : ""}${state.work !== "initial" ? "<td>" + cells(r) + "</td>" : ""}</tr>`).join("")}</tbody>
+       <tfoot><tr><th>合计</th><td>${total(selected)} 小时</td>${showFirst ? "<td>" + total(old) + " 小时</td>" : ""}${state.work !== "initial" ? "<td>" + total(selected) + " 小时</td>" : ""}</tr></tfoot></table>
+       <div class="da-notice">${state.period === "both" ? "固定输入 · 两份下载文件与存档摘要已核对。" : "本地试算 · 根据样本和边界规则计算，不新增实测记录。"}</div></div>`;
+          let consequence = "修复版返回所选行。若再改结束日规则，需复查筛选与汇总。";
+          if (state.period === "all")
+            consequence = "清空后恢复三行。这个操作看不出结束日遗漏，需要有结束日的反例。";
+          else if (both)
+            consequence =
+              "只改了结束日边界。3 月 1 日的 6 小时回到导出结果。依赖旧文件的汇总可能偏低。";
+          else if (showFirst)
+            consequence = "首版漏了 3 月 1 日，合计少 6 小时。应从此处补测，再看修复版。";
+          return preview + trail(consequence);
+        }
+        function workProof(isPilot, initialOnly) {
+          let body = (initialOnly || isPilot ? csvView(0) : "") + (!initialOnly ? csvView(1) : "");
+          if (state.useTask) body += raw("关联要求", isPilot ? taskExpect : ctx.criteria);
+          if (state.useRun)
+            body += isPilot
+              ? runLog()
+              : raw("发布与原件标识", db.displays[initialOnly ? 0 : 1], true);
+          else body += dataLine("检查记录", "未选入分析。");
+
+          return body;
+        }
+        function workbench() {
+          const isPilot = state.work === "pilot",
+            initialOnly = state.work === "initial";
+          const rows = workRows();
+          const complete = rows.filter((row) => row[0] === "有记录").length;
+          const summary = title(
+            "跨月周报 · 核对交付材料",
+            isPilot
+              ? "12/28 · 同一工作卡 · 预设缺陷与修复结果"
+              : "12/27 · 隔离 PM · 发布 v1 · " + (initialOnly ? "首版" : "修复版"),
+            pickWithDraft("work", state.work, Object.entries(materialNames), "选择工作台内容"),
+          );
+          const choose = (key, what, detail) =>
+            `<label class="da-material"><input type="checkbox" data-field="${key}" ${state[key] ? "checked" : ""}><span><b>${what}</b><small>${detail}</small></span></label>`;
+          const artifactName = {
+            pilot: "首版和修复版 CSV",
+            initial: "首版 CSV",
+            fixed: "修复版 CSV",
+          }[state.work];
+          const menu =
+            smallTitle("纳入分析的材料") +
+            `<div class="da-artifact">${icon("FileSpreadsheet")}<div><b>${artifactName}</b><small>工作台原件 · 已选</small></div></div>` +
+            choose("useTask", "关联任务", isPilot ? "TASK-060 · 四条标准" : "TASK-001 · 四条标准") +
+            choose(
+              "useRun",
+              isPilot ? "运行与复验回执" : "发布与证据记录",
+              isPilot
+                ? "6 次派工 · 2 次独立核查"
+                : db.displays[initialOnly ? 0 : 1].post.slice(0, 8) + " · v1",
+            ) +
+            `<div class="da-side-note"><b>${complete} / 8 个维度有完整记录</b><div class="da-bars" aria-hidden="true">${rows.map((r) => `<i class="da-${tone(r[0])}"></i>`).join("")}</div>
+       <p>${rows
+         .filter((r) => r[0] !== "有记录")
+         .map((r) => dimensions[rows.indexOf(r)])
+         .join("、")}仍待补充。</p>
+       ${action("view", "audit", "逐项核对", "ListChecks")}</div>`;
+          let finding = "有复验依据";
+          if (!state.useTask || !state.useRun) finding = "材料不全";
+          else if (initialOnly) finding = "首版冲突";
+          const content =
+            labelBar(
+              isPilot
+                ? "TASK-060 / 成果回放"
+                : "TASK-001 / 版本 " + db.displays[initialOnly ? 0 : 1].post.slice(0, 8),
+              initialOnly ? "首版漏掉了哪一天？" : "导出的工时与页面一致吗？",
+              finding,
+            ) +
+            subnav(state.view, [
+              ["result", "试用成果"],
+              ["audit", "八维核对"],
+              ["proof", "实测依据"],
+            ]);
+          let body;
+          if (state.view === "audit")
+            body =
+              grid(rows) +
+              `<div class="da-notice">只检查材料是否齐全，不能据此签核或完成任务。</div>`;
+          else if (state.view === "proof") body = workProof(isPilot, initialOnly);
+          else body = workPreview();
+          return frame(
+            summary,
+            menu,
+            content +
+              body +
+              more(
+                action("task", isPilot ? "pilot" : "trial", "回到对应任务", "ArrowLeft") +
+                  (state.view === "proof"
+                    ? ""
+                    : action("view", "proof", "查看原件", "FileSpreadsheet")),
+              ),
+            "纳入核查的材料",
+          );
+        }
+
+        function lastRound() {
+          const scenarios = [
+            "并行步骤汇合，原作者修复后再次核查",
+            "启动回执丢失，恢复时不重复派工",
+            "限额开启，费用未知时停止新派工",
+            "核查后文件改变，不发送成功报告",
+            "替换失败检查不能冒充原要求通过",
+            "返工限额为零，失败后等待处理",
+          ];
+          const faults = Object.values(prior.lint).flat().length;
+          const typeFiles = Object.keys(prior.lint).length;
+          const diffTimes = db.timing;
+          return [
+            {
+              id: "weekly",
+              name: "跨月周报复算",
+              summary: "0 → 1 → 0",
+              kind: "通过",
+              subject: "相同检查还能发现旧缺陷吗？",
+              outcome: "修复版通过，放回原缺陷后失败，再恢复修复版又通过。两份 CSV 与回执相符。",
+              scope: "只复算隔离样本，没有重新启动模型或改变任务。",
+              method: "node scripts/pm/rework/build.mjs",
+              detail: () =>
+                miniChecks() +
+                more(action("work", "pilot", "打开两版试用")) +
+                raw("三次实算 · 退出码与样本", pilot.mutation) +
+                readLine(basePath + "receipt.json"),
+            },
+            {
+              id: "bots",
+              name: "Bots 调度与限额",
+              summary: "6 / 6 场景",
+              kind: "通过",
+              subject: "费用未知、回执丢失时能否停在正确位置？",
+              outcome:
+                "六组离线断言全部符合预期。G03 的工作卡需人工介入，说明缺少费用时自动派工已暂停。",
+              scope: "真实本地调度器和 Node 检查。模型回复、价格和 PM 为模拟。",
+              method: "node --import tsx scripts/bench-orchestration/reliability.mjs",
+              detail: () =>
+                prior.smoke.map((s, i) => raw(s.id + " · " + scenarios[i], s, i === 2)).join(""),
+            },
+            {
+              id: "criteria",
+              name: "PM 验收标准识别",
+              summary: "模板 2 条 · 周报 4 条",
+              kind: "通过",
+              subject: "不同入口读到的是同一组验收标准吗？",
+              outcome:
+                "两组分别识别出 2 条、4 条，顺序一致。已拒绝过期修订。页面通过、文件失败会显示冲突。",
+              scope: "本地解析和受控数据，无真实 PM 提交、审核或线上写入。",
+              method: "PM · Markdown、任务简报、Web 审阅、提交数据转换",
+              detail: () =>
+                raw("四组离线检查输出", prior.review.join(String.fromCharCode(10)), true),
+            },
+            {
+              id: "browser",
+              name: "方案评审页",
+              summary: "选择、收藏与刷新",
+              kind: "通过",
+              subject: "切换一项设计时，其他选择保留吗？",
+              outcome:
+                "组合由 1B、2B、3B 变为 1A、2B、3B。筛选到移动端开发，取消收藏，刷新后仍未收藏。",
+              scope: "本机离线 Chrome，未在原生端或线上环境执行。",
+              method: "Playwright · 同一标签页刷新",
+              detail: () => raw("操作前后 · 浏览器记录", prior.ui, true),
+            },
+            {
+              id: "speed",
+              name: "项目页性能复核",
+              summary: "两种计时分开",
+              kind: "已核对",
+              subject: "连续搜索通过，能否代表冷开也通过？",
+              outcome:
+                "连续搜索 P95 从 " +
+                diffTimes[0].continuous +
+                " 降至 " +
+                diffTimes[1].continuous +
+                " ms。冷开流程从 " +
+                diffTimes[0].cold +
+                " 降至 " +
+                diffTimes[1].cold +
+                " ms，仍高于 200 ms，且包含脚本等待。",
+              scope: "复核旧版 108 个项目、独立 PM 表格布局的历史样本。没有实测当前部署。",
+              method: "每组 30 次，按升序取第 29 个值",
+              detail: () =>
+                raw("各组原始耗时 · ms", diffTimes, true) +
+                readLine("docs/qa-evidence/p1-daily/performance/"),
+            },
+            {
+              id: "format",
+              name: "文档格式与链接",
+              summary: prior.links.files + " 份文档",
+              kind: "通过",
+              subject: "改动的文档和 Skill 能回到同一份标准吗？",
+              outcome: "14 个文件格式通过，检查 796 个内部引用，84 个新增链接无缺失。",
+              scope: "仅本轮修改文件。全手册检查单列。",
+              method: "npm run format:check:files · Markdown 内部引用核对",
+              detail: () => raw("本轮范围", prior.links, true),
+            },
+            {
+              id: "types",
+              name: "项目类型检查",
+              summary: "退出码 0",
+              kind: "通过",
+              subject: "工作区能通过类型检查吗？",
+              outcome: "上轮根目录命令正常结束，退出码为 0。",
+              scope: "只验证类型关系，不能代替交互或部署验证。",
+              method: "npm run typecheck",
+              detail: () => raw("执行步骤摘录", prior.typecheck, true),
+            },
+            {
+              id: "lint",
+              name: "代码规范",
+              summary: faults + " 处错误",
+              kind: "未通过",
+              subject: "上轮全仓 lint 为什么没过？",
+              outcome:
+                faults +
+                " 处错误分布在 " +
+                typeFiles +
+                " 个文件，都在 designs/workbench/，该轮没有修改这些文件。",
+              scope: "同一工作树含并行改动。以下行号只对应上轮记录。",
+              method: "npm run lint",
+              detail: () =>
+                raw("错误分布 · 文件与行列", prior.lint, true) + raw("汇总原文", prior.summary),
+            },
+            {
+              id: "guide",
+              name: "手册自动检查",
+              summary: "3 个动态锚点",
+              kind: "未通过",
+              subject: "三个入口确实打不开吗？",
+              outcome:
+                "自动检查无法识别 #team、#answer、#start。Chrome 逐个打开后都正确定位。契约与五份参考表通过，手册命令仍退出 1。",
+              scope: "保留自动检查异常和浏览器实测两个结论。",
+              method: "npm run pm:docs:check",
+              detail: () =>
+                raw("命令摘录", prior.docs, true) + raw("Chrome 命中内容", prior.ui.scenes, true),
+            },
+          ];
+        }
+        function lastView() {
+          const record = checks.find((r) => r.id === state.selection);
+          const failed = checks.filter((r) => r.kind === "未通过").length;
+          const summary = title(
+            "统一验收标准 v1 · 验证记录",
+            "2026 年 12 月 30 日 · 上海时间 · 上轮本地检查",
+            `<div class="da-roll">${checks.length} 组检查 <b class="da-fail">${failed} 组未通过</b></div>`,
+          );
+          const menu =
+            compact(
+              "selection",
+              record.id,
+              checks.map((r) => [r.id, r.name + " · " + r.kind]),
+              "上轮检查项目",
+            ) +
+            smallTitle("检查结果", tag("上轮快照")) +
+            `<div class="da-list da-check-list">${checks.map((r) => menuEntry("selection", r.id, r.name, esc(r.summary), state.selection === r.id, status(r.kind))).join("")}</div>`;
+          const detail =
+            labelBar("上轮验证 / " + record.name, record.subject, record.kind) +
+            `<p class="da-verdict">${esc(record.outcome)}</p>` +
+            dataLine("验证方法", esc(record.method)) +
+            dataLine("覆盖边界", esc(record.scope)) +
+            record.detail() +
+            sourceLink("previous.json", "查看上轮脱敏记录") +
+            `<p class="da-notice">Paseo ${esc(prior.baseline)} · ${esc(prior.scope)}</p>`;
+          return frame(summary, menu, detail, "上轮验证项");
+        }
+
+        // Drafts stay within this instance, never in the link or conversation state.
+        const drafts = { task: "", work: "", submitted: false };
+        const hints = [
+          [
+            "用户目标",
+            "谁在什么情况下需要什么结果？",
+            "目标|用户目标|需求|交付目标|objective|goal",
+          ],
+          [
+            "体验步骤",
+            "从哪里开始，输入什么，执行哪一步？",
+            "体验|体验步骤|验证方法|复现步骤|操作|步骤|检查方法|steps",
+          ],
+          [
+            "正确结果",
+            "给出可以独立判断的数量、状态或期望值。",
+            "验收|验收标准|预期|判据|正确结果|expected|acceptance criteria",
+          ],
+          [
+            "失败反例",
+            "给出失败输入、错误输出或不能发生的变化。",
+            "反例|失败反例|失败用例|退回原因|异常|不应|counterexample",
+          ],
+          [
+            "原始证据",
+            "附上当前构建、输出原件或可核对的回执位置。",
+            "证据|原始证据|原始输出|输出原件|回执|原件|evidence",
+          ],
+          [
+            "修复复验",
+            "记录同一个场景在修复后的实测结果和版本。",
+            "复验|复测|回归|修复复验|retest",
+          ],
+          [
+            "版本历史",
+            "注明首版、修复版和对应变更。",
+            "版本|变更|版本历史|版本变化|历史|修订|revision|version",
+          ],
+          [
+            "资源成本",
+            "列明实际耗时、用量或费用，缺失的部分写未知。",
+            "耗时|成本|资源|资源与成本|资源成本|费用|用量|tokens?|cost",
+          ],
+        ];
+        function extractNotes(text, sourceLabel) {
+          const records = hints.map(() => []);
+          const push = (index, value) => {
+            const trimmed = value.trim();
+            if (
+              !trimmed ||
+              /^(?:无|暂无|未知|待补|待验证|待复验|未测|无记录|未执行|无证据|未提供|缺失|未计量|tbd|todo|n\/a|unknown|-+)$/i.test(
+                trimmed,
+              ) ||
+              /^<[^>]+>$/.test(trimmed)
+            )
+              return;
+            records[index].push({
+              label: sourceLabel,
+              line: trimmed.slice(0, 160) + (trimmed.length > 160 ? "…" : ""),
+            });
+          };
+          const headings = hints.map((row) => new RegExp("^(" + row[2] + ")$", "i"));
+          let active = -1,
+            code = false;
+          for (let line of text.split(/\r?\n/)) {
+            if (/^\s*(```|~~~)/.test(line)) {
+              code = !code;
+              continue;
+            }
+            if (code || /^\s*>/.test(line)) continue;
+            const checkbox = /^\s*[-*]\s+\[[ xX]\]/.test(line);
+            line = line
+              .trim()
+              .replace(/^[-*]\s+(?:\[[ xX]\]\s*)?/, "")
+              .replaceAll("**", "")
+              .trim();
+            if (!line) continue;
+            const tagMatch = line.match(/^#{1,6}\s*(.*?)[：:]?$/);
+            if (tagMatch) {
+              active = headings.findIndex((regex) => regex.test(tagMatch[1].trim()));
+              continue;
+            }
+            const label = line.match(/^([^：:]{1,28})[：:]\s*(.*)/);
+            if (label) {
+              const index = headings.findIndex((regex) => regex.test(label[1].trim()));
+              if (index >= 0) {
+                active = -1;
+                push(index, label[2]);
+                continue;
+              }
+            }
+            const parts = line.split("→");
+            if (checkbox || active === 2) {
+              if (parts.length > 1) push(1, parts.slice(0, -1).join("→"));
+              push(2, parts.at(-1));
+            } else if (active >= 0) push(active, line);
+          }
+          return records;
+        }
+        function localCheck() {
+          const currentScope = state.scope === "task" ? "任务" : "工作台";
+          const input = (field, name, prompt) =>
+            `<label><b>${name}</b><textarea rows="6" data-note="${field}" spellcheck="false" maxlength="24000" autocomplete="off" placeholder="${esc(prompt)}">${esc(drafts[field])}</textarea></label>`;
+          const start = title(
+            "核对自己的材料",
+            "仅在当前页识别标题与字段，不上传、不执行，也不保存到会话。",
+            action("leave", "", "返回" + currentScope, "ArrowLeft"),
+          );
+          const editor = `<div class="da-inputs">
+       ${input("task", "任务正文", "可粘贴含「目标」「验收标准」「验证方法」的 Markdown，或用“目标：…”分行填写。")}
+       ${input("work", "工作台记录", "支持逐行填写版本、反例、证据、复验、耗时等。请先移除敏感信息。")}
+       <div class="da-buttons">${btn("analyse", "", "检查八个维度", "da-primary")}
+       ${btn("example", "", "载入周报示例", "da-action")}
+       ${btn("clearDraft", "", "清空", "da-link")}</div>
+       <span class="da-sub" role="status" id="da-edit-notice"></span></div>`;
+          const filled = drafts.task.trim() || drafts.work.trim();
+          let rows = hints.map((item) => ["待核对", item[1]]);
+          let heading = "核对内容";
+          if (drafts.submitted && filled) {
+            const a = extractNotes(drafts.task, "任务"),
+              b = extractNotes(drafts.work, "工作台");
+            const evidence = a.map((v, i) => v.concat(b[i]));
+            const n = evidence.filter((group) => group.length).length;
+            heading = "找到 " + n + " 个维度的线索 · " + (8 - n) + " 项需补查";
+            rows = evidence.map((group, i) => {
+              if (!group.length) return ["未找到", hints[i][1]];
+              const item = group[0];
+              const rest = group.length > 1 ? "（共 " + group.length + " 条）" : "";
+              return ["有线索", item.label + " · " + item.line + rest];
+            });
+          }
+          const content = `<h3>${heading}</h3>
+      <p class="da-notice">只看文字是否提及。未识别的内容需人工确认，出现“已通过”也不会自动签核。</p>
+      ${grid(rows)}`;
+          return (
+            start +
+            `<div class="da-frame da-paste"><div class="da-menu">${editor}</div>
+      <article class="da-detail" aria-label="材料核对结果">${content}</article></div>`
+          );
+        }
+        function handleNotes(el) {
+          const key = el.dataset.act;
+          if (key === "leave") {
+            state.view = "result";
+            commit();
+            return;
+          }
+          if (key === "analyse" && !drafts.task.trim() && !drafts.work.trim()) {
+            root.querySelector("#da-edit-notice").textContent = "先填写任务或工作台记录。";
+            root.querySelector("[data-note=task]").focus();
+            return;
+          }
+          if (key === "example") {
+            if (drafts.task.trim() || drafts.work.trim()) {
+              root.querySelector("#da-edit-notice").textContent =
+                "已有输入。如需载入示例，请先清空。";
+              return;
+            }
+            drafts.task = [
+              "## 目标",
+              "填报人导出的周报和页面行数一致。",
+              "## 验收标准",
+              "- [ ] R2 选择 2 月 29 日至 3 月 1 日并导出 → 两天各有一行。",
+            ].join(String.fromCharCode(10));
+            drafts.work = [
+              "版本：首版 157132e1 → 修复 e17be359",
+              "反例：首版漏掉 3 月 1 日。",
+              "证据：first.csv 和 fixed.csv",
+              "复验：第二次独立核查五项通过。",
+            ].join(String.fromCharCode(10));
+          }
+          if (key === "clearDraft") {
+            drafts.task = "";
+            drafts.work = "";
+          }
+          drafts.submitted = key !== "clearDraft";
+          draw();
+          root.querySelector('[data-act="' + key + '"]')?.focus({ preventScroll: true });
+          if (key !== "clearDraft" && root.clientWidth <= 700)
+            rootView
+              .querySelector(".da-detail")
+              .scrollIntoView({ block: "start", behavior: "instant" });
+        }
+        root.addEventListener("input", (e) => {
+          const field = e.target.dataset.note;
+          if (field !== "task" && field !== "work") return;
+          drafts[field] = e.target.value;
+          if (drafts.submitted) {
+            drafts.submitted = false;
+            root.querySelector("#da-edit-notice").textContent = "内容有变化，请重新检查。";
+            rootView.querySelector(".da-detail").innerHTML = "<h3>等待重新检查</h3>";
+          }
+        });
+
+        function navBar() {
+          nav.innerHTML = Object.entries(scopeNames)
+            .map(([key, text]) => {
+              const moreInfo = key === "checks" ? '<i aria-label="含未通过项"></i>' : "";
+              return btn(
+                "scope",
+                key,
+                icon(scopeIcons[key]) + `<span>${text}</span>` + moreInfo,
+                "da-tab",
+                key === state.scope,
+                text,
+              );
+            })
+            .join("");
+        }
+        function restore(supplied) {
+          const input = supplied?.privateContent?.acceptance;
+          if (!input) return;
+          if (state.view === "paste" && input.scope === state.scope && input.view === "result")
+            return;
+          const allowed = {
+            scope: Object.keys(scopeNames),
+            filter: Object.keys(counts),
+            feature: Object.keys(byId),
+            criterion: [0, 1, 2, 3],
+            task: ["pilot", "trial"],
+            work: ["pilot", "initial", "fixed"],
+            period: ["both", "single", "all"],
+            selection: checks.map((item) => item.id),
+            view: ["result", "audit", "proof", "coverage"],
+            useTask: [true, false],
+            useRun: [true, false],
+          };
+          for (const [key, options] of Object.entries(allowed)) {
+            state[key] = options.includes(input[key]) ? input[key] : defaults[key];
+          }
+          if (state.view === "coverage" && state.scope !== "project") state.view = "result";
+          if (!counts[state.filter].includes(byId[state.feature]))
+            state.feature = counts[state.filter][0].id;
+        }
+        function draw() {
+          navBar();
+          rootView.innerHTML =
+            state.view === "paste"
+              ? localCheck()
+              : { project, task, work: workbench, checks: lastView }[state.scope]();
+          notice.textContent =
+            scopeNames[state.scope] + " · " + rootView.querySelector("h3").textContent;
+        }
+        function commit() {
+          draw();
+          window.openai
+            ?.setWidgetState?.({
+              modelContent: { scope: scopeNames[state.scope], record: notice.textContent },
+              privateContent: {
+                acceptance: { ...state, view: state.view === "paste" ? "result" : state.view },
+              },
+            })
+            ?.catch(() => {});
+        }
+        function focusAfter(trigger, actionName) {
+          const id = trigger.dataset.key;
+          const selector = trigger.dataset.field ? "[data-field]" : "[data-act]";
+          const found = Array.from(root.querySelectorAll(selector)).find(
+            (b) =>
+              (b.dataset.field || b.dataset.act) === actionName &&
+              b.dataset.key === id &&
+              b.getClientRects().length > 0,
+          );
+          const next = found || nav.querySelector('[aria-pressed="true"]');
+          next?.focus({ preventScroll: true });
+          if (root.clientWidth <= 700 && actionName === "jump") {
+            rootView
+              .querySelector(".da-detail")
+              .scrollIntoView({ block: "start", behavior: "instant" });
+          } else if (["scope", "task", "work"].includes(actionName)) {
+            if (root.getBoundingClientRect().top < 0)
+              root.scrollIntoView({ block: "start", behavior: "instant" });
+          }
+        }
+        function openTask(value, showReceipt) {
+          const returning = state.scope === "work" && state.task === value;
+          state.task = value;
+          state.scope = "task";
+          if (!returning) state.criterion = 1;
+          state.view = showReceipt ? "proof" : "result";
+        }
+        function update(key, value, trigger) {
+          switch (key) {
+            case "scope":
+              state.scope = value;
+              state.view = "result";
+              break;
+            case "filter":
+              returnStack.length = 0;
+              state.filter = value;
+              state.feature = counts[value][0].id;
+              state.view = "result";
+              break;
+            case "page": {
+              const items = counts[state.filter];
+              const pg = Math.floor(items.indexOf(byId[state.feature]) / perPage);
+              const n = Math.ceil(items.length / perPage);
+              state.feature = items[((pg + n + Number(value)) % n) * perPage].id;
+              state.view = "result";
+              break;
+            }
+            case "back": {
+              const back = returnStack.pop();
+              if (!back) return;
+              state.filter = back.filter;
+              state.feature = back.id;
+              state.view = "result";
+              break;
+            }
+            case "jump":
+              returnStack.push({ filter: state.filter, id: state.feature });
+              if (returnStack.length > 8) returnStack.shift();
+              if (!counts[state.filter].includes(byId[value])) state.filter = codeOf(byId[value]);
+              state.feature = value;
+              state.view = "result";
+              break;
+            case "time":
+            case "task":
+              openTask(value, key === "time");
+              break;
+            case "work":
+              state.work = value;
+              state.scope = "work";
+              state.period = "both";
+              state.useTask = true;
+              state.useRun = true;
+              state.view = "result";
+              break;
+            case "criterion":
+              state.criterion = Number(value);
+              break;
+            case "useTask":
+            case "useRun":
+              state[key] = value;
+              state.view = "audit";
+              break;
+            case "view":
+            case "period":
+            case "feature":
+            case "selection":
+              state[key] = value;
+              break;
+            default:
+              return;
+          }
+          commit();
+          focusAfter(trigger, key);
+        }
+        source.innerHTML = `<div>${dataLine("项目", "12/26 首测和 12/27 隔离复测均为 64 项。当前清单 " + list.length + " 项中，另有 " + fresh.filter((i) => i.branch).length + " 项分支和 " + fresh.filter((i) => !i.branch).length + " 项其他主线，未计入当时结果。")}
+    ${dataLine("任务与工作台", "12/27 的 TASK-001 属于隔离项目。12/28 的 TASK-060 属于 PRJ-004 单项试点。两者使用相同样本，发布、运行和审核记录分别核对。")}
+    ${dataLine("上轮验证", "12/30 统一验收标准的本地检查摘录。页面只读取随附快照，不连接 PM，不触发新运行。")}
+    ${dataLine("影响范围", "基于用户流程给出的复查建议，并非后台依赖关系或实际损失统计。")}
+    ${readLine("docs/qa-evidence/", "usage-mainline、r121、acceptance/previous.json")}</div>`;
+        root.addEventListener("click", (event) => {
+          const control = event.target.closest("button[data-act]");
+          if (!control || !root.contains(control)) return;
+          if (["analyse", "example", "clearDraft", "leave"].includes(control.dataset.act)) {
+            handleNotes(control);
+            return;
+          }
+          if (control.dataset.act === "source") {
+            source.hidden = !source.hidden;
+            control.setAttribute("aria-expanded", String(!source.hidden));
+            return;
+          }
+          update(control.dataset.act, control.dataset.key, control);
+        });
+        root.addEventListener("change", (event) => {
+          const control = event.target;
+          if (control.dataset.field)
+            update(
+              control.dataset.field,
+              control.type === "checkbox" ? control.checked : control.value,
+              control,
+            );
+        });
+        root.addEventListener("keydown", (event) => {
+          if (
+            event.key === "Escape" &&
+            source.hidden &&
+            ["coverage", "paste"].includes(state.view)
+          ) {
+            state.view = "result";
+            commit();
+            nav.querySelector('[aria-pressed="true"]').focus();
+            return;
+          }
+          if (event.key === "Escape" && !source.hidden) {
+            source.hidden = true;
+            const trigger = root.querySelector('[data-act="source"]');
+            trigger.setAttribute("aria-expanded", "false");
+            trigger.focus();
+          }
+        });
+        window.addEventListener("openai:set_globals", (event) => {
+          if (event.detail?.globals?.widgetState) {
+            restore(event.detail.globals.widgetState);
+            draw();
+          }
+        });
+        const initialViews = {
+          "#task": "task",
+          "#checks": "checks",
+          "#workbench": "work",
+          "#project": "project",
+        };
+        if (Object.hasOwn(initialViews, location.hash)) state.scope = initialViews[location.hash];
+        if (localFiles) {
+          window.addEventListener("hashchange", () => {
+            if (!Object.hasOwn(initialViews, location.hash)) return;
+            state.scope = initialViews[location.hash];
+            state.view = "result";
+            draw();
+          });
+        }
+        restore(window.openai?.widgetState);
+        draw();
+      })();
+    </script>
+  </body>
+</html>

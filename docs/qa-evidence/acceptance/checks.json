@@ -1,0 +1,63 @@
+{
+  "sha256": "259f4c069a128bdd75cd14ad54589e322a1420eca185d642524ee753c7d93171",
+  "browser": "138.0.7204.92",
+  "checkedAt": "2026-12-29T21:58:01.834Z",
+  "project": {
+    "checked": 92,
+    "original": 64
+  },
+  "tasks": 2,
+  "workbenchSources": 3,
+  "previousChecks": 9,
+  "paste": "example, missing, literal text, clear",
+  "layouts": [
+    {
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "width": 1024,
+      "theme": "dark"
+    },
+    {
+      "width": 736,
+      "theme": "light"
+    },
+    {
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "width": 320,
+      "theme": "dark"
+    }
+  ],
+  "requests": 0,
+  "errors": 0,
+  "pictures": [
+    {
+      "name": "coverage",
+      "sha256": "84a3cae27ac7aeff30653ae8b6797b8c298a0c426db27bba664367af3fec5dc0"
+    },
+    {
+      "name": "task",
+      "sha256": "b5958c93e4d9e1cfa9caae66b6933b69a2520ff3bf8b3cfb28b9c011f9036fad"
+    },
+    {
+      "name": "workbench",
+      "sha256": "82759de8feb64e0d31674c595e9bc4bc3027f60896daaba1fd12e988b7638281"
+    },
+    {
+      "name": "checks",
+      "sha256": "8dd8e1e6892ffaea2d53aa912406cb206885ffe08cc8b4cbb7688afdb0836013"
+    },
+    {
+      "name": "project-1440",
+      "sha256": "abf88a77a59fa03760eaebe7b0e99d9f483923938f606ac158e16d75c0d67c1b"
+    },
+    {
+      "name": "project-390",
+      "sha256": "dbd63a28828f769719cf53b88c80a0bfb87e9ff760e49f7e979d35eeb164648f"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<div id="da-review" lang="zh-CN" aria-label="Dovspace 验收与影响">
+  <style>
+    ACCEPTANCE_STYLE
+  </style>
+  <svg class="da-sprite" aria-hidden="true" width="0" height="0">ICON_SET</svg>
+  <header class="da-head">
+    <div class="da-word">
+      <img src="data:image/svg+xml;base64,BRAND_MARK" width="23" height="23" alt="" />
+      <b>Dovspace</b>
+      <span aria-hidden="true">/</span>
+      <h1>验收与影响</h1>
+    </div>
+    <button
+      class="da-quiet"
+      type="button"
+      data-act="source"
+      aria-expanded="false"
+      aria-controls="da-origin"
+    >
+      <svg class="da-icon" aria-hidden="true"><use href="#da-icon-Database"></use></svg>
+      <span>本地快照</span>
+      <svg class="da-icon" aria-hidden="true"><use href="#da-icon-ChevronDown"></use></svg>
+    </button>
+  </header>
+  <div hidden id="da-origin"></div>
+  <nav class="da-nav" aria-label="分析范围"></nav>
+  <div class="da-content"></div>
+  <div class="da-announce" aria-live="polite" aria-atomic="true"></div>
+  <script type="application/json" id="da-model">
+    ACCEPTANCE_MODEL
+  </script>
+</div>
+<script>
+  ACCEPTANCE_VIEW;
+</script>
