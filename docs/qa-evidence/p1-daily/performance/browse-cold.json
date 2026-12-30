@@ -1,0 +1,118 @@
+{
+  "browser": "138.0.7204.92",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "layout": "browse",
+  "mode": "pm",
+  "dataset": {
+    "projects": 108,
+    "tasksPerProject": 3
+  },
+  "started": "2026-12-24T23:57:41.131Z",
+  "samples": [
+    {
+      "version": "before",
+      "trial": 0,
+      "ms": 5785
+    },
+    {
+      "version": "after",
+      "trial": 0,
+      "ms": 3376
+    },
+    {
+      "version": "after",
+      "trial": 1,
+      "ms": 2051
+    },
+    {
+      "version": "before",
+      "trial": 1,
+      "ms": 5427
+    },
+    {
+      "version": "before",
+      "trial": 2,
+      "ms": 6874
+    },
+    {
+      "version": "after",
+      "trial": 2,
+      "ms": 3171
+    },
+    {
+      "version": "after",
+      "trial": 3,
+      "ms": 1634
+    },
+    {
+      "version": "before",
+      "trial": 3,
+      "ms": 4909
+    },
+    {
+      "version": "before",
+      "trial": 4,
+      "ms": 6067
+    },
+    {
+      "version": "after",
+      "trial": 4,
+      "ms": 3699
+    },
+    {
+      "version": "after",
+      "trial": 5,
+      "ms": 2003
+    },
+    {
+      "version": "before",
+      "trial": 5,
+      "ms": 5256
+    },
+    {
+      "version": "before",
+      "trial": 6,
+      "ms": 5632
+    },
+    {
+      "version": "after",
+      "trial": 6,
+      "ms": 4096
+    },
+    {
+      "version": "after",
+      "trial": 7,
+      "ms": 2185
+    },
+    {
+      "version": "before",
+      "trial": 7,
+      "ms": 5131
+    },
+    {
+      "version": "before",
+      "trial": 8,
+      "ms": 6646
+    },
+    {
+      "version": "after",
+      "trial": 8,
+      "ms": 3066
+    },
+    {
+      "version": "after",
+      "trial": 9,
+      "ms": 1675
+    },
+    {
+      "version": "before",
+      "trial": 9,
+      "ms": 5182
+    }
+  ],
+  "before": "5b7cd12b3a9435381c67c838fd8c0a5bbfc54d7fd9ad52067bf30ac9bdc91679",
+  "after": "40fda93e6b7650c5535df1d2cf29660a9b3e374cb2a8ba2ec780ed9abca24027"
+}

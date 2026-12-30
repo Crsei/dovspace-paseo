@@ -1,0 +1,230 @@
+{
+  "standalone": [
+    {
+      "id": "workspace-home",
+      "route": "/pm/:workspaceSlug/home",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1015,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-dashboard",
+      "route": "/pm/:workspaceSlug/dashboard",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1158,
+      "pageErrors": 0
+    },
+    {
+      "id": "projects",
+      "route": "/pm/:workspaceSlug/projects",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1212,
+      "pageErrors": 0
+    },
+    {
+      "id": "project",
+      "route": "/pm/:workspaceSlug/projects/:projectId",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1198,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-overview",
+      "route": "/pm/:workspaceSlug/projects/:projectId/overview",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1172,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-issues",
+      "route": "/pm/:workspaceSlug/projects/:projectId/issues",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1215,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-board",
+      "route": "/pm/:workspaceSlug/projects/:projectId/issues?view=kanban",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1086,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-issue-new",
+      "route": "/pm/:workspaceSlug/projects/:projectId/issues/new",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1102,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-entity",
+      "route": "/pm/:workspaceSlug/projects/:projectId/entities/:entityId",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1374,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-documents",
+      "route": "/pm/:workspaceSlug/projects/:projectId/documents",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1092,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-issues",
+      "route": "/pm/:workspaceSlug/issues",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1250,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-issue-new",
+      "route": "/pm/:workspaceSlug/issues/new",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1159,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-entity",
+      "route": "/pm/:workspaceSlug/entities/:entityId",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1103,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-documents",
+      "route": "/pm/:workspaceSlug/documents",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1248,
+      "pageErrors": 0
+    }
+  ],
+  "workbenchNavigation": [
+    {
+      "id": "workspace-home",
+      "route": "/pm/:workspaceSlug/home",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1182,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-dashboard",
+      "route": "/pm/:workspaceSlug/dashboard",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1219,
+      "pageErrors": 0
+    },
+    {
+      "id": "projects",
+      "route": "/pm/:workspaceSlug/projects",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1108,
+      "pageErrors": 0
+    },
+    {
+      "id": "project",
+      "route": "/pm/:workspaceSlug/projects/:projectId",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1196,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-overview",
+      "route": "/pm/:workspaceSlug/projects/:projectId/overview",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1125,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-issues",
+      "route": "/pm/:workspaceSlug/projects/:projectId/issues",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1149,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-board",
+      "route": "/pm/:workspaceSlug/projects/:projectId/issues?view=kanban",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1188,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-issue-new",
+      "route": "/pm/:workspaceSlug/projects/:projectId/issues/new",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1157,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-entity",
+      "route": "/pm/:workspaceSlug/projects/:projectId/entities/:entityId",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1262,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-documents",
+      "route": "/pm/:workspaceSlug/projects/:projectId/documents",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1183,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-issues",
+      "route": "/pm/:workspaceSlug/issues",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1223,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-issue-new",
+      "route": "/pm/:workspaceSlug/issues/new",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1155,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-entity",
+      "route": "/pm/:workspaceSlug/entities/:entityId",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1222,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-documents",
+      "route": "/pm/:workspaceSlug/documents",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1130,
+      "pageErrors": 0
+    }
+  ]
+}

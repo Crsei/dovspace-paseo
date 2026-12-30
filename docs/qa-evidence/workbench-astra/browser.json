@@ -1,0 +1,34 @@
+{
+  "browser": "138.0.7204.92",
+  "sha256": "3da115a0e1b37cf29b8947378c86496f18362e94317c83cbfdbf6aae4332a0f7",
+  "results": [
+    {
+      "width": 1440,
+      "colorScheme": "light",
+      "touch": false,
+      "reviewRestore": 2,
+      "offline": true
+    },
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "touch": true,
+      "reviewRestore": 2,
+      "offline": true
+    },
+    {
+      "width": 320,
+      "colorScheme": "dark",
+      "touch": true,
+      "reviewRestore": 2,
+      "offline": true
+    },
+    {
+      "width": 900,
+      "colorScheme": "dark",
+      "touch": false,
+      "reviewRestore": 2,
+      "offline": true
+    }
+  ]
+}

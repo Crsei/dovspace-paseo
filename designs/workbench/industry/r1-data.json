@@ -1,0 +1,106 @@
+{
+  "versions": {
+    "node": "v26.15.1",
+    "esbuild": "0.27.3",
+    "tar": "tar (GNU tar) 1.29"
+  },
+  "required": ["report.mjs", "templates/zh.json"],
+  "expected": "巡检报告 · 12 项完成",
+  "template": "{\"name\":\"巡检报告\",\"unit\":\"项完成\"}\n",
+  "code": "import { readFileSync } from \"node:fs\";\nconst quantity: number = Number(process.argv[2]);\nconst path = \"templates/zh.json\";\ntry {\n  const template = JSON.parse(readFileSync(new URL(path, import.meta.url), \"utf8\"));\n  console.log(template.name + \" · \" + quantity + \" \" + template.unit);\n} catch (error) {\n  console.error(error.code, path);\n  process.exitCode = 1;\n}\n",
+  "builds": [
+    {
+      "id": "A",
+      "sourceId": "6f06e139b619017c0d01f1816effc37de5e8a1451a3e6236389157da51fa950a",
+      "digest": "59d595c7eb573afda5cf089c727ab4ebe1cfdcfd269f7f92b9efffc704d6d5df",
+      "size": 10240,
+      "files": [
+        {
+          "path": "report.mjs",
+          "bytes": 360,
+          "sha256": "af98ded3137133b9f7ff0cfc21797bf8c8e3fd80aa11bd2b073db7298debf81c"
+        }
+      ],
+      "compile": {
+        "cmd": "esbuild report.ts --platform=node --format=esm --target=node22 --outfile=report.mjs --log-level=error",
+        "exit": 0,
+        "out": "",
+        "err": ""
+      },
+      "test": {
+        "cmd": "node report.mjs 12",
+        "exit": 0,
+        "out": "巡检报告 · 12 项完成",
+        "err": ""
+      },
+      "pack": {
+        "cmd": "tar --format=ustar --mtime=@0 --owner=0 --group=0 --mode=0644 -cf ../report-A.tar report.mjs",
+        "exit": 0,
+        "out": "",
+        "err": ""
+      },
+      "unpack": {
+        "cmd": "tar -xf ../report-A.tar",
+        "exit": 0,
+        "out": "",
+        "err": ""
+      },
+      "launch": {
+        "cmd": "node report.mjs 12",
+        "exit": 1,
+        "out": "",
+        "err": "ENOENT templates/zh.json",
+        "packageId": "59d595c7eb573afda5cf089c727ab4ebe1cfdcfd269f7f92b9efffc704d6d5df"
+      }
+    },
+    {
+      "id": "B",
+      "sourceId": "d870638a4fc074eea4d0efd3a040b17ee652f2287c452f1d36ce412a2ecdeb66",
+      "digest": "9ceab56392a8ad29ab567349fcc1eb9616359e5ca0cedf095799477ac4d9c47a",
+      "size": 10240,
+      "files": [
+        {
+          "path": "report.mjs",
+          "bytes": 360,
+          "sha256": "af98ded3137133b9f7ff0cfc21797bf8c8e3fd80aa11bd2b073db7298debf81c"
+        },
+        {
+          "path": "templates/zh.json",
+          "bytes": 43,
+          "sha256": "1bb0ff1c6c380d5d98dedd33941d44a9f01dfbdcc89d444088b7245d56210626"
+        }
+      ],
+      "compile": {
+        "cmd": "esbuild report.ts --platform=node --format=esm --target=node22 --outfile=report.mjs --log-level=error",
+        "exit": 0,
+        "out": "",
+        "err": ""
+      },
+      "test": {
+        "cmd": "node report.mjs 12",
+        "exit": 0,
+        "out": "巡检报告 · 12 项完成",
+        "err": ""
+      },
+      "pack": {
+        "cmd": "tar --format=ustar --mtime=@0 --owner=0 --group=0 --mode=0644 -cf ../report-B.tar report.mjs templates/zh.json",
+        "exit": 0,
+        "out": "",
+        "err": ""
+      },
+      "unpack": {
+        "cmd": "tar -xf ../report-B.tar",
+        "exit": 0,
+        "out": "",
+        "err": ""
+      },
+      "launch": {
+        "cmd": "node report.mjs 12",
+        "exit": 0,
+        "out": "巡检报告 · 12 项完成",
+        "err": "",
+        "packageId": "9ceab56392a8ad29ab567349fcc1eb9616359e5ca0cedf095799477ac4d9c47a"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "industry-offline-compiler",
+  "private": true,
+  "dependencies": {
+    "@jitl/quickjs-wasmfile-release-sync": "0.31.0",
+    "esbuild-wasm": "0.27.3",
+    "quickjs-emscripten-core": "0.31.0"
+  }
+}

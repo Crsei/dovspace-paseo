@@ -1,0 +1,18 @@
+{
+  "sha256": "95e0eaf52d4380aeb6f37ee8e6b97982b40d4c83f05e72c4448cdcfd811e63e1",
+  "results": [
+    {
+      "width": 1440,
+      "viewport": [650, 288],
+      "attachments": 1,
+      "stoppedAndReset": true
+    },
+    {
+      "width": 390,
+      "viewport": [344, 270],
+      "attachments": 1,
+      "stoppedAndReset": true
+    }
+  ],
+  "browser": "138.0.7204.92"
+}

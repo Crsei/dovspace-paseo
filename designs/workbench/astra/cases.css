@@ -1,0 +1,386 @@
+/* The receipt is a light paper surface in either Workbench theme. */
+.restaurant {
+  --dim: #5e685f;
+  --line: #dbe0d7;
+  --hover: #e8eee6;
+  --bg: #fff;
+  color-scheme: light;
+  color: #202e26;
+  background: #f4f2e9;
+  padding: clamp(14px, 3.4cqi, 32px);
+  border-radius: 14px;
+  background-image: repeating-linear-gradient(90deg, #87936c09 0 1px, transparent 1px 9px);
+}
+.shop,
+.price-line,
+.share,
+.gamebar,
+.scores {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.shop {
+  justify-content: flex-start;
+  margin: 0 0 20px;
+  line-height: 1.35;
+}
+.shop .light {
+  margin-left: auto;
+}
+.shop h2 {
+  letter-spacing: 1px;
+  font-size: 22px;
+  font-weight: 800;
+}
+.shop span {
+  font-size: 12px;
+  color: #565c51;
+}
+.light {
+  background: #ffffff9c;
+  color: #394f41;
+  border-color: #cfd5c9;
+  font-size: 13px;
+}
+.paper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 33%);
+  background: #fffefb;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #2538200b;
+}
+.dishes,
+.split {
+  min-width: 0;
+  padding: clamp(12px, 2.5cqi, 24px);
+}
+.dishes > .light {
+  margin-top: 18px;
+}
+.dish {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(78px, 1fr) minmax(58px, 0.62fr) minmax(144px, 1.5fr) 26px;
+  gap: clamp(4px, 0.75cqi, 8px);
+  padding: 12px 0;
+  border-bottom: 1px solid #eeeeea;
+}
+.dish:not(:has(.eaters)):not(:has(span:nth-child(3))) {
+  grid-template-columns: 1fr 1fr 26px;
+}
+.labels {
+  padding: 0 0 10px;
+  color: #65675f;
+  font-size: 12px;
+}
+.dish input {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px;
+  border-color: transparent;
+  background: #f5f5ef;
+}
+.dish input:hover {
+  border-color: #b9c8b3;
+}
+.dish input:focus {
+  background: #fff;
+}
+.remove {
+  grid-column: -2;
+  padding: 3px;
+  color: #70786a;
+}
+.eaters {
+  display: flex;
+  gap: 4px;
+}
+.eaters button {
+  padding: 6px 3px;
+  flex: auto;
+  min-width: 42px;
+  font-size: 13px;
+  background: #fff;
+  color: #666c64;
+  border-color: #d9ddd6;
+}
+.eaters [aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--pen);
+  border-color: transparent;
+  font-weight: 650;
+}
+.eaters button:hover {
+  border-color: var(--pen);
+}
+.p0 {
+  --pen: #116555;
+  --tint: #d8f1df;
+  --ink: #309779;
+}
+.p1 {
+  --pen: #92420c;
+  --tint: #ffe8ca;
+  --ink: #f7a752;
+}
+.p2 {
+  --pen: #5942a2;
+  --tint: #ede6ff;
+  --ink: #967fdb;
+}
+.split {
+  background: #f8faf5;
+  border-radius: 0 10px 10px 0;
+  border-left: 2px dashed #dae0d4;
+  position: relative;
+}
+.price-line strong {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+}
+.bar {
+  display: flex;
+  height: 7px;
+  gap: 2px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 10px 0 14px;
+}
+.share {
+  padding: 4px 0;
+}
+.share b {
+  margin-left: auto;
+}
+.share i,
+.bar i {
+  background: var(--ink);
+}
+.share i {
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+}
+.total {
+  padding-top: 10px;
+  margin-top: 9px;
+  border-top: 1px solid #dbe0d7;
+}
+.balance {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 4px;
+  color: #11674b;
+  font-weight: 650;
+}
+.issue {
+  color: #ac3d1c;
+}
+.settle {
+  margin-top: 12px;
+  border-top: 1px dashed #cbd5c7;
+  padding-top: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.settle summary {
+  color: #285c45;
+  font-weight: 600;
+}
+.settle p {
+  margin: 8px 0;
+}
+@container (max-width:755px) {
+  .paper {
+    grid-template-columns: 1fr;
+  }
+  .split {
+    border: 0;
+    border-top: 2px dashed #dae0d4;
+    border-radius: 0 0 10px 10px;
+  }
+  .shop {
+    margin-bottom: 12px;
+  }
+}
+@container (max-width:460px) {
+  .restaurant {
+    padding: 12px;
+  }
+  .shop h2 {
+    font-size: 18px;
+  }
+  .shop > svg {
+    width: 40px;
+  }
+  .shop .light {
+    padding: 6px;
+  }
+  .dish,
+  .dish:not(:has(.eaters)):not(:has(span:nth-child(3))) {
+    grid-template-columns: minmax(74px, 1fr) minmax(78px, 0.78fr) 32px;
+    padding: 8px 0;
+    gap: 6px;
+  }
+  .dish input {
+    font-size: 16px;
+  }
+  .labels {
+    padding-top: 0;
+  }
+  .labels span:nth-child(3) {
+    display: none;
+  }
+  .eaters {
+    grid-row: 2;
+    grid-column: 1/3;
+    gap: 6px;
+  }
+  .dish .remove {
+    grid-row: 1;
+  }
+  .dishes > .light {
+    margin-top: 10px;
+  }
+}
+.arcade {
+  color-scheme: dark;
+  --hover: #343958;
+  --dim: #bec8e2;
+  border-radius: 14px;
+  background: #171d37;
+  padding: clamp(10px, 2.4cqi, 24px);
+  color: #f5f6ff;
+}
+.arcade h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffd786;
+}
+.arcade h2 svg {
+  fill: currentColor;
+}
+.gamebar {
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.arcade .switch {
+  background: #242d50;
+  color: #e4e7f7;
+  border: none;
+}
+.arcade .switch [aria-pressed="true"] {
+  background: #485782;
+  color: #fff;
+}
+.playfield {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 27%);
+  gap: clamp(14px, 2.8cqi, 28px);
+}
+.board {
+  position: relative;
+  align-self: center;
+}
+.sky {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+}
+.mirror {
+  width: calc(100% / 7);
+  height: 20%;
+  min-height: 0;
+  position: absolute;
+  border: 1px solid #acf5ff80;
+  background: #77dcff24;
+  border-radius: 14%;
+  padding: 0;
+}
+.mirror:hover {
+  background: #75d7e254;
+}
+.mirror:focus-visible {
+  outline-color: #fff;
+}
+.mirror i {
+  background: #edfffe;
+  height: 11%;
+  width: 94%;
+  transform: rotate(45deg);
+  border-radius: 99px;
+  box-shadow:
+    0 2px #5fb7e1,
+    0 0 12px #88fff9ba;
+}
+.mirror.slash i {
+  transform: rotate(-45deg);
+}
+.pad {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  min-width: 0;
+}
+.scores strong {
+  color: #ffda83;
+  font-size: 22px;
+}
+.pad p {
+  min-height: 4.6em;
+  margin: 14px 0;
+  color: #e4e7fa;
+}
+.pad .launch,
+.pad .advance {
+  font-weight: 650;
+  padding: 10px 6px;
+}
+.launch {
+  background: #ffda83;
+  color: #251e30;
+}
+.launch:hover {
+  background: #ffe3a1;
+}
+.pad .restart {
+  color: #c8d1ea;
+  margin-top: 5px;
+}
+.advance {
+  background: #4a528c;
+  margin-top: 8px;
+}
+@container (max-width:610px) {
+  .playfield {
+    grid-template-columns: 1fr;
+  }
+  .pad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+    align-items: center;
+  }
+  .pad p,
+  .advance {
+    grid-column: 1/-1;
+    min-height: auto;
+    margin: 0 0 6px;
+  }
+  .advance {
+    grid-row: 4;
+  }
+  .pad .micro {
+    text-align: right;
+  }
+  .pad .restart {
+    margin: 0;
+  }
+  .gamebar {
+    margin-bottom: 10px;
+  }
+}

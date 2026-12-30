@@ -1,0 +1,127 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --surface: #f7f8fa;
+  --line: #e3e6eb;
+  --fg: #192131;
+  --dim: #5e687a;
+  --brand: #135fb7;
+  --selected: #edf5ff;
+  --good: #127456;
+  --bad: #ad431b;
+  --warm: #fff3e9;
+  --primary: #1b62c6;
+  --hover: #eef0f4;
+  font:
+    14px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191f;
+    --surface: #1f222b;
+    --line: #363b46;
+    --fg: #f1f2f5;
+    --dim: #b2b9c6;
+    --brand: #85baff;
+    --selected: #1e3351;
+    --good: #66d9b4;
+    --bad: #ffad88;
+    --warm: #412921;
+    --hover: #292e39;
+  }
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+textarea,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 11px;
+  min-height: 34px;
+  line-height: 1.4;
+  border-radius: 7px;
+  background: none;
+  border: 1px solid transparent;
+  font-weight: 500;
+  transition: background-color 0.15s;
+  touch-action: manipulation;
+}
+button:hover,
+summary:hover {
+  background: var(--hover);
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+button:active:not(:disabled) {
+  filter: brightness(0.93);
+}
+:focus-visible {
+  outline: 3px solid #5299ed;
+  outline-offset: 2px;
+}
+.icon {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  flex: none;
+  vertical-align: middle;
+}
+small,
+.micro {
+  font-size: 12px;
+  color: var(--dim);
+}
+h2 {
+  font-size: 18px;
+  font-weight: 650;
+}
+h3 {
+  font-size: 15px;
+}
+input,
+select,
+textarea {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 8px;
+  border-radius: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

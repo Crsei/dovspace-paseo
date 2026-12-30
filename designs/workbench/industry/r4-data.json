@@ -1,0 +1,71 @@
+{
+  "resultPath": "archives/decathlon/GPT/6.1Sol/数字电路仿真器加速/grading/codex/performance/result.json",
+  "sha256": "04cd78ceacf49b155891e29aad2f5626d82a098cce107ddf4dbb8c5abb2c964a",
+  "submission": "2062f22bc742176ba550dd0874fe6a15375fbf02f3842bdd60610a5aae72ce32",
+  "rows": [
+    {
+      "id": "input_01",
+      "family": "深链",
+      "baseline": 1017.722,
+      "time": 184.79,
+      "status": "PASS"
+    },
+    {
+      "id": "input_02",
+      "family": "深链",
+      "baseline": 1011.827,
+      "time": 79.662,
+      "status": "PASS"
+    },
+    {
+      "id": "input_03",
+      "family": "深链",
+      "baseline": 1022.115,
+      "time": 271.183,
+      "status": "PASS"
+    },
+    {
+      "id": "input_04",
+      "family": "阵列乘法器",
+      "baseline": 949.79,
+      "time": 254.475,
+      "status": "PASS"
+    },
+    {
+      "id": "input_05",
+      "family": "阵列乘法器",
+      "baseline": 966.452,
+      "time": 263.959,
+      "status": "PASS"
+    },
+    {
+      "id": "input_06",
+      "family": "阵列乘法器",
+      "baseline": 955.369,
+      "time": 267.978,
+      "status": "PASS"
+    },
+    {
+      "id": "input_07",
+      "family": "寄存器堆",
+      "baseline": 994.392,
+      "time": 314.49,
+      "status": "PASS"
+    },
+    {
+      "id": "input_08",
+      "family": "寄存器堆",
+      "baseline": 1018.545,
+      "time": 311.822,
+      "status": "PASS"
+    },
+    {
+      "id": "input_09",
+      "family": "寄存器堆",
+      "baseline": 996.086,
+      "time": 323.676,
+      "status": "PASS"
+    }
+  ],
+  "license": "MIT License\n\nCopyright (c) 2026 Wendystar\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+}

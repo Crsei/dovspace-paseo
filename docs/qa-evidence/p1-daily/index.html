@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dovspace · 每天使用的页面</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --paper: #fff;
+        --rail: #f6f7f9;
+        --text: #181922;
+        --dim: #636775;
+        --line: #dfe2e8;
+        --active: #e8eafa;
+        --accent: #3948b6;
+        --mat: #eceef3;
+        margin: 0;
+        color: var(--text);
+        background: var(--paper);
+        font:
+          14px/1.5 Inter,
+          "Noto Sans SC",
+          system-ui,
+          sans-serif;
+      }
+      button,
+      select,
+      a,
+      input {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        accent-color: var(--accent);
+        touch-action: manipulation;
+      }
+      a {
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      button {
+        border: 0;
+        background: transparent;
+        white-space: nowrap;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      header,
+      .tools,
+      .title,
+      .segment,
+      .foot,
+      .variants,
+      .switch {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      .foot,
+      .tools,
+      .title {
+        justify-content: space-between;
+      }
+      header {
+        height: 62px;
+        border-bottom: 1px solid var(--line);
+        padding: 0 26px;
+      }
+      header strong {
+        font-size: 18px;
+        letter-spacing: -0.6px;
+      }
+      header b {
+        display: inline-grid;
+        place-items: center;
+        background: #161a32;
+        color: white;
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: 800;
+        margin-right: 9px;
+      }
+      header a,
+      .foot a {
+        color: var(--accent);
+        font-weight: 550;
+      }
+      header span {
+        padding-left: 16px;
+        margin-left: 16px;
+        border-left: 1px solid var(--line);
+        color: var(--dim);
+      }
+      main {
+        display: grid;
+        grid-template-columns: 244px minmax(0, 1fr);
+        min-height: calc(100vh - 62px);
+      }
+      nav {
+        background: var(--rail);
+        border-right: 1px solid var(--line);
+        padding: 12px 14px 30px;
+      }
+      nav h2 {
+        font-size: 12px;
+        letter-spacing: 0.05em;
+        margin: 14px 10px 6px;
+        color: var(--dim);
+        font-weight: 500;
+      }
+      nav button {
+        width: 100%;
+        text-align: left;
+        border-radius: 6px;
+        padding: 8px 10px;
+        line-height: 20px;
+      }
+      nav button span {
+        display: inline-block;
+        font-size: 12px;
+        width: 40px;
+        color: var(--dim);
+        font-variant-numeric: tabular-nums;
+      }
+      button:hover {
+        background: var(--mat);
+      }
+      nav button[aria-current="page"] {
+        color: var(--accent);
+        background: var(--active);
+        font-weight: 600;
+      }
+      article {
+        min-width: 0;
+        padding: 30px clamp(16px, 3vw, 56px);
+      }
+      h1 {
+        margin: 4px 0;
+        font-size: 25px;
+        font-weight: 650;
+        letter-spacing: -0.04em;
+      }
+      p,
+      .foot,
+      small {
+        color: var(--dim);
+      }
+      p {
+        margin: 4px 0 20px;
+      }
+      small {
+        font:
+          12px/18px ui-monospace,
+          monospace;
+      }
+      .switch button,
+      .variants button {
+        height: 34px;
+        padding: 0 11px;
+        border-radius: 6px;
+      }
+      .switch button {
+        border: 1px solid var(--line);
+        min-width: 36px;
+      }
+      .segment {
+        gap: 3px;
+        padding: 3px;
+        background: var(--rail);
+        border-radius: 8px;
+        border: 1px solid var(--line);
+      }
+      .segment button {
+        padding: 6px 13px;
+        border-radius: 5px;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      .segment button[aria-pressed="true"] {
+        background: var(--paper);
+        color: var(--text);
+        box-shadow: 0 1px 4px #0002;
+        font-weight: 600;
+      }
+      .variants {
+        gap: 4px;
+        flex-wrap: wrap;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+      }
+      .variants:empty {
+        display: none;
+      }
+      .variants button[aria-pressed="true"] {
+        background: var(--active);
+        color: var(--accent);
+      }
+      .tools,
+      .foot {
+        flex-wrap: wrap;
+      }
+      .foot {
+        font-size: 13px;
+        margin: 13px 0;
+      }
+      .mat {
+        background: var(--mat);
+        padding: 16px;
+        border-radius: 12px;
+        display: grid;
+        align-items: center;
+        min-height: min(58vh, 700px);
+      }
+      .preview {
+        position: relative;
+        margin: auto;
+        width: min(100%, var(--cap));
+        aspect-ratio: var(--ratio);
+        overflow: hidden;
+        border-radius: 6px;
+        background: var(--paper);
+        box-shadow: 0 1px 5px #10162a16;
+      }
+      .preview img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        user-select: none;
+        pointer-events: none;
+      }
+      .preview:not([data-mode="0"]) img {
+        width: var(--double);
+        height: 100%;
+      }
+      .preview:not([data-mode="0"]) .after {
+        right: 0;
+        left: auto;
+      }
+      .preview[data-mode="0"] .after,
+      .preview[data-mode="2"] .after,
+      .preview[data-mode="3"] .before {
+        display: none;
+      }
+      .preview[data-mode="1"] .after {
+        clip-path: inset(0 0 0 calc(100% - (100% - var(--split)) / var(--factor)));
+      }
+      .preview[data-mode="1"]:after {
+        content: "";
+        background: #495be9;
+        pointer-events: none;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        left: var(--split);
+      }
+      .preview input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        margin: 0;
+        cursor: ew-resize;
+        touch-action: none;
+      }
+      .preview:focus-within {
+        outline: 2px solid var(--accent);
+      }
+      .preview:not([data-mode="1"]) input {
+        display: none;
+      }
+      .labels {
+        display: flex;
+        justify-content: space-between;
+        margin: 14px 2px 7px;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      select {
+        display: none;
+      }
+      .switch span {
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+        color: var(--dim);
+      }
+      .note {
+        font-size: 12px;
+        margin: 26px 0 0;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      @media (max-width: 900px) {
+        main {
+          display: block;
+        }
+        nav {
+          display: none;
+        }
+        select {
+          display: block;
+          width: 100%;
+          min-height: 44px;
+          background: var(--paper);
+          border: 1px solid var(--line);
+          border-radius: 8px;
+          padding: 0 10px;
+          margin-bottom: 18px;
+        }
+        article {
+          padding: 18px;
+        }
+        header {
+          padding: 0 18px;
+          height: 54px;
+        }
+        header span {
+          display: none;
+        }
+        .mat {
+          min-height: unset;
+          padding: 8px;
+        }
+        .segment button {
+          padding-inline: 9px;
+          min-height: 36px;
+        }
+        .switch {
+          gap: 5px;
+        }
+        .switch span {
+          display: none;
+        }
+        h1 {
+          font-size: 21px;
+        }
+        .tools {
+          gap: 8px;
+        }
+        p {
+          font-size: 13px;
+        }
+        small {
+          font-size: 11px;
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          --paper: #202126;
+          --rail: #191a1e;
+          --text: #f2f2f6;
+          --dim: #b1b4c1;
+          --line: #383a43;
+          --active: #282e4c;
+          --accent: #aeb8ff;
+          --mat: #14151a;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong><b>D</b>Dovspace</strong><span>P1 · 每天使用的页面</span>
+      </div>
+      <a href="README.md">查看验收记录 ↗</a>
+    </header>
+    <main>
+      <nav aria-label="页面"></nav>
+      <article>
+        <select aria-label="选择页面"></select>
+        <div class="title">
+          <div>
+            <small id="code"></small>
+            <h1></h1>
+          </div>
+          <div class="switch">
+            <span id="position"></span><button id="prev" aria-label="上一页">←</button
+            ><button id="next" aria-label="下一页">→</button>
+          </div>
+        </div>
+        <p id="description"></p>
+        <div class="variants" aria-label="页面状态"></div>
+        <div class="tools">
+          <div class="segment" id="size"></div>
+          <div class="segment" id="mode"></div>
+        </div>
+        <div class="labels"><span id="left"></span><span id="right"></span></div>
+        <div class="mat">
+          <div class="preview">
+            <img class="before" alt="改前与改后对照" /><img
+              class="after"
+              alt=""
+              aria-hidden="true"
+            /><input aria-label="改前改后分界" type="range" min="0" max="100" value="50" />
+          </div>
+        </div>
+        <div class="foot">
+          <span id="dimension"></span
+          ><a target="_blank" rel="noopener" id="raw">打开原尺寸对照图 ↗</a>
+        </div>
+        <p class="note">
+          Chrome · 100% 缩放 · 隔离测试项目。窄屏使用浏览器模拟。未连接的 Agent
+          服务保留页面实际提示。用左右方向键换页，拖动分界线可对齐比较。
+        </p>
+      </article>
+    </main>
+    <script>
+      const pages = [
+        [
+          "01",
+          "navigation",
+          "导航与项目切换",
+          "日常导航",
+          "从页头切换项目。手机左上角打开侧栏，切换后保留当前项目。",
+          ["navigation", "独立侧栏"],
+          ["gateway", "集成侧栏"],
+          ["workbench", "标签与抽屉"],
+          ["tabs", "内嵌首页"],
+        ],
+        [
+          "02",
+          "workspace-home",
+          "工作区首页",
+          "日常导航",
+          "先看今天要处理的事项，再继续会话或检查项目进度。",
+          ["workspace-home", "首页"],
+          ["tabs", "未绑定主机"],
+        ],
+        [
+          "03",
+          "workspace-dashboard",
+          "仪表盘",
+          "日常导航",
+          "在同一任务范围内核对状态数和明细。样本共 23 项，含 2 项进行中、12 项待办和 9 项已完成。",
+          ["workspace-dashboard", "我的工作区"],
+        ],
+        [
+          "04",
+          "projects",
+          "项目列表",
+          "项目",
+          "搜索、收藏筛选、排序、归档与新建使用同一工具栏。可逐个切换四种布局。",
+          ["projects", "默认"],
+          ["projects-cover", "卡片"],
+          ["projects-browse", "浏览"],
+          ["projects-table", "表格"],
+          ["projects-compact", "任务摘要"],
+        ],
+        [
+          "05",
+          "project",
+          "项目入口",
+          "项目",
+          "保留上次任务视图。新浏览器首次进入项目时默认打开看板。",
+          ["project", "默认入口"],
+        ],
+        [
+          "05",
+          "project-overview",
+          "项目概览",
+          "项目",
+          "目标、进度、风险和里程碑集中展示。打开受阻任务后可返回原筛选和任务行。",
+          ["project-overview", "概览"],
+          ["risk", "受阻任务"],
+        ],
+        [
+          "06",
+          "workspace-issues",
+          "我的任务",
+          "任务",
+          "每一行都能看到所属项目、负责人和截止日期。也可以切到工作区全部任务。",
+          ["workspace-issues", "我的任务"],
+          ["all-issues", "全部任务"],
+        ],
+        [
+          "07",
+          "project-issues",
+          "项目任务",
+          "任务",
+          "切换六种视图时，保留搜索、筛选和当前任务。",
+          ["project-issues", "列表"],
+          ["issues-table", "表格"],
+          ["issues-tree", "树形图"],
+          ["issues-calendar", "日历"],
+          ["issues-gantt", "时间线"],
+          ["issues-graph", "依赖图"],
+        ],
+        [
+          "08",
+          "project-board",
+          "任务看板",
+          "任务",
+          "任务状态和执行状态分别显示。窄屏首张任务卡保留完整操作区。",
+          ["project-board", "看板"],
+        ],
+        [
+          "09",
+          "workspace-issue-new",
+          "工作区新建任务",
+          "新建与详情",
+          "从工作区选择项目，填写标题。预置示例收在表单下方。",
+          ["workspace-issue-new", "工作区表单"],
+        ],
+        [
+          "09",
+          "project-issue-new",
+          "项目新建任务",
+          "新建与详情",
+          "项目从入口带入。标题缺失时直接定位到输入框。",
+          ["project-issue-new", "项目表单"],
+        ],
+        [
+          "10",
+          "workspace-entity",
+          "工作区任务详情",
+          "新建与详情",
+          "选择正文下方的标准编号，打开该条标准的交付和证据。",
+          ["workspace-entity", "工作区详情"],
+        ],
+        [
+          "10",
+          "project-entity",
+          "项目任务详情",
+          "新建与详情",
+          "先读任务与验收标准，再按编号查看证据，最后查看成果和评论。",
+          ["project-entity", "项目详情"],
+        ],
+        [
+          "11",
+          "workspace-documents",
+          "工作区文档",
+          "文档",
+          "在项目范围里搜索。手机上完整显示标题，类型和项目移到下一行。",
+          ["workspace-documents", "全部项目"],
+          ["documents-filter", "项目筛选"],
+        ],
+        [
+          "12",
+          "project-documents",
+          "项目知识库",
+          "文档",
+          "分开访问项目文档、共享纪要和待审建议。纪要链接带上实际故事版本。",
+          ["project-documents", "知识库"],
+          ["notes", "共享纪要"],
+        ],
+      ];
+      const $ = (q) => document.querySelector(q);
+      let index = 0,
+        variant = 0,
+        phone = innerWidth < 780,
+        mode = 0;
+      function button(text, run) {
+        const b = document.createElement("button");
+        b.textContent = text;
+        b.onclick = run;
+        return b;
+      }
+      let section = "";
+      const buttons = pages.map(([n, id, title, group], i) => {
+        if (section !== group) {
+          section = group;
+          const h = document.createElement("h2");
+          h.textContent = section;
+          $("nav").append(h);
+        }
+        const b = button(title, () => pick(i)),
+          s = document.createElement("span");
+        s.textContent = "R" + n;
+        b.prepend(s);
+        $("nav").append(b);
+        $("select").add(new Option(group + " / " + title, i));
+        return b;
+      });
+      function pick(i) {
+        index = (i + pages.length) % pages.length;
+        variant = 0;
+        paint();
+      }
+      function segment(key, options, active, change) {
+        const slot = $(key);
+        slot.replaceChildren();
+        options.forEach((label, i) => {
+          const b = button(label, () => {
+            change(i);
+            paint();
+            $(key).children[i]?.focus({ preventScroll: true });
+          });
+          b.setAttribute("aria-pressed", String(active === i));
+          slot.append(b);
+        });
+      }
+      function paint() {
+        const [n, id, title, group, description, ...states] = pages[index];
+        const [key] = states[variant];
+        const w = phone ? 390 : 1440,
+          h = phone ? 844 : 900;
+        const path =
+          key === "workbench"
+            ? phone
+              ? "workbench-drawer.webp"
+              : "workbench-tabs.webp"
+            : key + "-" + w + ".webp";
+        buttons.forEach((b, i) =>
+          i === index ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"),
+        );
+        $("select").value = String(index);
+        $("#position").textContent = index + 1 + " / " + pages.length;
+        $("#code").textContent = "R" + n + "  /  " + id;
+        $("h1").textContent = title;
+        $("#description").textContent = description;
+        segment(
+          ".variants",
+          states.length === 1 ? [] : states.map((x) => x[1]),
+          variant,
+          (i) => (variant = i),
+        );
+        segment("#size", ["桌面", "手机"], Number(phone), (i) => (phone = !!i));
+        segment("#mode", ["并排", "滑动", "改前", "改后"], mode, (i) => (mode = i));
+        $("#left").textContent = mode === 3 ? "改后" : "改前";
+        $("#right").textContent = mode === 1 ? "改后 · 拖动对齐" : mode === 0 ? "改后" : "";
+        const preview = $(".preview");
+        preview.dataset.mode = mode;
+        const width = mode === 0 ? w * 2 + 8 : w;
+        preview.style.setProperty("--ratio", width + "/" + h);
+        preview.style.setProperty("--cap", (phone ? width * 0.84 : width) + "px");
+        preview.style.setProperty("--double", ((2 * w + 8) / w) * 100 + "%");
+        preview.style.setProperty("--factor", (2 * w + 8) / w);
+        document.querySelectorAll(".preview img").forEach((image) => (image.src = path));
+        $("#raw").href = path;
+        $("#dimension").textContent = w + " × " + h + "  ·  每侧视口";
+        history.replaceState(null, "", "#" + id + "/" + key + "/" + w);
+      }
+      function readHash() {
+        const [id, key, w] = location.hash.slice(1).split("/");
+        index = Math.max(
+          0,
+          pages.findIndex((p) => p[1] === id),
+        );
+        variant = Math.max(
+          0,
+          pages[index].slice(5).findIndex((p) => p[0] === key),
+        );
+        if (w) phone = w === "390";
+        paint();
+      }
+      $("input").oninput = (event) =>
+        $(".preview").style.setProperty("--split", event.target.value + "%");
+      $(".preview").style.setProperty("--split", "50%");
+      $("select").onchange = (e) => pick(Number(e.target.value));
+      $("#prev").onclick = () => pick(index - 1);
+      $("#next").onclick = () => pick(index + 1);
+      addEventListener("keydown", (e) => {
+        if (e.altKey || e.metaKey || e.ctrlKey || e.target.matches("input,select")) return;
+        if (e.key === "ArrowLeft") pick(index - 1);
+        if (e.key === "ArrowRight") pick(index + 1);
+      });
+      addEventListener("hashchange", readHash);
+      readHash();
+    </script>
+  </body>
+</html>

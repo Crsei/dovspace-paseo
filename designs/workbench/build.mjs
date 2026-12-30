@@ -1,3 +1,4 @@
+import { offlineAppLimit } from "./offline-app-limit.mjs";
 import assert from "node:assert/strict";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -88,7 +89,7 @@ const html = `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8">
 <script>${js.outputFiles[0].text.replace(/<\/script/gi, "<\\/script")}</script>
 <!-- ${read("../../node_modules/lucide-react/LICENSE").toString().replaceAll("--", "—")} -->
 </body></html>`;
-assert.ok(Buffer.byteLength(html) <= 256 * 1024, "Over PM offline app size limit");
+assert.ok(Buffer.byteLength(html) <= offlineAppLimit, "Over PM offline app size limit");
 const out = new URL("../../artifacts/workbench-demo/", import.meta.url);
 mkdirSync(out, { recursive: true });
 writeFileSync(new URL("workbench.html", out), html);

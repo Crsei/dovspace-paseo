@@ -1,0 +1,25 @@
+{
+  "web": "41eca5c81eb07d46a9cf4b97f9f4588ba990bd66eef885b364c7434cfaaf8686",
+  "sha256": "3da115a0e1b37cf29b8947378c86496f18362e94317c83cbfdbf6aae4332a0f7",
+  "results": [
+    {
+      "width": 1440,
+      "viewport": [896, 459],
+      "staticPreview": true,
+      "fullscreen": true,
+      "allCases": true,
+      "notesPreserved": true,
+      "stopReset": true
+    },
+    {
+      "width": 390,
+      "viewport": [829, 430],
+      "staticPreview": true,
+      "fullscreen": true,
+      "allCases": true,
+      "notesPreserved": true,
+      "stopReset": true
+    }
+  ],
+  "browser": "138.0.7204.92"
+}
