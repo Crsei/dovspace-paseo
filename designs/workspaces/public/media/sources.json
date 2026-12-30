@@ -1,0 +1,15 @@
+{
+  "architecture": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1200&q=82&fm=webp",
+  "landscape": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200&q=82&fm=webp",
+  "coast": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1200&q=82&fm=webp",
+  "portrait": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1200&q=82&fm=webp",
+  "city": "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1200&q=82&fm=webp",
+  "desert": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1200&q=82&fm=webp",
+  "forest": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=82&fm=webp",
+  "office": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200&q=82&fm=webp",
+  "desk": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1200&q=82&fm=webp",
+  "sunset": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1200&q=82&fm=webp",
+  "skate": "https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?w=1200&q=82&fm=webp",
+  "mountain": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=82&fm=webp",
+  "sea": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=82&fm=webp"
+}

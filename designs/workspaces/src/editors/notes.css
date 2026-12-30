@@ -1,0 +1,31 @@
+.nk-root,
+.nl-root,
+.nb-root {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+  color: var(--fg);
+}
+:is(.nk-root, .nl-root, .nb-root) button {
+  cursor: pointer;
+}
+:is(.nk-root, .nl-root, .nb-root) button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+:is(.nk-root, .nl-root, .nb-root) input[type="range"],
+:is(.nk-root, .nl-root, .nb-root) input[type="checkbox"] {
+  accent-color: var(--primary);
+}
+.nk-shade {
+  display: none;
+}
+@media (max-width: 900px) {
+  .nk-shade {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    background: #0004;
+  }
+}

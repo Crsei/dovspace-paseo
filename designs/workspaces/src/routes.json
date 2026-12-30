@@ -1,0 +1,302 @@
+[
+  {
+    "name": "Word processor",
+    "slug": "word-processor",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Document editor",
+    "slug": "document-editor",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Collaborative document",
+    "slug": "collaborative-document",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Wiki page editor",
+    "slug": "wiki-editor",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Contract redlines",
+    "slug": "contract-redlines",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Agreement preparation",
+    "slug": "agreement-preparation",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Document control",
+    "slug": "document-control",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "AI document editing",
+    "slug": "document-editing",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Presentation",
+    "slug": "presentation",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Slide studio",
+    "slug": "slide-studio",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Classic notebook",
+    "slug": "notebook",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Minimal notebook",
+    "slug": "minimal-notebook",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Knowledge pages",
+    "slug": "knowledge-pages",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Knowledge pages 2",
+    "slug": "knowledge-pages-2",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Knowledge pages 3",
+    "slug": "knowledge-pages-3",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Linked notes",
+    "slug": "linked-notes",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Docs home",
+    "slug": "docs-home",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Release timeline",
+    "slug": "release-timeline",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Team goals",
+    "slug": "team-goals",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "PDF editor",
+    "slug": "pdf-editor",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "PDF workbench",
+    "slug": "pdf-workbench",
+    "category": "Documents & Notes"
+  },
+  {
+    "name": "Sheets",
+    "slug": "spreadsheet",
+    "category": "Sheets & Datatables"
+  },
+  {
+    "name": "Spreadsheet workbench",
+    "slug": "spreadsheet-workbench",
+    "category": "Sheets & Datatables"
+  },
+  {
+    "name": "Sheet canvas",
+    "slug": "sheet-canvas",
+    "category": "Sheets & Datatables"
+  },
+  {
+    "name": "Database studio",
+    "slug": "database-studio",
+    "category": "Sheets & Datatables"
+  },
+  {
+    "name": "Roadmap base",
+    "slug": "roadmap-base",
+    "category": "Sheets & Datatables"
+  },
+  {
+    "name": "Owner list",
+    "slug": "owner-list",
+    "category": "Sheets & Datatables"
+  },
+  {
+    "name": "Sales pipeline",
+    "slug": "sales-pipeline",
+    "category": "Sheets & Datatables"
+  },
+  {
+    "name": "Release overview",
+    "slug": "release-overview",
+    "category": "Sheets & Datatables"
+  },
+  {
+    "name": "Onboarding tracker",
+    "slug": "onboarding-tracker",
+    "category": "Sheets & Datatables"
+  },
+  {
+    "name": "Image editor",
+    "slug": "image-editor",
+    "category": "Design & Illustration"
+  },
+  {
+    "name": "Image studio",
+    "slug": "image-studio",
+    "category": "Design & Illustration"
+  },
+  {
+    "name": "Design studio",
+    "slug": "design-studio",
+    "category": "Design & Illustration"
+  },
+  {
+    "name": "Illustration studio",
+    "slug": "illustration-studio",
+    "category": "Design & Illustration"
+  },
+  {
+    "name": "Interface design",
+    "slug": "interface-design",
+    "category": "Design & Illustration"
+  },
+  {
+    "name": "Website editing",
+    "slug": "website-editing",
+    "category": "Design & Illustration"
+  },
+  {
+    "name": "Vector design",
+    "slug": "vector-design",
+    "category": "Design & Illustration"
+  },
+  {
+    "name": "Photo development",
+    "slug": "photo-development",
+    "category": "Design & Illustration"
+  },
+  {
+    "name": "Whiteboard",
+    "slug": "whiteboard",
+    "category": "Design & Illustration"
+  },
+  {
+    "name": "Drawing boards",
+    "slug": "drawing-boards",
+    "category": "Design & Illustration"
+  },
+  {
+    "name": "Editorial layout",
+    "slug": "editorial-layout",
+    "category": "Design & Illustration"
+  },
+  {
+    "name": "Social design",
+    "slug": "social-design",
+    "category": "Design & Illustration"
+  },
+  {
+    "name": "Garment design",
+    "slug": "garment-design",
+    "category": "Design & Illustration"
+  },
+  {
+    "name": "Layer painting",
+    "slug": "layer-painting",
+    "category": "Design & Illustration"
+  },
+  {
+    "name": "Motion design",
+    "slug": "motion-design",
+    "category": "Media & Motion"
+  },
+  {
+    "name": "Video editing",
+    "slug": "video-editing",
+    "category": "Media & Motion"
+  },
+  {
+    "name": "Transcript editor",
+    "slug": "transcript-editor",
+    "category": "Media & Motion"
+  },
+  {
+    "name": "Short-form editor",
+    "slug": "short-form",
+    "category": "Media & Motion"
+  },
+  {
+    "name": "Review and approve",
+    "slug": "review",
+    "category": "Media & Motion"
+  },
+  {
+    "name": "Colour grading",
+    "slug": "colour-grading",
+    "category": "Media & Motion"
+  },
+  {
+    "name": "Audio editing",
+    "slug": "audio-editing",
+    "category": "Media & Motion"
+  },
+  {
+    "name": "Mastering",
+    "slug": "mastering",
+    "category": "Media & Motion"
+  },
+  {
+    "name": "Music studio",
+    "slug": "music-studio",
+    "category": "Media & Motion"
+  },
+  {
+    "name": "Vector animation",
+    "slug": "vector-animation",
+    "category": "Media & Motion"
+  },
+  {
+    "name": "Recording studio",
+    "slug": "recording-studio",
+    "category": "Media & Motion"
+  },
+  {
+    "name": "3D modeling",
+    "slug": "3d-modeling",
+    "category": "3D & Materials"
+  },
+  {
+    "name": "3D editor",
+    "slug": "3d-editor",
+    "category": "3D & Materials"
+  },
+  {
+    "name": "Radial scene studio",
+    "slug": "radial-scene",
+    "category": "3D & Materials"
+  },
+  {
+    "name": "Game scene editor",
+    "slug": "game-scene",
+    "category": "3D & Materials"
+  },
+  {
+    "name": "Terrain editor",
+    "slug": "terrain-editor",
+    "category": "3D & Materials"
+  }
+]

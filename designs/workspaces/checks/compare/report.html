@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Workspaces · 逐页对照</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.55 system-ui,
+          sans-serif;
+        color: #171717;
+        background: white;
+      }
+      button,
+      select,
+      input,
+      a {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select,
+      input,
+      .link {
+        padding: 6px 11px;
+        border: 1px solid #dedede;
+        border-radius: 8px;
+        background: white;
+        text-decoration: none;
+      }
+      button,
+      a,
+      select {
+        cursor: pointer;
+      }
+      button:hover,
+      .link:hover {
+        background: #f4f4f4;
+      }
+      button[aria-pressed="true"] {
+        background: #181818;
+        color: white;
+        border-color: #181818;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 18px;
+        letter-spacing: -0.4px;
+      }
+      h2 {
+        font-size: 24px;
+        letter-spacing: -0.6px;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 12px 0;
+      }
+      small,
+      .meta,
+      summary {
+        color: #666;
+        font-size: 12px;
+      }
+      header,
+      nav,
+      .row,
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .space {
+        flex: 1;
+      }
+      header {
+        height: 58px;
+        border-bottom: 1px solid #ddd;
+        padding: 0 18px;
+      }
+      aside {
+        width: 248px;
+        background: #fafafa;
+        border-right: 1px solid #e6e6e6;
+        overflow: auto;
+        padding: 16px 12px;
+      }
+      .body {
+        display: flex;
+        height: calc(100dvh - 58px);
+      }
+      aside input {
+        width: 100%;
+      }
+      aside small {
+        display: block;
+        margin: 20px 6px 5px;
+      }
+      aside button {
+        font-size: 13px;
+        padding: 7px;
+        border: 0;
+        text-align: left;
+        display: flex;
+        gap: 8px;
+        width: 100%;
+        background: none;
+      }
+      aside b {
+        font: 12px/1.7 monospace;
+        opacity: 0.65;
+      }
+      main {
+        flex: 1;
+        min-width: 0;
+        overflow: auto;
+        padding: 22px 24px 54px;
+      }
+      .bar {
+        margin: 18px 0 12px;
+      }
+      .compare {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .compare figure {
+        position: relative;
+        margin: 0;
+        min-width: 0;
+        border: 1px solid #e4e4e4;
+        background: #f6f6f6;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .compare figure img {
+        display: block;
+        width: 100%;
+      }
+      .compare figcaption {
+        font-weight: 550;
+        padding: 8px 12px;
+        border-bottom: 1px solid #e5e5e5;
+        font-size: 12px;
+      }
+      .compare.mobile {
+        max-width: 720px;
+        margin: auto;
+      }
+      .compare.overlay {
+        display: block;
+      }
+      .slide {
+        position: relative;
+        cursor: col-resize;
+      }
+      .slide input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: col-resize;
+        margin: 0;
+      }
+      .slide img + img {
+        position: absolute;
+        inset: 0;
+      }
+      .slide i {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #1465dd;
+        pointer-events: none;
+      }
+      .slide i::after {
+        content: "↔";
+        font: 20px/32px system-ui;
+        position: absolute;
+        top: 50%;
+        left: -15px;
+        border-radius: 50%;
+        width: 32px;
+        text-align: center;
+        background: #1465dd;
+        color: white;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 16px 0;
+      }
+      .metrics button {
+        text-align: left;
+        padding: 12px;
+      }
+      .metrics b {
+        font-size: 19px;
+        display: block;
+      }
+      .metrics button span {
+        font-size: 12px;
+        opacity: 0.78;
+      }
+      .status {
+        display: inline-flex;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: #eee;
+        color: #555;
+      }
+      .status.pass {
+        background: #e2f5ea;
+        color: #17623b;
+      }
+      .status.pending {
+        background: #fff1d8;
+        color: #875323;
+      }
+      details {
+        margin: 12px 0;
+        padding: 10px 0;
+        border-top: 1px solid #eee;
+      }
+      details p {
+        font-size: 13px;
+        line-height: 1.8;
+        max-width: 960px;
+      }
+      summary {
+        cursor: pointer;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 13px;
+        margin: 12px 0;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #eee;
+        padding: 8px;
+        overflow-wrap: anywhere;
+      }
+      th {
+        font-weight: 550;
+        color: #555;
+        background: #fafafa;
+      }
+      table td:first-child {
+        width: 44%;
+      }
+      a {
+        font-weight: 500;
+      }
+      #instructions {
+        margin-top: 10px;
+      }
+      #results {
+        overflow: auto;
+      }
+      .action {
+        font-size: 12px;
+        color: #555;
+      }
+      .entry {
+        font-weight: 600;
+      }
+      #cover {
+        font-size: 12px;
+        color: #525252;
+        margin-top: 10px;
+      }
+      .notes {
+        padding: 0 0 0 12px;
+        border-left: 3px solid #dadada;
+        font-size: 13px;
+        margin: 16px 0;
+      }
+      .notes b {
+        margin-right: 10px;
+      }
+      .notes p + p {
+        margin-top: 5px;
+      }
+      .no {
+        padding: 28px;
+      }
+      #mobile-nav {
+        display: none;
+      }
+      @media (max-width: 960px) {
+        aside {
+          display: none;
+        }
+        #mobile-nav {
+          display: block;
+          max-width: 100%;
+        }
+        .compare {
+          grid-template-columns: 1fr;
+        }
+        main {
+          padding: 14px;
+        }
+        .metrics {
+          grid-template-columns: 1fr;
+        }
+        .metrics button b {
+          display: inline;
+          margin: 0 10px;
+        }
+        header {
+          height: auto;
+          padding: 10px;
+        }
+        .body {
+          height: auto;
+        }
+        body {
+          overflow: auto;
+        }
+        main {
+          overflow: visible;
+        }
+        table {
+          min-width: 650px;
+        }
+        .row {
+          align-items: flex-start;
+        }
+        h2 {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Workspaces · 逐页对照</h1>
+      <span id="build" class="meta"></span><span class="space"></span
+      ><a class="link" href="controls.csv" download>下载控件记录</a
+      ><a class="link" href="http://127.0.0.1:4176/workspaces" target="_blank" rel="noopener"
+        >打开展示站 ↗</a
+      >
+    </header>
+    <div class="body">
+      <aside>
+        <input id="find" type="search" placeholder="查找页面…" />
+        <div id="pages"></div>
+      </aside>
+      <main>
+        <select id="mobile-nav" aria-label="选择编辑器"></select>
+        <div class="row">
+          <div>
+            <small id="crumb"></small>
+            <h2 id="name"></h2>
+          </div>
+          <span class="space"></span
+          ><a class="link" id="original" target="_blank" rel="noopener">原站 ↗</a
+          ><a class="link" id="replica" target="_blank" rel="noopener">复刻版 ↗</a>
+        </div>
+        <div class="bar" id="modes"></div>
+        <div id="views" class="compare"></div>
+        <div id="instructions" class="meta"></div>
+        <div class="notes">
+          <p><b>本轮调整</b><span id="change"></span></p>
+          <p><b>保留差异</b><span id="gap"></span></p>
+          <p id="cover"></p>
+        </div>
+        <div id="metrics" class="metrics"></div>
+        <details>
+          <summary>全站统计和计数口径</summary>
+          <div style="overflow: auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>全站汇总</th>
+                  <th>初始控件</th>
+                  <th>全部已发现条目</th>
+                  <th>未触发</th>
+                  <th>禁用</th>
+                  <th>排除</th>
+                </tr>
+              </thead>
+              <tbody id="totals"></tbody>
+            </table>
+          </div>
+          <p>
+            每个页面单独按菜单路径、控件名称、角色、同名序号合并重复尝试。数字表示在对应界面曾收到点击、键盘、选择或指针事件的控件条目数，分母是巡检遇到的可操作条目。禁用项、跳转链接及需要额外授权的操作另列。切换标签和选中内容会改变控件集合，三份记录的分母可能不同。列表中也包含动态名称与同一操作的不同入口。
+          </p>
+          <p>
+            “已触发”不能证明结果正确，也不能用两个总数断定功能等效。文字长度、焦点或选中态变化只提供定位线索，具体工作流另有断言。页面深处的组合状态、手势和硬件权限没有完全覆盖。未触发项可能已随面板切换消失、被遮挡或存在实现缺口。请用每页的原站与本地入口复验。截图保留了独立演示站的导航及替代素材。原站的外部音源、设备权限和部分视频素材不可用，相关画面可能显示占位。按钮记录合并了本轮多个构建的实际操作，截图和带断言的流程来自最终版本。
+          </p>
+        </details>
+        <div class="row">
+          <h3 id="which"></h3>
+          <span class="space"></span
+          ><input
+            type="search"
+            id="filter"
+            placeholder="筛选操作或菜单…"
+            aria-label="筛选控件"
+          /><select id="state" aria-label="状态">
+            <option value="">全部状态</option>
+            <option value="hit">已触发</option>
+            <option value="missing">未触发</option>
+            <option value="disabled">禁用</option>
+            <option value="other">权限与链接</option></select
+          ><select id="origin" aria-label="控件层次">
+            <option value="">全部层次</option>
+            <option value="root">初始界面</option>
+            <option value="child">展开的菜单及面板</option>
+            <option value="other">其他界面状态</option>
+          </select>
+          <button type="button" id="next">下一页未触发项 →</button>
+        </div>
+        <div id="results">
+          <table>
+            <thead>
+              <tr>
+                <th>控件路径</th>
+                <th>角色</th>
+                <th>结果</th>
+                <th>尝试次数</th>
+                <th>观察信号</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+    <script>
+      const { proof, data } = /*DATA*/ null;
+      const $ = (id) => document.getElementById(id);
+      const labels = {
+        source: "原站",
+        before: "修复前",
+        after: "修复后",
+        mobile: "原站 · 手机",
+        "local-mobile": "复刻版 · 手机",
+      };
+      const types = {
+        click: "鼠标点击",
+        pointer: "指针按下",
+        select: "选择",
+        input: "输入",
+        key: "键盘",
+        disabled: "禁用",
+        unavailable: "状态已改变",
+        obscured: "被遮挡",
+        miss: "事件未确认",
+        link: "跳转链接",
+        permission: "涉及授权",
+        error: "执行出错",
+        deferred: "未完成",
+        "parent unavailable": "未能重开菜单",
+        unknown: "未验证",
+      };
+      const signals = {
+        "text length": "文本变化",
+        overlay: "弹层",
+        input: "输入",
+        focus: "焦点",
+        state: "控件状态",
+        download: "下载",
+        typed: "输入测试",
+        chooser: "文件选择",
+        popup: "新窗口",
+        click: "点击",
+        drag: "拖动",
+      };
+      for (const key of ["source", "before", "after"]) {
+        const c = proof.totals[key];
+        const tr = document.createElement("tr");
+        for (const text of [
+          labels[key],
+          c.triggeredInitial + " / " + c.initial,
+          c.triggered + " / " + c.usable,
+          c.unresolved,
+          c.disabled,
+          c.excluded,
+        ])
+          tr.append(element("td", text));
+        $("totals").append(tr);
+      }
+      $("next").onclick = () => {
+        const start = data.indexOf(selected);
+        const next = [...data.slice(start + 1), ...data.slice(0, start + 1)].find(
+          (r) => r.states[source].counts.unresolved,
+        );
+        if (!next) return;
+        $("state").value = "missing";
+        $("find").value = "";
+        $("origin").value = "";
+        if (selected === next) {
+          route();
+          return;
+        }
+        location.hash = next.slug;
+      };
+      let mode = 0,
+        source = "after",
+        selected;
+      function element(tag, text, className) {
+        const el = document.createElement(tag);
+        if (text !== undefined) el.textContent = text;
+        if (className) el.className = className;
+        return el;
+      }
+      function button(text, fn, active) {
+        const b = element("button", text);
+        b.onclick = fn;
+        b.setAttribute("aria-pressed", String(active));
+        return b;
+      }
+      function classify(r) {
+        if (r.disabled) return "disabled";
+        if (r.link || r.status === "permission") return "other";
+        return r.hit ? "hit" : "missing";
+      }
+      function rows() {
+        const current = selected.states[source].list.filter(
+          (r) =>
+            r.name.toLowerCase().includes($("filter").value.toLowerCase()) &&
+            (!$("state").value || classify(r) === $("state").value) &&
+            (!$("origin").value ||
+              $("origin").value === (r.root ? "root" : r.menu ? "child" : "other")),
+        );
+        $("which").textContent = labels[source] + " · " + current.length + " 条记录";
+        $("rows").replaceChildren(
+          ...current.map((r) => {
+            const tr = element("tr"),
+              status = element("td");
+            status.append(
+              element(
+                "span",
+                types[r.status] || r.status,
+                "status " + (r.hit ? "pass" : classify(r) === "missing" ? "pending" : ""),
+              ),
+            );
+            const name = element("td", r.name + (r.number > 1 ? " #" + r.number : ""));
+            if (r.options?.length) name.append(element("div", r.options.join(" / "), "meta"));
+            tr.append(
+              name,
+              element("td", r.role),
+              status,
+              element("td", r.attempts),
+              element("td", r.effect.map((s) => signals[s] || s).join(" · ") || "—"),
+            );
+            return tr;
+          }),
+        );
+      }
+      function metrics() {
+        $("next").disabled = !data.some((r) => r.states[source].counts.unresolved);
+        $("metrics").replaceChildren(
+          ...["source", "before", "after"].map((k) => {
+            const c = selected.states[k].counts;
+            const b = button(
+              labels[k],
+              () => {
+                source = k;
+                metrics();
+                rows();
+              },
+              source === k,
+            );
+            b.append(
+              element("b", c.triggered + " / " + c.usable + " 已触发"),
+              element(
+                "span",
+                "未触发 " +
+                  (c.usable - c.triggered) +
+                  " · 禁用 " +
+                  c.disabled +
+                  " · 排除 " +
+                  c.excluded,
+              ),
+            );
+            return b;
+          }),
+        );
+      }
+      function views() {
+        const options = ["原站与复刻版", "修复前后", "滑动对照", "手机暗色"];
+        $("modes").replaceChildren(
+          ...options.map((text, i) =>
+            button(
+              text,
+              () => {
+                mode = i;
+                views();
+              },
+              mode === i,
+            ),
+          ),
+        );
+        const target = $("views");
+        target.replaceChildren();
+        target.className = "compare" + (mode === 2 ? " overlay" : mode === 3 ? " mobile" : "");
+        function image(key) {
+          if (!selected.screens[key]) return element("p", "当前页面没有可用截图", "no");
+          const img = element("img");
+          img.src = key + "/" + selected.slug + ".webp";
+          img.alt = selected.name + " / " + labels[key];
+          return img;
+        }
+        if (mode === 2) {
+          const f = element("figure"),
+            box = element("div", undefined, "slide"),
+            i = element("i");
+          const input = element("input"),
+            right = image("after");
+          input.type = "range";
+          input.value = 50;
+          input.setAttribute("aria-label", "移动分界线");
+          input.oninput = () => {
+            right.style.clipPath = "inset(0 0 0 " + input.value + "%)";
+            i.style.left = input.value + "%";
+          };
+          input.oninput();
+          box.append(image("source"), right, i, input);
+          f.append(element("figcaption", "左侧原站 · 右侧复刻版"), box);
+          target.append(f);
+        } else {
+          for (const key of mode === 3
+            ? ["mobile", "local-mobile"]
+            : [mode === 1 ? "before" : "source", "after"]) {
+            const f = element("figure");
+            f.append(element("figcaption", labels[key]));
+            const photo = image(key);
+            if (selected.screens[key]) {
+              const a = element("a");
+              a.href = photo.src;
+              a.target = "_blank";
+              a.append(photo);
+              f.append(a);
+            } else f.append(photo);
+            target.append(f);
+          }
+        }
+        $("instructions").textContent =
+          (mode === 3 ? "390 × 844 · Chrome 模拟" : "1440 × 940 · Chrome") +
+          (mode === 2 ? " · 拖动分界线" : " · 点击截图查看大图") +
+          (selected.earlier && mode !== 3 ? " · 原站使用上一轮完成渲染的截图" : "");
+      }
+      function pages() {
+        const query = $("find").value.toLowerCase(),
+          nav = $("pages");
+        nav.replaceChildren();
+        let category = "";
+        data.forEach((r, index) => {
+          if (![r.category, r.slug, r.name].join(" ").toLowerCase().includes(query)) return;
+          if (category !== r.category) {
+            nav.append(element("small", r.category));
+            category = r.category;
+          }
+          const b = button(r.name, () => (location.hash = r.slug), r.slug === selected.slug);
+          b.prepend(element("b", String(index + 1).padStart(2, "0")));
+          nav.append(b);
+        });
+      }
+      function route() {
+        selected = data.find((d) => d.slug === location.hash.slice(1)) || data[0];
+        $("mobile-nav").value = selected.slug;
+        $("name").textContent = selected.name;
+        $("crumb").textContent =
+          selected.category + " / " + (data.indexOf(selected) + 1) + " of " + data.length;
+        $("original").href = "https://shadcnblocks-admin.vercel.app/workspaces/" + selected.slug;
+        $("replica").href = "http://127.0.0.1:4176/workspaces/" + selected.slug;
+        $("change").textContent = selected.findings[0];
+        $("gap").textContent = selected.findings[1];
+        $("cover").textContent = selected.flow ? "复测通过 · " + selected.flow : "未找到工作流报告";
+        $("filter").value = "";
+        pages();
+        views();
+        metrics();
+        rows();
+        document.querySelector("main").scrollTop = 0;
+      }
+      $("build").textContent =
+        proof.routes +
+        " 页 · " +
+        proof.rendered +
+        " 次渲染 · " +
+        proof.flows +
+        " 项交互 · " +
+        proof.version;
+      for (const d of data) {
+        const option = element("option", d.name);
+        option.value = d.slug;
+        $("mobile-nav").append(option);
+      }
+      $("mobile-nav").onchange = () => {
+        location.hash = $("mobile-nav").value;
+      };
+      $("find").oninput = pages;
+      $("filter").oninput = rows;
+      $("state").onchange = rows;
+      $("origin").onchange = rows;
+      window.onhashchange = route;
+      route();
+    </script>
+  </body>
+</html>
