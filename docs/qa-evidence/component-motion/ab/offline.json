@@ -1,0 +1,54 @@
+[
+  {
+    "name": "offline-1280",
+    "hash": "b1ba50e53826cf68ea24da65ebcdca89505e08f48aaf70231cc5b4a9b847d273",
+    "browser": "138.0.7204.92",
+    "checks": [
+      "a stable date field and buttons during pending and success",
+      "a selection retargeted, mixed and disabled controls, counter 9/10/0",
+      "a rejection and original receipt",
+      "a validation, fold, search, drawer, archive and restore",
+      "a file registration retry and message retry keep draft",
+      "a execution to publication, comparison and immediate revoke",
+      "a pointer drag, keyboard move, conflict rollback",
+      "a reduced motion, runtime preference, reset",
+      "b stable date field and buttons during pending and success",
+      "b Motion layout and NumberFlow animation, star endpoint and state on A/B switch",
+      "b selection retargeted, mixed and disabled controls, counter 9/10/0",
+      "b rejection and original receipt",
+      "b validation, fold, search, drawer, archive and restore",
+      "b file registration retry and message retry keep draft",
+      "b execution to publication, comparison and immediate revoke",
+      "b A/B during queue, execution and card travel, revoke mid-transition",
+      "b pointer drag, keyboard move, conflict rollback",
+      "b reduced motion, runtime preference, reset"
+    ],
+    "saveWidth": 92
+  },
+  {
+    "name": "offline-390",
+    "hash": "b1ba50e53826cf68ea24da65ebcdca89505e08f48aaf70231cc5b4a9b847d273",
+    "browser": "138.0.7204.92",
+    "checks": [
+      "a stable date field and buttons during pending and success",
+      "a selection retargeted, mixed and disabled controls, counter 9/10/0",
+      "a rejection and original receipt",
+      "a validation, fold, search, drawer, archive and restore",
+      "a file registration retry and message retry keep draft",
+      "a execution to publication, comparison and immediate revoke",
+      "a pointer drag, keyboard move, conflict rollback",
+      "a reduced motion, runtime preference, reset",
+      "b stable date field and buttons during pending and success",
+      "b Motion layout and NumberFlow animation, star endpoint and state on A/B switch",
+      "b selection retargeted, mixed and disabled controls, counter 9/10/0",
+      "b rejection and original receipt",
+      "b validation, fold, search, drawer, archive and restore",
+      "b file registration retry and message retry keep draft",
+      "b execution to publication, comparison and immediate revoke",
+      "b A/B during queue, execution and card travel, revoke mid-transition",
+      "b pointer drag, keyboard move, conflict rollback",
+      "b reduced motion, runtime preference, reset"
+    ],
+    "saveWidth": 92
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "name": "standalone-1440",
+    "hash": "9a53b449b5c6fb348db8b93d8611c6d54300d67bf12786ebfb460c5e5dd8f2af",
+    "browser": "138.0.7204.92",
+    "checks": [
+      "stable date field and buttons during pending and success",
+      "selection retargeted, mixed and disabled controls, counter 9/10/0",
+      "rejection and original receipt",
+      "validation, fold, search, drawer, archive and restore",
+      "file registration retry and message retry keep draft",
+      "execution to publication, comparison and immediate revoke",
+      "pointer drag, keyboard move, conflict rollback",
+      "reduced motion, runtime preference, reset"
+    ],
+    "saveWidth": 92
+  },
+  {
+    "name": "standalone-390",
+    "hash": "9a53b449b5c6fb348db8b93d8611c6d54300d67bf12786ebfb460c5e5dd8f2af",
+    "browser": "138.0.7204.92",
+    "checks": [
+      "stable date field and buttons during pending and success",
+      "selection retargeted, mixed and disabled controls, counter 9/10/0",
+      "rejection and original receipt",
+      "validation, fold, search, drawer, archive and restore",
+      "file registration retry and message retry keep draft",
+      "execution to publication, comparison and immediate revoke",
+      "pointer drag, keyboard move, conflict rollback",
+      "reduced motion, runtime preference, reset"
+    ],
+    "saveWidth": 92
+  },
+  {
+    "name": "embedded-1440",
+    "hash": "beeccf8a4b7e8e3876fb453dfa968725e54b625a5e5d7fd16a662ef38849fb3b",
+    "browser": "138.0.7204.92",
+    "checks": [
+      "stable date field and buttons during pending and success",
+      "selection retargeted, mixed and disabled controls, counter 9/10/0",
+      "rejection and original receipt",
+      "validation, fold, search, drawer, archive and restore",
+      "file registration retry and message retry keep draft",
+      "execution to publication, comparison and immediate revoke",
+      "pointer drag, keyboard move, conflict rollback",
+      "reduced motion, runtime preference, reset"
+    ],
+    "saveWidth": 92
+  },
+  {
+    "name": "embedded-390",
+    "hash": "beeccf8a4b7e8e3876fb453dfa968725e54b625a5e5d7fd16a662ef38849fb3b",
+    "browser": "138.0.7204.92",
+    "checks": [
+      "stable date field and buttons during pending and success",
+      "selection retargeted, mixed and disabled controls, counter 9/10/0",
+      "rejection and original receipt",
+      "validation, fold, search, drawer, archive and restore",
+      "file registration retry and message retry keep draft",
+      "execution to publication, comparison and immediate revoke",
+      "pointer drag, keyboard move, conflict rollback",
+      "reduced motion, runtime preference, reset"
+    ],
+    "saveWidth": 92
+  }
+]

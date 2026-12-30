@@ -1,0 +1,278 @@
+{
+  "standalone": [
+    {
+      "id": "home",
+      "route": "/pm",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1207,
+      "pageErrors": 0
+    },
+    {
+      "id": "register",
+      "route": "/pm/register",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1109,
+      "pageErrors": 0
+    },
+    {
+      "id": "invitation-accept",
+      "route": "/pm/invitations/accept",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1070,
+      "pageErrors": 0
+    },
+    {
+      "id": "account-security",
+      "route": "/pm/account/security",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1141,
+      "pageErrors": 0
+    },
+    {
+      "id": "account-recovery",
+      "route": "/pm/account/recovery",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1046,
+      "pageErrors": 0
+    },
+    {
+      "id": "account-verify-recovery-email",
+      "route": "/pm/account/verify-recovery-email",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1220,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-onboarding",
+      "route": "/pm/:workspaceSlug/onboarding",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1263,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-roadmap",
+      "route": "/pm/:workspaceSlug/projects/:projectId/roadmap",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1218,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-roadmap-canvas",
+      "route": "/pm/:workspaceSlug/projects/:projectId/roadmap/canvas",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1327,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-files",
+      "route": "/pm/:workspaceSlug/projects/:projectId/files",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1226,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-activity",
+      "route": "/pm/:workspaceSlug/projects/:projectId/activity",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1181,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-events",
+      "route": "/pm/:workspaceSlug/projects/:projectId/events",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1179,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-views",
+      "route": "/pm/:workspaceSlug/views",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1333,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-members",
+      "route": "/pm/:workspaceSlug/members",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1267,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-whiteboard",
+      "route": "/pm/:workspaceSlug/whiteboard",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1244,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-settings",
+      "route": "/pm/:workspaceSlug/settings",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1225,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-settings-page",
+      "route": "/pm/:workspaceSlug/settings/:settingsPage",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1202,
+      "pageErrors": 0
+    }
+  ],
+  "integrated": [
+    {
+      "id": "home",
+      "route": "/pm",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1300,
+      "pageErrors": 0
+    },
+    {
+      "id": "register",
+      "route": "/pm/register",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1344,
+      "pageErrors": 0
+    },
+    {
+      "id": "invitation-accept",
+      "route": "/pm/invitations/accept",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 998,
+      "pageErrors": 0
+    },
+    {
+      "id": "account-security",
+      "route": "/pm/account/security",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1081,
+      "pageErrors": 0
+    },
+    {
+      "id": "account-recovery",
+      "route": "/pm/account/recovery",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1061,
+      "pageErrors": 0
+    },
+    {
+      "id": "account-verify-recovery-email",
+      "route": "/pm/account/verify-recovery-email",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1546,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-onboarding",
+      "route": "/pm/:workspaceSlug/onboarding",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1436,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-roadmap",
+      "route": "/pm/:workspaceSlug/projects/:projectId/roadmap",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1372,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-roadmap-canvas",
+      "route": "/pm/:workspaceSlug/projects/:projectId/roadmap/canvas",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1288,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-files",
+      "route": "/pm/:workspaceSlug/projects/:projectId/files",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1260,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-activity",
+      "route": "/pm/:workspaceSlug/projects/:projectId/activity",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1679,
+      "pageErrors": 0
+    },
+    {
+      "id": "project-events",
+      "route": "/pm/:workspaceSlug/projects/:projectId/events",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1640,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-views",
+      "route": "/pm/:workspaceSlug/views",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1353,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-members",
+      "route": "/pm/:workspaceSlug/members",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1429,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-whiteboard",
+      "route": "/pm/:workspaceSlug/whiteboard",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1417,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-settings",
+      "route": "/pm/:workspaceSlug/settings",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1394,
+      "pageErrors": 0
+    },
+    {
+      "id": "workspace-settings-page",
+      "route": "/pm/:workspaceSlug/settings/:settingsPage",
+      "status": "passed",
+      "httpStatus": 200,
+      "durationMs": 1117,
+      "pageErrors": 0
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "groups": {
+    "apps/web/src/features/pm": {
+      "count": 618,
+      "lines": 77970,
+      "max": [
+        [922, "apps/web/src/features/pm/markdown/controller.ts"],
+        [901, "apps/web/src/features/pm/pm-shell.tsx"],
+        [771, "apps/web/src/features/pm/service/pm-service.tsx"],
+        [652, "apps/web/src/features/pm/service/project-files/index.tsx"]
+      ],
+      "big": 8
+    },
+    "apps/web/src/views/pm": {
+      "count": 127,
+      "lines": 27141,
+      "max": [
+        [1950, "apps/web/src/views/pm/issues-views.tsx"],
+        [1391, "apps/web/src/views/pm/projects-views.tsx"],
+        [1367, "apps/web/src/views/pm/inbox-domain.ts"],
+        [1160, "apps/web/src/views/pm/project-detail-2-panels.tsx"]
+      ],
+      "big": 16
+    },
+    "packages/application/src": {
+      "count": 127,
+      "lines": 16626,
+      "max": [
+        [555, "packages/application/src/automation-pm.ts"],
+        [554, "packages/application/src/nova-sample-template.ts"],
+        [545, "packages/application/src/document-sources.ts"],
+        [378, "packages/application/src/planning.ts"]
+      ],
+      "big": 3
+    },
+    "packages/contracts/src": {
+      "count": 86,
+      "lines": 4765,
+      "max": [
+        [519, "packages/contracts/src/openapi.ts"],
+        [481, "packages/contracts/src/client.ts"],
+        [396, "packages/contracts/src/automation-pm.ts"],
+        [188, "packages/contracts/src/display.ts"]
+      ],
+      "big": 1
+    },
+    "packages/pm-cli": {
+      "count": 25,
+      "lines": 5160,
+      "max": [
+        [552, "packages/pm-cli/agent-providers.ts"],
+        [505, "packages/pm-cli/index.ts"],
+        [455, "packages/pm-cli/agent-sessions.ts"],
+        [418, "packages/pm-cli/agent-connection.ts"]
+      ],
+      "big": 2
+    },
+    "apps/server/pm/src": {
+      "count": 67,
+      "lines": 10538,
+      "max": [
+        [987, "apps/server/pm/src/agent-tools/agent-chat-tools.ts"],
+        [853, "apps/server/pm/src/core-adapter.ts"],
+        [825, "apps/server/pm/src/app.ts"],
+        [823, "apps/server/pm/src/routes/core-routes.ts"]
+      ],
+      "big": 4
+    },
+    "other": {
+      "count": 225,
+      "lines": 26699,
+      "max": [
+        [954, "apps/web/src/components/blocks/workflow-canvas.tsx"],
+        [954, "apps/web/src/pm-views-port/components/blocks/workflow-canvas.tsx"],
+        [722, "apps/web/src/pm-views-port/views/pm/project-collection.tsx"],
+        [609, "apps/web/src/lib/canvas-validation.ts"]
+      ],
+      "big": 8
+    },
+    "packages/pm-core": {
+      "count": 14,
+      "lines": 3854,
+      "max": [
+        [1052, "packages/pm-core/index.ts"],
+        [564, "packages/pm-core/migrations.ts"],
+        [546, "packages/pm-core/project-locations.ts"],
+        [391, "packages/pm-core/state.ts"]
+      ],
+      "big": 3
+    }
+  },
+  "scc": [
+    [
+      "packages/application/src/dashboard-read.ts",
+      "packages/application/src/dashboard-store.ts",
+      "packages/application/src/member-lifecycle.ts",
+      "packages/application/src/access.ts"
+    ],
+    [
+      "apps/server/pm/src/dashboard-planning-core-adapter.ts",
+      "apps/server/pm/src/core-adapter.ts",
+      "apps/server/pm/src/routes/core-routes.ts"
+    ],
+    ["apps/web/src/features/workspace/preferences.tsx", "apps/web/src/providers/app-providers.tsx"],
+    [
+      "apps/web/src/features/pm/service/settings/settings-kit.tsx",
+      "apps/web/src/features/pm/service/settings/setting-status.tsx"
+    ],
+    ["packages/pm-core/project-locations.ts", "packages/pm-core/repository.ts"],
+    [
+      "apps/web/src/features/pm/knowledge/LibraryReview.tsx",
+      "apps/web/src/features/pm/knowledge/LibraryRead.tsx"
+    ]
+  ],
+  "hot": [
+    [
+      "apps/web/src/features/pm/service/service-dashboard-4.tsx",
+      [
+        "apps/web/src/main.tsx",
+        "apps/web/src/routes.tsx",
+        "apps/web/src/features/pm/service/pm-pages.tsx",
+        "apps/web/src/features/pm/service/service-dashboard-4.tsx"
+      ]
+    ],
+    [
+      "apps/web/src/features/pm/service/service-project-list.tsx",
+      [
+        "apps/web/src/main.tsx",
+        "apps/web/src/routes.tsx",
+        "apps/web/src/features/pm/service/pm-pages.tsx",
+        "apps/web/src/features/pm/service/service-project-list.tsx"
+      ]
+    ],
+    [
+      "apps/web/src/features/pm/service/settings/settings-design-system.tsx",
+      [
+        "apps/web/src/main.tsx",
+        "apps/web/src/routes.tsx",
+        "apps/web/src/features/pm/service/settings/settings-layout.tsx",
+        "apps/web/src/features/pm/service/settings/settings-design-system.tsx"
+      ]
+    ],
+    [
+      "apps/web/src/components/blocks/workflow-canvas.tsx",
+      [
+        "apps/web/src/main.tsx",
+        "apps/web/src/routes.tsx",
+        "apps/web/src/features/pm/service/pm-pages.tsx",
+        "apps/web/src/features/pm/service/service-dashboard-4.tsx",
+        "apps/web/src/components/blocks/workflow-canvas.tsx"
+      ]
+    ],
+    [
+      "apps/web/src/features/pm/markdown/MarkdownBodyEditor.tsx",
+      [
+        "apps/web/src/main.tsx",
+        "apps/web/src/routes.tsx",
+        "apps/web/src/features/pm/service/service-project-pages.tsx",
+        "apps/web/src/features/pm/service/project-brief.tsx",
+        "apps/web/src/features/pm/markdown/MarkdownBodyEditor.tsx"
+      ]
+    ],
+    [
+      "apps/web/src/features/pm/markdown/preview-rich.tsx",
+      [
+        "apps/web/src/main.tsx",
+        "apps/web/src/routes.tsx",
+        "apps/web/src/features/pm/service/settings/settings-layout.tsx",
+        "apps/web/src/features/pm/service/settings/settings-preferences.tsx",
+        "apps/web/src/features/pm/markdown/preview-rich.tsx"
+      ]
+    ],
+    [
+      "apps/web/src/features/pm/components/rich-text-editor.tsx",
+      [
+        "apps/web/src/main.tsx",
+        "apps/web/src/routes.tsx",
+        "apps/web/src/features/pm/service/settings/settings-layout.tsx",
+        "apps/web/src/features/pm/service/settings/settings-design-system.tsx",
+        "apps/web/src/features/pm/components/rich-text-editor.tsx"
+      ]
+    ],
+    [
+      "apps/web/src/features/pm/components/service-calendar.tsx",
+      [
+        "apps/web/src/main.tsx",
+        "apps/web/src/routes.tsx",
+        "apps/web/src/features/pm/markdown/page.tsx",
+        "apps/web/src/features/pm/service/pm-core-extensions.tsx",
+        "apps/web/src/features/pm/service/pm-core-schedule.tsx",
+        "apps/web/src/features/pm/components/service-calendar.tsx"
+      ]
+    ]
+  ],
+  "sample": {
+    "apps/web/src/features/pm/service/pm-service.tsx": {
+      "loc": 771,
+      "from": 15,
+      "to": 243
+    },
+    "apps/web/src/features/pm/service/service-project-list.tsx": {
+      "loc": 593,
+      "from": 34,
+      "to": 1
+    },
+    "apps/web/src/features/pm/service/pm-pages.tsx": {
+      "loc": 266,
+      "from": 28,
+      "to": 2
+    },
+    "apps/web/src/routes.tsx": {
+      "loc": 182,
+      "from": 37,
+      "to": 1
+    },
+    "apps/server/pm/src/app.ts": {
+      "loc": 825,
+      "from": 110,
+      "to": 1
+    },
+    "packages/pm-core/index.ts": {
+      "loc": 1052,
+      "from": 20,
+      "to": 12
+    },
+    "packages/pm-cli/index.ts": {
+      "loc": 505,
+      "from": 26,
+      "to": 0
+    }
+  },
+  "churn": [
+    ["apps/server/pm/src/app.ts", 16],
+    ["packages/contracts/src/openapi.ts", 14],
+    ["apps/web/src/features/pm/service/service-project-layout.tsx", 11],
+    ["packages/contracts/src/client.ts", 10],
+    ["apps/web/src/features/pm/pm-shell.tsx", 10],
+    ["apps/web/src/features/pm/service/pm-auth-page.tsx", 10],
+    ["apps/web/src/features/pm/markdown/EntityDetail.tsx", 9],
+    ["apps/web/src/features/pm/markdown/TaskCollectionView.tsx", 9],
+    ["apps/web/src/features/pm/markdown/TaskDetailSurface.tsx", 9],
+    ["apps/web/src/features/pm/markdown/controller.ts", 9],
+    ["apps/web/src/features/pm/service/pm-service.tsx", 8],
+    ["apps/web/src/features/pm/markdown/TaskCreationSurface.tsx", 8],
+    ["apps/web/src/features/pm/service/pm-pages.tsx", 8],
+    ["apps/web/src/features/pm/service/pm-workspace-switcher.tsx", 8],
+    ["apps/web/src/features/pm/service/service-project-list.tsx", 8],
+    ["packages/pm-cli/index.ts", 8],
+    ["packages/application/src/agent-chat-tools.ts", 7],
+    ["apps/web/src/features/pm/markdown/TaskCollectionControls.tsx", 7]
+  ],
+  "history": 40,
+  "webIn": [
+    {
+      "f": "apps/web/src/features/pm/service/pm-ui.tsx",
+      "loc": 171,
+      "from": 15,
+      "to": 283
+    },
+    {
+      "f": "apps/web/src/features/pm/service/pm-service.tsx",
+      "loc": 771,
+      "from": 15,
+      "to": 243
+    },
+    {
+      "f": "apps/web/src/features/pm/components/SectionIntro.tsx",
+      "loc": 49,
+      "from": 7,
+      "to": 87
+    },
+    {
+      "f": "apps/web/src/features/pm/markdown/session.tsx",
+      "loc": 148,
+      "from": 7,
+      "to": 47
+    },
+    {
+      "f": "apps/web/src/features/pm/service/pm-data.ts",
+      "loc": 106,
+      "from": 1,
+      "to": 47
+    },
+    {
+      "f": "apps/web/src/features/pm/markdown/task-session-feed.tsx",
+      "loc": 89,
+      "from": 9,
+      "to": 40
+    },
+    {
+      "f": "apps/web/src/features/pm/service/settings/settings-kit.tsx",
+      "loc": 109,
+      "from": 12,
+      "to": 35
+    },
+    {
+      "f": "apps/web/src/features/pm/components/ReaderSelect.tsx",
+      "loc": 60,
+      "from": 4,
+      "to": 32
+    },
+    {
+      "f": "apps/web/src/features/pm/service/settings/settings-shared.tsx",
+      "loc": 18,
+      "from": 1,
+      "to": 29
+    },
+    {
+      "f": "apps/web/src/features/pm/service/settings/use-synced-setting.ts",
+      "loc": 101,
+      "from": 6,
+      "to": 29
+    },
+    {
+      "f": "apps/web/src/features/pm/delivery/model.ts",
+      "loc": 226,
+      "from": 10,
+      "to": 28
+    },
+    {
+      "f": "apps/web/src/features/pm/service/human-identity.tsx",
+      "loc": 30,
+      "from": 4,
+      "to": 27
+    }
+  ],
+  "testsReferencingWeb": 30
+}

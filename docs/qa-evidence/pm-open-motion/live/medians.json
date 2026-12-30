@@ -1,0 +1,1010 @@
+{
+  "direct": {
+    "390": {
+      "settings": {
+        "after": {
+          "api": 12,
+          "apiBytes": 77936,
+          "bytes": 3205907,
+          "longMs": 579,
+          "ms": 1442,
+          "n": 5,
+          "page": 5,
+          "row": 0,
+          "scripts": 8,
+          "visible": [1449, 1796, 1658, 1390, 1530],
+          "visibleMs": 1530
+        },
+        "before": {
+          "api": 9,
+          "apiBytes": 74747,
+          "bytes": 3595586,
+          "longMs": 520,
+          "ms": 2980,
+          "n": 1,
+          "page": 1,
+          "row": 0,
+          "scripts": 17,
+          "visible": [3032],
+          "visibleMs": 3032
+        },
+        "deployed": {
+          "api": 10,
+          "apiBytes": 76700,
+          "bytes": 3205907,
+          "longMs": 554,
+          "ms": 1442,
+          "n": 1,
+          "page": 1,
+          "row": 0,
+          "scripts": 8,
+          "visible": [1530],
+          "visibleMs": 1530
+        }
+      },
+      "tasks": {
+        "after": {
+          "api": 14,
+          "apiBytes": 267702,
+          "bytes": 3450753,
+          "longMs": 668,
+          "ms": 2270,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 12,
+          "visible": [2637, 2745, 2394, 2404, 2238],
+          "visibleMs": 2404
+        },
+        "before": {
+          "api": 10,
+          "apiBytes": 251284,
+          "bytes": 4643961,
+          "longMs": 769,
+          "ms": 3238,
+          "n": 1,
+          "page": 1,
+          "row": 1,
+          "scripts": 25,
+          "visible": [3404],
+          "visibleMs": 3404
+        },
+        "deployed": {
+          "api": 14,
+          "apiBytes": 267702,
+          "bytes": 3450753,
+          "longMs": 647,
+          "ms": 1989,
+          "n": 1,
+          "page": 1,
+          "row": 1,
+          "scripts": 12,
+          "visible": [2238],
+          "visibleMs": 2238
+        }
+      },
+      "workbench": {
+        "after": {
+          "api": 18,
+          "apiBytes": 467643,
+          "bytes": 3424673,
+          "longMs": 793,
+          "ms": 3293,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 16,
+          "visible": [3119, 3438, 3323, 3389, 3342],
+          "visibleMs": 3342
+        },
+        "before": {
+          "api": 18,
+          "apiBytes": 467643,
+          "bytes": 5128874,
+          "longMs": 894,
+          "ms": 8226,
+          "n": 1,
+          "page": 1,
+          "row": 1,
+          "scripts": 48,
+          "visible": [8281],
+          "visibleMs": 8281
+        },
+        "deployed": {
+          "api": 18,
+          "apiBytes": 467643,
+          "bytes": 3424673,
+          "longMs": 800,
+          "ms": 3293,
+          "n": 1,
+          "page": 1,
+          "row": 1,
+          "scripts": 16,
+          "visible": [3342],
+          "visibleMs": 3342
+        }
+      }
+    },
+    "1440": {
+      "settings": {
+        "after": {
+          "api": 10,
+          "apiBytes": 76700,
+          "bytes": 3205907,
+          "longMs": 572,
+          "ms": 1469,
+          "n": 5,
+          "page": 5,
+          "row": 0,
+          "scripts": 8,
+          "visible": [1628, 1526, 1517, 1400, 1655],
+          "visibleMs": 1526
+        },
+        "before": {
+          "api": 8,
+          "apiBytes": 66455,
+          "bytes": 3595586,
+          "longMs": 619,
+          "ms": 3209,
+          "n": 1,
+          "page": 1,
+          "row": 0,
+          "scripts": 17,
+          "visible": [3215],
+          "visibleMs": 3215
+        },
+        "deployed": {
+          "api": 10,
+          "apiBytes": 77497,
+          "bytes": 3205907,
+          "longMs": 572,
+          "ms": 1632,
+          "n": 1,
+          "page": 1,
+          "row": 0,
+          "scripts": 8,
+          "visible": [1655],
+          "visibleMs": 1655
+        }
+      },
+      "tasks": {
+        "after": {
+          "api": 11,
+          "apiBytes": 251582,
+          "bytes": 3450753,
+          "longMs": 718,
+          "ms": 2275,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 12,
+          "visible": [2457, 2483, 2436, 2538, 2452],
+          "visibleMs": 2457
+        },
+        "before": {
+          "api": 9,
+          "apiBytes": 250638,
+          "bytes": 4643961,
+          "longMs": 819,
+          "ms": 3343,
+          "n": 1,
+          "page": 1,
+          "row": 1,
+          "scripts": 25,
+          "visible": [3704],
+          "visibleMs": 3704
+        },
+        "deployed": {
+          "api": 11,
+          "apiBytes": 251582,
+          "bytes": 3450753,
+          "longMs": 722,
+          "ms": 2275,
+          "n": 1,
+          "page": 1,
+          "row": 1,
+          "scripts": 12,
+          "visible": [2452],
+          "visibleMs": 2452
+        }
+      },
+      "workbench": {
+        "after": {
+          "api": 19,
+          "apiBytes": 468582,
+          "bytes": 3424673,
+          "longMs": 726,
+          "ms": 3928,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 16,
+          "visible": [4092, 4046, 4168, 3937, 4020],
+          "visibleMs": 4046
+        },
+        "before": {
+          "api": 19,
+          "apiBytes": 468582,
+          "bytes": 5128874,
+          "longMs": 953,
+          "ms": 7883,
+          "n": 1,
+          "page": 1,
+          "row": 1,
+          "scripts": 48,
+          "visible": [7975],
+          "visibleMs": 7975
+        },
+        "deployed": {
+          "api": 19,
+          "apiBytes": 468582,
+          "bytes": 3424673,
+          "longMs": 733,
+          "ms": 3918,
+          "n": 1,
+          "page": 1,
+          "row": 1,
+          "scripts": 16,
+          "visible": [4020],
+          "visibleMs": 4020
+        }
+      }
+    }
+  },
+  "embedded": {
+    "390": {
+      "settings": {
+        "after": {
+          "api": 5,
+          "apiBytes": 74891,
+          "bytes": 172593,
+          "longMs": 106,
+          "ms": 385,
+          "n": 5,
+          "page": 5,
+          "row": 0,
+          "scripts": 4,
+          "visible": [467, 446, 441, 452, 447],
+          "visibleMs": 447
+        },
+        "before": {
+          "api": 4,
+          "apiBytes": 66599,
+          "bytes": 569215,
+          "longMs": 84,
+          "ms": 769,
+          "n": 5,
+          "page": 5,
+          "row": 0,
+          "scripts": 13,
+          "visible": [810, 814, 892, 858, 828],
+          "visibleMs": 828
+        },
+        "deployed": {
+          "api": 5,
+          "apiBytes": 74891,
+          "bytes": 172593,
+          "longMs": 106,
+          "ms": 385,
+          "n": 5,
+          "page": 5,
+          "row": 0,
+          "scripts": 4,
+          "visible": [467, 446, 441, 452, 447],
+          "visibleMs": 447
+        }
+      },
+      "tasks": {
+        "after": {
+          "api": 6,
+          "apiBytes": 256365,
+          "bytes": 388182,
+          "longMs": 240,
+          "ms": 885,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 7,
+          "visible": [1017, 1087, 1111, 1012, 1055],
+          "visibleMs": 1055
+        },
+        "before": {
+          "api": 3,
+          "apiBytes": 16031,
+          "bytes": 1573871,
+          "longMs": 219,
+          "ms": 1267,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 17,
+          "visible": [1398, 1483, 1286, 1373, 1434],
+          "visibleMs": 1398
+        },
+        "deployed": {
+          "api": 6,
+          "apiBytes": 256365,
+          "bytes": 388182,
+          "longMs": 240,
+          "ms": 885,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 7,
+          "visible": [1017, 1087, 1111, 1012, 1055],
+          "visibleMs": 1055
+        }
+      },
+      "workbench": {
+        "after": {
+          "api": 7,
+          "apiBytes": 199293,
+          "bytes": 320445,
+          "longMs": 229,
+          "ms": 1378,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 10,
+          "visible": [1546, 1326, 1548, 1435, 1383],
+          "visibleMs": 1435
+        },
+        "before": {
+          "api": 7,
+          "apiBytes": 199293,
+          "bytes": 1923053,
+          "longMs": 294,
+          "ms": 3300,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 36,
+          "visible": [3437, 3207, 4340, 3359, 3049],
+          "visibleMs": 3359
+        },
+        "deployed": {
+          "api": 7,
+          "apiBytes": 199293,
+          "bytes": 320445,
+          "longMs": 229,
+          "ms": 1378,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 10,
+          "visible": [1546, 1326, 1548, 1435, 1383],
+          "visibleMs": 1435
+        }
+      }
+    },
+    "1440": {
+      "settings": {
+        "after": {
+          "api": 5,
+          "apiBytes": 74891,
+          "bytes": 172593,
+          "longMs": 117,
+          "ms": 395,
+          "n": 5,
+          "page": 5,
+          "row": 0,
+          "scripts": 4,
+          "visible": [444, 467, 538, 475, 444],
+          "visibleMs": 467
+        },
+        "before": {
+          "api": 4,
+          "apiBytes": 66599,
+          "bytes": 569215,
+          "longMs": 97,
+          "ms": 778,
+          "n": 5,
+          "page": 5,
+          "row": 0,
+          "scripts": 13,
+          "visible": [892, 842, 823, 828, 886],
+          "visibleMs": 842
+        },
+        "deployed": {
+          "api": 5,
+          "apiBytes": 74891,
+          "bytes": 172593,
+          "longMs": 117,
+          "ms": 395,
+          "n": 5,
+          "page": 5,
+          "row": 0,
+          "scripts": 4,
+          "visible": [444, 467, 538, 475, 444],
+          "visibleMs": 467
+        }
+      },
+      "tasks": {
+        "after": {
+          "api": 6,
+          "apiBytes": 256365,
+          "bytes": 388182,
+          "longMs": 265,
+          "ms": 913,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 7,
+          "visible": [1130, 1104, 1238, 1029, 1158],
+          "visibleMs": 1130
+        },
+        "before": {
+          "api": 3,
+          "apiBytes": 16031,
+          "bytes": 1573871,
+          "longMs": 262,
+          "ms": 1294,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 17,
+          "visible": [1418, 1435, 1427, 1519, 1576],
+          "visibleMs": 1435
+        },
+        "deployed": {
+          "api": 6,
+          "apiBytes": 256365,
+          "bytes": 388182,
+          "longMs": 265,
+          "ms": 913,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 7,
+          "visible": [1130, 1104, 1238, 1029, 1158],
+          "visibleMs": 1130
+        }
+      },
+      "workbench": {
+        "after": {
+          "api": 7,
+          "apiBytes": 199293,
+          "bytes": 320445,
+          "longMs": 247,
+          "ms": 1368,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 10,
+          "visible": [1482, 1481, 1439, 1440, 1573],
+          "visibleMs": 1481
+        },
+        "before": {
+          "api": 8,
+          "apiBytes": 200765,
+          "bytes": 1923053,
+          "longMs": 323,
+          "ms": 3758,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 36,
+          "visible": [3304, 3575, 4458, 3870, 5039],
+          "visibleMs": 3870
+        },
+        "deployed": {
+          "api": 7,
+          "apiBytes": 199293,
+          "bytes": 320445,
+          "longMs": 247,
+          "ms": 1368,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 10,
+          "visible": [1482, 1481, 1439, 1440, 1573],
+          "visibleMs": 1481
+        }
+      }
+    }
+  },
+  "return": {
+    "390": {
+      "settings": {
+        "after": {
+          "api": 1.0,
+          "apiBytes": 63532.0,
+          "bytes": 0.0,
+          "longMs": 68.5,
+          "ms": 158.5,
+          "n": 2,
+          "page": 2,
+          "row": 0,
+          "scripts": 0.0,
+          "visible": [255, 164],
+          "visibleMs": 209.5
+        },
+        "before": {
+          "api": 1.0,
+          "apiBytes": 63532.0,
+          "bytes": 0.0,
+          "longMs": 74.0,
+          "ms": 135.0,
+          "n": 2,
+          "page": 2,
+          "row": 0,
+          "scripts": 0.0,
+          "visible": [205, 165],
+          "visibleMs": 185.0
+        },
+        "deployed": {
+          "api": 1.0,
+          "apiBytes": 63532.0,
+          "bytes": 0.0,
+          "longMs": 68.5,
+          "ms": 158.5,
+          "n": 2,
+          "page": 2,
+          "row": 0,
+          "scripts": 0.0,
+          "visible": [255, 164],
+          "visibleMs": 209.5
+        }
+      },
+      "tasks": {
+        "after": {
+          "api": 1.0,
+          "apiBytes": 0.0,
+          "bytes": 0.0,
+          "longMs": 245.0,
+          "ms": 349.5,
+          "n": 2,
+          "page": 2,
+          "row": 2,
+          "scripts": 0.0,
+          "visible": [489, 451],
+          "visibleMs": 470.0
+        },
+        "before": {
+          "api": 2.0,
+          "apiBytes": 367.5,
+          "bytes": 0.0,
+          "longMs": 250.5,
+          "ms": 362.5,
+          "n": 2,
+          "page": 2,
+          "row": 2,
+          "scripts": 0.0,
+          "visible": [500, 473],
+          "visibleMs": 486.5
+        },
+        "deployed": {
+          "api": 1.0,
+          "apiBytes": 0.0,
+          "bytes": 0.0,
+          "longMs": 245.0,
+          "ms": 349.5,
+          "n": 2,
+          "page": 2,
+          "row": 2,
+          "scripts": 0.0,
+          "visible": [489, 451],
+          "visibleMs": 470.0
+        }
+      },
+      "workbench": {
+        "after": {
+          "api": 2.0,
+          "apiBytes": 176155.0,
+          "bytes": 0.0,
+          "longMs": 145.5,
+          "ms": 617.0,
+          "n": 2,
+          "page": 2,
+          "row": 2,
+          "scripts": 0.0,
+          "visible": [787, 524],
+          "visibleMs": 655.5
+        },
+        "before": {
+          "api": 2.0,
+          "apiBytes": 176155.0,
+          "bytes": 0.0,
+          "longMs": 170.0,
+          "ms": 1799.0,
+          "n": 2,
+          "page": 2,
+          "row": 2,
+          "scripts": 0.0,
+          "visible": [2303, 1380],
+          "visibleMs": 1841.5
+        },
+        "deployed": {
+          "api": 2.0,
+          "apiBytes": 176155.0,
+          "bytes": 0.0,
+          "longMs": 145.5,
+          "ms": 617.0,
+          "n": 2,
+          "page": 2,
+          "row": 2,
+          "scripts": 0.0,
+          "visible": [787, 524],
+          "visibleMs": 655.5
+        }
+      }
+    },
+    "1440": {
+      "settings": {
+        "after": {
+          "api": 1.0,
+          "apiBytes": 63532.0,
+          "bytes": 0.0,
+          "longMs": 73.0,
+          "ms": 134.5,
+          "n": 2,
+          "page": 2,
+          "row": 0,
+          "scripts": 0.0,
+          "visible": [189, 182],
+          "visibleMs": 185.5
+        },
+        "before": {
+          "api": 1.0,
+          "apiBytes": 63532.0,
+          "bytes": 0.0,
+          "longMs": 73.0,
+          "ms": 140.5,
+          "n": 2,
+          "page": 2,
+          "row": 0,
+          "scripts": 0.0,
+          "visible": [183, 182],
+          "visibleMs": 182.5
+        },
+        "deployed": {
+          "api": 1.0,
+          "apiBytes": 63532.0,
+          "bytes": 0.0,
+          "longMs": 73.0,
+          "ms": 134.5,
+          "n": 2,
+          "page": 2,
+          "row": 0,
+          "scripts": 0.0,
+          "visible": [189, 182],
+          "visibleMs": 185.5
+        }
+      },
+      "tasks": {
+        "after": {
+          "api": 1.0,
+          "apiBytes": 0.0,
+          "bytes": 0.0,
+          "longMs": 232.5,
+          "ms": 340.0,
+          "n": 2,
+          "page": 2,
+          "row": 2,
+          "scripts": 0.0,
+          "visible": [462, 463],
+          "visibleMs": 462.5
+        },
+        "before": {
+          "api": 1.5,
+          "apiBytes": 323.0,
+          "bytes": 0.0,
+          "longMs": 252.5,
+          "ms": 374.5,
+          "n": 2,
+          "page": 2,
+          "row": 2,
+          "scripts": 0.0,
+          "visible": [583, 601],
+          "visibleMs": 592.0
+        },
+        "deployed": {
+          "api": 1.0,
+          "apiBytes": 0.0,
+          "bytes": 0.0,
+          "longMs": 232.5,
+          "ms": 340.0,
+          "n": 2,
+          "page": 2,
+          "row": 2,
+          "scripts": 0.0,
+          "visible": [462, 463],
+          "visibleMs": 462.5
+        }
+      },
+      "workbench": {
+        "after": {
+          "api": 2.0,
+          "apiBytes": 176155.0,
+          "bytes": 0.0,
+          "longMs": 186.0,
+          "ms": 701.5,
+          "n": 2,
+          "page": 2,
+          "row": 2,
+          "scripts": 0.0,
+          "visible": [685, 812],
+          "visibleMs": 748.5
+        },
+        "before": {
+          "api": 2.0,
+          "apiBytes": 176155.0,
+          "bytes": 0.0,
+          "longMs": 159.0,
+          "ms": 1643.5,
+          "n": 2,
+          "page": 2,
+          "row": 2,
+          "scripts": 0.0,
+          "visible": [1980, 1399],
+          "visibleMs": 1689.5
+        },
+        "deployed": {
+          "api": 2.0,
+          "apiBytes": 176155.0,
+          "bytes": 0.0,
+          "longMs": 186.0,
+          "ms": 701.5,
+          "n": 2,
+          "page": 2,
+          "row": 2,
+          "scripts": 0.0,
+          "visible": [685, 812],
+          "visibleMs": 748.5
+        }
+      }
+    }
+  },
+  "standalone": {
+    "390": {
+      "settings": {
+        "after": {
+          "api": 12,
+          "apiBytes": 77936,
+          "bytes": 3157291,
+          "longMs": 495,
+          "ms": 1561,
+          "n": 5,
+          "page": 5,
+          "row": 0,
+          "scripts": 8,
+          "visible": [1413, 1627, 1749, 2011, 1451],
+          "visibleMs": 1627
+        },
+        "before": {
+          "api": 8,
+          "apiBytes": 66455,
+          "bytes": 3518756,
+          "longMs": 511,
+          "ms": 3025,
+          "n": 5,
+          "page": 5,
+          "row": 0,
+          "scripts": 16,
+          "visible": [1903, 3058, 3104, 3078, 3308],
+          "visibleMs": 3078
+        },
+        "deployed": {
+          "api": 12,
+          "apiBytes": 77936,
+          "bytes": 3154200,
+          "longMs": 572,
+          "ms": 1553,
+          "n": 5,
+          "page": 5,
+          "row": 0,
+          "scripts": 7,
+          "visible": [1616, 1497, 1615, 1784, 1365],
+          "visibleMs": 1615
+        }
+      },
+      "tasks": {
+        "after": {
+          "api": 14,
+          "apiBytes": 267702,
+          "bytes": 3402126,
+          "longMs": 684,
+          "ms": 2402,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 13,
+          "visible": [3056, 2595, 2503, 2539, 2732],
+          "visibleMs": 2595
+        },
+        "before": {
+          "api": 11,
+          "apiBytes": 251582,
+          "bytes": 4591711,
+          "longMs": 734,
+          "ms": 3595,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 25,
+          "visible": [3677, 3736, 3629, 4442, 3615],
+          "visibleMs": 3677
+        },
+        "deployed": {
+          "api": 14,
+          "apiBytes": 267702,
+          "bytes": 3399130,
+          "longMs": 680,
+          "ms": 2391,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 13,
+          "visible": [2532, 2763, 2411, 2645, 2558],
+          "visibleMs": 2558
+        }
+      },
+      "workbench": {
+        "after": {
+          "api": 46,
+          "apiBytes": 450525,
+          "bytes": 3468855,
+          "longMs": 755,
+          "ms": 7770,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 17,
+          "visible": [7300, 7419, 8112, 8127, 7806],
+          "visibleMs": 7806
+        },
+        "before": {
+          "api": 46,
+          "apiBytes": 450525,
+          "bytes": 4176992,
+          "longMs": 776,
+          "ms": 17719,
+          "n": 5,
+          "page": 0,
+          "row": 0,
+          "scripts": 38,
+          "visible": [18802, 18807, 17082, 17719, 17493],
+          "visibleMs": 17719
+        },
+        "deployed": {
+          "api": 46,
+          "apiBytes": 450525,
+          "bytes": 3466476,
+          "longMs": 804,
+          "ms": 8093,
+          "n": 5,
+          "page": 5,
+          "row": 4,
+          "scripts": 17,
+          "visible": [10028, 7585, 7989, 8913, 8123],
+          "visibleMs": 8123
+        }
+      }
+    },
+    "1440": {
+      "settings": {
+        "after": {
+          "api": 12,
+          "apiBytes": 77936,
+          "bytes": 3157291,
+          "longMs": 589,
+          "ms": 1554,
+          "n": 5,
+          "page": 5,
+          "row": 0,
+          "scripts": 8,
+          "visible": [1613, 1699, 1521, 1492, 1655],
+          "visibleMs": 1613
+        },
+        "before": {
+          "api": 8,
+          "apiBytes": 66455,
+          "bytes": 3518756,
+          "longMs": 603,
+          "ms": 3074,
+          "n": 5,
+          "page": 5,
+          "row": 0,
+          "scripts": 16,
+          "visible": [3113, 4626, 2187, 2688, 3513],
+          "visibleMs": 3113
+        },
+        "deployed": {
+          "api": 12,
+          "apiBytes": 77936,
+          "bytes": 3154200,
+          "longMs": 587,
+          "ms": 1485,
+          "n": 5,
+          "page": 5,
+          "row": 0,
+          "scripts": 7,
+          "visible": [2571, 1399, 1494, 1505, 1751],
+          "visibleMs": 1505
+        }
+      },
+      "tasks": {
+        "after": {
+          "api": 14,
+          "apiBytes": 267702,
+          "bytes": 3402126,
+          "longMs": 736,
+          "ms": 2385,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 13,
+          "visible": [2535, 2983, 2854, 2678, 2632],
+          "visibleMs": 2678
+        },
+        "before": {
+          "api": 10,
+          "apiBytes": 251284,
+          "bytes": 4591711,
+          "longMs": 770,
+          "ms": 3466,
+          "n": 5,
+          "page": 4,
+          "row": 4,
+          "scripts": 25,
+          "visible": [5122, 3398, 3648, 4704, 3500],
+          "visibleMs": 3648
+        },
+        "deployed": {
+          "api": 14,
+          "apiBytes": 267702,
+          "bytes": 3399130,
+          "longMs": 739,
+          "ms": 2364,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 13,
+          "visible": [2631, 2549, 2539, 2927, 2617],
+          "visibleMs": 2617
+        }
+      },
+      "workbench": {
+        "after": {
+          "api": 46,
+          "apiBytes": 450525,
+          "bytes": 3468855,
+          "longMs": 800,
+          "ms": 8499,
+          "n": 5,
+          "page": 5,
+          "row": 5,
+          "scripts": 17,
+          "visible": [7925, 8800, 8352, 8584, 8769],
+          "visibleMs": 8584
+        },
+        "before": {
+          "api": 46,
+          "apiBytes": 450525,
+          "bytes": 4176992,
+          "longMs": 843,
+          "ms": 17021,
+          "n": 5,
+          "page": 0,
+          "row": 0,
+          "scripts": 38,
+          "visible": [19114, 18481, 17021, 16944, 17019],
+          "visibleMs": 17021
+        },
+        "deployed": {
+          "api": 46,
+          "apiBytes": 450525,
+          "bytes": 3466476,
+          "longMs": 794,
+          "ms": 8571,
+          "n": 5,
+          "page": 5,
+          "row": 4,
+          "scripts": 17,
+          "visible": [7897, 10222, 8087, 8647, 9054],
+          "visibleMs": 8647
+        }
+      }
+    }
+  }
+}

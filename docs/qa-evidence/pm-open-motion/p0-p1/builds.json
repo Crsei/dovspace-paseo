@@ -1,0 +1,199 @@
+{
+  "method": "Current baseline assets compared with local release files. PM actions changes to the baseline were applied to the existing performance candidate with both sides checked on shared lines. JS import counts independently verified against Vite preload maps. Each [files, bytes] pair is disk size, excluding API, browser scheduling, transport and additional runtime lazy imports. Sequence opens settings, tasks and workbench in order after entry. Direct starts with entry only.",
+  "sites": {
+    "3224": {
+      "checkedSourceFiles": 1482,
+      "checkedAssetsExcludingIndex": 964,
+      "deltaFiles": 23,
+      "patchDigest": "d55d02cd932e2fd8961d46401933b3dfdc0c77fc9d65416aa4b6d0715d47bbc9",
+      "sharedFiles": ["workbench/ProjectWorkbench.tsx"],
+      "bothDeltasPreserved": true,
+      "workbenchUrlMatched": true,
+      "entryJSByteDelta": 7898,
+      "before": {
+        "hash": "df8b130aa7390819d5d724655eea4dbae32408d550a2c7c7d9b7df1428c32f1a",
+        "staticCycles": 0,
+        "missingLocalJS": 0,
+        "sequence": {
+          "js": [57, 3205289],
+          "css": [17, 393051]
+        },
+        "entry": {
+          "js": [4, 2976699],
+          "css": [2, 516869]
+        },
+        "extra": {
+          "settings": {
+            "js": [12, 542057],
+            "css": [2, 6081]
+          },
+          "tasks": {
+            "js": [17, 1573779],
+            "css": [8, 225108]
+          },
+          "workbench": {
+            "js": [28, 1089453],
+            "css": [7, 161862]
+          }
+        },
+        "direct": {
+          "settings": {
+            "js": [12, 542057],
+            "css": [2, 6081]
+          },
+          "tasks": {
+            "js": [21, 1615012],
+            "css": [8, 225108]
+          },
+          "workbench": {
+            "js": [34, 1200293],
+            "css": [7, 161862]
+          }
+        }
+      },
+      "after": {
+        "hash": "79775dec12324a82ed2c40e7a6e4187a11edbecedc79e9530ed321f753401108",
+        "staticCycles": 0,
+        "missingLocalJS": 0,
+        "sequence": {
+          "js": [22, 971164],
+          "css": [10, 328542]
+        },
+        "entry": {
+          "js": [4, 2984597],
+          "css": [2, 516869]
+        },
+        "extra": {
+          "settings": {
+            "js": [3, 169603],
+            "css": [1, 3552]
+          },
+          "tasks": {
+            "js": [8, 387936],
+            "css": [5, 188048]
+          },
+          "workbench": {
+            "js": [11, 413625],
+            "css": [4, 136942]
+          }
+        },
+        "direct": {
+          "settings": {
+            "js": [3, 169603],
+            "css": [1, 3552]
+          },
+          "tasks": {
+            "js": [9, 414533],
+            "css": [5, 188048]
+          },
+          "workbench": {
+            "js": [13, 481879],
+            "css": [4, 136942]
+          }
+        }
+      },
+      "matchedIndependentOutputFiles": 980
+    },
+    "3225": {
+      "checkedSourceFiles": 1497,
+      "checkedAssetsExcludingIndex": 966,
+      "deltaFiles": 27,
+      "patchDigest": "9973c2828a874185a5079061c294b17968ee0a049d6b801bd0a822c5d65d604b",
+      "sharedFiles": ["workbench/Deliveries.tsx", "workbench/ProjectWorkbench.tsx"],
+      "bothDeltasPreserved": true,
+      "workbenchUrlMatched": true,
+      "entryJSByteDelta": 6943,
+      "before": {
+        "hash": "23347b718216652700a4d26340ffe20276fca6ee5d5b76c21feef524c5504c57",
+        "staticCycles": 0,
+        "missingLocalJS": 0,
+        "sequence": {
+          "js": [66, 4066139],
+          "css": [16, 443269]
+        },
+        "entry": {
+          "js": [4, 3026371],
+          "css": [2, 560737]
+        },
+        "extra": {
+          "settings": {
+            "js": [13, 569215],
+            "css": [1, 3552]
+          },
+          "tasks": {
+            "js": [17, 1573871],
+            "css": [8, 194616]
+          },
+          "workbench": {
+            "js": [36, 1923053],
+            "css": [7, 245101]
+          }
+        },
+        "direct": {
+          "settings": {
+            "js": [13, 569215],
+            "css": [1, 3552]
+          },
+          "tasks": {
+            "js": [21, 1617590],
+            "css": [8, 194616]
+          },
+          "workbench": {
+            "js": [44, 2102503],
+            "css": [8, 249650]
+          }
+        }
+      },
+      "after": {
+        "hash": "ff785ef67a88906e5942fbe9f470e224ede2ff8b8ed29835619e498c23537059",
+        "staticCycles": 0,
+        "missingLocalJS": 0,
+        "sequence": {
+          "js": [21, 881220],
+          "css": [10, 316129]
+        },
+        "entry": {
+          "js": [4, 3033314],
+          "css": [2, 560737]
+        },
+        "extra": {
+          "settings": {
+            "js": [4, 172593],
+            "css": [1, 3552]
+          },
+          "tasks": {
+            "js": [7, 388182],
+            "css": [5, 156605]
+          },
+          "workbench": {
+            "js": [10, 320445],
+            "css": [4, 155972]
+          },
+          "results": {
+            "js": [12, 176661],
+            "css": [2, 19308]
+          }
+        },
+        "direct": {
+          "settings": {
+            "js": [4, 172593],
+            "css": [1, 3552]
+          },
+          "tasks": {
+            "js": [8, 417439],
+            "css": [5, 156605]
+          },
+          "workbench": {
+            "js": [12, 391359],
+            "css": [4, 155972]
+          },
+          "workbenchWithResults": {
+            "js": [24, 568020],
+            "css": [6, 175280]
+          }
+        }
+      },
+      "matchedIndependentOutputFiles": 1000
+    }
+  }
+}

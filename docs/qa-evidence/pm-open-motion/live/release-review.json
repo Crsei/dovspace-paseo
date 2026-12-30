@@ -1,0 +1,795 @@
+{
+  "pin": "30eb7e7bb1ef103fdd6f54081b6a4acf66b3ee4c",
+  "inventory": "833fd0987e54fa9a137914422b0025e2ace160d748b958f6b870735d3a66fcf7",
+  "entries": [
+    {
+      "path": "vendor/t3code/packages/provider-omp/src/server.ts",
+      "preimage": "976aec60e2c94db8946d7d241a1bf2ee55bceba6592773bdceab17c69f4718ea",
+      "postimage": "67760ca97e1db7bbf41fa99a950ccd3737712c906e51450031ebd2e0e21402b9",
+      "reason": "Export the local OMP transcript usage reader and format alongside the existing driver and adapter. Both exports consume server/usage.ts."
+    },
+    {
+      "path": "vendor/t3code/packages/provider-omp/src/server/adapter.test.ts",
+      "preimage": "17b58a73113ef83f2465175645a7524607a4cfbf61cddd8f580d036c16fd7434",
+      "postimage": "3df494dd723ffc977ec4cd63b90befed7dcd1421401b786372413bed38570228",
+      "reason": "Cover only explicit composer Skill requests, live command discovery, rejection of ambiguous or disabled skills and the separation of task knowledge from user commands. A null native item id fails this assertion without throwing."
+    },
+    {
+      "path": "vendor/t3code/packages/provider-omp/src/server/adapter.ts",
+      "preimage": "ab05d8c1ca97d8fc97b3992890b5df351bdf46968d14711424c024f4083f9f33",
+      "postimage": "92d6622dfee0c2dec9e5c1cc74dcd50baa19dd8557fdce9693025d3257cfc9cc",
+      "reason": "Expand only an explicit leading Skill after the live command catalog identifies one enabled and user-invocable target. Preserve the complete PM prompt and record native acceptance separately from execution or task completion. Use the revised launch signature."
+    },
+    {
+      "path": "vendor/t3code/packages/provider-omp/src/server/commands.ts",
+      "preimage": "1fd7bf71a0ad9755a9f3a065c9768d4194f1449ff5d4efbf3dc7f875c7107cdd",
+      "postimage": "9c423aa2fb82dc73ee565e27ed9fbec48a13bfbb5c795b9d5ab897baa09aae55",
+      "reason": "Parse the leading composer Skill token using the shared pattern. Preserve enabled state and deny native invocation of ambiguous, bare or explicitly non-invocable command names."
+    },
+    {
+      "path": "vendor/t3code/packages/provider-omp/src/server/driver.test.ts",
+      "preimage": "3feb78ef3964e69140151c8b9cdfb6720d9f0dfa80fc4b77bf654436513040cc",
+      "postimage": "b3abcce590d6bffe47bca72018baa684c8abb4697066a9c888c2eb880dca49ce",
+      "reason": "Verify that the OMP driver publishes its transcript usage contract while leaving authentication and maintenance behavior independent."
+    },
+    {
+      "path": "vendor/t3code/packages/provider-omp/src/server/driver.ts",
+      "preimage": "ce00ae294904b00fb927c0215edee4e8f03617b96a88a03cba267f0d4673f4cd",
+      "postimage": "734ace214307ef8a53adf0efff91d211e2455ef4fda8a47fc597be8103e71359",
+      "reason": "Register the PM-owned OMP usage reader on the existing provider driver to expose native transcript usage."
+    },
+    {
+      "path": "vendor/t3code/packages/provider-omp/src/server/launch.test.ts",
+      "preimage": "7b7bee35dbb21bb6dbeb49af13629cf2cb371e2e5d5c1e35b0a05160f5609699",
+      "postimage": "6c634a4e401db1da61813ff126fe7e52d53a4655a3fb2b55ae2b70502f017f83",
+      "reason": "Exercise the current native-startup behavior when ambient configuration exists. Retain checks for the explicit host permission extension, environment cleanup and native profile handling."
+    },
+    {
+      "path": "vendor/t3code/packages/provider-omp/src/server/launch.ts",
+      "preimage": "c1d315a3559fb9bd5b268f067a5b47514343c46d3ae3ba3c7bb35ed5b7d4314d",
+      "postimage": "41af56a6c387c9645b1272239fc6325ae9bf3c1831f0086c3bf7fedf737d84a3",
+      "reason": "Record the existing removal of the PM-side ambient startup-source veto. Launch continues to validate arguments, remove inherited bridge variables and request an explicit trusted extension or no extensions. This records a trust-boundary change, not an isolation guarantee."
+    },
+    {
+      "path": "vendor/t3code/packages/provider-omp/src/server/startupPlugins.test.ts",
+      "preimage": "796daba7c5848c192234ac23fe3c10663580d586ea64528afd979022b0250c95",
+      "postimage": null,
+      "reason": "Retire tests for the removed ambient plugin registry veto with its implementation in aa8bb0af. The active launch and discovery tests now exercise startup in the presence of ambient configuration.",
+      "commit": "ac1a2d80b514c37c21bf354187bdbe40c9657ad5"
+    },
+    {
+      "path": "vendor/t3code/packages/provider-omp/src/server/startupPlugins.ts",
+      "preimage": "4f5d545d388b73c78f212171c6c425d46746173ff304e1f58f2bfd3ed0838786",
+      "postimage": null,
+      "reason": "Retire the PM-local startup plugin preflight removed in aa8bb0af. Its former startupPolicy caller is also retired. Native configuration discovery is permitted and this registry scan no longer runs.",
+      "commit": "ac1a2d80b514c37c21bf354187bdbe40c9657ad5"
+    },
+    {
+      "path": "vendor/t3code/packages/provider-omp/src/server/startupPolicy.ts",
+      "preimage": "41b08bbef33abefc8be71239d7a83f18b134da84b52e35ab60ab328f7da4836d",
+      "postimage": null,
+      "reason": "Retire the PM-local policy that blocked startup based on ambient configuration paths. aa8bb0af removed that invocation from launch and its associated checks. The host extension and approval arguments remain separate controls.",
+      "commit": "ac1a2d80b514c37c21bf354187bdbe40c9657ad5"
+    },
+    {
+      "path": "vendor/t3code/packages/provider-omp/src/server/status.test.ts",
+      "preimage": "2b999e26f693fd093115a1eb5dcb4453363d4c17a59cf4c9ea6a1a12f92cc96a",
+      "postimage": "844413b94670c1dce7ba7d65647694e868073d9708ad6791ff9625fb47c93a1b",
+      "reason": "Cover native status discovery when the configured home includes ambient startup sources, matching the launch behavior introduced in aa8bb0af."
+    },
+    {
+      "path": "vendor/t3code/packages/provider-omp/src/server/usage.test.ts",
+      "preimage": null,
+      "postimage": "1fe27776a7046c26c67353bc6a183bf931fa7e63de235b95f0d1cbe08ccd9217",
+      "reason": "Test local transcript accounting for assistant and auxiliary calls, deduplication across session forks, fallback timestamps and native profile session paths."
+    },
+    {
+      "path": "vendor/t3code/packages/provider-omp/src/server/usage.ts",
+      "preimage": null,
+      "postimage": "4fe3be0e626b5d4a996844c529509491d1b3d2679e331421271ba2b2622d7113",
+      "reason": "Read projected OMP transcript token and cost fields for the active native profile, preserving native call identities across forks. This PM-authored implementation references the existing oh-my-pi protocol pin e996e1c7ac476f60e02b8ed9764cf30fa8c00a8e."
+    },
+    {
+      "path": "apps/server/gateway.ts",
+      "preimage": "642289a1ee20b0895da2e3ae75752d4ff7b64e5b46071f552568fe053ffb8b9a",
+      "postimage": "bf39f58be93b7fc17bb233ee47b00af8963655eb45ffdccb323acf5e8c36c676",
+      "reason": "The backend directory split (a67c05f8258d) moved this file to apps/server/gateway/src/index.ts. Route the extracted Agent Web and PM mounts through the gateway package entry, preserving API prefix checks.",
+      "to": "apps/server/gateway/src/index.ts"
+    },
+    {
+      "path": "apps/server/pm/src/agent-core-files-routes.ts",
+      "preimage": "e7ab6a0e18ecc8576d9ce27157d17d345e1234ccba944529f3339398df719bb1",
+      "postimage": "1e451ebe69e31344be0a1b3ea81e3fe48257370a7eb1e0e4fc8730646d363a0d",
+      "reason": "The backend directory split (a67c05f8258d) moved this file to apps/server/pm/src/routes/agent-core-files-routes.ts. Adjust imports after route extraction and verify interactive Agent access before reading core files.",
+      "to": "apps/server/pm/src/routes/agent-core-files-routes.ts"
+    },
+    {
+      "path": "apps/server/pm/src/agent-file-area-routes.ts",
+      "preimage": "7b60e96356a47c7e0d1d5716862427ec8b0cbf847d4e08a1ff5fe5d59c8e2221",
+      "postimage": "492d2529ea2195830b4912585cfb5a27ae1e9f8c6d3fa5108cc73034f62b55e0",
+      "reason": "The backend directory split (a67c05f8258d) moved this file to apps/server/pm/src/routes/agent-file-area-routes.ts. Resolve application, domain, database and workspace dependencies from the dedicated PM routes directory.",
+      "to": "apps/server/pm/src/routes/agent-file-area-routes.ts"
+    },
+    {
+      "path": "apps/server/pm/src/agent-reference-routes.ts",
+      "preimage": "3300f23a940d7d83b023e116b427af204a1e49fcf4db4223d926c295d72d1d95",
+      "postimage": "20f21f5d1f15fab1207c2c02d8aa2051c2b56cccd7b206de90ec12a871fb8c75",
+      "reason": "The backend directory split (a67c05f8258d) moved this file to apps/server/pm/src/routes/agent-reference-routes.ts. Resolve PM reference contracts from the routes package and enforce interactive Agent access.",
+      "to": "apps/server/pm/src/routes/agent-reference-routes.ts"
+    },
+    {
+      "path": "apps/server/pm/src/agent-tool-routes.ts",
+      "preimage": "798d3b6c823e7f23954d0f705ab0899cd79dc203e903ff4beb3975a4a1ced236",
+      "postimage": "d5a0dec38fb7789ad12aa0c87fcea9de740c26b5f8dee84316acfe2e6f888a1b",
+      "reason": "The backend directory split (a67c05f8258d) moved this file to apps/server/pm/src/routes/agent-tool-routes.ts. Preserve task proof, execution linkage, delegation and pre-dispatch denial handling in the moved tool endpoint.",
+      "to": "apps/server/pm/src/routes/agent-tool-routes.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/components/assistant-ui/elements/attachment.aui.tsx",
+      "preimage": "bfc597d7275dda20713e7ebabb91899e9a69399d84e676eb5b4d6fc3c049b266",
+      "postimage": "cc2c2182f53bc1d5f66c811fb8decd4503f31baa98c34982e9e23e4d72432a42",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/components/assistant-ui/elements/attachment.aui.tsx. Resolve the attachment dialog from the shared PM component package.",
+      "to": "apps/agent-web/src/features/agent/components/assistant-ui/elements/attachment.aui.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/components/assistant-ui/elements/quote.aui.tsx",
+      "preimage": "52ad25ec6e134a29f716c87c31086b4eabaf3cbcb1e84388bd952702706fa46c",
+      "postimage": "e0e5db7af69d06167f8723c9efccc26b9c32152c7dddcd121c5fb369d0f23e18",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/components/assistant-ui/elements/quote.aui.tsx. Expose the citation selection toolbar and localized labels on quoted messages.",
+      "to": "apps/agent-web/src/features/agent/components/assistant-ui/elements/quote.aui.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/components/assistant-ui/elements/thread.aui.tsx",
+      "preimage": "3f9bc40d5b32462815a42a09309ef469f0b5020d19bf739ca13b2a329e6dc884",
+      "postimage": "794cb71405e8b76ebac54c0d6e699eed14847b7b335d4653fdd0fb6fa811cb60",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/components/assistant-ui/elements/thread.aui.tsx. Keep the composer operation lock, fanout queue, draft transitions and thread lifecycle controls.",
+      "to": "apps/agent-web/src/features/agent/components/assistant-ui/elements/thread.aui.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/app.tsx",
+      "preimage": "e14b04d1ed85474ab40a46224e0b55b7e102d69a5cacace57caead647b11c55d",
+      "postimage": "e430e2db3ee650e651d0223e0288eba59974c8682ea8e81069cff44365843a71",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/app.tsx. Mount the extracted Agent entry with its chat, settings, diagnostics, pull request and consent routes.",
+      "to": "apps/agent-web/src/features/agent/src/app.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/composer-command-menu.tsx",
+      "preimage": "fcd68787fd91cb850009bab117811daa0370c6186e48da13397b48508c94bafd",
+      "postimage": "fcd68787fd91cb850009bab117811daa0370c6186e48da13397b48508c94bafd",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/composer-command-menu.tsx. Preserve command-menu selection and keyboard handling.",
+      "to": "apps/agent-web/src/features/agent/src/chat/composer-command-menu.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/composer-context-attachments.tsx",
+      "preimage": "9d60c69427b3c085bb7e75fc595255abeb378e05765a5a7c5896319cb99a6e44",
+      "postimage": "8536aacca3877ab3aeb5c23bbd4f5f4335d785756798eaf28fda039ad11c46c9",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/composer-context-attachments.tsx. Resolve the attachment preview dialog from the shared PM component package.",
+      "to": "apps/agent-web/src/features/agent/src/chat/composer-context-attachments.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/composer-draft-actions.tsx",
+      "preimage": "dae8c686c5a25dfe1a1b7681a1ddd93b37206dfb422bddfcbb18c241a0399fbc",
+      "postimage": "dae8c686c5a25dfe1a1b7681a1ddd93b37206dfb422bddfcbb18c241a0399fbc",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/composer-draft-actions.tsx. Preserve local draft actions for composer suggestions.",
+      "to": "apps/agent-web/src/features/agent/src/chat/composer-draft-actions.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/composer-suggestions.css",
+      "preimage": "f526d765fca2b9c237fdab78da87cac88ee2d8a556ab13ab2949ffc19b32fced",
+      "postimage": "f526d765fca2b9c237fdab78da87cac88ee2d8a556ab13ab2949ffc19b32fced",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/composer-suggestions.css. Preserve the suggestion menu presentation rules.",
+      "to": "apps/agent-web/src/features/agent/src/chat/composer-suggestions.css"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/composer-suggestions.tsx",
+      "preimage": "9bb2807f8b8c56d344d26ee3b950d22fadf81157c757fb6ab4a58ba273c8bdda",
+      "postimage": "9bb2807f8b8c56d344d26ee3b950d22fadf81157c757fb6ab4a58ba273c8bdda",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/composer-suggestions.tsx. Preserve the command and skill suggestion implementation.",
+      "to": "apps/agent-web/src/features/agent/src/chat/composer-suggestions.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/context-attachments.test.ts",
+      "preimage": "27c136abdd20c3d923711746d26947246ca9b4c838800115a1437c82339f19d2",
+      "postimage": "27c136abdd20c3d923711746d26947246ca9b4c838800115a1437c82339f19d2",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/context-attachments.test.ts. Preserve the attachment identity, order and retained-object regression cases.",
+      "to": "apps/agent-web/src/features/agent/src/chat/context-attachments.test.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/context-attachments.ts",
+      "preimage": "de24dd94a153f614c6571a77a13e9b1853c368e9e6342b8d4c89469638b76f05",
+      "postimage": "de24dd94a153f614c6571a77a13e9b1853c368e9e6342b8d4c89469638b76f05",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/context-attachments.ts. Preserve attachment-to-part identity and queued attachment recovery.",
+      "to": "apps/agent-web/src/features/agent/src/chat/context-attachments.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/context-chip-accents.ts",
+      "preimage": "11577d8781af67c6b09de0cb8a01d1f7566f7a9f2a9e912e1ae8131c39086662",
+      "postimage": "11577d8781af67c6b09de0cb8a01d1f7566f7a9f2a9e912e1ae8131c39086662",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/context-chip-accents.ts. Preserve the context chip accent mapping.",
+      "to": "apps/agent-web/src/features/agent/src/chat/context-chip-accents.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/context-chip-parts.tsx",
+      "preimage": "ddc6d911667e168427e214c7243ca3fc6f3533935adfb2260c2405e46ffbcf24",
+      "postimage": "615203ce48676627b68f5f04e77552811c821c7e66aa3fb589bf425844de9d1a",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/context-chip-parts.tsx. Resolve popovers and tooltips through the shared component package.",
+      "to": "apps/agent-web/src/features/agent/src/chat/context-chip-parts.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/context-chip-theme.css",
+      "preimage": "9afa43cd2c58f209d1cabdf1b9a58a56149abae9a3f6b7e78e8c293adf1dfe83",
+      "postimage": "9afa43cd2c58f209d1cabdf1b9a58a56149abae9a3f6b7e78e8c293adf1dfe83",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/context-chip-theme.css. Preserve the chip theme and high contrast overrides.",
+      "to": "apps/agent-web/src/features/agent/src/chat/context-chip-theme.css"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/context-chip.tsx",
+      "preimage": "1028434f5862e2d9b0db7e78d0c4b18f0cc61e0eaff5b9f376acaeff3159e491",
+      "postimage": "1028434f5862e2d9b0db7e78d0c4b18f0cc61e0eaff5b9f376acaeff3159e491",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/context-chip.tsx. Preserve the chip variant, state and shape implementation.",
+      "to": "apps/agent-web/src/features/agent/src/chat/context-chip.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/context-presentation-registry.ts",
+      "preimage": "e81ef680698509d60338a7d67f96abc89e2e144fd7150031142d1beebb22cee8",
+      "postimage": "e81ef680698509d60338a7d67f96abc89e2e144fd7150031142d1beebb22cee8",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/context-presentation-registry.ts. Preserve the registered context presentation capability handlers.",
+      "to": "apps/agent-web/src/features/agent/src/chat/context-presentation-registry.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/context-presentation.tsx",
+      "preimage": "7b890a2bdaee0ee36197a43d27b855441d048827df6597b90a94bb16973174b7",
+      "postimage": "1db536b0954dbfabde89d976f6916fb9ccd97d13fec2b99520d83d974c49f63d",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/context-presentation.tsx. The candidate keeps the shared citation editor and hover cards without the later worktree button change.",
+      "to": "apps/agent-web/src/features/agent/src/chat/context-presentation.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/context-source-navigation.ts",
+      "preimage": "97a6c845517660a72cb4735eb9a46146d17db1be3f6e66409e1891c9e594f6f8",
+      "postimage": "97a6c845517660a72cb4735eb9a46146d17db1be3f6e66409e1891c9e594f6f8",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/context-source-navigation.ts. Preserve context source navigation and its external store.",
+      "to": "apps/agent-web/src/features/agent/src/chat/context-source-navigation.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/history-navigation.tsx",
+      "preimage": "41b5974daad8277a528ec5e2b3275b80dbfabf0129c95ba3125fb2283e55837c",
+      "postimage": "59c57856d52cd11479de49a0f4e199ebca31ba012d12db3a2607e107a961c267",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/history-navigation.tsx. Update history navigation for message finding, visible positions and folded message state.",
+      "to": "apps/agent-web/src/features/agent/src/chat/history-navigation.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/mcp-app-document-bridge.ts",
+      "preimage": "58ca4a4375e632095e805b616f8f81c1743aa83b31f147290fd88606eb37cd3a",
+      "postimage": "58ca4a4375e632095e805b616f8f81c1743aa83b31f147290fd88606eb37cd3a",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/mcp-app-document-bridge.ts. Preserve the document capability transport for embedded MCP applications.",
+      "to": "apps/agent-web/src/features/agent/src/chat/mcp-app-document-bridge.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/mcp-app-frame.css",
+      "preimage": "ab3c2d3856be3ace294c99c99464cfc9f885bd34bfa6ed5be75f2abfee968307",
+      "postimage": "ab3c2d3856be3ace294c99c99464cfc9f885bd34bfa6ed5be75f2abfee968307",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/mcp-app-frame.css. Preserve the MCP frame presentation and sizing.",
+      "to": "apps/agent-web/src/features/agent/src/chat/mcp-app-frame.css"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/mcp-app-frame.tsx",
+      "preimage": "a7810a8439acb932b1b86d643aeafe8b589c4e30d1e527b84adbc61aa0dba3a4",
+      "postimage": "a7810a8439acb932b1b86d643aeafe8b589c4e30d1e527b84adbc61aa0dba3a4",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/mcp-app-frame.tsx. Preserve sandboxed MCP frame lifecycle and gesture confirmation behavior.",
+      "to": "apps/agent-web/src/features/agent/src/chat/mcp-app-frame.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/message-actions.tsx",
+      "preimage": "dbda93cdda8b0058d592ece5d91965f2ad8c98c80844c53fb33c6e0fefcbc33e",
+      "postimage": "2ae53c9e70d1070e0bbf9d510dab6c44f6c0208bacfba2299f4f7f071e199ea1",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/message-actions.tsx. Add controls for editing queued drafts and restoring or deleting stashed messages.",
+      "to": "apps/agent-web/src/features/agent/src/chat/message-actions.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/message-context-clipboard.ts",
+      "preimage": "4c3f018e459d557a97829c4cd495bad25ba5a7f633d79c2a674aadf2d1a7c676",
+      "postimage": "4c3f018e459d557a97829c4cd495bad25ba5a7f633d79c2a674aadf2d1a7c676",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/message-context-clipboard.ts. Preserve structured selection and clipboard handling.",
+      "to": "apps/agent-web/src/features/agent/src/chat/message-context-clipboard.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/message-context-selector.tsx",
+      "preimage": "de2033d0ce500fd285e00d625045a595a80bd385061104597eaa9648fe100a29",
+      "postimage": "191a94879478bca53c72b1e0d074a0256a843bf8f04dbbb2a682f723c30323b8",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/message-context-selector.tsx. Resolve message context selection controls through the shared dialog and button packages.",
+      "to": "apps/agent-web/src/features/agent/src/chat/message-context-selector.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/message-context-store.test.ts",
+      "preimage": "bcf28eea669bddaffdd3e9471b9c434c79ce14f328d2a1ddea5b9793982e9db0",
+      "postimage": "bcf28eea669bddaffdd3e9471b9c434c79ce14f328d2a1ddea5b9793982e9db0",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/message-context-store.test.ts. Preserve context ownership, resolution and alias regression tests.",
+      "to": "apps/agent-web/src/features/agent/src/chat/message-context-store.test.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/message-context-store.ts",
+      "preimage": "17770b7d7136681ef72adfc1a5620ffaf42277b3f255c51663f9aced4b44c3e6",
+      "postimage": "17770b7d7136681ef72adfc1a5620ffaf42277b3f255c51663f9aced4b44c3e6",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/message-context-store.ts. Preserve context owner and selection identity in the local store.",
+      "to": "apps/agent-web/src/features/agent/src/chat/message-context-store.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/message-context.tsx",
+      "preimage": "30e6c1b51b84beb1b941c7c14d2621b1b5a72dc8410102e882eb84baeb330a8a",
+      "postimage": "30e6c1b51b84beb1b941c7c14d2621b1b5a72dc8410102e882eb84baeb330a8a",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/message-context.tsx. Preserve the assistant context provider boundary.",
+      "to": "apps/agent-web/src/features/agent/src/chat/message-context.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/native-output-context.tsx",
+      "preimage": "6904c61cf4eec69b07aab29a9683ecf581121eb1fcab66ea51637de5c8f70d56",
+      "postimage": "6904c61cf4eec69b07aab29a9683ecf581121eb1fcab66ea51637de5c8f70d56",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/native-output-context.tsx. Preserve activation of native output context and reduced motion handling.",
+      "to": "apps/agent-web/src/features/agent/src/chat/native-output-context.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/output-timeline.tsx",
+      "preimage": "989fda287a79536f6b0f32141eeca3841c6556802186cc7db09949920aceb9c1",
+      "postimage": "87429121c1a5c4a4519fb7a28dde8cdb5bc887749907830ab9bf042b5737497c",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/output-timeline.tsx. Group native output and show the active generation's elapsed time with shared controls.",
+      "to": "apps/agent-web/src/features/agent/src/chat/output-timeline.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/rich-composer-document.test.ts",
+      "preimage": "add33b4189a78bf72422c4675343fc3b82e9a140bceaabe9fdb064c2277332ac",
+      "postimage": "966239aa23bd80007b352c7f438eaeb6843daa20e14e333888f73f106c34ab30",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/rich-composer-document.test.ts. Cover marked text, links, mixed formatting and task-list round trips.",
+      "to": "apps/agent-web/src/features/agent/src/chat/rich-composer-document.test.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/rich-composer-document.ts",
+      "preimage": "b3d5775ae55eda02a21a60adefa26770f67d48762650d0e710afcdb69c9b5a77",
+      "postimage": "6e6d8b709fa646eb679b966574fb689a348b55ffcb14ab4a4a899d2ff8cee6cc",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/rich-composer-document.ts. Serialize and restore composer marks, links, blocks and structured context items.",
+      "to": "apps/agent-web/src/features/agent/src/chat/rich-composer-document.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/rich-composer.css",
+      "preimage": "ce1d061991f81ac95ba5bb318c6faf6ee950df464b045f5a56aa912a56fc40d5",
+      "postimage": "6838d039c1b874f6277fa5f7d09ddec1fa69e0692e340d1110176b7008a01aef",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/rich-composer.css. Style preformatted content and inline marks in the rich composer.",
+      "to": "apps/agent-web/src/features/agent/src/chat/rich-composer.css"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/rich-composer.tsx",
+      "preimage": "4f2a4370f857282c45d2b8b78f26579d88b1a2a92054b475f03b94749f98f19b",
+      "postimage": "0af31d0e43b51f1dfcc87821c8302de1821754d65bd0ef5f6fd09b53750a9faf",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/rich-composer.tsx. The candidate retains the attachment strip, rich text and input limits without the later citation button presentation.",
+      "to": "apps/agent-web/src/features/agent/src/chat/rich-composer.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/terminal-context-chip.tsx",
+      "preimage": "aaf586117eb812d2a5c25ed245e117a2aa5b80559926db56389d15035489c92f",
+      "postimage": "aaf586117eb812d2a5c25ed245e117a2aa5b80559926db56389d15035489c92f",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/terminal-context-chip.tsx. Preserve terminal context details and fallbacks.",
+      "to": "apps/agent-web/src/features/agent/src/chat/terminal-context-chip.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/transport.ts",
+      "preimage": "9b639535eef567efdaa275fbe65ede6ad94b8386522a6793e488398f5a98e2f9",
+      "postimage": "9b639535eef567efdaa275fbe65ede6ad94b8386522a6793e488398f5a98e2f9",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/transport.ts. Preserve context records and canonical attachment identities in the chat transport.",
+      "to": "apps/agent-web/src/features/agent/src/chat/transport.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/chat/user-context-text.tsx",
+      "preimage": "79b1c6f54c82a0951251c5448940a532837e16ba89c1e346584af663c7b8001e",
+      "postimage": "79b1c6f54c82a0951251c5448940a532837e16ba89c1e346584af663c7b8001e",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/chat/user-context-text.tsx. Preserve rendering of serialized context references in user messages.",
+      "to": "apps/agent-web/src/features/agent/src/chat/user-context-text.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/collaboration/data-model.ts",
+      "preimage": "7612b40727914f1e36442c6f2f69ded59153c79a7eb84b8565ce598e0f411f44",
+      "postimage": "7612b40727914f1e36442c6f2f69ded59153c79a7eb84b8565ce598e0f411f44",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/collaboration/data-model.ts. Preserve the distinction between unavailable collaboration data and denied access.",
+      "to": "apps/agent-web/src/features/agent/src/collaboration/data-model.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/mcp/browser-api.ts",
+      "preimage": "f72638d5ed17e07b34e6107e52cd39edd73db189246067207283a0dd0612e2f5",
+      "postimage": "ad3460bead78f1401eb19a3d68461c5921053b5fbde7f1d89794717833544613",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/mcp/browser-api.ts. Expose the local MCP actor, workspace and project access summary to the browser client.",
+      "to": "apps/agent-web/src/features/agent/src/mcp/browser-api.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/mcp/connect-agent.css",
+      "preimage": "b8aaf445c1894d7550860ae17ab261114c6cc49406e76c29bbc58e4179c38eb8",
+      "postimage": "b8aaf445c1894d7550860ae17ab261114c6cc49406e76c29bbc58e4179c38eb8",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/mcp/connect-agent.css. Keep the exact previous consent stylesheet in the extracted Agent Web location.",
+      "to": "apps/agent-web/src/features/agent/src/mcp/connect-agent.css"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/mcp/connect-agent.tsx",
+      "preimage": "f44f270dffb50468ce810f07eb261993f21cc9f9eee88e848f6462400a130592",
+      "postimage": "21d393d5a24ba1a5526ed4ded096a79baa517c99a5e090e256c05a5b076893b6",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/mcp/connect-agent.tsx. Resolve consent UI authentication, PM client and localization imports from the extracted Agent Web application.",
+      "to": "apps/agent-web/src/features/agent/src/mcp/connect-agent.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/pm/chat-surface.tsx",
+      "preimage": "4f696494dbfbe4c64e5110b8662e74bac85ac447d2deeded5621d217fc67b7e5",
+      "postimage": "df87395191430f530a035274b5c8de40b46bce51fa2d16da6b2c1536ed35c51a",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/pm/chat-surface.tsx. Retain the candidate chat session and related thread behavior without the later worktree automation wording changes.",
+      "to": "apps/agent-web/src/features/agent/src/pm/chat-surface.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/pm/drafts.ts",
+      "preimage": "4fdc9b4a0783be81143d0ec3b11e3c3a73aedad66b537f35d1fe8d46fd58dab2",
+      "postimage": "0d2005f1fc3248d7fb6d62c966132edb8b1b569b7e20ecf9818e6977fe29c4ed",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/pm/drafts.ts. Keep a locally recoverable draft attached to its remote thread before showing an otherwise blank session.",
+      "to": "apps/agent-web/src/features/agent/src/pm/drafts.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/pm/pm-composer-references.tsx",
+      "preimage": "3c4166862afd4aad2a666db926e1716d1e903e8395185da1f4b5bd6b9674bde9",
+      "postimage": "3c4166862afd4aad2a666db926e1716d1e903e8395185da1f4b5bd6b9674bde9",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/pm/pm-composer-references.tsx. Keep the previous PM context projection and provenance controls at their new destination.",
+      "to": "apps/agent-web/src/features/agent/src/pm/pm-composer-references.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/pm/pm-issue-workspace.tsx",
+      "preimage": "dadf5a6f233777310e9a8b2cf5ef7fd25272ae1aceb7cd68e53ff907bdf634fe",
+      "postimage": "0e8d6044a2c1119082af4b50efb98aba0067a6ba5977cf8df36a0e667859ab0c",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/pm/pm-issue-workspace.tsx. Resolve the PM entity type from the contracts alias provided by the extracted Agent build.",
+      "to": "apps/agent-web/src/features/agent/src/pm/pm-issue-workspace.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/pm/pm-reference-tray.module.css",
+      "preimage": "78500a6f5bd603272387e4b5a152615839e84f798ea29695fc52d1e55ed7e9de",
+      "postimage": "78500a6f5bd603272387e4b5a152615839e84f798ea29695fc52d1e55ed7e9de",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/pm/pm-reference-tray.module.css. Preserve reference tray layout after the context chip cutover.",
+      "to": "apps/agent-web/src/features/agent/src/pm/pm-reference-tray.module.css"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/pm/pm-reference-tray.tsx",
+      "preimage": "9d1ddc35510dc8e310ac1dcb01d8165c42631da39c5e9432d270e1fc0495c3f6",
+      "postimage": "fe34f256ee15d3f94d254de2e9c40d81c8e1021a08aecbad7bcef3826827172f",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/pm/pm-reference-tray.tsx. Provide structured drag and clipboard support for authorized PM reference chips.",
+      "to": "apps/agent-web/src/features/agent/src/pm/pm-reference-tray.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/pm/right-panel.tsx",
+      "preimage": "9e0a72b5fdac320b471d056254f394ac3f95396952441e6534120a933f793608",
+      "postimage": "cdbe925f94d79b2759f7a687536a9fca9d90a0c2a05673a6ff7bfe6520b67863",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/pm/right-panel.tsx. Persist panel widths by thread and use the shared menu and sheet components.",
+      "to": "apps/agent-web/src/features/agent/src/pm/right-panel.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/pm/run-board-data.ts",
+      "preimage": "9e9de6dd8a9cac52a0e4468cc1fe0a8a93a8bb2725d8747bdf2eea06ec667f1e",
+      "postimage": "995f0796c8236faad06e82d5a7ce172a2cc776802b373d3fca50f80c5d4d8755",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/pm/run-board-data.ts. Separate metadata and thread refreshes, retaining stale-response guards and visibility-aware polling.",
+      "to": "apps/agent-web/src/features/agent/src/pm/run-board-data.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/settings/settings-layout.tsx",
+      "preimage": "e1d976f8a6b54ab9e43a4f4afd33a446ff02b4eee49e237e15c6740e558bf42b",
+      "postimage": "4eef8401857253d78e334ae9c8e54bf801d9343c9a38240772924567065cf9d0",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/settings/settings-layout.tsx. Preserve capability-based settings visibility and keyboard-accessible search.",
+      "to": "apps/agent-web/src/features/agent/src/settings/settings-layout.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/workspace/inspector/browser-panel.tsx",
+      "preimage": "d9f3b122196e87de473a86057c27d6a3bfc4f1ed80772e32851447d2d80e67db",
+      "postimage": "d9f3b122196e87de473a86057c27d6a3bfc4f1ed80772e32851447d2d80e67db",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/workspace/inspector/browser-panel.tsx. Preserve browser panel behavior after removal of the legacy image callback.",
+      "to": "apps/agent-web/src/features/agent/src/workspace/inspector/browser-panel.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/workspace/inspector/context-code-view.tsx",
+      "preimage": "0e8c07f745627a42ad1d39530a2e8ec1565934899feacb29e7eec8c40c01523b",
+      "postimage": "76771199f3d58e16e54058f0c8bee53a70c245338a9f9fa9d50941bec814f7c7",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/workspace/inspector/context-code-view.tsx. Resolve the source selection action from the shared button package.",
+      "to": "apps/agent-web/src/features/agent/src/workspace/inspector/context-code-view.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/workspace/inspector/context-selection.test.ts",
+      "preimage": "0e4610e77d733f9590ee50a14f5720dd10406ad9ae6add44dc3da168c378844e",
+      "postimage": "52e1ed4986a5cf8af91fe99a849849d8f7a02edeeace80d5fade9c7629137399",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/workspace/inspector/context-selection.test.ts. Test that Ghostty selection coordinates use absolute scrollback rows.",
+      "to": "apps/agent-web/src/features/agent/src/workspace/inspector/context-selection.test.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/workspace/inspector/context-selection.ts",
+      "preimage": "eabeb4c73e8afc13815b7e86959eefbfec8ec83ce1695489343cbda5c0277b11",
+      "postimage": "f04272c53018dc4db8210c54d410ff0f7122ee8f99bdb79b8d6a926814675525",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/workspace/inspector/context-selection.ts. Normalize terminal selection coordinates against the Ghostty scrollback model.",
+      "to": "apps/agent-web/src/features/agent/src/workspace/inspector/context-selection.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/workspace/inspector/files-panel.tsx",
+      "preimage": "19ee65b28c53a7856386343eda05920f5b546f75101d43d29c59d0db26be21fa",
+      "postimage": "c7567069659b358c3871ad8ea0482f64c170f7a3e1d78e0e09500bf45b84c665",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/workspace/inspector/files-panel.tsx. Resolve the file inspector's menu, button and localization dependencies through the shared UI package.",
+      "to": "apps/agent-web/src/features/agent/src/workspace/inspector/files-panel.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/workspace/inspector/git-panel.tsx",
+      "preimage": "74730d33db7ea8e75cb02a979d0eea1535b0940a7554d3c239d219f08823a69d",
+      "postimage": "5c0c6424204a0283a47c9551c5f2712c4d8c00fbf1e6a0e4ae5c6bad6744ec22",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/workspace/inspector/git-panel.tsx. Preserve repository capability checks, guarded Git actions, dialogs and pull request workflows.",
+      "to": "apps/agent-web/src/features/agent/src/workspace/inspector/git-panel.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/workspace/inspector/iframe-browser.tsx",
+      "preimage": "261be6a1e57b9d10f4bee8e13cce933b62c2982ba1b07484aa47c5b6b73cfa8a",
+      "postimage": "261be6a1e57b9d10f4bee8e13cce933b62c2982ba1b07484aa47c5b6b73cfa8a",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/workspace/inspector/iframe-browser.tsx. Preserve the iframe preview's explicit unsupported-selection state.",
+      "to": "apps/agent-web/src/features/agent/src/workspace/inspector/iframe-browser.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/workspace/inspector/native-browser.tsx",
+      "preimage": "7d88170a2bb686aef1047021937ba4fe0361240e96eedf17ffbb9e4c0374dd6b",
+      "postimage": "7d88170a2bb686aef1047021937ba4fe0361240e96eedf17ffbb9e4c0374dd6b",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/workspace/inspector/native-browser.tsx. Preserve native browser focus restoration and preview annotations.",
+      "to": "apps/agent-web/src/features/agent/src/workspace/inspector/native-browser.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/workspace/inspector/preview-annotation-dialog.tsx",
+      "preimage": "ac35fa7df02fa4253e12f0445c4b04b0d8264e37296f57bfcec0583cd075a904",
+      "postimage": "92b016ed2249279d21de6f3e5675f4e18b27dfdaab52a06efc9030b87297c35b",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/workspace/inspector/preview-annotation-dialog.tsx. Resolve preview annotation controls from shared button and dialog packages.",
+      "to": "apps/agent-web/src/features/agent/src/workspace/inspector/preview-annotation-dialog.tsx"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/workspace/inspector/preview-bridge.ts",
+      "preimage": "a712fb4f12b691a11f3c8b1d69dc568cd304b90af39c38bd1a29435974f94e89",
+      "postimage": "a712fb4f12b691a11f3c8b1d69dc568cd304b90af39c38bd1a29435974f94e89",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/workspace/inspector/preview-bridge.ts. Preserve the scoped preview and optional screenshot IPC contract.",
+      "to": "apps/agent-web/src/features/agent/src/workspace/inspector/preview-bridge.ts"
+    },
+    {
+      "path": "apps/web/src/features/agent/src/workspace/inspector/terminal-panel.tsx",
+      "preimage": "2f65550e5e8d93e2940aa47f9a73ef0d8fb671ddd793d2952c32597e60d0c5a9",
+      "postimage": "e5a37c5e3dc7bd28aa0555817504af22fa77e8d3c8f2bb156dab5e9f7263a0d4",
+      "reason": "The Agent Web extraction (aff614a44bf5) moved this file to apps/agent-web/src/features/agent/src/workspace/inspector/terminal-panel.tsx. Render terminal selection and theme handling through the extracted Ghostty surface.",
+      "to": "apps/agent-web/src/features/agent/src/workspace/inspector/terminal-panel.tsx"
+    },
+    {
+      "path": "apps/server/agent/src/app.ts",
+      "preimage": "d178c0104d991a36e8fe70253c172c2b56c6c6ee1d641c673de0e2d4bfc4c57b",
+      "postimage": "4726181dff06e78a53a20a45164d3c7fd65e445fb5d5a3a28888545183c50f72",
+      "reason": "Register the product canvas, source control and display endpoints and expose optional operator-supplied build information."
+    },
+    {
+      "path": "apps/server/agent/src/automation-execution/provider-tools.test.ts",
+      "preimage": "6b4c3eb289f6980428ca1170fc5cffe1264de96f7a5a247b59a8c9836561a1d3",
+      "postimage": "dfcc99457efbae5d24990f2b2f5370efc9f1a83ed303b15825a4280097c17920",
+      "reason": "Update regression cases for legacy drivers and connector admission, including OpenCode's single-transport restriction."
+    },
+    {
+      "path": "apps/server/agent/src/automation-execution/provider-tools.ts",
+      "preimage": "c2a3f76203a3a7dbf7e69ffd3c622736f9dc1503962b23f82caf664e15d668de",
+      "postimage": "36afd5e535d27b09a444be46468112d94fea586c32d80eb557193db94bc23862",
+      "reason": "Separate prompt connector support from native template selection and refuse unsupported driver mappings."
+    },
+    {
+      "path": "apps/server/agent/src/chat.ts",
+      "preimage": "568fe3323b075c99c6707801715bfdac8335531abf5eb9b7d571d4a7161eb51c",
+      "postimage": "17ac02ad83905840119b43c65de64fb024f3aa00601d2cc6c303881390a732e3",
+      "reason": "Project authorized thread and provider handoff data through the chat HTTP boundary."
+    },
+    {
+      "path": "apps/server/agent/src/durable/chat-runtime.test.ts",
+      "preimage": "c9017e3071b58f64fcb12b8455944981592023609921a7a946de4ec4d94ffd93",
+      "postimage": "08dc8a61169bbd4b7f061fd1e8023ddfd32b9fa1c8c22a70d778ada6b9e0ea7d",
+      "reason": "Preserve runtime tests for scoped task knowledge, PM tool admission, handoff and display delivery behavior."
+    },
+    {
+      "path": "apps/server/agent/src/durable/chat-runtime.ts",
+      "preimage": "6519ce7dfabdda181992e99dd7fcdbab409a910e05dad347b83235ebde30744d",
+      "postimage": "8931a1e7f9680c55079d73f980a38c5c565de49ca8cc293eb34f0236e08fd9fd",
+      "reason": "Preserve task context checks, provider bindings, handoff records and compaction state during generation."
+    },
+    {
+      "path": "apps/server/agent/src/durable/native-output.ts",
+      "preimage": "d46173c0e906d7ffb5d1f4b8bebd4a4a8bb57398c3983388304ad91977a427d5",
+      "postimage": "57992910c548baa4f14e1ff04340ac1916164aece73039bc53ef96b34ed45a70",
+      "reason": "Invalidate the task session projection when native command output frames change."
+    },
+    {
+      "path": "apps/server/agent/src/durable/persistence-schema.ts",
+      "preimage": "16effecfe46b582c641d1891e23db7061f0700bba3fd366ccedb0ff16536780f",
+      "postimage": "38ce1480599c1a1fc4dd71d73eb5f8c827c7ca8124e1c8e6575424fb5e34a17f",
+      "reason": "The candidate retains its own automation and task record namespace list alongside feedback retention and restore fences."
+    },
+    {
+      "path": "apps/server/agent/src/durable/pm-context.ts",
+      "preimage": "f520a893c46c7eca0e7b3eb1b5b81ef44d09d0c6682b8a03088c1f99d26942ca",
+      "postimage": "a956c87c43fd8d971bbcb872e0ba60c67c8321f64ab80616f6750fad4dd34411",
+      "reason": "Include gallery reading and artifact delivery guidance for explicitly scoped task work."
+    },
+    {
+      "path": "apps/server/agent/src/durable/thread-retention.ts",
+      "preimage": "684633aa49482e560eac480cd19763afb4c635ecab3999e3dc70fff60c064460",
+      "postimage": "9d4a060e6db42ed78ec544b0a729639c7af6e65b9f9c203a7fed41e727fdee0c",
+      "reason": "Include thread-linked source control and feedback records in retention cleanup."
+    },
+    {
+      "path": "apps/server/agent/src/durable/threads.ts",
+      "preimage": "eb5d132861d338ee45e9581a63b00f2d5fdc6b48032f92f9e8f2e3f35f0459fb",
+      "postimage": "a4a2cf53b1b902cb9e86e27632907d2470da7de27f9ff43bf3963e9d7b29a384",
+      "reason": "Keep task session, provider binding and handoff information consistent when updating thread records."
+    },
+    {
+      "path": "apps/server/agent/src/inspector/terminal.ts",
+      "preimage": "c79023beb0fa0dc132ed2764a1ced6334e0a5ddbc27537ade53a44bffbba3e6c",
+      "postimage": "e8c4ae7bc3a8be3a8a095572e9ae77fe9fdf7d670000b1b67c886a3b05d6200a",
+      "reason": "Track in-flight terminal admissions before allowing worktree cleanup."
+    },
+    {
+      "path": "apps/server/agent/src/maintenance/agent-backup.test.ts",
+      "preimage": "da1a41610bb9b4d0488bb524aa556f93ece038bd51276a62ffb11605a005a725",
+      "postimage": "cb3f2c2f0b1982332dc99228b39e6112a777e2530e423749b5b82c2763702921",
+      "reason": "Exercise backup exclusions for provider binding and continuation state."
+    },
+    {
+      "path": "apps/server/agent/src/maintenance/agent-backup.ts",
+      "preimage": "bb224fd7ad4b032d4eda3b6427f6d6e621e6393dd699a1cc7c14de85197e9301",
+      "postimage": "cecb7962884ae542271b77028d863efb16a22d1eed085f08c9c3c6637d2535b3",
+      "reason": "Remove provider linkage from native-excluding backups and fence evaluation feedback copies."
+    },
+    {
+      "path": "apps/server/agent/src/mcp/grants.ts",
+      "preimage": "1bcfbbe25eadaca97b2fc5e8062cf22c04e648ffcf44d504f64c512f02c828ac",
+      "postimage": "d09c7753c3a3c75e548ced3a6baee3798266ce7bb0af46e7e0ebe5792bfb6f49",
+      "reason": "Keep local MCP access separate from OAuth grant management and scope database reads to the current thread."
+    },
+    {
+      "path": "apps/server/agent/src/mcp/identity.ts",
+      "preimage": "f01edfce27536fa3b870e6949ef87dccab134737ceba761ce25f24c8c6b07b29",
+      "postimage": "9fc95ee3b0ad011b67fef1b61843f2b7e88e531a1d7e32f4ad0733ab30acccf6",
+      "reason": "Return the verified PM browser actor name when available and reject empty session cookies."
+    },
+    {
+      "path": "apps/server/agent/src/mcp/oauth.test.ts",
+      "preimage": "baeaf468f5cc7143bf3f58014ab6c5a44a7d461cad6235aeec2687ffd2912a2c",
+      "postimage": "9e558f1a425a23035d8ff400263220392dc0f517461a716de1f3870ad56782c0",
+      "reason": "Test authorization redirects to the extracted Agent consent page."
+    },
+    {
+      "path": "apps/server/agent/src/mcp/routes.ts",
+      "preimage": "199715366fd0ef3572ecfc66e26e6b7b783a5b3616d09dd65582e45f89c76fcd",
+      "postimage": "db66646b4140cfdbf23807bee6b6581e57c7d2634d180c7fcb9350c0ef3f3ea9",
+      "reason": "Connect management routes to local access state, actor identity and task session invalidation."
+    },
+    {
+      "path": "apps/server/agent/src/mcp/server.ts",
+      "preimage": "f744498ce597b5f5565607c53ca949de4be0df08bc9945a35f6b63a579cc8520",
+      "postimage": "63a0ebaf627b9644a881a44bc2ea79257d61de2dd59b312bc7e9560bfab5d3f5",
+      "reason": "Bind HTTP MCP sessions to a local or delegated invocation identity and its current tool catalog."
+    },
+    {
+      "path": "apps/server/agent/src/mcp/tools.test.ts",
+      "preimage": "68a8b97a8a73a2a30ae0e7b6821901b01cec44bd5f574cb07ae0214d480dd353",
+      "postimage": "580fa1f30ab6f4ee80b0e8362ab143a6a9b431b7d0d712f725349aa6e2e2ef29",
+      "reason": "Keep the archived-project approval fixture aligned with the current MCP authorization contract."
+    },
+    {
+      "path": "apps/server/agent/src/mcp/tools.ts",
+      "preimage": "afaf5d08e7ea5a48f121a6aac7badef907f76baa36b5287d4fb0350d4a43782f",
+      "postimage": "a452a234807ab604d4d00a12392e9a8e420698fc42dfbea4e351747ba50ee09a",
+      "reason": "Build a scoped tool catalog for local and delegated MCP calls and carry the checked invocation identity into dispatch."
+    },
+    {
+      "path": "apps/server/agent/src/pm-tools.ts",
+      "preimage": "2735ff1dc1648c0855feb61d2cd61e1c2209e8ee8049068ab9fd0ce8e7db0a42",
+      "postimage": "3d29a50c0eec0a8bc28c9d212719ba4904a3ffc47e29f742390f70045b5f5fa0",
+      "reason": "Bind task maintenance to the admitted actor and task, and expose the reviewed checklist and delivery actions."
+    },
+    {
+      "path": "apps/server/agent/src/pm-visibility.test.ts",
+      "preimage": "5e41f0b5188f2fe9e94434d51f4707d919081d5e84ce887ff439ee1f5f6cfb30",
+      "postimage": "e2629de88f3ab1c8ac7cd28888420adf705584c795230926a1e5b9674ffbc711",
+      "reason": "Exercise historical PM reads, unavailable dependencies and scoped visibility failures."
+    },
+    {
+      "path": "apps/server/agent/src/pm-visibility.ts",
+      "preimage": "a5045d9ef6f9066a7ed7cc3cecd754e3b3149ad0e434fd4e92f6b705e5967532",
+      "postimage": "5fc16150393e90439541d127a90e1a9030057a6dfcb4aa200d7a97dce4a5ad4d",
+      "reason": "Distinguish absent PM dependencies from hidden content and suppress native context reuse when payloads are withheld."
+    },
+    {
+      "path": "apps/server/agent/src/providers/driver-adapter.ts",
+      "preimage": "f1d98ab69f09af4c5e4ab3f5afd9d18191be5520760e9c02655a9e5e4d50ea08",
+      "postimage": "8712bc090d0d6335f942e7261534d0cdc05b0c660bddd5e816326381def6cfa8",
+      "reason": "Allow an isolated analysis turn to receive explicit system instructions from the host."
+    },
+    {
+      "path": "apps/server/agent/src/providers/runtime.ts",
+      "preimage": "073c557b74bfc2036a9c3c30b848b67d9fc60aa33074aadfecbbb556b58783e9",
+      "postimage": "58505e13330ac466abca5a6547bee2b79bb29da51a43c899e39a70e1e3b36aaf",
+      "reason": "Preserve provider handoff context and enforce the prompt budget before adding conversation text."
+    },
+    {
+      "path": "apps/server/agent/src/providers/t3code/execution.ts",
+      "preimage": "5e372632cb3a35733bedb71b95fba35b5004b7090e3176288cea187f6360f52c",
+      "postimage": "d3717d0b9ca13db40f330a43ac95df89c11ef193397a41df4449fa4eaa0ee59c",
+      "reason": "Prevent one-shot analysis from persisting a native transcript or resumable owner. Keep all existing ordered source inputs."
+    },
+    {
+      "path": "apps/server/agent/src/providers/t3code/host-runtime.ts",
+      "preimage": "0dd2090a80b8a921edbfd41cd56fe0f19e6fad143011f2227b9ad4344efac7e0",
+      "postimage": "0ccce49d3bc4d6ebef811aed4e49e5d70dca63858746e696be2a889116af4c6f",
+      "reason": "Invalidate temporary analysis hosts when their last operation releases the lease."
+    },
+    {
+      "path": "apps/server/agent/src/providers/t3code/management.ts",
+      "preimage": "df337b4db2fc85a52c7a5cc667bdba3972d7c95f84b0c4d17477261405e67011",
+      "postimage": "3577b1771b6385e2f4ed7fb41c90f23863c13847f293ca860230ef3c2563178f",
+      "reason": "Advertise provider skill mentions using the current leading-mention syntax."
+    },
+    {
+      "path": "apps/server/agent/src/providers/t3code/runtime-host.ts",
+      "preimage": "f6494c888cc835b040a4c7109c12dd84e9e9682f3d617e5213ef67bbe6ff8805",
+      "postimage": "574043383414f0950e2ca97a590a5c0e1e99d201056302da69e1183c4b80e1d9",
+      "reason": "Forward isolated analysis instructions with native permissions constrained to the admitted scope."
+    },
+    {
+      "path": "apps/server/agent/src/runtime-startup.test.ts",
+      "preimage": "fd1ea9f950750385997825c781833d852e11e2c0c5c33882ea3f83629af4a32d",
+      "postimage": "a1877c83ae9050d7f166599131e3a78f2860251764601e1d32c8ed5d1a525a0c",
+      "reason": "Test startup and shutdown ordering for the current runtime component set."
+    },
+    {
+      "path": "apps/server/agent/src/runtime.ts",
+      "preimage": "42a23da0de74a0c68d689f8b1f75fd81cc480f7122a21e07852dbadf09f7fccb",
+      "postimage": "016db4972e4d34384d61de3e6e756a5de91fe1d81f5d026d678a21585c374492",
+      "reason": "Include canvas, display and feedback services in runtime initialization and teardown."
+    },
+    {
+      "path": "apps/server/pm/src/app.ts",
+      "preimage": "ec45ee4a19ff6c9af9a7a66d48790302779671f1cec58cfe21fded52411c67b2",
+      "postimage": "ddc3f7805f4da222c0481f6be0b05a289edf8cb473499515ab5eebcb3f874813",
+      "reason": "Wire the extracted route modules, project metadata writes, cookies and workspace settings into the PM app."
+    },
+    {
+      "path": "apps/web/src/routes.tsx",
+      "preimage": "e8874591fdf96d8ce4d167713db1e3155a247acc8647be58ef50b6ce37ee6dfe",
+      "postimage": "ec7b97a124b319a9f0d144e553d0a16c73dd8738ea2e558b8a11e676a2040d62",
+      "reason": "Use the release-specific route shell. The independent 3225 source snapshot has its own fingerprint and must not be substituted here."
+    },
+    {
+      "path": "packages/agent-contracts/package.json",
+      "preimage": "804642fd6c23378ca33cc84c250e0c58464e628cd50277af88ad0241536916c1",
+      "postimage": "bbca03854465fe984e72309928d6c4d393d0c2646716cf0e474dfcadc3d6467d",
+      "reason": "Export shared feedback, task session, project knowledge and source control contracts."
+    },
+    {
+      "path": "packages/agent-contracts/src/chat.ts",
+      "preimage": "1a2493b247a988bc6e2952c97d1b99dd857b46cf369614ec7b93988afcaa1f74",
+      "postimage": "fbec55e760683dcab1eb828cf65ed186d61e0981f315c9cfca791d7d202ae880",
+      "reason": "Add Agent API build identity, fanout requests and shared chat metadata contracts."
+    },
+    {
+      "path": "packages/application/src/mcp-service-auth.ts",
+      "preimage": "39c7fa508038d253e7138d58d2dedbe218b049fddd33260b3f4f58e9ccc797d4",
+      "postimage": "e8a3be0c112ade5fffeb952fd36eb12cbcb9d55491cc7e4d89adbee946f01ecc",
+      "reason": "Apply the workspace MCP integration policy before delegated service calls."
+    },
+    {
+      "path": "packages/application/tests/mcp-service-auth.test.ts",
+      "preimage": "403d4b554850bc46702c53f902d3e2dc7adb791e7e970d95fedfd51f974132ad",
+      "postimage": "03b6af4eb776d2071b9608e40605235050c9a1ce050e0e37ecd626b91db4893b",
+      "reason": "Adjust authorization fixtures and expected database access for the workspace integration check."
+    },
+    {
+      "path": "vendor/t3code/scripts/mcp-skills-adaptations.mjs",
+      "preimage": "7b55668957fe0ee788fe1cff047b2e148cf65f558c78374222f2a14336103fa8",
+      "postimage": "7074cb36a282b1f1a38b92133de49317080fa2c3a3d9881230575fa34a685511",
+      "reason": "Require an exact retired owner with identical license, derivation and inputs for Agent Web relocations. Preserve both legacy pin checks."
+    },
+    {
+      "path": "vendor/t3code/integration-patches.json",
+      "preimage": "02f50b35fe61d80ecdb7495490519acdcad9faca30f48be1b296a28c8e19b102",
+      "postimage": "c8ad1e212adf964a6e30df0797e435f400b4bee030fe4a55c17d88983f75209c",
+      "reason": "Restore one missing JSON comma before the Claude distribution status. No policy change."
+    }
+  ]
+}

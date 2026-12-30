@@ -1,0 +1,121 @@
+{
+  "first": {
+    "3224": {
+      "before": "25a6b6b2622f347987fa34b79ac33514cfa4544edfcf797a6baaa6623d1e5516",
+      "index": "f7e70d709ca30261b1be58a34dbdfbe93f83a582b343e10a62c6a6df80b2a6c2",
+      "assetsChecked": 912,
+      "oldFilesRetained": 927,
+      "added": 217,
+      "browser": {
+        "js": 4,
+        "emailInput": true,
+        "continueButton": true,
+        "overflow": 0,
+        "width": 1440,
+        "chrome": "138.0.7204.92",
+        "pageErrors": 0
+      }
+    },
+    "3225": {
+      "before": "7262b433254e07ef1a39a9a3ff765c703fbf8a683954e6e894ce4ab1e9595ada",
+      "index": "98b173a0a056adbad049ae63f9b4c9dfdb1cb5fba6bbdee9ac8a0e16d1815457",
+      "assetsChecked": 912,
+      "oldFilesRetained": 945,
+      "added": 217,
+      "browser": {
+        "js": 4,
+        "emailInput": true,
+        "continueButton": true,
+        "overflow": 0,
+        "width": 390,
+        "chrome": "138.0.7204.92",
+        "pageErrors": 0
+      }
+    },
+    "8081": {
+      "index": "98b173a0a056adbad049ae63f9b4c9dfdb1cb5fba6bbdee9ac8a0e16d1815457",
+      "sameAs3225": true,
+      "browser": {
+        "js": 4,
+        "emailInput": true,
+        "continueButton": true,
+        "overflow": 0,
+        "width": 1440,
+        "chrome": "138.0.7204.92",
+        "pageErrors": 0
+      }
+    },
+    "sameServices": true,
+    "date": "2026-12-26",
+    "browserScope": "anonymous email and continue button only",
+    "release": "pm-page-motion-dzs_rhm7",
+    "authScope": "Synthetic fixtures for all authenticated flows"
+  },
+  "final": {
+    "3224": {
+      "before": "f7e70d709ca30261b1be58a34dbdfbe93f83a582b343e10a62c6a6df80b2a6c2",
+      "index": "c18ff2145eb270502b5ea64a973bfe9053f72fb6c147f1fb8f13ae513e374d2b",
+      "assetsChecked": 962,
+      "oldFilesRetained": 911,
+      "added": 235,
+      "browser": {
+        "js": 4,
+        "emailInput": true,
+        "continueButton": true,
+        "overflow": 0,
+        "width": 1440,
+        "chrome": "138.0.7204.92",
+        "pageErrors": 0
+      }
+    },
+    "3225": {
+      "before": "98b173a0a056adbad049ae63f9b4c9dfdb1cb5fba6bbdee9ac8a0e16d1815457",
+      "index": "4a69973f2101d8eead495338da9e14b3f140d4f51116e10be090b4b8c33b8708",
+      "assetsChecked": 965,
+      "oldFilesRetained": 911,
+      "added": 241,
+      "browser": {
+        "js": 4,
+        "emailInput": true,
+        "continueButton": true,
+        "overflow": 0,
+        "width": 390,
+        "chrome": "138.0.7204.92",
+        "pageErrors": 0
+      }
+    },
+    "8081": {
+      "index": "4a69973f2101d8eead495338da9e14b3f140d4f51116e10be090b4b8c33b8708",
+      "sameAs3225": true,
+      "browser": {
+        "js": 4,
+        "emailInput": true,
+        "continueButton": true,
+        "overflow": 0,
+        "width": 1440,
+        "chrome": "138.0.7204.92",
+        "pageErrors": 0
+      }
+    },
+    "sameServices": true,
+    "priorRelease": "pm-page-motion-dzs_rhm7",
+    "release": "pm-page-sections-78nq6a_h",
+    "date": "2026-12-26",
+    "browserScope": "anonymous email input and continue button only",
+    "authScope": "Only isolated workspaces and browser profiles with synthetic data",
+    "validation": {
+      "web": {
+        "development": 97,
+        "standalone": 93,
+        "embedded": 96
+      },
+      "boundaryFiles": 2534,
+      "contractOperations": 209,
+      "contractPaths": 193,
+      "paseo": {
+        "lint": 0,
+        "typecheck": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "app4": {
+    "sha256": "2359ef2423c62d0e8f75d94eed54ed5c440b972133c08e33b9234fb6a720b126",
+    "js": {
+      "count": 4,
+      "bytes": 2917192
+    },
+    "css": {
+      "count": 2,
+      "bytes": 505301
+    }
+  },
+  "original2": {
+    "sha256": "3341d4a9a0f5bc9a9940837c3a5a1ce562df6db86ababa71f32e3be5d61bc8c0",
+    "js": {
+      "count": 114,
+      "bytes": 9269217
+    },
+    "css": {
+      "count": 10,
+      "bytes": 1169716
+    }
+  },
+  "webport3": {
+    "sha256": "30299cbedc68f41e1229052134162e0a89e84eeb8e4f7f9b6a89737dd720d6ba",
+    "js": {
+      "count": 4,
+      "bytes": 2757228
+    },
+    "css": {
+      "count": 2,
+      "bytes": 457887
+    }
+  },
+  "webperf": {
+    "sha256": "96b0c04d1016227389e2d94eae5493dfa9789e4b796c51289c8fa8184eb973d1",
+    "js": {
+      "count": 4,
+      "bytes": 2758925
+    },
+    "css": {
+      "count": 2,
+      "bytes": 458410
+    }
+  },
+  "base2": {
+    "sha256": "5f8d90aa34965c0d2da5dd7413796fe0ef78486d64a9c8dd89e70dba71244813",
+    "js": {
+      "count": 114,
+      "bytes": 9274550
+    },
+    "css": {
+      "count": 10,
+      "bytes": 1169716
+    }
+  },
+  "current-dist": {
+    "sha256": "1a4fb2fe5a8d698c0e9288ac89fd738be36ffe8364f512987ab7409867c1dcc5",
+    "js": {
+      "count": 4,
+      "bytes": 2759782
+    },
+    "css": {
+      "count": 2,
+      "bytes": 458410
+    }
+  },
+  "public-old-2": {
+    "sha256": "25a6b6b2622f347987fa34b79ac33514cfa4544edfcf797a6baaa6623d1e5516",
+    "js": {
+      "count": 114,
+      "bytes": 9275860
+    },
+    "css": {
+      "count": 10,
+      "bytes": 1169671
+    }
+  },
+  "published-dist": {
+    "sha256": "f7e70d709ca30261b1be58a34dbdfbe93f83a582b343e10a62c6a6df80b2a6c2",
+    "js": {
+      "count": 4,
+      "bytes": 2760824
+    },
+    "css": {
+      "count": 2,
+      "bytes": 458365
+    }
+  },
+  "host-repro-2": {
+    "sha256": "7262b433254e07ef1a39a9a3ff765c703fbf8a683954e6e894ce4ab1e9595ada",
+    "js": {
+      "count": 129,
+      "bytes": 9405227
+    },
+    "css": {
+      "count": 12,
+      "bytes": 1188870
+    }
+  },
+  "hosted-dist": {
+    "sha256": "98b173a0a056adbad049ae63f9b4c9dfdb1cb5fba6bbdee9ac8a0e16d1815457",
+    "js": {
+      "count": 4,
+      "bytes": 2803732
+    },
+    "css": {
+      "count": 2,
+      "bytes": 499777
+    }
+  },
+  "litepdf-dist": {
+    "sha256": "dd2b83a9b3abcff1785bd0614089d2f7d522e280e850332288c8be8bec057869",
+    "js": {
+      "count": 4,
+      "bytes": 2969363
+    },
+    "css": {
+      "count": 2,
+      "bytes": 561383
+    }
+  },
+  "ready-public-dist": {
+    "sha256": "c18ff2145eb270502b5ea64a973bfe9053f72fb6c147f1fb8f13ae513e374d2b",
+    "js": {
+      "count": 4,
+      "bytes": 2918974
+    },
+    "css": {
+      "count": 2,
+      "bytes": 516526
+    }
+  },
+  "ready-dist": {
+    "sha256": "4a69973f2101d8eead495338da9e14b3f140d4f51116e10be090b4b8c33b8708",
+    "js": {
+      "count": 4,
+      "bytes": 2970328
+    },
+    "css": {
+      "count": 2,
+      "bytes": 561383
+    }
+  },
+  "tree-ready-dist": {
+    "sha256": "eb257f03b7f84dd403db1bd2ec3121ac58e5f5b839937f1a33e2b1a214f2ed75",
+    "js": {
+      "count": 4,
+      "bytes": 3099491
+    },
+    "css": {
+      "count": 2,
+      "bytes": 569065
+    }
+  }
+}

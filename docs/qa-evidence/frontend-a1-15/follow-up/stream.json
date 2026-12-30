@@ -1,0 +1,196 @@
+{
+  "reference": [
+    {
+      "streamingMs": 2822,
+      "shifts": 0.0415535769939423,
+      "replay": 4289,
+      "replayMs": 2500,
+      "replayCls": 0.33720949707031256,
+      "away": {
+        "offsetY": 1699,
+        "contentHeight": 2613,
+        "viewportHeight": 534,
+        "distanceFromBottom": 380
+      },
+      "finished": {
+        "offsetY": 1699,
+        "contentHeight": 4249,
+        "viewportHeight": 534,
+        "distanceFromBottom": 2016
+      }
+    },
+    {
+      "streamingMs": 2537,
+      "shifts": 0.042153416800499,
+      "replay": 5171,
+      "replayMs": 3116,
+      "replayCls": 0.3373591900825501,
+      "away": {
+        "offsetY": 1727,
+        "contentHeight": 2641,
+        "viewportHeight": 534,
+        "distanceFromBottom": 380
+      },
+      "finished": {
+        "offsetY": 1727,
+        "contentHeight": 4249,
+        "viewportHeight": 534,
+        "distanceFromBottom": 1988
+      }
+    },
+    {
+      "streamingMs": 2258,
+      "shifts": 0.04543875763416294,
+      "replay": 7632,
+      "replayMs": 5913,
+      "replayCls": 0.3384578156232834,
+      "away": {
+        "offsetY": 1699,
+        "contentHeight": 2613,
+        "viewportHeight": 534,
+        "distanceFromBottom": 380
+      },
+      "finished": {
+        "offsetY": 1699,
+        "contentHeight": 4249,
+        "viewportHeight": 534,
+        "distanceFromBottom": 2016
+      }
+    },
+    {
+      "streamingMs": 2521,
+      "shifts": 0.04333261601924909,
+      "replay": 5302,
+      "replayMs": 3461,
+      "replayCls": 0.3373591900825501,
+      "away": {
+        "offsetY": 1839,
+        "contentHeight": 2753,
+        "viewportHeight": 534,
+        "distanceFromBottom": 380
+      },
+      "finished": {
+        "offsetY": 1839,
+        "contentHeight": 4249,
+        "viewportHeight": 534,
+        "distanceFromBottom": 1876
+      }
+    },
+    {
+      "streamingMs": 2407,
+      "shifts": 0.04251023128032694,
+      "replay": 5343,
+      "replayMs": 3377,
+      "replayCls": 0.3373591900825501,
+      "away": {
+        "offsetY": 1811,
+        "contentHeight": 2725,
+        "viewportHeight": 534,
+        "distanceFromBottom": 380
+      },
+      "finished": {
+        "offsetY": 1811,
+        "contentHeight": 4249,
+        "viewportHeight": 534,
+        "distanceFromBottom": 1904
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "streamingMs": 2692,
+      "shifts": 0.043256066894531375,
+      "replay": 5041,
+      "replayMs": 3353,
+      "replayCls": 0.3373591900825501,
+      "away": {
+        "offsetY": 1839,
+        "contentHeight": 2753,
+        "viewportHeight": 534,
+        "distanceFromBottom": 380
+      },
+      "finished": {
+        "offsetY": 1839,
+        "contentHeight": 4249,
+        "viewportHeight": 534,
+        "distanceFromBottom": 1876
+      }
+    },
+    {
+      "streamingMs": 2300,
+      "shifts": 0.04478028447628024,
+      "replay": 5668,
+      "replayMs": 3582,
+      "replayCls": 0.3373591900825501,
+      "away": {
+        "offsetY": 1643,
+        "contentHeight": 2557,
+        "viewportHeight": 534,
+        "distanceFromBottom": 380
+      },
+      "finished": {
+        "offsetY": 1643,
+        "contentHeight": 4249,
+        "viewportHeight": 534,
+        "distanceFromBottom": 2072
+      }
+    },
+    {
+      "streamingMs": 2457,
+      "shifts": 0.04141513555049903,
+      "replay": 4803,
+      "replayMs": 3082,
+      "replayCls": 0.3373591900825501,
+      "away": {
+        "offsetY": 1713,
+        "contentHeight": 2627,
+        "viewportHeight": 534,
+        "distanceFromBottom": 380
+      },
+      "finished": {
+        "offsetY": 1713,
+        "contentHeight": 4249,
+        "viewportHeight": 534,
+        "distanceFromBottom": 2002
+      }
+    },
+    {
+      "streamingMs": 2258,
+      "shifts": 0.048578951907158,
+      "replay": 5221,
+      "replayMs": 3354,
+      "replayCls": 0.3373591900825501,
+      "away": {
+        "offsetY": 1839,
+        "contentHeight": 2753,
+        "viewportHeight": 534,
+        "distanceFromBottom": 380
+      },
+      "finished": {
+        "offsetY": 1839,
+        "contentHeight": 4249,
+        "viewportHeight": 534,
+        "distanceFromBottom": 1876
+      }
+    },
+    {
+      "streamingMs": 2182,
+      "shifts": 0.04099985234737402,
+      "replay": 5155,
+      "replayMs": 3316,
+      "replayCls": 0.3373591900825501,
+      "away": {
+        "offsetY": 1657,
+        "contentHeight": 2571,
+        "viewportHeight": 534,
+        "distanceFromBottom": 380
+      },
+      "finished": {
+        "offsetY": 1657,
+        "contentHeight": 4249,
+        "viewportHeight": 534,
+        "distanceFromBottom": 2058
+      }
+    }
+  ]
+}

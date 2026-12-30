@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Dovspace · 界面图鉴</title>
+    <style>
+      {{css}}
+    </style>
+  </head>
+  <body>
+    <header class="viewer">
+      <label class="picker" title="切换配色"
+        ><i></i
+        ><select id="palette" aria-label="选择配色">
+          <option value="matcha">抹茶庭院</option>
+          <option value="clay">陶土</option></select
+        >{{ChevronDown}}</label
+      >
+      <nav aria-label="选择界面">
+        <button type="button" data-page="projects">项目</button>
+        <button type="button" data-page="bots">Bots</button>
+        <button type="button" data-page="paseo">Paseo</button>
+        <button type="button" data-page="workbench">Workbench</button>
+      </nav>
+      <div class="controls">
+        <button type="button" id="specs" aria-label="查看字体和配色" title="字体和配色">
+          {{SwatchBook}}
+        </button>
+        <button
+          type="button"
+          id="theme"
+          aria-pressed="false"
+          aria-label="深色模式"
+          title="切换明暗"
+        >
+          {{Moon}}{{Sun}}
+        </button>
+        <button
+          type="button"
+          id="expand"
+          aria-pressed="false"
+          aria-label="放大文字"
+          title="放大文字"
+        >
+          {{ALargeSmall}}
+        </button>
+        <button type="button" id="reset" aria-label="重置演示" title="重置演示">
+          {{RotateCcw}}
+        </button>
+      </div>
+    </header>
+    <main>
+      <article class="board current" id="projects" aria-label="项目管理">
+        {{heading.projects}}
+        <section class="project panel">
+          <div class="cover">
+            {{landscape}}
+            <h2>跨月周报</h2>
+            <div class="line">{{CalendarDays}} 2 月 24 日 — 3 月 1 日</div>
+            <button
+              type="button"
+              class="star"
+              aria-label="收藏项目"
+              title="收藏项目"
+              aria-pressed="false"
+            >
+              {{Star}}
+            </button>
+          </div>
+          <div class="project-meta line">
+            <span class="phase"><span class="state doing"></span>进行中</span>
+            <span class="leader"><b>林</b>林溪</span>
+            <div class="line progress">
+              <progress max="3" value="1" aria-label="任务进度"></progress
+              ><span id="progress" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+        <section class="week panel" aria-label="2024 年 2 月 24 日至 3 月 1 日"></section>
+        <section class="tasks">
+          <div class="line tools">
+            <label id="query"
+              >{{Search}}<input type="search" aria-label="搜索任务" placeholder="搜索任务" /><kbd
+                >/</kbd
+              ></label
+            >
+            <label class="filter"
+              >{{ListFilter}}<select aria-label="筛选任务">
+                <option value="">筛选</option>
+                <option value="todo">待办</option>
+                <option value="doing">进行中</option>
+                <option value="done">已完成</option></select
+              >{{ChevronDown}}</label
+            >
+            <div class="segmented" aria-label="任务视图">
+              <button
+                type="button"
+                data-layout="list"
+                title="列表"
+                aria-label="列表"
+                aria-pressed="true"
+              >
+                {{List}}
+              </button>
+              <button
+                type="button"
+                data-layout="board"
+                title="看板"
+                aria-label="看板"
+                aria-pressed="false"
+              >
+                {{Columns3}}
+              </button>
+            </div>
+            <button type="button" class="action" data-dialog="create">{{Plus}}新建任务</button>
+          </div>
+          <div class="task-area">
+            <div class="task-list panel" aria-live="polite"></div>
+            <div id="settings" class="panel">
+              <h3>{{SlidersHorizontal}}显示设置</h3>
+              <label>任务编号<input type="checkbox" role="switch" id="show-id" /></label>
+              <label>截止日期<input type="checkbox" role="switch" id="show-date" checked /></label>
+              <label
+                >任务进度<input type="checkbox" role="switch" id="show-progress" checked
+              /></label>
+            </div>
+          </div>
+        </section>
+        {{footer.projects}}
+      </article>
+      <article class="board" id="bots" aria-label="Bots 群聊">
+        {{heading.bots}}
+        <section class="team panel">
+          <div class="group">
+            {{avatar.2}}
+            <div>
+              <h2>周报交付组</h2>
+              <p>群聊 · 3 位助手</p>
+            </div>
+          </div>
+          <div id="members" aria-label="选择提及成员">
+            <button type="button" data-person="林溪">
+              {{avatar.0}}林溪<small>负责人</small>{{Check}}
+            </button>
+            <button type="button" data-person="明远">
+              {{avatar.1}}明远<small>开发</small>{{Check}}
+            </button>
+            <button type="button" data-person="阿岚">
+              {{avatar.3}}阿岚<small>测试</small>{{Check}}
+            </button>
+          </div>
+        </section>
+        <section class="chat panel">
+          <div class="sections tabs" aria-label="群聊视图">
+            <button type="button" aria-pressed="true">{{MessagesSquare}}聊天</button>
+            <button type="button">{{Workflow}}协作中</button>
+            <button type="button">{{Package}}交付物</button>
+            <button type="button">{{Users}}成员</button>
+          </div>
+          <div id="thread">
+            <p class="bubble">为什么周报里少了一天？</p>
+            <div class="reply">
+              <div id="speaker"></div>
+              <div>
+                <div class="byline"><b>阿岚</b><span>测试</span><time>10:28</time></div>
+                <p></p>
+              </div>
+            </div>
+            <div class="message-tools">
+              <button type="button" class="file-link" id="first" title="在 Workbench 查看首版">
+                {{FileSpreadsheet}}<span>weekly.csv<small>首版 · 6 天 · 27 小时</small></span
+                >{{ArrowUpRight}}
+              </button>
+              <button type="button" id="copy-reply">{{Copy}}复制</button>
+              <button type="button" id="quote">{{Quote}}引用</button>
+            </div>
+          </div>
+          <form id="compose" class="composer">
+            <div class="quoted line" hidden>
+              <span></span><button type="button" aria-label="取消引用">{{X}}</button>
+            </div>
+            <input
+              type="text"
+              aria-label="群聊消息"
+              value="请复测最后一天的导出结果。"
+              required
+              maxlength="100"
+            />
+            <div class="line">
+              <button
+                type="button"
+                id="recipient"
+                aria-label="切换提及成员"
+                title="切换到下一位成员"
+              >
+                {{AtSign}}<span id="mention">阿岚</span>{{ChevronDown}}
+              </button>
+              <label><input type="checkbox" id="discuss" />仅讨论</label>
+              <button class="send" type="submit" aria-label="本地模拟发送" title="本地模拟发送">
+                {{ArrowUp}}
+              </button>
+            </div>
+          </form>
+          <p id="sent" role="status"></p>
+          <div class="chat-detail" hidden></div>
+        </section>
+        {{footer.bots}}
+      </article>
+      <article class="board dark" id="paseo" aria-label="Paseo 会话">
+        {{heading.paseo}}
+        <section class="diff panel">
+          <div class="line file">
+            {{FileCode2}}
+            <h2>weekly.ts</h2>
+            <span class="added">+1</span><span class="removed">−1</span>
+            <button type="button" id="diff-mode" aria-expanded="true" aria-controls="full">
+              <span>只看改动</span>{{ChevronDown}}
+            </button>
+          </div>
+          <!-- prettier-ignore -->
+          <code id="full">
+      <span><em>16</em><b>function</b> <i>inRange</i>(day, start, end) {</span>
+      <span class="minus"><em>−</em>  <b>return</b> day &gt;= start &amp;&amp; day <mark>&lt;</mark> end;</span>
+      <span class="plus"><em>+</em>  <b>return</b> day &gt;= start &amp;&amp; day <mark>&lt;=</mark> end;</span>
+      <span><em>18</em>}</span>
+    </code>
+          <div class="short-diff" hidden>
+            <s>day &lt; end</s><b>day &lt;<mark>=</mark> end</b>
+          </div>
+          <div class="branch line">
+            {{GitBranch}}main <span>{{GitCompareArrows}}工作区更改</span>
+          </div>
+        </section>
+        <section class="execution panel">
+          <div class="toolbar tabs" aria-label="工具记录">
+            <button type="button" aria-pressed="true" data-tool="">全部 <span>3</span></button>
+            <button type="button" data-tool="file">{{Files}}文件 <span>2</span></button>
+            <button type="button" data-tool="terminal">
+              {{SquareTerminal}}终端 <span>1</span>
+            </button>
+          </div>
+          <div class="tool-list">
+            <div data-kind="file">{{FileSearch}}读取 <span>weekly.test.ts</span></div>
+            <div data-kind="file">{{PencilLine}}编辑 <span>weekly.ts</span></div>
+            <div data-kind="terminal">
+              {{SquareTerminal}}执行 <span>node --test weekly.test.ts</span
+              ><strong>{{CircleCheck}}<span></span></strong>
+            </div>
+          </div>
+          <div id="cases" aria-label="日期边界测试"></div>
+        </section>
+        <form class="draft composer panel">
+          <input
+            type="text"
+            aria-label="智能体指令"
+            value="复测截止日，排除 3 月 2 日。"
+            required
+            maxlength="80"
+          />
+          <div class="line">
+            <span>{{codex}} Codex</span>
+            <label
+              >{{Brain}}<span>推理</span
+              ><select aria-label="推理强度">
+                <option>低</option>
+                <option>中</option>
+                <option selected>高</option></select
+              >{{ChevronDown}}</label
+            >
+            <span id="run" role="status"></span>
+            <button type="submit" class="send" aria-label="本地模拟执行" title="本地模拟执行">
+              {{ArrowUp}}
+            </button>
+          </div>
+        </form>
+        {{footer.paseo}}
+      </article>
+      <article class="board" id="workbench" aria-label="工作台">
+        {{heading.workbench}}
+        <section class="chart panel">
+          <div class="line chart-head">
+            <h2>跨月周报</h2>
+            <div id="version" class="segmented" aria-label="交付版本">
+              <button type="button" data-version="1" aria-pressed="false">
+                首版<span>v1</span>
+              </button>
+              <button type="button" data-version="2" aria-pressed="true">
+                修复版<span>v2</span>
+              </button>
+            </div>
+          </div>
+          <div class="line measure">
+            <p class="total"><strong>35</strong> 小时</p>
+            <span class="days"></span>
+            <div id="chart-type" class="segmented" aria-label="图表类型">
+              <button
+                type="button"
+                data-chart="line"
+                title="折线图"
+                aria-label="折线图"
+                aria-pressed="true"
+              >
+                {{ChartLine}}
+              </button>
+              <button
+                type="button"
+                data-chart="bar"
+                title="柱状图"
+                aria-label="柱状图"
+                aria-pressed="false"
+              >
+                {{ChartColumn}}
+              </button>
+            </div>
+          </div>
+          <div id="plot" role="img" aria-label="每日工时"></div>
+        </section>
+        <section class="results panel">
+          <div class="line summary">
+            <span id="selection">已选 3 个岗位</span>
+            <button type="button" id="preview">{{Table2}}明细</button>
+            <a id="export" download="weekly.csv">{{Download}}导出 CSV</a>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  <label
+                    ><input type="checkbox" id="all" checked aria-label="全选岗位" />岗位</label
+                  >
+                </th>
+                <th>页面<span>工时</span></th>
+                <th><button type="button" id="sort">导出<span>工时</span>{{ArrowDown}}</button></th>
+                <th>差额</th>
+                <th>核对<span>结果</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+        <div class="check panel" role="status">{{CircleCheck}}{{CircleAlert}}<span></span></div>
+        {{footer.workbench}}
+      </article>
+      <div class="guide">
+        <p id="hint" aria-live="polite"></p>
+        <button type="button" id="next"><span></span>{{ArrowRight}}</button>
+      </div>
+    </main>
+    <dialog id="create" aria-label="新建任务">
+      <form method="dialog">
+        <h3>新建任务</h3>
+        <input
+          type="text"
+          placeholder="任务名称"
+          aria-label="任务名称"
+          maxlength="22"
+          required
+          autofocus
+        />
+        <div class="line">
+          <span>仅保存到本页</span><button type="button" data-close>取消</button
+          ><button type="submit" class="action">创建</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="rows" aria-label="导出明细">
+      <div class="line">
+        <h3>weekly.csv</h3>
+        <button type="button" data-close aria-label="关闭明细">{{X}}</button>
+      </div>
+      <p></p>
+      <table>
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>岗位</th>
+            <th>工时</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </dialog>
+    <dialog id="design" aria-label="字体和配色">
+      <div class="line">
+        <h3>字体和配色</h3>
+        <button type="button" data-close aria-label="关闭面板">{{X}}</button>
+      </div>
+      <p id="fonts"></p>
+      <div class="line">
+        <h4>界面用色</h4>
+        <div class="tabs">
+          <button type="button" data-format="HEX" aria-pressed="true">HEX</button>
+          <button type="button" data-format="RGB">RGB</button>
+        </div>
+      </div>
+      <div class="palette"></div>
+      <p id="copy-note" role="status"></p>
+    </dialog>
+    {{script}}
+  </body>
+</html>

@@ -16,6 +16,10 @@ exercising contributions. Include the boundary tests and both runtime loaders in
 
 ## Evidence
 
+Use the [Dovspace acceptance standard](developer/acceptance.md) to connect a requirement to its
+reproduction steps, tested version, evidence and retest conditions. The [worked examples](developer/examples/acceptance.md)
+show how to keep a failed check visible after a fix.
+
 Evidence is something someone else can look at:
 
 - The commands you ran, pasted with their output
@@ -30,12 +34,15 @@ Redact what you need to, keep the technical details. If an agent did the work, s
 
 A feature that works but stutters, shifts the layout, or misaligns by two pixels is not done.
 
-For UI, that means matching the design system in visuals, in interaction, and in performance. [design.md](design.md) is the reference.
+### UI review
 
-The two things that go wrong most often:
+Use the [design rules](design.md#choose-the-layout-for-the-task) and the same representative data before and after the change. Run the checks that apply to the task. Record the device, viewport, theme and any gaps in coverage.
 
-- **Layout shift.** Content that jumps as data arrives, a row that resizes when a badge appears, a panel that reflows on first render. Watch the change on a slow connection and on first load, not just after everything is warm.
-- **Alignment.** Things align to their glyphs, not to their touch targets. See the alignment rules in [design.md](design.md).
+- **First glance.** Show the screen at reduced size for three seconds. Ask what drew attention first. At normal size, can the reviewer name the task and the next action without a hint? Check that each value clearly belongs to its label and that [glyphs align](design.md#8-alignment).
+- **Reading.** Read a full passage on wide and narrow layouts. Increase the text size. Check Chinese line breaks, long names, dates and code for clipping or page overflow. Measure [contrast](design.md#3-hierarchy) in light and dark themes, including hovered and selected rows.
+- **Interaction.** Complete the task by keyboard and check where focus returns. On a phone, scroll and tap adjacent controls one-handed. Tapping a row menu must not open the row. Record emulation separately from a physical device.
+- **Loading and motion.** Watch a cold load on a slow connection. A late badge or count must leave the target under the pointer. Repeat the action with reduced motion and check that the result stays visible and usable.
+- **Product demos.** Watch once muted with captions off. Can you identify the problem, the action and the outcome?
 
 ## Does it regress anything else
 

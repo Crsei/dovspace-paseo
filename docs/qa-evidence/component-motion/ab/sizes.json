@@ -1,0 +1,46 @@
+{
+  "3224": {
+    "base": {
+      "startupScripts": 4,
+      "initialJS": 3144832,
+      "settings-design-system": 64696,
+      "motion-engine": 0,
+      "layout-fetched": 0,
+      "measure": 0,
+      "drag-measure": 0,
+      "add-dom-event": 0
+    },
+    "candidate": {
+      "startupScripts": 4,
+      "initialJS": 3144832,
+      "settings-design-system": 68934,
+      "motion-engine": 105873,
+      "layout-fetched": 36910,
+      "measure": 2853,
+      "drag-measure": 14902,
+      "add-dom-event": 40149
+    }
+  },
+  "3225": {
+    "base": {
+      "startupScripts": 4,
+      "initialJS": 3145181,
+      "settings-design-system": 64456,
+      "motion-engine": 0,
+      "layout-fetched": 0,
+      "measure": 0,
+      "drag-measure": 0,
+      "add-dom-event": 0
+    },
+    "candidate": {
+      "startupScripts": 4,
+      "initialJS": 3145181,
+      "settings-design-system": 68697,
+      "motion-engine": 105873,
+      "layout-fetched": 36910,
+      "measure": 2853,
+      "drag-measure": 14902,
+      "add-dom-event": 40149
+    }
+  }
+}

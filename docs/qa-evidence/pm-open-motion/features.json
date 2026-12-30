@@ -1,0 +1,127 @@
+{
+  "runs": [
+    {
+      "version": "4a69973f2101d8eead495338da9e14b3f140d4f51116e10be090b4b8c33b8708",
+      "width": 1440,
+      "block": false,
+      "passes": [
+        "taskList",
+        "board",
+        "calendar",
+        "gantt",
+        "documents",
+        "teams",
+        "workload",
+        "settings",
+        "appearance",
+        "panels",
+        "draft",
+        "inlinePdf",
+        "filePdf"
+      ],
+      "failed": [],
+      "errors": [],
+      "agentUnavailable": 6,
+      "requests": ["pdf"],
+      "overflow": [],
+      "offlineDraft": true,
+      "sourceUntouched": true
+    },
+    {
+      "version": "4a69973f2101d8eead495338da9e14b3f140d4f51116e10be090b4b8c33b8708",
+      "width": 1440,
+      "block": true,
+      "passes": ["taskList", "failureIsLocal"],
+      "failed": [],
+      "errors": [],
+      "agentUnavailable": 3,
+      "requests": ["blocked"],
+      "overflow": [],
+      "sourceUntouched": true
+    },
+    {
+      "version": "c18ff2145eb270502b5ea64a973bfe9053f72fb6c147f1fb8f13ae513e374d2b",
+      "width": 1440,
+      "block": false,
+      "passes": [
+        "taskList",
+        "board",
+        "calendar",
+        "gantt",
+        "documents",
+        "teams",
+        "workload",
+        "settings",
+        "appearance",
+        "panels",
+        "draft",
+        "inlinePdf",
+        "filePdf"
+      ],
+      "failed": [],
+      "errors": [],
+      "agentUnavailable": 4,
+      "requests": ["pdf"],
+      "overflow": [],
+      "offlineDraft": true,
+      "sourceUntouched": true
+    },
+    {
+      "version": "c18ff2145eb270502b5ea64a973bfe9053f72fb6c147f1fb8f13ae513e374d2b",
+      "width": 1440,
+      "block": true,
+      "passes": ["taskList", "failureIsLocal"],
+      "failed": [],
+      "errors": [],
+      "agentUnavailable": 2,
+      "requests": ["blocked"],
+      "overflow": [],
+      "sourceUntouched": true
+    },
+    {
+      "version": "eb257f03b7f84dd403db1bd2ec3121ac58e5f5b839937f1a33e2b1a214f2ed75",
+      "width": 1440,
+      "block": false,
+      "passes": [
+        "taskList",
+        "board",
+        "calendar",
+        "gantt",
+        "documents",
+        "teams",
+        "workload",
+        "settings",
+        "appearance",
+        "panels",
+        "draft",
+        "inlinePdf",
+        "filePdf"
+      ],
+      "failed": [],
+      "errors": [],
+      "agentUnavailable": 6,
+      "requests": ["pdf"],
+      "overflow": [],
+      "offlineDraft": true,
+      "sourceUntouched": true
+    },
+    {
+      "version": "eb257f03b7f84dd403db1bd2ec3121ac58e5f5b839937f1a33e2b1a214f2ed75",
+      "width": 1440,
+      "block": true,
+      "passes": ["taskList", "failureIsLocal"],
+      "failed": [],
+      "errors": [],
+      "agentUnavailable": 1,
+      "requests": ["blocked"],
+      "overflow": [],
+      "sourceUntouched": true
+    }
+  ],
+  "browser": "138.0.7204.92",
+  "notes": [
+    "An earlier fixture was missing the module worker MIME mapping. All three Web gateways returned text/javascript.",
+    "Before testing the draft offline, the online control correctly autosaved.",
+    "The first highlight assertion assumed nested spans. The renderer styles the token directly."
+  ]
+}

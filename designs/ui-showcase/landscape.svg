@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="landscape" viewBox="0 0 804 208" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <path id="pine" d="M0 0 -2 12 -1 11 -6 22 -3 21 -9 33 -5 31 -11 42 -6 39 -12 49 -7 47 -15 61 -8 58 -17 70 -12 69 -18 78 -10 76 -15 83 -2 80 -2 93 2 93 2 81 17 84 11 77 19 79 11 67 16 70 7 55 14 59 7 46 12 48 5 36 10 39 4 28 8 30 3 19 6 20 2 11 3 11Z"/>
+    <g id="grove">
+      <use href="#pine" transform="translate(0 13) scale(.43 .52)"/>
+      <use href="#pine" transform="translate(9 4) scale(.66)"/>
+      <use href="#pine" transform="translate(18 16) scale(.4 .54)"/>
+      <use href="#pine" transform="translate(25 19) scale(.53)"/>
+      <use href="#pine" transform="translate(33 2) scale(.55 .7)"/>
+      <use href="#pine" transform="translate(41 17) scale(.46 .56)"/>
+      <use href="#pine" transform="translate(49 12) scale(.64)"/>
+      <use href="#pine" transform="translate(58 0) scale(.65 .79)"/>
+      <use href="#pine" transform="translate(70 11) scale(.52 .63)"/>
+    </g>
+    <g id="woods">
+      <use href="#grove"/>
+      <use href="#grove" transform="translate(133 -1) scale(-.78 1)"/>
+      <use href="#grove" transform="translate(141 9) scale(.8)"/>
+      <use href="#grove" transform="translate(194)"/>
+    </g>
+    <path id="bird" d="M0 0 Q7 0 10 5 Q12 0 20 -1 Q14 1 10 8 Q5 2 0 0Z"/>
+  </defs>
+  <path fill="var(--p1)" d="M0 0H804V208H0Z"/>
+  <circle cx="533" cy="64" r="39" fill="var(--sun)"/>
+  <g fill="var(--p2)">
+    <path d="M0 151 51 156 70 152 115 156 148 148 193 151 270 136 314 132 333 126 361 125 389 111 409 113 459 92 476 97 494 93 521 101 536 99 550 102 580 92 617 87 637 77 662 72 696 49 717 55 733 51 771 63 804 40V208H0Z"/>
+    <path d="M596 50 637 48 664 49 681 51H590Z M420 68 443 66 462 68Z"/>
+  </g>
+  <path fill="var(--p3)" d="M236 166 290 150 334 144 381 125 407 133 418 131 445 140 472 141 532 123 556 120 594 109 617 111 653 93 681 91 717 71 755 68 804 55V208H236Z"/>
+  <g fill="var(--p4)">
+    <path d="M0 128 37 133 54 143 92 142 141 153 198 144 214 146 236 140 257 143 268 139 294 144 342 141 372 147 406 149 457 155H804V208H0Z"/>
+    <use href="#woods" transform="translate(189 134) scale(.32 .34)"/>
+    <use href="#woods" transform="translate(275 132) scale(.36 .38)"/>
+    <use href="#woods" transform="translate(367 138) scale(.25 .25)"/>
+    <use href="#woods" transform="translate(739 88) skewY(-19) scale(-.7 .52)"/>
+    <path d="M404 158 490 148 535 146 574 134 604 130 630 119 656 116 708 110 742 85 759 83 804 60V171H404Z"/>
+  </g>
+  <path fill="var(--p2)" d="M312 159 701 153 760 208H220Z"/>
+  <path fill="var(--p1)" d="M419 161H615L518 163Z M501 169H571L542 171Z M389 173H517L445 176Z M520 183H665L590 185Z M479 190H533L441 192Z M348 199H531L425 202Z"/>
+  <g fill="var(--p5)">
+    <path d="M0 147Q62 149 131 162L184 166 213 174 275 176 351 186 414 205 452 208H0Z M520 208 611 197 640 190 582 188 665 183 682 174 618 169 547 161 649 154 706 139 735 113 804 97V208Z"/>
+    <use href="#woods" transform="translate(-14 120) skewY(8) scale(.68 .73)"/>
+    <use href="#woods" transform="translate(145 143) skewY(7) scale(.52 .49)"/>
+    <use href="#woods" transform="translate(271 163) skewY(10) scale(.32 .33)"/>
+    <use href="#woods" transform="translate(607 132) skewY(-8) scale(.52 .6)"/>
+    <use href="#pine" transform="translate(699 92) scale(.99)"/>
+    <use href="#pine" transform="translate(724 71) scale(1.1 1.3)"/>
+    <use href="#pine" transform="translate(761 42) scale(1.7 1.8)"/>
+    <use href="#pine" transform="translate(797 19) scale(1.7 2.1)"/>
+    <use href="#bird" transform="translate(362 62) rotate(-10) scale(.85)"/>
+    <use href="#bird" transform="translate(397 47) rotate(11) scale(.56)"/>
+    <use href="#bird" transform="translate(423 43) rotate(2) scale(.42)"/>
+  </g>
+</svg>

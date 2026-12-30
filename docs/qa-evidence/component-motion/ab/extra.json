@@ -1,0 +1,32 @@
+[
+  {
+    "width": 1280,
+    "checks": [
+      "controls dark English",
+      "everyday dark English",
+      "workflows dark English",
+      "interrupt/reset",
+      "instant",
+      "favorite",
+      "drop 8 MiB + 1 byte and valid file",
+      "queue, stop and retry",
+      "switch during pending save and countdown",
+      "PM motion preference during B"
+    ]
+  },
+  {
+    "width": 390,
+    "checks": [
+      "controls dark English",
+      "everyday dark English",
+      "workflows dark English",
+      "interrupt/reset",
+      "instant",
+      "favorite",
+      "drop 8 MiB + 1 byte and valid file",
+      "queue, stop and retry",
+      "switch during pending save and countdown",
+      "PM motion preference during B"
+    ]
+  }
+]

@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dovspace · 其余页面</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --paper: #fff;
+        --rail: #f6f7f9;
+        --text: #181922;
+        --dim: #636775;
+        --line: #dfe2e8;
+        --active: #e8eafa;
+        --accent: #3948b6;
+        --mat: #eceef3;
+        margin: 0;
+        color: var(--text);
+        background: var(--paper);
+        font:
+          14px/1.5 Inter,
+          "Noto Sans SC",
+          system-ui,
+          sans-serif;
+      }
+      button,
+      select,
+      a,
+      input {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        accent-color: var(--accent);
+        touch-action: manipulation;
+      }
+      a {
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      button {
+        border: 0;
+        background: transparent;
+        white-space: nowrap;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      header,
+      .tools,
+      .title,
+      .segment,
+      .foot,
+      .variants,
+      .switch {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      .foot,
+      .tools,
+      .title {
+        justify-content: space-between;
+      }
+      header {
+        height: 62px;
+        border-bottom: 1px solid var(--line);
+        padding: 0 26px;
+      }
+      header strong {
+        font-size: 18px;
+        letter-spacing: -0.6px;
+      }
+      header b {
+        display: inline-grid;
+        place-items: center;
+        background: #161a32;
+        color: white;
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: 800;
+        margin-right: 9px;
+      }
+      header a,
+      .foot a {
+        color: var(--accent);
+        font-weight: 550;
+      }
+      header span {
+        padding-left: 16px;
+        margin-left: 16px;
+        border-left: 1px solid var(--line);
+        color: var(--dim);
+      }
+      main {
+        display: grid;
+        grid-template-columns: 244px minmax(0, 1fr);
+        min-height: calc(100vh - 62px);
+      }
+      nav {
+        background: var(--rail);
+        border-right: 1px solid var(--line);
+        padding: 12px 14px 30px;
+      }
+      nav h2 {
+        font-size: 12px;
+        letter-spacing: 0.05em;
+        margin: 14px 10px 6px;
+        color: var(--dim);
+        font-weight: 500;
+      }
+      nav button {
+        width: 100%;
+        text-align: left;
+        border-radius: 6px;
+        padding: 8px 10px;
+        line-height: 20px;
+      }
+      nav button span {
+        display: inline-block;
+        font-size: 12px;
+        width: 40px;
+        color: var(--dim);
+        font-variant-numeric: tabular-nums;
+      }
+      button:hover {
+        background: var(--mat);
+      }
+      nav button[aria-current="page"] {
+        color: var(--accent);
+        background: var(--active);
+        font-weight: 600;
+      }
+      article {
+        min-width: 0;
+        padding: 30px clamp(16px, 3vw, 56px);
+      }
+      h1 {
+        margin: 4px 0;
+        font-size: 25px;
+        font-weight: 650;
+        letter-spacing: -0.04em;
+      }
+      p,
+      .foot,
+      small {
+        color: var(--dim);
+      }
+      p {
+        margin: 4px 0 20px;
+      }
+      small {
+        font:
+          12px/18px ui-monospace,
+          monospace;
+      }
+      .switch button,
+      .variants button {
+        height: 34px;
+        padding: 0 11px;
+        border-radius: 6px;
+      }
+      .switch button {
+        border: 1px solid var(--line);
+        min-width: 36px;
+      }
+      .segment {
+        gap: 3px;
+        padding: 3px;
+        background: var(--rail);
+        border-radius: 8px;
+        border: 1px solid var(--line);
+      }
+      .segment button {
+        padding: 6px 13px;
+        border-radius: 5px;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      .segment button[aria-pressed="true"] {
+        background: var(--paper);
+        color: var(--text);
+        box-shadow: 0 1px 4px #0002;
+        font-weight: 600;
+      }
+      .variants {
+        gap: 4px;
+        flex-wrap: wrap;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+      }
+      .variants:empty {
+        display: none;
+      }
+      .variants button[aria-pressed="true"] {
+        background: var(--active);
+        color: var(--accent);
+      }
+      .tools,
+      .foot {
+        flex-wrap: wrap;
+      }
+      .foot {
+        font-size: 13px;
+        margin: 13px 0;
+      }
+      .mat {
+        background: var(--mat);
+        padding: 16px;
+        border-radius: 12px;
+        display: grid;
+        align-items: center;
+        min-height: min(58vh, 700px);
+      }
+      .preview {
+        position: relative;
+        margin: auto;
+        width: min(100%, var(--cap));
+        aspect-ratio: var(--ratio);
+        overflow: hidden;
+        border-radius: 6px;
+        background: var(--paper);
+        box-shadow: 0 1px 5px #10162a16;
+      }
+      .preview img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        user-select: none;
+        pointer-events: none;
+      }
+      .preview:not([data-mode="0"]) img {
+        width: var(--double);
+        height: 100%;
+      }
+      .preview:not([data-mode="0"]) .after {
+        right: 0;
+        left: auto;
+      }
+      .preview[data-mode="0"] .after,
+      .preview[data-mode="2"] .after,
+      .preview[data-mode="3"] .before {
+        display: none;
+      }
+      .preview[data-mode="1"] .after {
+        clip-path: inset(0 0 0 calc(100% - (100% - var(--split)) / var(--factor)));
+      }
+      .preview[data-mode="1"]:after {
+        content: "";
+        background: #495be9;
+        pointer-events: none;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        left: var(--split);
+      }
+      .preview input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        margin: 0;
+        cursor: ew-resize;
+        touch-action: none;
+      }
+      .preview:focus-within {
+        outline: 2px solid var(--accent);
+      }
+      .preview:not([data-mode="1"]) input {
+        display: none;
+      }
+      .labels {
+        display: flex;
+        justify-content: space-between;
+        margin: 14px 2px 7px;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      select {
+        display: none;
+      }
+      .switch span {
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+        color: var(--dim);
+      }
+      .note {
+        font-size: 12px;
+        margin: 26px 0 0;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      @media (max-width: 900px) {
+        main {
+          display: block;
+        }
+        nav {
+          display: none;
+        }
+        select {
+          display: block;
+          width: 100%;
+          min-height: 44px;
+          background: var(--paper);
+          border: 1px solid var(--line);
+          border-radius: 8px;
+          padding: 0 10px;
+          margin-bottom: 18px;
+        }
+        article {
+          padding: 18px;
+        }
+        header {
+          padding: 0 18px;
+          height: 54px;
+        }
+        header span {
+          display: none;
+        }
+        .mat {
+          min-height: unset;
+          padding: 8px;
+        }
+        .segment button {
+          padding-inline: 9px;
+          min-height: 36px;
+        }
+        .switch {
+          gap: 5px;
+        }
+        .switch span {
+          display: none;
+        }
+        h1 {
+          font-size: 21px;
+        }
+        .tools {
+          gap: 8px;
+        }
+        p {
+          font-size: 13px;
+        }
+        small {
+          font-size: 11px;
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          --paper: #202126;
+          --rail: #191a1e;
+          --text: #f2f2f6;
+          --dim: #b1b4c1;
+          --line: #383a43;
+          --active: #282e4c;
+          --accent: #aeb8ff;
+          --mat: #14151a;
+        }
+      }
+      @media (min-width: 901px) {
+        nav {
+          max-height: calc(100dvh - 62px);
+          overflow-y: auto;
+          position: sticky;
+          top: 0;
+          scrollbar-width: thin;
+        }
+        nav button {
+          display: block;
+        }
+        nav button[hidden] {
+          display: none;
+        }
+      }
+      #filter {
+        width: 100%;
+        min-height: 36px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 0 10px;
+        color: var(--text);
+      }
+      nav > label {
+        display: block;
+        position: sticky;
+        top: -12px;
+        padding: 10px 0;
+        background: var(--rail);
+      }
+      @media (max-width: 610px) {
+        .title h1 {
+          font-size: 21px;
+        }
+        .switch {
+          flex-shrink: 0;
+        }
+        .variants {
+          gap: 2px;
+        }
+        .variants button {
+          padding: 0 7px;
+        }
+        .tools {
+          gap: 5px;
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong><b>D</b>Dovspace</strong><span>P2 · 其余页面</span>
+      </div>
+      <a href="README.md">查看验收记录 ↗</a>
+    </header>
+    <main>
+      <nav aria-label="页面">
+        <label
+          ><input
+            type="search"
+            id="filter"
+            aria-label="筛选对照页面"
+            placeholder="搜索页面或设置子页"
+        /></label>
+      </nav>
+      <article>
+        <select aria-label="选择页面"></select>
+        <div class="title">
+          <div>
+            <small id="code"></small>
+            <h1></h1>
+          </div>
+          <div class="switch">
+            <span id="position"></span><button id="prev" aria-label="上一页">←</button
+            ><button id="next" aria-label="下一页">→</button>
+          </div>
+        </div>
+        <p id="description"></p>
+        <div class="variants" aria-label="页面状态"></div>
+        <div class="tools">
+          <div class="segment" id="size"></div>
+          <div class="segment" id="mode"></div>
+        </div>
+        <div class="labels"><span id="left"></span><span id="right"></span></div>
+        <div class="mat">
+          <div class="preview">
+            <img class="before" alt="改前与改后对照" /><img
+              class="after"
+              alt=""
+              aria-hidden="true"
+            /><input aria-label="改前改后分界" type="range" min="0" max="100" value="50" />
+          </div>
+        </div>
+        <div class="foot">
+          <span id="dimension"></span
+          ><a target="_blank" rel="noopener" id="raw">打开原尺寸对照图 ↗</a>
+        </div>
+        <p class="note">
+          Chrome · 100% 缩放 · 隔离测试项目。窄屏使用浏览器模拟。未连接的 Agent
+          服务保留页面实际提示。用左右方向键换页，拖动分界线可对齐比较。
+        </p>
+      </article>
+    </main>
+    <script>
+      const pages = [
+        [
+          "01",
+          "home",
+          "登录与首次设置",
+          "登录与引导",
+          "未初始化的实例展示配置步骤。已有账号可登录或找回密码，进入工作区选择后可继续上次工作。",
+          ["home", "登录"],
+          ["setup", "首次设置"],
+          ["picker", "工作区选择"],
+        ],
+        [
+          "01",
+          "workspace-onboarding",
+          "首次使用引导",
+          "登录与引导",
+          "进度与当前工作区分开显示。继续上次工作会回到当前账号此前打开的页面。",
+          ["workspace-onboarding", "首次使用引导"],
+        ],
+        [
+          "02",
+          "register",
+          "注册账号",
+          "登录与引导",
+          "按照个人资料、密码和确认三个步骤创建账号。",
+          ["register", "注册账号"],
+        ],
+        [
+          "02",
+          "invitation-accept",
+          "工作区邀请",
+          "登录与引导",
+          "先核对工作区、邮箱、角色和有效期，再继续。邀请响应使用隔离样本。",
+          ["invite", "邀请详情"],
+          ["invite-expired", "过期邀请"],
+          ["invitation-accept", "不完整链接"],
+        ],
+        [
+          "03",
+          "account-security",
+          "账号安全",
+          "登录与引导",
+          "集中管理密码、恢复邮箱和登录会话。",
+          ["account-security", "账号安全"],
+        ],
+        [
+          "03",
+          "account-recovery",
+          "找回密码",
+          "登录与引导",
+          "显示可用的登录和注册入口。邮件功能未开启时显示原因。",
+          ["account-recovery", "找回密码"],
+        ],
+        [
+          "03",
+          "account-verify-recovery-email",
+          "验证恢复邮箱",
+          "登录与引导",
+          "验证链接失效或缺失时可前往账号安全重新申请。",
+          ["account-verify-recovery-email", "验证恢复邮箱"],
+        ],
+        [
+          "04",
+          "workspace-views",
+          "保存视图",
+          "工作区",
+          "先核对项目范围和查询条件，再保存。临时更换项目不覆盖已保存的范围。",
+          ["workspace-views", "列表"],
+          ["save-view", "保存查询"],
+          ["project-new", "新建项目"],
+        ],
+        [
+          "05",
+          "workspace-members",
+          "成员与团队",
+          "工作区",
+          "分开说明成员角色、团队分工、项目授权和邀请状态。",
+          ["workspace-members", "成员"],
+          ["teams", "团队"],
+          ["workload", "工作量"],
+        ],
+        [
+          "06",
+          "workspace-whiteboard",
+          "个人白板",
+          "工作区",
+          "工具栏与绘图区分开。手机上横滑选择工具，白板只保存在本账号的当前浏览器。",
+          ["workspace-whiteboard", "个人白板"],
+        ],
+        [
+          "07",
+          "project-roadmap",
+          "项目路线图",
+          "项目",
+          "按时间查看里程碑和任务，筛出未排期事项。任务阶段对应发布时的计划。",
+          ["project-roadmap", "进入路线图"],
+          ["delivery", "交付与验收"],
+        ],
+        [
+          "08",
+          "project-roadmap-canvas",
+          "路线图画布",
+          "项目",
+          "分别显示草稿、发布和应用到任务的状态。关闭详情后保留选中节点、缩放和位置。",
+          ["project-roadmap-canvas", "画布"],
+          ["node", "节点详情"],
+          ["zoom", "返回画布"],
+        ],
+        [
+          "09",
+          "project-files",
+          "项目文件",
+          "项目",
+          "对照同一文档的两次上传。预览切换到历史版本后，刷新仍会打开选中的版本。",
+          ["project-files", "文件列表"],
+          ["file-preview", "版本历史"],
+        ],
+        [
+          "09",
+          "project-activity",
+          "项目活动",
+          "项目",
+          "逐条定位操作和对象。打开详情、刷新和返回均可找回原记录。",
+          ["project-activity", "项目活动"],
+        ],
+        [
+          "09",
+          "project-events",
+          "任务日程",
+          "项目",
+          "先读议程，查看日期与未排期事项。连接状态和刷新操作在顶部。",
+          ["project-events", "任务日程"],
+        ],
+        [
+          "10",
+          "workspace-settings",
+          "设置入口",
+          "工作区设置",
+          "搜索中英文名称或从目录切换页面。手机的选择器同时收录管理页面。",
+          ["workspace-settings", "设置入口"],
+        ],
+        [
+          "10",
+          "settings-personal",
+          "个人",
+          "工作区设置",
+          "工作区设置 · 个人。选择下方子页查看桌面和手机对照。",
+          ["set-preferences", "操作偏好"],
+          ["set-appearance", "外观"],
+          ["set-language", "语言与拼写"],
+          ["set-datetime", "日期与时间"],
+          ["set-shortcuts", "键盘快捷键"],
+          ["set-design-system", "设计系统"],
+          ["set-profile", "个人资料"],
+        ],
+        [
+          "10",
+          "settings-notifications",
+          "通知",
+          "工作区设置",
+          "工作区设置 · 通知。选择下方子页查看桌面和手机对照。",
+          ["set-notifications", "通知概览"],
+          ["set-notif-push", "桌面通知"],
+          ["set-notif-email", "邮件通知"],
+          ["set-notif-mentions", "提及"],
+          ["set-notif-assign", "任务分配"],
+          ["set-notif-priority", "优先通知"],
+          ["set-notif-mobile", "移动通知"],
+          ["set-notif-slack", "Slack"],
+        ],
+        [
+          "10",
+          "settings-code",
+          "代码与评审",
+          "工作区设置",
+          "工作区设置 · 代码与评审。选择下方子页查看桌面和手机对照。",
+          ["set-code-reviews", "代码与评审"],
+          ["set-coding-tools", "外部编码工具"],
+        ],
+        [
+          "10",
+          "settings-security",
+          "账号与访问",
+          "工作区设置",
+          "工作区设置 · 账号与访问。选择下方子页查看桌面和手机对照。",
+          ["set-password", "密码"],
+          ["set-sessions", "登录会话"],
+          ["set-two-factor", "双因素认证"],
+          ["set-security-access", "安全与访问"],
+          ["set-connected-accounts", "已关联账号"],
+        ],
+        [
+          "10",
+          "settings-issues",
+          "任务",
+          "工作区设置",
+          "工作区设置 · 任务。选择下方子页查看桌面和手机对照。",
+          ["set-issue-labels", "任务标签"],
+          ["set-issue-templates", "任务模板"],
+          ["set-slas", "服务时限 · SLA"],
+        ],
+        [
+          "10",
+          "settings-projects",
+          "项目",
+          "工作区设置",
+          "工作区设置 · 项目。选择下方子页查看桌面和手机对照。",
+          ["set-projects", "项目"],
+          ["set-project-labels", "项目标签"],
+          ["set-project-templates", "项目模板"],
+          ["set-project-statuses", "项目状态"],
+          ["set-project-updates", "项目更新"],
+        ],
+        [
+          "10",
+          "settings-agent-extensions",
+          "AI 与 Agent",
+          "工作区设置",
+          "工作区设置 · AI 与 Agent。选择下方子页查看桌面和手机对照。",
+          ["set-agent", "Agent 扩展"],
+          ["set-agent-personalization", "Agent 个性化"],
+          ["set-ai-agents", "AI 与 Agent"],
+          ["set-agent-code", "Agent 编程"],
+        ],
+        [
+          "10",
+          "settings-features",
+          "功能",
+          "工作区设置",
+          "工作区设置 · 功能。选择下方子页查看桌面和手机对照。",
+          ["set-automations", "自动化"],
+          ["set-initiatives", "战略计划"],
+          ["set-documents", "文档模板"],
+          ["set-customer-requests", "客户请求"],
+          ["set-releases", "发布"],
+          ["set-pulse", "动态摘要"],
+          ["set-asks", "需求收集"],
+          ["set-emojis", "自定义表情"],
+        ],
+        [
+          "10",
+          "settings-integrations",
+          "集成",
+          "工作区设置",
+          "工作区设置 · 集成。选择下方子页查看桌面和手机对照。",
+          ["set-plugins", "集成目录"],
+          ["set-integration-email", "邮件"],
+          ["set-integration-webhook", "Webhook"],
+          ["set-im", "即时通讯"],
+          ["set-github", "GitHub"],
+        ],
+        [
+          "10",
+          "settings-workspace",
+          "工作区管理",
+          "工作区设置",
+          "工作区设置 · 工作区管理。选择下方子页查看桌面和手机对照。",
+          ["set-workspace", "工作区资料"],
+          ["set-teams", "团队"],
+          ["set-members", "成员"],
+          ["set-permissions", "权限"],
+          ["set-general", "设置概览"],
+        ],
+        [
+          "10",
+          "settings-admin",
+          "工作区安全",
+          "工作区设置",
+          "工作区设置 · 工作区安全。选择下方子页查看桌面和手机对照。",
+          ["set-workspace-security", "工作区安全"],
+        ],
+        [
+          "10",
+          "settings-developer",
+          "开发者与应用",
+          "工作区设置",
+          "工作区设置 · 开发者与应用。选择下方子页查看桌面和手机对照。",
+          ["set-mcp-connectors", "MCP 连接器"],
+          ["set-api", "API"],
+          ["set-applications", "已授权应用"],
+        ],
+        [
+          "10",
+          "settings-billing",
+          "计费与用量",
+          "工作区设置",
+          "工作区设置 · 计费与用量。选择下方子页查看桌面和手机对照。",
+          ["set-plans", "套餐与用量"],
+          ["set-billing", "账单服务"],
+          ["set-invoices", "发票"],
+          ["set-usage-limits", "用量与限额"],
+        ],
+        [
+          "10",
+          "settings-data",
+          "数据",
+          "工作区设置",
+          "工作区设置 · 数据。选择下方子页查看桌面和手机对照。",
+          ["set-import-export", "导入与导出"],
+        ],
+        [
+          "10",
+          "settings-team",
+          "我的团队",
+          "工作区设置",
+          "工作区设置 · 我的团队。选择下方子页查看桌面和手机对照。",
+          ["set-team", "团队设置"],
+        ],
+        [
+          "10",
+          "settings-advanced",
+          "管理编辑器",
+          "工作区设置",
+          "工作区设置 · 管理编辑器。选择下方子页查看桌面和手机对照。",
+          ["edit-preferences", "页面布局"],
+          ["edit-configuration", "工作流与字段"],
+          ["edit-local-storage", "本地项目存储"],
+          ["edit-migrations", "协议迁移"],
+          ["edit-diagnostics", "诊断"],
+        ],
+        [
+          "11",
+          "host-open",
+          "打开项目",
+          "Paseo 宿主",
+          "常用入口按行排列，显示项目导入、会话和模型服务设置。",
+          ["host-open", "打开项目"],
+        ],
+        [
+          "11",
+          "host-new",
+          "新建工作区",
+          "Paseo 宿主",
+          "手机页头显示当前操作，保留项目、主机和启动方式。",
+          ["host-new", "新建工作区"],
+        ],
+        [
+          "11",
+          "host-history",
+          "会话历史",
+          "Paseo 宿主",
+          "有历史记录时也可从页头导入会话。",
+          ["host-history", "会话历史"],
+        ],
+        [
+          "11",
+          "host-workspace",
+          "工作区与标签",
+          "Paseo 宿主",
+          "新建标签页按用途列出操作和终端配置，保留键盘快捷键。",
+          ["host-workspace", "工作区与标签"],
+        ],
+        [
+          "11",
+          "host-schedules",
+          "计划任务",
+          "Paseo 宿主",
+          "列出运行状态、创建入口和当前语言的操作说明。",
+          ["host-schedules", "计划任务"],
+        ],
+        [
+          "11",
+          "host-projects",
+          "主机项目",
+          "Paseo 宿主",
+          "只筛选当前主机的项目。切换主机后清空搜索。",
+          ["host-projects", "主机项目"],
+        ],
+        [
+          "11",
+          "host-settings",
+          "宿主设置",
+          "Paseo 宿主",
+          "桌面可返回工作区，手机返回设置目录。",
+          ["host-settings", "宿主设置"],
+        ],
+        [
+          "11",
+          "host-terminal",
+          "终端",
+          "Paseo 宿主",
+          "同一条只读 Git 命令。窄屏加大虚拟键，保留终端输入及快捷键。",
+          ["host-terminal", "终端"],
+        ],
+        [
+          "11",
+          "host-files",
+          "文件与差异",
+          "Paseo 宿主",
+          "工作区面板使用相同的工具栏和操作间距，文件和差异沿用各自的编辑交互。",
+          ["host-files", "文件目录"],
+          ["host-editor", "打开文件"],
+          ["host-diff", "代码差异"],
+        ],
+      ];
+      const $ = (q) => document.querySelector(q);
+      let index = 0,
+        variant = 0,
+        phone = innerWidth < 780,
+        mode = 0;
+      function button(text, run) {
+        const b = document.createElement("button");
+        b.textContent = text;
+        b.onclick = run;
+        return b;
+      }
+      let section = "";
+      const buttons = pages.map(([n, id, title, group], i) => {
+        if (section !== group) {
+          section = group;
+          const h = document.createElement("h2");
+          h.textContent = section;
+          $("nav").append(h);
+        }
+        const b = button(title, () => pick(i)),
+          s = document.createElement("span");
+        s.textContent = "R" + n;
+        b.prepend(s);
+        $("nav").append(b);
+        $("select").add(new Option(group + " / " + title, i));
+        return b;
+      });
+      $("#filter").oninput = (e) => {
+        const q = e.target.value.toLowerCase().trim();
+        buttons.forEach(
+          (b, i) =>
+            (b.hidden = ![pages[i][1], pages[i][2], pages[i][3], ...pages[i].slice(5).flat()]
+              .join(" ")
+              .toLowerCase()
+              .includes(q)),
+        );
+        document
+          .querySelectorAll("nav h2")
+          .forEach(
+            (h) =>
+              (h.hidden = !pages.some((row, i) => row[3] === h.textContent && !buttons[i].hidden)),
+          );
+      };
+      function pick(i) {
+        index = (i + pages.length) % pages.length;
+        variant = 0;
+        const term = $("#filter").value.trim().toLowerCase();
+        if (term)
+          variant = Math.max(
+            0,
+            pages[index]
+              .slice(5)
+              .findIndex(([key, label]) => (key + " " + label).toLowerCase().includes(term)),
+          );
+        if (buttons[index].hidden) {
+          $("#filter").value = "";
+          $("#filter").dispatchEvent(new Event("input"));
+        }
+        paint();
+      }
+      function segment(key, options, active, change) {
+        const slot = $(key);
+        slot.replaceChildren();
+        options.forEach((label, i) => {
+          const b = button(label, () => {
+            change(i);
+            paint();
+            $(key).children[i]?.focus({ preventScroll: true });
+          });
+          b.setAttribute("aria-pressed", String(active === i));
+          slot.append(b);
+        });
+      }
+      function paint() {
+        const [n, id, title, group, description, ...states] = pages[index];
+        const [key] = states[variant];
+        const w = phone ? 390 : 1440,
+          h = phone ? 844 : 900;
+        const path = key + "-" + w + ".webp";
+        if (innerWidth > 900) {
+          const nav = $("nav"),
+            row = buttons[index],
+            y = row.offsetTop - nav.scrollTop;
+          if (y < 56 || y + row.offsetHeight > nav.clientHeight) nav.scrollTop = row.offsetTop - 80;
+        }
+        buttons.forEach((b, i) =>
+          i === index ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"),
+        );
+        $("select").value = String(index);
+        $("#position").textContent = index + 1 + " / " + pages.length;
+        $("#code").textContent = "R" + n + "  /  " + id;
+        $("h1").textContent = title;
+        $("#description").textContent = description;
+        segment(
+          ".variants",
+          states.length === 1 ? [] : states.map((x) => x[1]),
+          variant,
+          (i) => (variant = i),
+        );
+        segment("#size", ["桌面", "手机"], Number(phone), (i) => (phone = !!i));
+        segment("#mode", ["并排", "滑动", "改前", "改后"], mode, (i) => (mode = i));
+        $("#left").textContent = mode === 3 ? "改后" : "改前";
+        $("#right").textContent = mode === 1 ? "改后 · 拖动对齐" : mode === 0 ? "改后" : "";
+        const preview = $(".preview");
+        preview.dataset.mode = mode;
+        const width = mode === 0 ? w * 2 + 8 : w;
+        preview.style.setProperty("--ratio", width + "/" + h);
+        preview.style.setProperty("--cap", (phone ? width * 0.84 : width) + "px");
+        preview.style.setProperty("--double", ((2 * w + 8) / w) * 100 + "%");
+        preview.style.setProperty("--factor", (2 * w + 8) / w);
+        document.querySelectorAll(".preview img").forEach((image) => (image.src = path));
+        $("#raw").href = path;
+        $("#dimension").textContent = w + " × " + h + "  ·  每侧视口";
+        history.replaceState(null, "", "#" + id + "/" + key + "/" + w);
+      }
+      function readHash() {
+        const [id, key, w] = location.hash.slice(1).split("/");
+        index = Math.max(
+          0,
+          pages.findIndex((p) => p[1] === id),
+        );
+        variant = Math.max(
+          0,
+          pages[index].slice(5).findIndex((p) => p[0] === key),
+        );
+        if (w) phone = w === "390";
+        paint();
+      }
+      $("input").oninput = (event) =>
+        $(".preview").style.setProperty("--split", event.target.value + "%");
+      $(".preview").style.setProperty("--split", "50%");
+      $("select").onchange = (e) => pick(Number(e.target.value));
+      $("#prev").onclick = () => pick(index - 1);
+      $("#next").onclick = () => pick(index + 1);
+      addEventListener("keydown", (e) => {
+        if (e.altKey || e.metaKey || e.ctrlKey || e.target.matches("input,select")) return;
+        if (e.key === "ArrowLeft") pick(index - 1);
+        if (e.key === "ArrowRight") pick(index + 1);
+      });
+      addEventListener("hashchange", readHash);
+      readHash();
+    </script>
+  </body>
+</html>

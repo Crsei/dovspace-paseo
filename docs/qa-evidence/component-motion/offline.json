@@ -1,0 +1,34 @@
+[
+  {
+    "name": "offline-1280",
+    "hash": "afce04d5713fdc94e60c815da0af1ac95438519126279784177d2977c9beef1b",
+    "browser": "138.0.7204.92",
+    "checks": [
+      "stable date field and buttons during pending and success",
+      "selection retargeted, mixed and disabled controls, counter 9/10/0",
+      "rejection and original receipt",
+      "validation, fold, search, drawer, archive and restore",
+      "file registration retry and message retry keep draft",
+      "execution to publication, comparison and immediate revoke",
+      "pointer drag, keyboard move, conflict rollback",
+      "reduced motion, runtime preference, reset"
+    ],
+    "saveWidth": 92
+  },
+  {
+    "name": "offline-390",
+    "hash": "afce04d5713fdc94e60c815da0af1ac95438519126279784177d2977c9beef1b",
+    "browser": "138.0.7204.92",
+    "checks": [
+      "stable date field and buttons during pending and success",
+      "selection retargeted, mixed and disabled controls, counter 9/10/0",
+      "rejection and original receipt",
+      "validation, fold, search, drawer, archive and restore",
+      "file registration retry and message retry keep draft",
+      "execution to publication, comparison and immediate revoke",
+      "pointer drag, keyboard move, conflict rollback",
+      "reduced motion, runtime preference, reset"
+    ],
+    "saveWidth": 92
+  }
+]

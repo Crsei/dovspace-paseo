@@ -1,0 +1,256 @@
+{
+  "agentWeb": "2dffa808aaab9c2c6b2fa0e71837e783c1a5a1ab35e5cd18b3f1f4c1e786e85b",
+  "apiChangedFiles": 14,
+  "apiCount": 946,
+  "apiPreviousCount": 942,
+  "base": "settings-34-20261226-230657",
+  "blockingChecks": {
+    "actualSha256": "67760ca97e1db7bbf41fa99a950ccd3737712c906e51450031ebd2e0e21402b9",
+    "boundaryCheck": "node scripts/check-import-boundaries.mjs",
+    "firstError": "vendor/t3code/packages/provider-omp/src/server.ts",
+    "inventoryScope": {
+      "adaptations": {
+        "changed": 38,
+        "entriesChecked": 160,
+        "missing": 66
+      },
+      "baseline": {
+        "changed": 9,
+        "entriesChecked": 1214,
+        "missing": 3
+      }
+    },
+    "sameBoundaryIssuesOnBothSides": [
+      "packages/application/src/repository-events.ts:5:40 Backend layer boundary (application->infrastructure): packages/application/src/repository-events.ts must not import packages/infrastructure/src/repository-host.ts.",
+      "packages/application/src/repository-sync.ts:7:128 Backend layer boundary (application->infrastructure): packages/application/src/repository-sync.ts must not import packages/infrastructure/src/repository-host.ts.",
+      "packages/application/src/slack-delivery.ts:4:61 Backend layer boundary (application->infrastructure): packages/application/src/slack-delivery.ts must not import packages/infrastructure/src/slack-client.ts."
+    ],
+    "sourceCheck": "node scripts/check-sources.mjs",
+    "sourceStatus": {
+      "active": "failed",
+      "candidate": "failed",
+      "workspace": "failed"
+    }
+  },
+  "catalogRunner": {
+    "finalSettledRunFromExtractedArchive": true,
+    "initialLaunchIssue": "Chrome crashed with an inherited long TMPDIR. The runner now uses short temporary paths and validates Chrome before starting the database.",
+    "validatedInputsOnlyModes": ["first", "settled"],
+    "warmContexts": 32,
+    "warmInputs": 960
+  },
+  "clip": {
+    "clips": [
+      {
+        "errors": [],
+        "frames": 151,
+        "source": "23347b718216652700a4d26340ffe20276fca6ee5d5b76c21feef524c5504c57",
+        "viewport": [1072, 708]
+      },
+      {
+        "errors": [],
+        "frames": 126,
+        "source": "ff785ef67a88906e5942fbe9f470e224ede2ff8b8ed29835619e498c23537059",
+        "viewport": [1072, 708]
+      }
+    ],
+    "method": "One real Chrome first navigation per side. 1x playback aligned on each PM navigation. Nonuniform frames held until their original presentation time. Synthetic data only.",
+    "stream": {
+      "codec_name": "h264",
+      "duration": "12.000000",
+      "height": 930,
+      "nb_frames": "360",
+      "width": 2232
+    }
+  },
+  "date": "2026-12-27 Asia/Shanghai",
+  "measurementScripts": {
+    "compare-open.mjs": "b885faefccebd01d5f552bc5ef00535c1e3e56768dcd3c4840a2cbce87a454b1",
+    "measure-markdown.mjs": "1e02d48cdf6f626b1bf7ac5020d51a91f34fb99d6e5a2ff6e8694bd81b1a76db",
+    "projects-fixture.mjs": "8b47a894a2add378d976311bb532515461623a58ae5b662be1374a236d1e1a7d",
+    "verify-page-motion.mjs": "eacd3af312e09a291787751489857fb9af8d96e6f6f90b36c73af9216aea8cb4"
+  },
+  "notClaimed": [
+    "full CI",
+    "end-to-end live login",
+    "real providers",
+    "real phones",
+    "Electron",
+    "true user latency"
+  ],
+  "passed": {
+    "contracts": {
+      "operations": 209,
+      "paths": 193
+    },
+    "hostFormat": "5 selected sources and documents",
+    "hostLint": true,
+    "isolatedDatabase": "project-summary and parse-cache-facts separately on PM tree and candidate",
+    "markdownFactUnitSubset": 7,
+    "pmLint": "selected sources and two Web trees",
+    "postgresRegressionCases": 8,
+    "reviewedWebInput": {
+      "after": {
+        "bytes": 8953,
+        "mode": 420,
+        "path": "apps/web/vite.config.ts",
+        "sha256": "9b4906a634a8cea88b77e9f06505d2e60313c2c4215eb81087b980679825681c"
+      },
+      "before": {
+        "bytes": 7112,
+        "mode": 420,
+        "path": "apps/web/vite.config.ts",
+        "sha256": "448d529b31157a01ab69100e5135fa635fe8c98a2885b14827e3399faa871c0d"
+      },
+      "filesCompared": 651,
+      "generatedSha256": "43933bfed69e213d35f745f0b47342f1c7ddbd8ff76a763cd00f7e4994bdbad1",
+      "index": 4,
+      "inputs": 10,
+      "officialReplayCount": 637,
+      "path": "apps/web/vite.config.ts",
+      "previousSha256": "62934466c6d6ed2837ae48d925fe5046c9dc52046981d6f8fd5a52d567eb490c"
+    },
+    "sourceTestSubset": 19,
+    "webTests": {
+      "embedded": 119,
+      "standalone": 115
+    },
+    "worktreeTypes": ["PM backend", "PM Web", "Paseo workspaces"]
+  },
+  "preflight": {
+    "activeAgentGenerationCountAtPreflight": 0,
+    "activeReady": [3224, 3225],
+    "agentFiles": 792,
+    "checkedSourceRebuild": true,
+    "existingEmbeddedAlias": 8081,
+    "isolatedAgentBuildInputsVerified": true,
+    "operatorWorkspaceAndProjectGrantMatched": true,
+    "sdkFiles": 10
+  },
+  "priorAttempts": {
+    "candidateFeatureCases": 30,
+    "featureTimeoutsInPriorEmbeddedBuild": ["documents", "teams"],
+    "largeSampleObservedExtraRead": true,
+    "oldNavigationTransportInterruptions": 1,
+    "priorSameTimeoutRetry": "passed",
+    "taskMs": 3289,
+    "taskObservation": "A previous standalone build missed an animation event within 750 ms after layout. Fourteen extended checks including two delayed reads recorded it."
+  },
+  "realProjectMutations": 0,
+  "release": "pm-opening-20261226-233956",
+  "reportChecks": [
+    {
+      "errors": [],
+      "max": 0,
+      "overlap": 0,
+      "remote": [],
+      "seek": 3,
+      "states": 18,
+      "width": 1440
+    },
+    {
+      "errors": [],
+      "max": 0,
+      "overlap": 0,
+      "remote": [],
+      "seek": 3,
+      "states": 18,
+      "width": 390
+    },
+    {
+      "errors": [],
+      "max": 0,
+      "overlap": 0,
+      "remote": [],
+      "seek": 3,
+      "states": 18,
+      "width": 320
+    },
+    {
+      "errors": [],
+      "max": 0,
+      "overlap": 0,
+      "remote": [],
+      "seek": 3,
+      "states": 18,
+      "width": 830
+    }
+  ],
+  "sdk": "d8fc16f7a523ec5ff051ae1ae3487d0e62e37a1e40a344b66b1086e2c02cf418",
+  "selectorChanged": false,
+  "servicesRestarted": false,
+  "sites": {
+    "3224": {
+      "actionsRetained": 23,
+      "before": "df8b130aa7390819d5d724655eea4dbae32408d550a2c7c7d9b7df1428c32f1a",
+      "changed": 28,
+      "current": 980,
+      "index": "79775dec12324a82ed2c40e7a6e4187a11edbecedc79e9530ed321f753401108",
+      "old": 965,
+      "sources": 96
+    },
+    "3225": {
+      "actionsRetained": 27,
+      "before": "23347b718216652700a4d26340ffe20276fca6ee5d5b76c21feef524c5504c57",
+      "changed": 35,
+      "current": 1000,
+      "index": "ff785ef67a88906e5942fbe9f470e224ede2ff8b8ed29835619e498c23537059",
+      "old": 967,
+      "sources": 106
+    }
+  },
+  "status": "release-blocked",
+  "testedInputs": {
+    "core": "cd12b0293fc7626c6172799759aee0ff669266dcf9f5a6b99e21ce271797e6ef",
+    "pmSourceChecksums": {
+      "apps/server/pm/src/core-adapter.ts": "ae91f66f26c9bc9e090e8a04a76e571be91b358a34e8e54f89553f26dc358ddc",
+      "apps/server/pm/src/core-fact-importer.ts": "b6c7ebb947945ce1ff1286464845a62d306ed4e35dd650d3e695496859f4099f",
+      "apps/server/pm/src/routes/core-routes.ts": "5915091e6f30f4e842293f68d8d728351c7dc6c1d9e9b4625b88988e175d2a0b",
+      "apps/web/src/features/pm/delivery/ResultReader.tsx": "529c375a8e509f01f243e697f995d662599e980a264328e4bec70fb708142bb6",
+      "apps/web/src/features/pm/delivery/result.ts": "ce22e16401ce3225e12a8a9f92e0fbad19c722725e1b9993db9210cb3d7abcf2",
+      "apps/web/src/features/pm/markdown/WorkspaceDialogs.tsx": "c37c303e8a52d1436774994306a4968eaf7dfc479da138c12af7eddbea8fa9a5",
+      "apps/web/src/features/pm/markdown/api.ts": "08502651174792dca5c265673233779fcda3e1705aec6ff44b3f80c3886393f0",
+      "apps/web/src/features/pm/markdown/page.tsx": "e9f9ac8375c899797c70270a325af5172d26a4eab7e489fd9573f960842a4fd7",
+      "apps/web/src/features/pm/service/ProjectDisplaysPage.tsx": "6731960b5b89fb50571776a78d0a63757324b7a6dd61dddb10ea26bd414bb2f1",
+      "apps/web/src/features/pm/service/TaskDisplays.tsx": "b6a6987ed5ed06dc5032894a8c4a999fd3711da2f97235f992013255d35f23c9",
+      "apps/web/src/features/pm/service/command-tasks.ts": "a736611a1356d6260b134ec6b506a4513b248b37a02e2535ef23836b865c87e2",
+      "apps/web/src/features/pm/service/dashboard-time.tsx": "744977c3b3ef181f32eb76954f267adfde918b7407d8ea34749aa3f58bf62db6",
+      "apps/web/src/features/pm/service/load-page.tsx": "8a685988b7cc1b8973556925161536c951fd6b7c1dc4f5e1178adff729f8f4d7",
+      "apps/web/src/features/pm/service/page-visibility.ts": "8f659d79286415ef72ffdb7b2da9bbbe3808f4aa2f599a3ec75dd12ba821622f",
+      "apps/web/src/features/pm/service/pm-command-palette.tsx": "0be3b3dacad8f51c259a6d38d3f9eac1fdf07b9e264beaa97e3c37256d961c31",
+      "apps/web/src/features/pm/service/pm-data.ts": "0a29dc5e569ccadfbb89cb48402fcc2c0071375ebaa401b5f009f9993b514c9e",
+      "apps/web/src/features/pm/service/pm-member-hooks.ts": "b6e6f215094758bbd669ce96f3be9a634891ccce1246861327b364985af1ebdb",
+      "apps/web/src/features/pm/service/pm-notification-hooks.ts": "87dc7b7b6cac338b417e3d398b837ec4f2ce5b095643ecb8ea2e85c488059bdd",
+      "apps/web/src/features/pm/service/pm-pages.tsx": "1536ae4e66a879f1789780bc7a589154f11b251a83d5569bfc7ba888e5e9dda9",
+      "apps/web/src/features/pm/service/pm-refresh.test.ts": "001da8f3879d8637b702e8c9f6aa5c89a423a06dede0f38d8cbe9beed621c3ad",
+      "apps/web/src/features/pm/service/pm-refresh.ts": "36b47967a65a737eb49a47d44bdfea79b620f12cb44d9baf6ec1f444cb53398a",
+      "apps/web/src/features/pm/service/pm-service.tsx": "9f99ab6550374fbb52942d71ab6b69353a15f0e7f23e2faea3a2c527c4a20cf0",
+      "apps/web/src/features/pm/service/project-menu.tsx": "6f88e6f15d00fbbbcc07a81e2c3500056a6c85df46ef2c4d993710ae490a2225",
+      "apps/web/src/features/pm/service/project-progress-model.ts": "16147f8f29c4bc8ced0ce2169f5a597e0dc86db4f0da3a45dfd759f29d1ae1c2",
+      "apps/web/src/features/pm/service/project-stage-control.tsx": "ac09bad661588c293ea78c18f795871004bef2fd4f837df9ecbc7a5bbd964414",
+      "apps/web/src/features/pm/service/read-project-summary.test.ts": "57f9343e8b6e7be924d6d92c5981b9c9baee647355ea9fc2378d0a80326725d6",
+      "apps/web/src/features/pm/service/read-project-summary.ts": "f261ccc2cbbe46eb0b83eb35420240a7d084c5aa7f691be32ce3ceb2c5f9507b",
+      "apps/web/src/features/pm/service/service-project-layout.tsx": "0078043a08b46037f03b509218034992143bdddb5543483500d4ab2d30e9959d",
+      "apps/web/src/features/pm/service/service-project-list.tsx": "432755e815806a391f33959f6e36c10fbe55713d3cdbd369c602ba7fcd55516e",
+      "apps/web/src/features/pm/service/settings/settings-layout.tsx": "895c42c772948e9a0654c1180092e7495cff80542d3abc360660c348e114a702",
+      "apps/web/src/features/pm/service/use-project-summary.ts": "fad6a3575ad1bf86c4881ae0820b81ca98bfda859293a376d268f3998f14c436",
+      "apps/web/src/features/pm/service/visible-interval.test.ts": "bb98188a84360555ae1c97bbe06e081ab995635e7ee78268df74f87cd24ccb30",
+      "apps/web/src/features/pm/workbench/Deliveries.tsx": "767cca116cc314b6b5df45a49333546965757338c8d4da7848393c212bb7cf1e",
+      "apps/web/src/features/pm/workbench/ProjectWorkbench.tsx": "e84d3188e8c3e885cb6044c902ec786dd873ee2583810ba5bec7c990ce6079dd",
+      "apps/web/src/features/pm/workbench/Scenarios.tsx": "f770ee18785a5cc7e33fca4a5b71af2fe0922bc40a5517e07cd1601387f6c435",
+      "apps/web/src/features/pm/workbench/UnifiedWorkbench.tsx": "759c19fdb4c525aebe82f85511267edb350e9bf4f702c4d9ad942167d85ba066",
+      "apps/web/src/features/pm/workbench/WorkbenchTools.tsx": "84df2ddf878c062e754d53def1b3eeace987ad8381c90d49c70e02ee65295aae",
+      "apps/web/src/routes.tsx": "afd8cc6d6011bb9e07144626605e313db6b859ce2b924f58e5459c3cfab42c69",
+      "apps/web/vite.config.ts": "9b4906a634a8cea88b77e9f06505d2e60313c2c4215eb81087b980679825681c",
+      "packages/contracts/src/project-summary.ts": "ea44d5502ade322d904422fc36de9adcdc472018c2f81fc6c2746712f191285c",
+      "packages/pm-core/index.ts": "cd12b0293fc7626c6172799759aee0ff669266dcf9f5a6b99e21ce271797e6ef",
+      "packages/pm-core/parse-cache.ts": "b8b891cc1bd95c3109f5935ef4380fffc9a269cef130062dad54d69b46ae3713",
+      "packages/pm-core/service-facts.ts": "3cf9942ed2692021396995af0f9b958327e93363809fab531c4f95f178a3871b",
+      "packages/pm-core/tests/parse-cache.test.ts": "957e086a48ff4f9e5714b1284b82d9be9cb872e767411d310e7f6d600e849e1c",
+      "tests/parse-cache-facts.integration.test.ts": "a08e191263478062b550862bc4e91983510bc352a3ba8cbd3fcfeab4e2cd0873",
+      "tests/project-summary.integration.test.ts": "d46cbe507886d0d88abdd56da3c5fbe6529e4946d4abe490aa7369118b5182cc",
+      "vendor/openhands-extensions/output-inventory.json": "43933bfed69e213d35f745f0b47342f1c7ddbd8ff76a763cd00f7e4994bdbad1"
+    },
+    "routes": "5915091e6f30f4e842293f68d8d728351c7dc6c1d9e9b4625b88988e175d2a0b"
+  }
+}

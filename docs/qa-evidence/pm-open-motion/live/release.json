@@ -1,0 +1,185 @@
+{
+  "agentBundleUnchanged": true,
+  "agentSdkFiles": 10,
+  "agentWebFiles": 792,
+  "agentWebHash": "2dffa808aaab9c2c6b2fa0e71837e783c1a5a1ab35e5cd18b3f1f4c1e786e85b",
+  "backupBeforeAndDuringStop": true,
+  "base": "settings-34-20261226-230657",
+  "contracts": {
+    "operations": 209,
+    "paths": 193
+  },
+  "day": "2026-12-27",
+  "finalHttpChecks": {
+    "3224": {
+      "httpFiles": 981,
+      "index": "442c10050c6b71c665b8840181cea211787351a6f5df7e88153b23254b1bcf75"
+    },
+    "3225": {
+      "httpFiles": 1000,
+      "index": "ff785ef67a88906e5942fbe9f470e224ede2ff8b8ed29835619e498c23537059"
+    },
+    "8081": {
+      "index": "ff785ef67a88906e5942fbe9f470e224ede2ff8b8ed29835619e498c23537059"
+    }
+  },
+  "followingStaticRelease": {
+    "backendRestarted": false,
+    "base": "pm-opening-20261226-233956",
+    "before": "79775dec12324a82ed2c40e7a6e4187a11edbecedc79e9530ed321f753401108",
+    "files": 981,
+    "index": "442c10050c6b71c665b8840181cea211787351a6f5df7e88153b23254b1bcf75",
+    "preSampleVersionRejections": 1,
+    "sourceFiles": 20
+  },
+  "groups": {
+    "after": "post-current plus unchanged post-live 3225",
+    "before": "pre-live",
+    "deployed": "post-live"
+  },
+  "hostHead": "105d53142",
+  "http": {
+    "3224": {
+      "assetsChecked": 980,
+      "before": "df8b130aa7390819d5d724655eea4dbae32408d550a2c7c7d9b7df1428c32f1a",
+      "index": "79775dec12324a82ed2c40e7a6e4187a11edbecedc79e9530ed321f753401108",
+      "oldFilesRetained": 963
+    },
+    "3225": {
+      "assetsChecked": 1000,
+      "before": "23347b718216652700a4d26340ffe20276fca6ee5d5b76c21feef524c5504c57",
+      "index": "ff785ef67a88906e5942fbe9f470e224ede2ff8b8ed29835619e498c23537059",
+      "oldFilesRetained": 965
+    },
+    "8081": {
+      "index": "ff785ef67a88906e5942fbe9f470e224ede2ff8b8ed29835619e498c23537059"
+    }
+  },
+  "importBoundaryFiles": {
+    "release": 2539,
+    "work": 2596
+  },
+  "localOnly": true,
+  "measurements": {
+    "post-current": {
+      "blocked": 44,
+      "failures": 0,
+      "http400": 5,
+      "js": 0,
+      "lists": 36,
+      "motionWhenReduced": 0,
+      "normal": 54,
+      "outside": 0,
+      "overflow": 0,
+      "page": 54,
+      "reduced": 12,
+      "row": 36,
+      "sessions": 66,
+      "targets": 66
+    },
+    "post-live": {
+      "blocked": 56,
+      "failures": 1,
+      "http400": 17,
+      "js": 0,
+      "lists": 52,
+      "motionWhenReduced": 0,
+      "normal": 78,
+      "outside": 0,
+      "overflow": 0,
+      "page": 78,
+      "reduced": 6,
+      "row": 50,
+      "sessions": 48,
+      "targets": 84
+    },
+    "pre-live": {
+      "blocked": 56,
+      "failures": 0,
+      "http400": 13,
+      "js": 0,
+      "lists": 52,
+      "motionWhenReduced": 0,
+      "normal": 78,
+      "outside": 0,
+      "overflow": 0,
+      "page": 67,
+      "reduced": 6,
+      "row": 41,
+      "sessions": 48,
+      "targets": 84
+    }
+  },
+  "noticeIntegrity": 26,
+  "parallelEdits": true,
+  "pmChecks": [
+    "check-import-boundaries",
+    "check-sources",
+    "generate-contracts --check",
+    "check-third-party-notices --integrity",
+    "tsconfig.check",
+    "tsconfig.backend (release)",
+    "focused lint",
+    "two Vite production builds"
+  ],
+  "pmHead": "6b8cb61e",
+  "publicDistributionAuthorized": false,
+  "restoredAfterFailure": false,
+  "runtime": {
+    "chrome": "138.0.7204.92",
+    "node": "24.21.0",
+    "os": "Linux"
+  },
+  "scope": {
+    "accountConfirmed": true,
+    "pmBusinessWrites": false,
+    "projectConfirmed": true,
+    "projectsProjectionConfirmed": true,
+    "workspaceConfirmed": true
+  },
+  "sdkManifest": "d8fc16f7a523ec5ff051ae1ae3487d0e62e37a1e40a344b66b1086e2c02cf418",
+  "selected": "pm-opening-20261226-233956",
+  "source": {
+    "release": {
+      "adaptations": 234,
+      "baseOutputs": 1213,
+      "imports": {
+        "files": 1367,
+        "imports": 8625,
+        "packages": 18
+      },
+      "inputs": 1031,
+      "inventory": "54cb9c4b37c9b9d9cb43efdd4e97a5c199be59265bd4cd0eda474967ce696102",
+      "relocated": 66,
+      "retiredLocal": 3,
+      "retiredTotal": 74,
+      "reviewSha256": "192837f9b1f4091cd8451fe75a9ae786176cdf68d7144c264ca30dbfb5c45637"
+    },
+    "work": {
+      "adaptations": 234,
+      "baseOutputs": 1213,
+      "imports": {
+        "files": 1367,
+        "imports": 8628,
+        "packages": 18
+      },
+      "inputs": 1031,
+      "inventory": "1ca92e19ea8649b67c11d35b36d62cdee22f6a978e58d54568fa1c974c1ea3cf",
+      "relocated": 66,
+      "retiredLocal": 3,
+      "retiredTotal": 74,
+      "reviewSha256": "454ad82b6bc48903b6b62220764237c2859f98802469ed0a8b6d2dc74b8418c3"
+    }
+  },
+  "sourcePins": [
+    "30eb7e7bb1ef103fdd6f54081b6a4acf66b3ee4c",
+    "7379f1969b0f4b579327cf81299ef8cc3ddf8e9c",
+    "d53873b6a4799e87afd63c8d288ef0089f5a3748"
+  ],
+  "testCases": {
+    "boundaryAndRelocation": [18, 18],
+    "database": [5, 5],
+    "webModel": [25, 24]
+  },
+  "workspaceChecks": ["typecheck", "lint", "pm:contract:check"]
+}

@@ -1,0 +1,6359 @@
+{
+  "first": {
+    "builds": {
+      "A": "7262b433254e07ef1a39a9a3ff765c703fbf8a683954e6e894ce4ab1e9595ada",
+      "B": "98b173a0a056adbad049ae63f9b4c9dfdb1cb5fba6bbdee9ac8a0e16d1815457"
+    },
+    "runs": [
+      {
+        "iteration": 0,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 224,
+            "entrance": 242,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 83,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 132,
+            "entrance": 163,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 77,
+            "entrance": 106,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 164,
+            "entrance": 205,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 98,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 310,
+            "entrance": 375,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 167,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 823,
+            "entrance": 101,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 118,
+            "entrance": 151,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 52,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 134,
+            "entrance": 162,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 55,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 88,
+            "entrance": 88,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 55,
+            "entrance": 69,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 122,
+            "entrance": 133,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 59,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 272,
+            "entrance": 440,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 153,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 287,
+            "entrance": 175,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 61,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 105,
+            "entrance": 155,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 50,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5281
+      },
+      {
+        "iteration": 0,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 210,
+            "entrance": 274,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 72,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 366,
+            "entrance": 382,
+            "js": 5,
+            "bytes": 122262,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 605,
+            "entrance": 629,
+            "js": 17,
+            "bytes": 1714208,
+            "longMs": 50,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 651,
+            "entrance": 702,
+            "js": 13,
+            "bytes": 2116574,
+            "longMs": 238,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 800,
+            "entrance": 948,
+            "js": 21,
+            "bytes": 1976553,
+            "longMs": 186,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 982,
+            "entrance": 991,
+            "js": 15,
+            "bytes": 742070,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 107,
+            "entrance": 135,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 52,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 113,
+            "entrance": 144,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 51,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 83,
+            "entrance": 83,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 55,
+            "entrance": 83,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 145,
+            "entrance": 189,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 70,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 267,
+            "entrance": 468,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 177,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 272,
+            "entrance": 280,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 100,
+            "entrance": 146,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1208
+      },
+      {
+        "iteration": 1,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 229,
+            "entrance": 247,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 80,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 364,
+            "entrance": 385,
+            "js": 5,
+            "bytes": 122262,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 637,
+            "entrance": 666,
+            "js": 17,
+            "bytes": 1714208,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 692,
+            "entrance": 753,
+            "js": 13,
+            "bytes": 2116574,
+            "longMs": 235,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 805,
+            "entrance": 903,
+            "js": 21,
+            "bytes": 1976553,
+            "longMs": 178,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 746,
+            "entrance": 760,
+            "js": 15,
+            "bytes": 742070,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 108,
+            "entrance": 178,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 55,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 110,
+            "entrance": 149,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 51,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 72,
+            "entrance": 87,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 55,
+            "entrance": 87,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 128,
+            "entrance": 185,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 73,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 270,
+            "entrance": 435,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 184,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 251,
+            "entrance": 262,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 102,
+            "entrance": 148,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1129
+      },
+      {
+        "iteration": 1,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 191,
+            "entrance": 255,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 70,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 116,
+            "entrance": 142,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 85,
+            "entrance": 114,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 149,
+            "entrance": 183,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 88,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 289,
+            "entrance": 397,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 145,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 718,
+            "entrance": 85,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 134,
+            "entrance": 162,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 68,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 127,
+            "entrance": 131,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 66,
+            "entrance": 85,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 55,
+            "entrance": 80,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 129,
+            "entrance": 150,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 70,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 291,
+            "entrance": 473,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 159,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 224,
+            "entrance": 164,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 102,
+            "entrance": 143,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5233
+      },
+      {
+        "iteration": 2,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 175,
+            "entrance": 221,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 77,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 96,
+            "entrance": 107,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 93,
+            "entrance": 106,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 156,
+            "entrance": 179,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 84,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 284,
+            "entrance": 350,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 148,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 719,
+            "entrance": 111,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 97,
+            "entrance": 141,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 118,
+            "entrance": 135,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 85,
+            "entrance": 85,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 75,
+            "entrance": 85,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 109,
+            "entrance": 131,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 63,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 266,
+            "entrance": 423,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 156,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 281,
+            "entrance": 138,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 97,
+            "entrance": 139,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5198
+      },
+      {
+        "iteration": 2,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 161,
+            "entrance": 231,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 66,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 364,
+            "entrance": 383,
+            "js": 5,
+            "bytes": 122262,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 586,
+            "entrance": 614,
+            "js": 17,
+            "bytes": 1714208,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 672,
+            "entrance": 724,
+            "js": 13,
+            "bytes": 2116574,
+            "longMs": 252,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 776,
+            "entrance": 881,
+            "js": 21,
+            "bytes": 1976553,
+            "longMs": 110,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 716,
+            "entrance": 734,
+            "js": 15,
+            "bytes": 742070,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 106,
+            "entrance": 158,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 52,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 114,
+            "entrance": 165,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 66,
+            "entrance": 83,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 62,
+            "entrance": 86,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 141,
+            "entrance": 183,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 70,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 264,
+            "entrance": 423,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 181,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 262,
+            "entrance": 273,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 100,
+            "entrance": 125,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1166
+      },
+      {
+        "iteration": 3,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 168,
+            "entrance": 229,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 70,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 362,
+            "entrance": 388,
+            "js": 5,
+            "bytes": 122262,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 620,
+            "entrance": 639,
+            "js": 17,
+            "bytes": 1714208,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 676,
+            "entrance": 723,
+            "js": 13,
+            "bytes": 2116574,
+            "longMs": 246,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 859,
+            "entrance": 971,
+            "js": 21,
+            "bytes": 1976553,
+            "longMs": 220,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 752,
+            "entrance": 772,
+            "js": 15,
+            "bytes": 742070,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 116,
+            "entrance": 147,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 50,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 111,
+            "entrance": 159,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 52,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 68,
+            "entrance": 68,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 91,
+            "entrance": 114,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 128,
+            "entrance": 164,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 70,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 290,
+            "entrance": 465,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 189,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 245,
+            "entrance": 257,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 99,
+            "entrance": 127,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1218
+      },
+      {
+        "iteration": 3,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 190,
+            "entrance": 208,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 72,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 84,
+            "entrance": 104,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 88,
+            "entrance": 104,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 171,
+            "entrance": 187,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 87,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 326,
+            "entrance": 422,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 170,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 718,
+            "entrance": 90,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 103,
+            "entrance": 131,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 148,
+            "entrance": 147,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 54,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 70,
+            "entrance": 87,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 69,
+            "entrance": 92,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 126,
+            "entrance": 139,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 69,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 272,
+            "entrance": 429,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 148,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 243,
+            "entrance": 109,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 90,
+            "entrance": 117,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5359
+      },
+      {
+        "iteration": 4,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 177,
+            "entrance": 231,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 84,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 161,
+            "entrance": 181,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 80,
+            "entrance": 121,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 159,
+            "entrance": 203,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 87,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 345,
+            "entrance": 440,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 180,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 711,
+            "entrance": 104,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 108,
+            "entrance": 185,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 108,
+            "entrance": 121,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 72,
+            "entrance": 94,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 56,
+            "entrance": 79,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 115,
+            "entrance": 137,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 68,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 277,
+            "entrance": 399,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 152,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 260,
+            "entrance": 147,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 103,
+            "entrance": 133,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5786
+      },
+      {
+        "iteration": 4,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 163,
+            "entrance": 334,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 70,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 364,
+            "entrance": 379,
+            "js": 5,
+            "bytes": 122262,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 631,
+            "entrance": 645,
+            "js": 17,
+            "bytes": 1714208,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 579,
+            "entrance": 646,
+            "js": 13,
+            "bytes": 2116574,
+            "longMs": 210,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 786,
+            "entrance": 880,
+            "js": 21,
+            "bytes": 1976553,
+            "longMs": 195,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 765,
+            "entrance": 787,
+            "js": 15,
+            "bytes": 742070,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 155,
+            "entrance": 186,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 74,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 107,
+            "entrance": 151,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 50,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 54,
+            "entrance": 73,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 95,
+            "entrance": 94,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 160,
+            "entrance": 224,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 92,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 265,
+            "entrance": 428,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 177,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 256,
+            "entrance": 263,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 99,
+            "entrance": 143,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1460
+      },
+      {
+        "iteration": 5,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 202,
+            "entrance": 216,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 64,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 362,
+            "entrance": 377,
+            "js": 5,
+            "bytes": 122262,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 609,
+            "entrance": 626,
+            "js": 17,
+            "bytes": 1714208,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 624,
+            "entrance": 680,
+            "js": 13,
+            "bytes": 2116574,
+            "longMs": 231,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 825,
+            "entrance": 921,
+            "js": 21,
+            "bytes": 1976553,
+            "longMs": 181,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 721,
+            "entrance": 740,
+            "js": 15,
+            "bytes": 742070,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 131,
+            "entrance": 168,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 50,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 111,
+            "entrance": 147,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 52,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 51,
+            "entrance": 69,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 71,
+            "entrance": 70,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 143,
+            "entrance": 178,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 68,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 261,
+            "entrance": 419,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 175,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 212,
+            "entrance": 227,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 50,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 111,
+            "entrance": 140,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1250
+      },
+      {
+        "iteration": 5,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 176,
+            "entrance": 187,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 69,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 69,
+            "entrance": 111,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 90,
+            "entrance": 110,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 165,
+            "entrance": 183,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 85,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 269,
+            "entrance": 348,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 135,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 735,
+            "entrance": 93,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 119,
+            "entrance": 146,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 53,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 127,
+            "entrance": 145,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 72,
+            "entrance": 107,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 55,
+            "entrance": 78,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 127,
+            "entrance": 151,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 71,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 277,
+            "entrance": 460,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 150,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 297,
+            "entrance": 154,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 95,
+            "entrance": 123,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5224
+      }
+    ],
+    "failures": [],
+    "browser": "138.0.7204.92",
+    "summary": {
+      "A": {
+        "start": 5257.0,
+        "home": {
+          "1": {
+            "ms": 183.5,
+            "entrance": 226.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 74.5,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 127.0,
+            "entrance": 140.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "notifications": {
+          "1": {
+            "ms": 106.0,
+            "entrance": 126.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 72.0,
+            "entrance": 87.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "members": {
+          "1": {
+            "ms": 86.5,
+            "entrance": 108.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 55.5,
+            "entrance": 79.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "settings": {
+          "1": {
+            "ms": 161.5,
+            "entrance": 185.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 87.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 124.0,
+            "entrance": 138.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 68.5,
+            "noEntrance": 0
+          }
+        },
+        "tasks": {
+          "1": {
+            "ms": 299.5,
+            "entrance": 386.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 157.5,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 274.5,
+            "entrance": 434.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 152.5,
+            "noEntrance": 0
+          }
+        },
+        "workbench": {
+          "1": {
+            "ms": 718.5,
+            "entrance": 97.0,
+            "js": 12.0,
+            "bytes": 628078.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 270.5,
+            "entrance": 150.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "projects": {
+          "1": {
+            "ms": 113.0,
+            "entrance": 148.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 26.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 99.5,
+            "entrance": 136.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        }
+      },
+      "B": {
+        "start": 1213.0,
+        "home": {
+          "1": {
+            "ms": 185.0,
+            "entrance": 239.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 70.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 111.0,
+            "entrance": 150.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 51.0,
+            "noEntrance": 0
+          }
+        },
+        "notifications": {
+          "1": {
+            "ms": 364.0,
+            "entrance": 382.5,
+            "js": 5.0,
+            "bytes": 122262.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 67.0,
+            "entrance": 78.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "members": {
+          "1": {
+            "ms": 614.5,
+            "entrance": 634.0,
+            "js": 17.0,
+            "bytes": 1714208.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 66.5,
+            "entrance": 86.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "settings": {
+          "1": {
+            "ms": 661.5,
+            "entrance": 712.5,
+            "js": 13.0,
+            "bytes": 2116574.0,
+            "longMs": 236.5,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 142.0,
+            "entrance": 184.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 70.0,
+            "noEntrance": 0
+          }
+        },
+        "tasks": {
+          "1": {
+            "ms": 802.5,
+            "entrance": 912.0,
+            "js": 21.0,
+            "bytes": 1976553.0,
+            "longMs": 183.5,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 266.0,
+            "entrance": 431.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 179.0,
+            "noEntrance": 0
+          }
+        },
+        "workbench": {
+          "1": {
+            "ms": 749.0,
+            "entrance": 766.0,
+            "js": 15.0,
+            "bytes": 742070.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 253.5,
+            "entrance": 262.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "projects": {
+          "1": {
+            "ms": 112.0,
+            "entrance": 163.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 52.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 100.0,
+            "entrance": 141.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        }
+      }
+    }
+  },
+  "trial": {
+    "builds": {
+      "A": "7262b433254e07ef1a39a9a3ff765c703fbf8a683954e6e894ce4ab1e9595ada",
+      "B": "dd2b83a9b3abcff1785bd0614089d2f7d522e280e850332288c8be8bec057869"
+    },
+    "runs": [
+      {
+        "iteration": 0,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 178,
+            "entrance": 230,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 85,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 70,
+            "entrance": 108,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 78,
+            "entrance": 119,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 180,
+            "entrance": 196,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 89,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 323,
+            "entrance": 390,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 168,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 783,
+            "entrance": 97,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 114,
+            "entrance": 162,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 59,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 101,
+            "entrance": 122,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 58,
+            "entrance": 73,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 89,
+            "entrance": 89,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 124,
+            "entrance": 133,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 59,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 223,
+            "entrance": 412,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 127,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 252,
+            "entrance": 140,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 102,
+            "entrance": 147,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5586
+      },
+      {
+        "iteration": 0,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 201,
+            "entrance": 227,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 70,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 103,
+            "entrance": 113,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 92,
+            "entrance": 101,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 482,
+            "entrance": 538,
+            "js": 12,
+            "bytes": 558396,
+            "longMs": 84,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 1438,
+            "entrance": 1496,
+            "js": 39,
+            "bytes": 4358449,
+            "longMs": 295,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 813,
+            "entrance": 836,
+            "js": 16,
+            "bytes": 1370831,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 110,
+            "entrance": 159,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 115,
+            "entrance": 168,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 52,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 83,
+            "entrance": 101,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 59,
+            "entrance": 84,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 128,
+            "entrance": 171,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 69,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 307,
+            "entrance": 694,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 202,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 545,
+            "entrance": 563,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 115,
+            "entrance": 145,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 51,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1167
+      },
+      {
+        "iteration": 1,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 173,
+            "entrance": 238,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 73,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 84,
+            "entrance": 108,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 82,
+            "entrance": 96,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 470,
+            "entrance": 521,
+            "js": 12,
+            "bytes": 558396,
+            "longMs": 87,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 1473,
+            "entrance": 1534,
+            "js": 39,
+            "bytes": 4358449,
+            "longMs": 390,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 834,
+            "entrance": 853,
+            "js": 16,
+            "bytes": 1370831,
+            "longMs": 56,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 118,
+            "entrance": 149,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 54,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 137,
+            "entrance": 191,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 56,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 56,
+            "entrance": 96,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 75,
+            "entrance": 76,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 127,
+            "entrance": 180,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 67,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 299,
+            "entrance": 536,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 210,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 300,
+            "entrance": 314,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 103,
+            "entrance": 154,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 50,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1495
+      },
+      {
+        "iteration": 1,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 158,
+            "entrance": 222,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 67,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 100,
+            "entrance": 110,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 75,
+            "entrance": 125,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 160,
+            "entrance": 204,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 88,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 313,
+            "entrance": 426,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 154,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 765,
+            "entrance": 96,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 109,
+            "entrance": 138,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 50,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 121,
+            "entrance": 149,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 71,
+            "entrance": 88,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 52,
+            "entrance": 78,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 107,
+            "entrance": 132,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 62,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 284,
+            "entrance": 427,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 165,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 259,
+            "entrance": 144,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 97,
+            "entrance": 121,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5149
+      },
+      {
+        "iteration": 2,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 165,
+            "entrance": 185,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 58,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 64,
+            "entrance": 118,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 78,
+            "entrance": 95,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 166,
+            "entrance": 189,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 87,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 321,
+            "entrance": 425,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 157,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 704,
+            "entrance": 88,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 120,
+            "entrance": 169,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 50,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 101,
+            "entrance": 104,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 80,
+            "entrance": 80,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 70,
+            "entrance": 84,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 102,
+            "entrance": 109,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 52,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 244,
+            "entrance": 434,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 131,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 217,
+            "entrance": 140,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 96,
+            "entrance": 139,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5016
+      },
+      {
+        "iteration": 2,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 213,
+            "entrance": 225,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 75,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 90,
+            "entrance": 103,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 73,
+            "entrance": 102,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 490,
+            "entrance": 556,
+            "js": 12,
+            "bytes": 558396,
+            "longMs": 84,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 1454,
+            "entrance": 1502,
+            "js": 39,
+            "bytes": 4358449,
+            "longMs": 303,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 803,
+            "entrance": 820,
+            "js": 16,
+            "bytes": 1370831,
+            "longMs": 53,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 106,
+            "entrance": 155,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 130,
+            "entrance": 138,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 54,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 84,
+            "entrance": 124,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 66,
+            "entrance": 83,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 142,
+            "entrance": 198,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 78,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 302,
+            "entrance": 483,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 201,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 279,
+            "entrance": 281,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 136,
+            "entrance": 167,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 63,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1235
+      },
+      {
+        "iteration": 3,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 217,
+            "entrance": 241,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 71,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 105,
+            "entrance": 133,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 88,
+            "entrance": 96,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 494,
+            "entrance": 547,
+            "js": 12,
+            "bytes": 558396,
+            "longMs": 93,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 1380,
+            "entrance": 1466,
+            "js": 39,
+            "bytes": 4358449,
+            "longMs": 320,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 806,
+            "entrance": 831,
+            "js": 16,
+            "bytes": 1370831,
+            "longMs": 53,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 123,
+            "entrance": 155,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 124,
+            "entrance": 171,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 58,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 52,
+            "entrance": 70,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 81,
+            "entrance": 81,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 125,
+            "entrance": 177,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 68,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 282,
+            "entrance": 452,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 187,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 262,
+            "entrance": 279,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 98,
+            "entrance": 127,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1211
+      },
+      {
+        "iteration": 3,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 165,
+            "entrance": 283,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 72,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 171,
+            "entrance": 205,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 71,
+            "entrance": 159,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 250,
+            "entrance": 284,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 75,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 305,
+            "entrance": 463,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 165,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 766,
+            "entrance": 111,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 110,
+            "entrance": 162,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 56,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 108,
+            "entrance": 121,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 98,
+            "entrance": 98,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 59,
+            "entrance": 75,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 122,
+            "entrance": 130,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 59,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 267,
+            "entrance": 445,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 151,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 280,
+            "entrance": 132,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 94,
+            "entrance": 137,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5363
+      },
+      {
+        "iteration": 4,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 157,
+            "entrance": 218,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 67,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 106,
+            "entrance": 123,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 90,
+            "entrance": 104,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 154,
+            "entrance": 187,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 86,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 296,
+            "entrance": 372,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 155,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 680,
+            "entrance": 97,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 97,
+            "entrance": 123,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 99,
+            "entrance": 138,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 56,
+            "entrance": 71,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 62,
+            "entrance": 77,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 119,
+            "entrance": 130,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 64,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 274,
+            "entrance": 377,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 152,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 231,
+            "entrance": 108,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 91,
+            "entrance": 118,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5201
+      },
+      {
+        "iteration": 4,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 216,
+            "entrance": 309,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 78,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 66,
+            "entrance": 128,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 91,
+            "entrance": 111,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 482,
+            "entrance": 527,
+            "js": 12,
+            "bytes": 558396,
+            "longMs": 101,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 1439,
+            "entrance": 1508,
+            "js": 39,
+            "bytes": 4358449,
+            "longMs": 386,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 861,
+            "entrance": 880,
+            "js": 16,
+            "bytes": 1370831,
+            "longMs": 54,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 118,
+            "entrance": 146,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 51,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 160,
+            "entrance": 178,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 67,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 74,
+            "entrance": 111,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 96,
+            "entrance": 107,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 132,
+            "entrance": 170,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 67,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 294,
+            "entrance": 450,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 203,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 221,
+            "entrance": 241,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 107,
+            "entrance": 134,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1147
+      },
+      {
+        "iteration": 5,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 194,
+            "entrance": 231,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 68,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 92,
+            "entrance": 111,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 79,
+            "entrance": 91,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 473,
+            "entrance": 521,
+            "js": 12,
+            "bytes": 558396,
+            "longMs": 84,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 1421,
+            "entrance": 1491,
+            "js": 39,
+            "bytes": 4358449,
+            "longMs": 332,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 858,
+            "entrance": 882,
+            "js": 16,
+            "bytes": 1370831,
+            "longMs": 103,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 119,
+            "entrance": 188,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 53,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 125,
+            "entrance": 191,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 56,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 58,
+            "entrance": 112,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 84,
+            "entrance": 94,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 131,
+            "entrance": 170,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 72,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 295,
+            "entrance": 449,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 129,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 317,
+            "entrance": 322,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 123,
+            "entrance": 153,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 56,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1184
+      },
+      {
+        "iteration": 5,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 163,
+            "entrance": 216,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 68,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 113,
+            "entrance": 157,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 88,
+            "entrance": 103,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 167,
+            "entrance": 194,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 91,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "ms": 262,
+            "entrance": 335,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 125,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 714,
+            "entrance": 88,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 159,
+            "entrance": 194,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 74,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 107,
+            "entrance": 120,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 69,
+            "entrance": 86,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 79,
+            "entrance": 78,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 118,
+            "entrance": 138,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 63,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "ms": 298,
+            "entrance": 413,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 177,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 217,
+            "entrance": 138,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 100,
+            "entrance": 127,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5123
+      }
+    ],
+    "failures": [],
+    "browser": "138.0.7204.92",
+    "summary": {
+      "A": {
+        "start": 5175.0,
+        "home": {
+          "1": {
+            "ms": 164.0,
+            "entrance": 220.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 67.5,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 104.0,
+            "entrance": 121.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "notifications": {
+          "1": {
+            "ms": 103.0,
+            "entrance": 120.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 70.0,
+            "entrance": 83.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "members": {
+          "1": {
+            "ms": 78.0,
+            "entrance": 111.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 66.0,
+            "entrance": 78.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "settings": {
+          "1": {
+            "ms": 166.5,
+            "entrance": 195.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 87.5,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 118.5,
+            "entrance": 131.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 60.5,
+            "noEntrance": 0
+          }
+        },
+        "tasks": {
+          "1": {
+            "ms": 309.0,
+            "entrance": 407.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 156.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 270.5,
+            "entrance": 420.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 151.5,
+            "noEntrance": 0
+          }
+        },
+        "workbench": {
+          "1": {
+            "ms": 739.5,
+            "entrance": 96.5,
+            "js": 12.0,
+            "bytes": 628078.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 241.5,
+            "entrance": 139.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "projects": {
+          "1": {
+            "ms": 112.0,
+            "entrance": 162.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 53.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 96.5,
+            "entrance": 132.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        }
+      },
+      "B": {
+        "start": 1197.5,
+        "home": {
+          "1": {
+            "ms": 207.0,
+            "entrance": 234.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 72.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 127.5,
+            "entrance": 174.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 56.0,
+            "noEntrance": 0
+          }
+        },
+        "notifications": {
+          "1": {
+            "ms": 91.0,
+            "entrance": 112.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 66.0,
+            "entrance": 106.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "members": {
+          "1": {
+            "ms": 85.0,
+            "entrance": 98.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 78.0,
+            "entrance": 83.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "settings": {
+          "1": {
+            "ms": 482.0,
+            "entrance": 532.5,
+            "js": 12.0,
+            "bytes": 558396.0,
+            "longMs": 85.5,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 129.5,
+            "entrance": 174.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 68.5,
+            "noEntrance": 0
+          }
+        },
+        "tasks": {
+          "1": {
+            "ms": 1438.5,
+            "entrance": 1499.0,
+            "js": 39.0,
+            "bytes": 4358449.0,
+            "longMs": 326.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 297.0,
+            "entrance": 467.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 201.5,
+            "noEntrance": 0
+          }
+        },
+        "workbench": {
+          "1": {
+            "ms": 823.5,
+            "entrance": 844.5,
+            "js": 16.0,
+            "bytes": 1370831.0,
+            "longMs": 53.5,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 289.5,
+            "entrance": 297.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "projects": {
+          "1": {
+            "ms": 118.0,
+            "entrance": 155.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 25.5,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 111.0,
+            "entrance": 149.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 50.5,
+            "noEntrance": 0
+          }
+        }
+      }
+    }
+  },
+  "final": {
+    "builds": {
+      "A": "7262b433254e07ef1a39a9a3ff765c703fbf8a683954e6e894ce4ab1e9595ada",
+      "B": "4a69973f2101d8eead495338da9e14b3f140d4f51116e10be090b4b8c33b8708"
+    },
+    "runs": [
+      {
+        "iteration": 0,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 204,
+            "entrance": 211,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 93,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 68,
+            "entrance": 167,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 78,
+            "entrance": 115,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 147,
+            "entrance": 187,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 89,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "firstTaskMs": 354,
+            "ms": 320,
+            "entrance": 399,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 167,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 768,
+            "entrance": 99,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 121,
+            "entrance": 152,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 50,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 118,
+            "entrance": 123,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 66,
+            "entrance": 84,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 57,
+            "entrance": 70,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 134,
+            "entrance": 140,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 64,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "firstTaskMs": 296,
+            "ms": 269,
+            "entrance": 435,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 146,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 234,
+            "entrance": 147,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 91,
+            "entrance": 117,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5495
+      },
+      {
+        "iteration": 0,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 204,
+            "entrance": 227,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 70,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 92,
+            "entrance": 117,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 70,
+            "entrance": 101,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 494,
+            "entrance": 547,
+            "js": 12,
+            "bytes": 558453,
+            "longMs": 98,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "firstTaskMs": 819,
+            "ms": 815,
+            "entrance": 874,
+            "js": 17,
+            "bytes": 1573806,
+            "longMs": 182,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 1320,
+            "entrance": 1345,
+            "js": 36,
+            "bytes": 1921818,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 127,
+            "entrance": 157,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 51,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 137,
+            "entrance": 148,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 56,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 74,
+            "entrance": 93,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 67,
+            "entrance": 78,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 144,
+            "entrance": 184,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 73,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "firstTaskMs": 266,
+            "ms": 243,
+            "entrance": 402,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 94,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 256,
+            "entrance": 268,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 102,
+            "entrance": 130,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1247
+      },
+      {
+        "iteration": 1,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 166,
+            "entrance": 191,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 54,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 66,
+            "entrance": 84,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 76,
+            "entrance": 92,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 456,
+            "entrance": 512,
+            "js": 12,
+            "bytes": 558453,
+            "longMs": 90,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "firstTaskMs": 804,
+            "ms": 800,
+            "entrance": 870,
+            "js": 17,
+            "bytes": 1573806,
+            "longMs": 177,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 1274,
+            "entrance": 1296,
+            "js": 36,
+            "bytes": 1921818,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 122,
+            "entrance": 157,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 50,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 130,
+            "entrance": 133,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 65,
+            "entrance": 81,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 55,
+            "entrance": 83,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 121,
+            "entrance": 168,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 65,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "firstTaskMs": 316,
+            "ms": 299,
+            "entrance": 400,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 184,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 264,
+            "entrance": 273,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 99,
+            "entrance": 144,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1219
+      },
+      {
+        "iteration": 1,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 190,
+            "entrance": 207,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 66,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 139,
+            "entrance": 163,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 95,
+            "entrance": 97,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 178,
+            "entrance": 194,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 92,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "firstTaskMs": 328,
+            "ms": 309,
+            "entrance": 380,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 165,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 774,
+            "entrance": 89,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 82,
+            "entrance": 150,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 110,
+            "entrance": 124,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 85,
+            "entrance": 85,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 84,
+            "entrance": 94,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 117,
+            "entrance": 136,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 64,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "firstTaskMs": 304,
+            "ms": 277,
+            "entrance": 454,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 151,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 275,
+            "entrance": 154,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 115,
+            "entrance": 143,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5279
+      },
+      {
+        "iteration": 2,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 231,
+            "entrance": 290,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 81,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 71,
+            "entrance": 126,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 89,
+            "entrance": 112,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 152,
+            "entrance": 181,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 85,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "firstTaskMs": 350,
+            "ms": 328,
+            "entrance": 421,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 170,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 871,
+            "entrance": 100,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 103,
+            "entrance": 181,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 106,
+            "entrance": 118,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 51,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 70,
+            "entrance": 87,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 69,
+            "entrance": 84,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 126,
+            "entrance": 133,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 73,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "firstTaskMs": 372,
+            "ms": 275,
+            "entrance": 575,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 154,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 268,
+            "entrance": 135,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 92,
+            "entrance": 118,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5256
+      },
+      {
+        "iteration": 2,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 207,
+            "entrance": 210,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 67,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 100,
+            "entrance": 135,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 80,
+            "entrance": 118,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 454,
+            "entrance": 502,
+            "js": 12,
+            "bytes": 558453,
+            "longMs": 87,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "firstTaskMs": 795,
+            "ms": 788,
+            "entrance": 861,
+            "js": 17,
+            "bytes": 1573806,
+            "longMs": 125,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 1283,
+            "entrance": 1295,
+            "js": 36,
+            "bytes": 1921818,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 104,
+            "entrance": 150,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 106,
+            "entrance": 138,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 74,
+            "entrance": 117,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 102,
+            "entrance": 90,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 125,
+            "entrance": 163,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 68,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "firstTaskMs": 272,
+            "ms": 251,
+            "entrance": 452,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 165,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 274,
+            "entrance": 277,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 95,
+            "entrance": 163,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1197
+      },
+      {
+        "iteration": 3,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 248,
+            "entrance": 305,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 80,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 102,
+            "entrance": 139,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 98,
+            "entrance": 100,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 497,
+            "entrance": 544,
+            "js": 12,
+            "bytes": 558453,
+            "longMs": 88,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "firstTaskMs": 857,
+            "ms": 828,
+            "entrance": 909,
+            "js": 17,
+            "bytes": 1573806,
+            "longMs": 250,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 1227,
+            "entrance": 1247,
+            "js": 36,
+            "bytes": 1921818,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 121,
+            "entrance": 152,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 136,
+            "entrance": 142,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 57,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 78,
+            "entrance": 101,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 82,
+            "entrance": 81,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 154,
+            "entrance": 204,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 89,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "firstTaskMs": 308,
+            "ms": 281,
+            "entrance": 455,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 186,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 271,
+            "entrance": 286,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 50,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 93,
+            "entrance": 157,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1254
+      },
+      {
+        "iteration": 3,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 179,
+            "entrance": 198,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 67,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 102,
+            "entrance": 115,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 120,
+            "entrance": 122,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 160,
+            "entrance": 234,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 93,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "firstTaskMs": 343,
+            "ms": 322,
+            "entrance": 415,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 168,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 772,
+            "entrance": 87,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 103,
+            "entrance": 146,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 104,
+            "entrance": 119,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 73,
+            "entrance": 97,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 79,
+            "entrance": 94,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 128,
+            "entrance": 153,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 75,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "firstTaskMs": 313,
+            "ms": 231,
+            "entrance": 420,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 117,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 301,
+            "entrance": 170,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 119,
+            "entrance": 152,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5102
+      },
+      {
+        "iteration": 4,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 204,
+            "entrance": 305,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 66,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 110,
+            "entrance": 129,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 88,
+            "entrance": 136,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 167,
+            "entrance": 190,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 97,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "firstTaskMs": 328,
+            "ms": 302,
+            "entrance": 381,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 161,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 710,
+            "entrance": 99,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 102,
+            "entrance": 134,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 116,
+            "entrance": 120,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 68,
+            "entrance": 85,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 51,
+            "entrance": 76,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 110,
+            "entrance": 133,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 61,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "firstTaskMs": 287,
+            "ms": 261,
+            "entrance": 418,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 148,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 210,
+            "entrance": 141,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 96,
+            "entrance": 146,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5092
+      },
+      {
+        "iteration": 4,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 171,
+            "entrance": 245,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 69,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 80,
+            "entrance": 123,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 82,
+            "entrance": 112,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 491,
+            "entrance": 538,
+            "js": 12,
+            "bytes": 558453,
+            "longMs": 94,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "firstTaskMs": 804,
+            "ms": 796,
+            "entrance": 854,
+            "js": 17,
+            "bytes": 1573806,
+            "longMs": 192,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 1363,
+            "entrance": 1379,
+            "js": 36,
+            "bytes": 1921818,
+            "longMs": 109,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 111,
+            "entrance": 179,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 50,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 136,
+            "entrance": 139,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 51,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 80,
+            "entrance": 100,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 74,
+            "entrance": 85,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 127,
+            "entrance": 165,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 73,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "firstTaskMs": 294,
+            "ms": 272,
+            "entrance": 437,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 182,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 247,
+            "entrance": 253,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 93,
+            "entrance": 120,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1214
+      },
+      {
+        "iteration": 5,
+        "version": "B",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 193,
+            "entrance": 266,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 67,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 68,
+            "entrance": 112,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 75,
+            "entrance": 98,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 444,
+            "entrance": 499,
+            "js": 12,
+            "bytes": 558453,
+            "longMs": 83,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "firstTaskMs": 813,
+            "ms": 790,
+            "entrance": 853,
+            "js": 17,
+            "bytes": 1573806,
+            "longMs": 123,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 1267,
+            "entrance": 1284,
+            "js": 36,
+            "bytes": 1921818,
+            "longMs": 55,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 116,
+            "entrance": 149,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 110,
+            "entrance": 161,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 51,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 68,
+            "entrance": 86,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 56,
+            "entrance": 87,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 115,
+            "entrance": 167,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 65,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "firstTaskMs": 300,
+            "ms": 278,
+            "entrance": 445,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 188,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 250,
+            "entrance": 262,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 113,
+            "entrance": 149,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 1131
+      },
+      {
+        "iteration": 5,
+        "version": "A",
+        "width": 1440,
+        "steps": [
+          {
+            "id": "home",
+            "lap": 1,
+            "ms": 237,
+            "entrance": 249,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 103,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 1,
+            "ms": 95,
+            "entrance": 107,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 1,
+            "ms": 83,
+            "entrance": 119,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 1,
+            "ms": 164,
+            "entrance": 190,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 85,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 1,
+            "firstTaskMs": 339,
+            "ms": 311,
+            "entrance": 403,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 157,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 1,
+            "ms": 752,
+            "entrance": 104,
+            "js": 12,
+            "bytes": 628078,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 1,
+            "ms": 123,
+            "entrance": 152,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "home",
+            "lap": 2,
+            "ms": 123,
+            "entrance": 127,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "notifications",
+            "lap": 2,
+            "ms": 64,
+            "entrance": 81,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "members",
+            "lap": 2,
+            "ms": 65,
+            "entrance": 88,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "settings",
+            "lap": 2,
+            "ms": 137,
+            "entrance": 135,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 65,
+            "overflow": 0
+          },
+          {
+            "id": "tasks",
+            "lap": 2,
+            "firstTaskMs": 347,
+            "ms": 290,
+            "entrance": 459,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 158,
+            "overflow": 0
+          },
+          {
+            "id": "workbench",
+            "lap": 2,
+            "ms": 220,
+            "entrance": 134,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          },
+          {
+            "id": "projects",
+            "lap": 2,
+            "ms": 92,
+            "entrance": 130,
+            "js": 0,
+            "bytes": 0,
+            "longMs": 0,
+            "overflow": 0
+          }
+        ],
+        "agent404": {
+          "/pm-api/agent/api/collaboration/task-sessions/events": 8,
+          "/pm-api/agent/api/access": 4,
+          "/pm-api/agent/api/task-deliveries/signals": 4
+        },
+        "cold": 5336
+      }
+    ],
+    "failures": [],
+    "browser": "138.0.7204.92",
+    "summary": {
+      "A": {
+        "start": 5267.5,
+        "home": {
+          "1": {
+            "ms": 204.0,
+            "entrance": 230.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 74.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 113.0,
+            "entrance": 121.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "notifications": {
+          "1": {
+            "ms": 98.5,
+            "entrance": 127.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 69.0,
+            "entrance": 85.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "members": {
+          "1": {
+            "ms": 88.5,
+            "entrance": 117.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 67.0,
+            "entrance": 86.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "settings": {
+          "1": {
+            "ms": 162.0,
+            "entrance": 190.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 90.5,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 127.0,
+            "entrance": 135.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 64.5,
+            "noEntrance": 0
+          }
+        },
+        "tasks": {
+          "1": {
+            "ms": 315.5,
+            "entrance": 401.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 166.0,
+            "firstTaskMs": 341.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 272.0,
+            "entrance": 444.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 149.5,
+            "firstTaskMs": 308.5,
+            "noEntrance": 0
+          }
+        },
+        "workbench": {
+          "1": {
+            "ms": 770.0,
+            "entrance": 99.0,
+            "js": 12.0,
+            "bytes": 628078.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 251.0,
+            "entrance": 144.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "projects": {
+          "1": {
+            "ms": 103.0,
+            "entrance": 151.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 94.0,
+            "entrance": 136.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        }
+      },
+      "B": {
+        "start": 1216.5,
+        "home": {
+          "1": {
+            "ms": 198.5,
+            "entrance": 236.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 68.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 133.0,
+            "entrance": 140.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 51.0,
+            "noEntrance": 0
+          }
+        },
+        "notifications": {
+          "1": {
+            "ms": 86.0,
+            "entrance": 120.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 74.0,
+            "entrance": 96.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "members": {
+          "1": {
+            "ms": 78.0,
+            "entrance": 100.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 70.5,
+            "entrance": 84.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "settings": {
+          "1": {
+            "ms": 473.5,
+            "entrance": 525.0,
+            "js": 12.0,
+            "bytes": 558453.0,
+            "longMs": 89.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 126.0,
+            "entrance": 167.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 70.5,
+            "noEntrance": 0
+          }
+        },
+        "tasks": {
+          "1": {
+            "ms": 798.0,
+            "entrance": 865.5,
+            "js": 17.0,
+            "bytes": 1573806.0,
+            "longMs": 179.5,
+            "firstTaskMs": 808.5,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 275.0,
+            "entrance": 441.0,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 183.0,
+            "firstTaskMs": 297.0,
+            "noEntrance": 0
+          }
+        },
+        "workbench": {
+          "1": {
+            "ms": 1278.5,
+            "entrance": 1295.5,
+            "js": 36.0,
+            "bytes": 1921818.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 260.0,
+            "entrance": 270.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        },
+        "projects": {
+          "1": {
+            "ms": 118.5,
+            "entrance": 154.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 25.0,
+            "noEntrance": 0
+          },
+          "2": {
+            "ms": 97.0,
+            "entrance": 146.5,
+            "js": 0.0,
+            "bytes": 0.0,
+            "longMs": 0.0,
+            "noEntrance": 0
+          }
+        }
+      }
+    }
+  },
+  "notes": {
+    "viewport": "1440 x 900",
+    "scope": "6 projects, 36 tasks, same origin iframe, synthetic PM. Agent offline 404 responses counted per endpoint. No real workspaces.",
+    "warm": "same route sequence, lap 2, no reload",
+    "times": "milliseconds from message dispatch inside the PM iframe to a visible matching destination on the next frame. firstTaskMs additionally waits for an actual task row.",
+    "failuresOutsideSamples": {
+      "missingHostStaticRoot": 1,
+      "agentUnavailableDuringPreflight": 3,
+      "earlierBuildNetworkChange": 1
+    }
+  }
+}

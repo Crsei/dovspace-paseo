@@ -1,0 +1,2174 @@
+{
+  "comparisons": [
+    {
+      "node": "v24.21.0",
+      "platform": "linux",
+      "arch": "x64",
+      "coreVersions": [
+        "2f65482898d37bd215cfa9054b97931e293ac9a412ea26f5e29d20cc7a94580c",
+        "cd12b0293fc7626c6172799759aee0ff669266dcf9f5a6b99e21ce271797e6ef"
+      ],
+      "measure": "Two independent, identical Markdown roots. One warm-up after init. Twelve alternating paired refreshes. Compare snapshots outside the timer.",
+      "results": [
+        {
+          "projects": 24,
+          "files": 112,
+          "summary": {
+            "offMedianMs": 91,
+            "onMedianMs": 18.700000000000003,
+            "reductionPct": 79.5
+          },
+          "rows": [
+            {
+              "first": "off",
+              "off": {
+                "ms": 121
+              },
+              "on": {
+                "ms": 24.1,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 23,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              },
+              "off": {
+                "ms": 117.4
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 115.6
+              },
+              "on": {
+                "ms": 27.5,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 28.7,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              },
+              "off": {
+                "ms": 104.5
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 83.8
+              },
+              "on": {
+                "ms": 17.2,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 18.5,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              },
+              "off": {
+                "ms": 90.1
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 89.1
+              },
+              "on": {
+                "ms": 17.5,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 18.6,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              },
+              "off": {
+                "ms": 89.4
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 86.7
+              },
+              "on": {
+                "ms": 17.5,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 18.4,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              },
+              "off": {
+                "ms": 86.5
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 91.9
+              },
+              "on": {
+                "ms": 20.5,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 18.8,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              },
+              "off": {
+                "ms": 92.3
+              }
+            }
+          ],
+          "recovery": {
+            "off": {
+              "ms": 83.3
+            },
+            "on": {
+              "ms": 85.4,
+              "hits": 0,
+              "misses": 112,
+              "evictions": 112,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096
+            }
+          },
+          "sameLengthEdit": {
+            "off": {
+              "ms": 124.5
+            },
+            "on": {
+              "ms": 47.6,
+              "hits": 111,
+              "misses": 1,
+              "evictions": 1,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096
+            }
+          }
+        },
+        {
+          "projects": 108,
+          "files": 504,
+          "summary": {
+            "offMedianMs": 483.95,
+            "onMedianMs": 80.2,
+            "reductionPct": 83.4
+          },
+          "rows": [
+            {
+              "first": "off",
+              "off": {
+                "ms": 571.7
+              },
+              "on": {
+                "ms": 82.4,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 79.3,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              },
+              "off": {
+                "ms": 557
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 492.1
+              },
+              "on": {
+                "ms": 82.7,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 80,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              },
+              "off": {
+                "ms": 535.8
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 476.5
+              },
+              "on": {
+                "ms": 81.2,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 77.1,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              },
+              "off": {
+                "ms": 449.8
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 491.4
+              },
+              "on": {
+                "ms": 92.1,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 76,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              },
+              "off": {
+                "ms": 397.7
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 462.9
+              },
+              "on": {
+                "ms": 78.4,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 77.2,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              },
+              "off": {
+                "ms": 449.6
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 461.2
+              },
+              "on": {
+                "ms": 82.8,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 80.4,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              },
+              "off": {
+                "ms": 509.8
+              }
+            }
+          ],
+          "recovery": {
+            "off": {
+              "ms": 501.7
+            },
+            "on": {
+              "ms": 566.6,
+              "hits": 0,
+              "misses": 504,
+              "evictions": 504,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932
+            }
+          },
+          "sameLengthEdit": {
+            "off": {
+              "ms": 608.3
+            },
+            "on": {
+              "ms": 190.2,
+              "hits": 503,
+              "misses": 1,
+              "evictions": 1,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932
+            }
+          }
+        }
+      ]
+    },
+    {
+      "node": "v24.21.0",
+      "platform": "linux",
+      "arch": "x64",
+      "coreVersions": [
+        "2f65482898d37bd215cfa9054b97931e293ac9a412ea26f5e29d20cc7a94580c",
+        "cd12b0293fc7626c6172799759aee0ff669266dcf9f5a6b99e21ce271797e6ef"
+      ],
+      "measure": "Two independent, identical Markdown roots. One warm-up after init. Twelve alternating paired refreshes. Compare snapshots outside the timer.",
+      "results": [
+        {
+          "projects": 24,
+          "files": 112,
+          "summary": {
+            "offMedianMs": 103.35,
+            "onMedianMs": 20.2,
+            "reductionPct": 80.5
+          },
+          "rows": [
+            {
+              "first": "off",
+              "off": {
+                "ms": 130
+              },
+              "on": {
+                "ms": 24.4,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 23,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              },
+              "off": {
+                "ms": 104.8
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 101.9
+              },
+              "on": {
+                "ms": 18.4,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 18.3,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              },
+              "off": {
+                "ms": 98.4
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 89.7
+              },
+              "on": {
+                "ms": 17.7,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 30.5,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              },
+              "off": {
+                "ms": 126.2
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 116.1
+              },
+              "on": {
+                "ms": 22.9,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 22.7,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              },
+              "off": {
+                "ms": 122.8
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 108
+              },
+              "on": {
+                "ms": 19.1,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 21.3,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              },
+              "off": {
+                "ms": 96
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 97.3
+              },
+              "on": {
+                "ms": 17.1,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 17,
+                "hits": 112,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 112,
+                "bytes": 79096
+              },
+              "off": {
+                "ms": 87.1
+              }
+            }
+          ],
+          "recovery": {
+            "off": {
+              "ms": 84.7
+            },
+            "on": {
+              "ms": 101.6,
+              "hits": 0,
+              "misses": 112,
+              "evictions": 112,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096
+            }
+          },
+          "sameLengthEdit": {
+            "off": {
+              "ms": 96.8
+            },
+            "on": {
+              "ms": 34.2,
+              "hits": 111,
+              "misses": 1,
+              "evictions": 1,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096
+            }
+          }
+        },
+        {
+          "projects": 108,
+          "files": 504,
+          "summary": {
+            "offMedianMs": 382.9,
+            "onMedianMs": 69.05,
+            "reductionPct": 82
+          },
+          "rows": [
+            {
+              "first": "off",
+              "off": {
+                "ms": 427.3
+              },
+              "on": {
+                "ms": 68,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 64,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              },
+              "off": {
+                "ms": 384.9
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 416.5
+              },
+              "on": {
+                "ms": 67.6,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 72,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              },
+              "off": {
+                "ms": 372.3
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 381.3
+              },
+              "on": {
+                "ms": 74.3,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 73.7,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              },
+              "off": {
+                "ms": 385.4
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 370.4
+              },
+              "on": {
+                "ms": 67,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 65,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              },
+              "off": {
+                "ms": 359.3
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 367.1
+              },
+              "on": {
+                "ms": 72.4,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 70.1,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              },
+              "off": {
+                "ms": 384.5
+              }
+            },
+            {
+              "first": "off",
+              "off": {
+                "ms": 411.3
+              },
+              "on": {
+                "ms": 74.9,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              }
+            },
+            {
+              "first": "on",
+              "on": {
+                "ms": 67,
+                "hits": 504,
+                "misses": 0,
+                "evictions": 0,
+                "rejected": 0,
+                "bypasses": 0,
+                "entries": 504,
+                "bytes": 355932
+              },
+              "off": {
+                "ms": 355.6
+              }
+            }
+          ],
+          "recovery": {
+            "off": {
+              "ms": 355.6
+            },
+            "on": {
+              "ms": 366.3,
+              "hits": 0,
+              "misses": 504,
+              "evictions": 504,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932
+            }
+          },
+          "sameLengthEdit": {
+            "off": {
+              "ms": 375.4
+            },
+            "on": {
+              "ms": 102.2,
+              "hits": 503,
+              "misses": 1,
+              "evictions": 1,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "disabledControl": {
+    "node": "v24.21.0",
+    "platform": "linux",
+    "arch": "x64",
+    "sha256": {
+      "packages/pm-core/index.ts": "33d9e0168b11cdcfd345b0f92c3d567fb4e1a220d177f0884b3d5ee33d32e9c7",
+      "packages/pm-core/parse-cache.ts": "b8b891cc1bd95c3109f5935ef4380fffc9a269cef130062dad54d69b46ae3713",
+      "packages/pm-core/repository.ts": "8e08ae4cc1d4b4bc5cf49cbd47cebe6c2f7759d6926e47d14686817974142cf8",
+      "packages/pm-markdown/index.ts": "0d34ab366727bd86c421ec039dfe0e4a2f7b1713d38369ef635c24fcc428e895"
+    },
+    "measure": "Two independent, identical local Markdown roots; cache disabled by option vs defaults. One warm-up after init. 12 alternating paired rescan('refresh') wall-clock trials; compare snapshots outside timer. No API/HTTP or database services.",
+    "results": [
+      {
+        "projects": 24,
+        "files": 112,
+        "summary": {
+          "offMedianMs": 113.15,
+          "onMedianMs": 20.95,
+          "reductionPct": 81.5
+        },
+        "rows": [
+          {
+            "first": "off",
+            "off": {
+              "ms": 128.4,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 112,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            },
+            "on": {
+              "ms": 21,
+              "hits": 112,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "on",
+            "on": {
+              "ms": 23.3,
+              "hits": 112,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096,
+              "projectionReplacements": 0
+            },
+            "off": {
+              "ms": 133.8,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 112,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "off",
+            "off": {
+              "ms": 129.2,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 112,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            },
+            "on": {
+              "ms": 24.6,
+              "hits": 112,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "on",
+            "on": {
+              "ms": 23.9,
+              "hits": 112,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096,
+              "projectionReplacements": 0
+            },
+            "off": {
+              "ms": 151.2,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 112,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "off",
+            "off": {
+              "ms": 120,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 112,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            },
+            "on": {
+              "ms": 20.2,
+              "hits": 112,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "on",
+            "on": {
+              "ms": 21.1,
+              "hits": 112,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096,
+              "projectionReplacements": 0
+            },
+            "off": {
+              "ms": 101.4,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 112,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "off",
+            "off": {
+              "ms": 102.3,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 112,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            },
+            "on": {
+              "ms": 20.9,
+              "hits": 112,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "on",
+            "on": {
+              "ms": 19.7,
+              "hits": 112,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096,
+              "projectionReplacements": 0
+            },
+            "off": {
+              "ms": 102.9,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 112,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "off",
+            "off": {
+              "ms": 104.5,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 112,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            },
+            "on": {
+              "ms": 19.9,
+              "hits": 112,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "on",
+            "on": {
+              "ms": 18.8,
+              "hits": 112,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096,
+              "projectionReplacements": 0
+            },
+            "off": {
+              "ms": 106.3,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 112,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "off",
+            "off": {
+              "ms": 98.8,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 112,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            },
+            "on": {
+              "ms": 18.9,
+              "hits": 112,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "on",
+            "on": {
+              "ms": 23.6,
+              "hits": 112,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 112,
+              "bytes": 79096,
+              "projectionReplacements": 0
+            },
+            "off": {
+              "ms": 123.5,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 112,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            }
+          }
+        ],
+        "recovery": {
+          "off": {
+            "ms": 113.7,
+            "hits": 0,
+            "misses": 0,
+            "evictions": 0,
+            "rejected": 0,
+            "bypasses": 112,
+            "entries": 0,
+            "bytes": 0,
+            "projectionReplacements": 0
+          },
+          "on": {
+            "ms": 127.5,
+            "hits": 0,
+            "misses": 112,
+            "evictions": 112,
+            "rejected": 0,
+            "bypasses": 0,
+            "entries": 112,
+            "bytes": 79096,
+            "projectionReplacements": 0
+          }
+        },
+        "sameLengthEdit": {
+          "off": {
+            "ms": 229,
+            "hits": 0,
+            "misses": 0,
+            "evictions": 0,
+            "rejected": 0,
+            "bypasses": 112,
+            "entries": 0,
+            "bytes": 0,
+            "projectionReplacements": 1
+          },
+          "on": {
+            "ms": 91.6,
+            "hits": 111,
+            "misses": 1,
+            "evictions": 1,
+            "rejected": 0,
+            "bypasses": 0,
+            "entries": 112,
+            "bytes": 79096,
+            "projectionReplacements": 1
+          }
+        }
+      },
+      {
+        "projects": 108,
+        "files": 504,
+        "summary": {
+          "offMedianMs": 422.15,
+          "onMedianMs": 79.80000000000001,
+          "reductionPct": 81.1
+        },
+        "rows": [
+          {
+            "first": "off",
+            "off": {
+              "ms": 1184.6,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 504,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            },
+            "on": {
+              "ms": 91.8,
+              "hits": 504,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "on",
+            "on": {
+              "ms": 86.2,
+              "hits": 504,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932,
+              "projectionReplacements": 0
+            },
+            "off": {
+              "ms": 440.1,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 504,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "off",
+            "off": {
+              "ms": 399.9,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 504,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            },
+            "on": {
+              "ms": 78.1,
+              "hits": 504,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "on",
+            "on": {
+              "ms": 80.4,
+              "hits": 504,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932,
+              "projectionReplacements": 0
+            },
+            "off": {
+              "ms": 426.8,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 504,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "off",
+            "off": {
+              "ms": 555.2,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 504,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            },
+            "on": {
+              "ms": 100.9,
+              "hits": 504,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "on",
+            "on": {
+              "ms": 96,
+              "hits": 504,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932,
+              "projectionReplacements": 0
+            },
+            "off": {
+              "ms": 417.5,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 504,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "off",
+            "off": {
+              "ms": 400.8,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 504,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            },
+            "on": {
+              "ms": 81.8,
+              "hits": 504,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "on",
+            "on": {
+              "ms": 79.2,
+              "hits": 504,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932,
+              "projectionReplacements": 0
+            },
+            "off": {
+              "ms": 412.8,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 504,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "off",
+            "off": {
+              "ms": 409.1,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 504,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            },
+            "on": {
+              "ms": 72.6,
+              "hits": 504,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "on",
+            "on": {
+              "ms": 79,
+              "hits": 504,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932,
+              "projectionReplacements": 0
+            },
+            "off": {
+              "ms": 395.5,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 504,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "off",
+            "off": {
+              "ms": 457.3,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 504,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            },
+            "on": {
+              "ms": 74.6,
+              "hits": 504,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932,
+              "projectionReplacements": 0
+            }
+          },
+          {
+            "first": "on",
+            "on": {
+              "ms": 78.7,
+              "hits": 504,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 0,
+              "entries": 504,
+              "bytes": 355932,
+              "projectionReplacements": 0
+            },
+            "off": {
+              "ms": 429.2,
+              "hits": 0,
+              "misses": 0,
+              "evictions": 0,
+              "rejected": 0,
+              "bypasses": 504,
+              "entries": 0,
+              "bytes": 0,
+              "projectionReplacements": 0
+            }
+          }
+        ],
+        "recovery": {
+          "off": {
+            "ms": 400.3,
+            "hits": 0,
+            "misses": 0,
+            "evictions": 0,
+            "rejected": 0,
+            "bypasses": 504,
+            "entries": 0,
+            "bytes": 0,
+            "projectionReplacements": 0
+          },
+          "on": {
+            "ms": 419.4,
+            "hits": 0,
+            "misses": 504,
+            "evictions": 504,
+            "rejected": 0,
+            "bypasses": 0,
+            "entries": 504,
+            "bytes": 355932,
+            "projectionReplacements": 0
+          }
+        },
+        "sameLengthEdit": {
+          "off": {
+            "ms": 449,
+            "hits": 0,
+            "misses": 0,
+            "evictions": 0,
+            "rejected": 0,
+            "bypasses": 504,
+            "entries": 0,
+            "bytes": 0,
+            "projectionReplacements": 1
+          },
+          "on": {
+            "ms": 359.6,
+            "hits": 503,
+            "misses": 1,
+            "evictions": 1,
+            "rejected": 0,
+            "bypasses": 0,
+            "entries": 504,
+            "bytes": 355932,
+            "projectionReplacements": 1
+          }
+        }
+      }
+    ]
+  },
+  "factImporter": {
+    "node": "v24.21.0",
+    "sha256": {
+      "control": {
+        "apps/server/pm/src/core-fact-importer.ts": "3816dd074a3f82ab7e72488ce99635d9bf2d019ddf67e1863e69975d250d1ae4",
+        "packages/pm-core/index.ts": "33d9e0168b11cdcfd345b0f92c3d567fb4e1a220d177f0884b3d5ee33d32e9c7",
+        "packages/pm-core/service-facts.ts": "20490085eb9825422de3e4a9756e19b05356a620e676a2d44644899aa5b7d13d",
+        "packages/pm-core/parse-cache.ts": "b8b891cc1bd95c3109f5935ef4380fffc9a269cef130062dad54d69b46ae3713"
+      },
+      "candidate": {
+        "apps/server/pm/src/core-fact-importer.ts": "b6c7ebb947945ce1ff1286464845a62d306ed4e35dd650d3e695496859f4099f",
+        "packages/pm-core/index.ts": "cd12b0293fc7626c6172799759aee0ff669266dcf9f5a6b99e21ce271797e6ef",
+        "packages/pm-core/service-facts.ts": "3cf9942ed2692021396995af0f9b958327e93363809fab531c4f95f178a3871b",
+        "packages/pm-core/parse-cache.ts": "b8b891cc1bd95c3109f5935ef4380fffc9a269cef130062dad54d69b46ae3713"
+      }
+    },
+    "protocol": "Measured wall time after pg_advisory_xact_lock query returns through COMMIT response. Each import uses two SQL transactions. Both use identical 504 short synthetic files and separate temporary PostgreSQL 16 schemas. No console output or API service in timed path.",
+    "trials": [
+      {
+        "first": "control",
+        "control": {
+          "elapsed": 663.2,
+          "firstLockMs": 4.8,
+          "secondLockMs": 539,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 115.8,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 528.9,
+            "hits": 0,
+            "misses": 504
+          }
+        },
+        "candidate": {
+          "elapsed": 228.2,
+          "firstLockMs": 5.6,
+          "secondLockMs": 100.1,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 116.8,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 90.4,
+            "hits": 504,
+            "misses": 0
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "elapsed": 206.2,
+          "firstLockMs": 4.9,
+          "secondLockMs": 102.4,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 94.8,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 90.9,
+            "hits": 504,
+            "misses": 0
+          }
+        },
+        "control": {
+          "elapsed": 631.4,
+          "firstLockMs": 4.7,
+          "secondLockMs": 529,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 94.2,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 519.7,
+            "hits": 0,
+            "misses": 504
+          }
+        }
+      },
+      {
+        "first": "control",
+        "control": {
+          "elapsed": 607.1,
+          "firstLockMs": 7,
+          "secondLockMs": 468.4,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 125.1,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 458.6,
+            "hits": 0,
+            "misses": 504
+          }
+        },
+        "candidate": {
+          "elapsed": 202.8,
+          "firstLockMs": 3.7,
+          "secondLockMs": 104.2,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 92,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 95.5,
+            "hits": 504,
+            "misses": 0
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "elapsed": 203,
+          "firstLockMs": 4.2,
+          "secondLockMs": 100.6,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 92,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 91.5,
+            "hits": 504,
+            "misses": 0
+          }
+        },
+        "control": {
+          "elapsed": 602.2,
+          "firstLockMs": 4.9,
+          "secondLockMs": 470.2,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 123.7,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 460.6,
+            "hits": 0,
+            "misses": 504
+          }
+        }
+      },
+      {
+        "first": "control",
+        "control": {
+          "elapsed": 579.1,
+          "firstLockMs": 4.2,
+          "secondLockMs": 459.1,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 112.3,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 449.2,
+            "hits": 0,
+            "misses": 504
+          }
+        },
+        "candidate": {
+          "elapsed": 224.7,
+          "firstLockMs": 4.9,
+          "secondLockMs": 106.2,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 95,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 93.6,
+            "hits": 504,
+            "misses": 0
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "elapsed": 203.5,
+          "firstLockMs": 4.2,
+          "secondLockMs": 100.4,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 95.8,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 89.4,
+            "hits": 504,
+            "misses": 0
+          }
+        },
+        "control": {
+          "elapsed": 531.8,
+          "firstLockMs": 3.9,
+          "secondLockMs": 435.1,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 89.8,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 426.4,
+            "hits": 0,
+            "misses": 504
+          }
+        }
+      },
+      {
+        "first": "control",
+        "control": {
+          "elapsed": 614.5,
+          "firstLockMs": 4.6,
+          "secondLockMs": 511.8,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 91.8,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 501.4,
+            "hits": 0,
+            "misses": 504
+          }
+        },
+        "candidate": {
+          "elapsed": 206.2,
+          "firstLockMs": 4,
+          "secondLockMs": 103.6,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 95.2,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 92.6,
+            "hits": 504,
+            "misses": 0
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "elapsed": 200.7,
+          "firstLockMs": 4.4,
+          "secondLockMs": 102.1,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 91.2,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 94.2,
+            "hits": 504,
+            "misses": 0
+          }
+        },
+        "control": {
+          "elapsed": 532.3,
+          "firstLockMs": 4.5,
+          "secondLockMs": 428.4,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 93.9,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 418.9,
+            "hits": 0,
+            "misses": 504
+          }
+        }
+      },
+      {
+        "first": "control",
+        "control": {
+          "elapsed": 615.4,
+          "firstLockMs": 4.7,
+          "secondLockMs": 492.4,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 114.9,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 483.6,
+            "hits": 0,
+            "misses": 504
+          }
+        },
+        "candidate": {
+          "elapsed": 280.1,
+          "firstLockMs": 7.1,
+          "secondLockMs": 129.2,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 139.4,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 116.4,
+            "hits": 504,
+            "misses": 0
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "elapsed": 251.6,
+          "firstLockMs": 4.9,
+          "secondLockMs": 125.6,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 117.9,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 116.5,
+            "hits": 504,
+            "misses": 0
+          }
+        },
+        "control": {
+          "elapsed": 565,
+          "firstLockMs": 4.4,
+          "secondLockMs": 465,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 89.8,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 456.5,
+            "hits": 0,
+            "misses": 504
+          }
+        }
+      },
+      {
+        "first": "control",
+        "control": {
+          "elapsed": 527.2,
+          "firstLockMs": 4.2,
+          "secondLockMs": 427.6,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 92.2,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 418.3,
+            "hits": 0,
+            "misses": 504
+          }
+        },
+        "candidate": {
+          "elapsed": 196.1,
+          "firstLockMs": 4,
+          "secondLockMs": 99.6,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 89.4,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 90.9,
+            "hits": 504,
+            "misses": 0
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "elapsed": 204.4,
+          "firstLockMs": 4.9,
+          "secondLockMs": 101.3,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 92.7,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 92.4,
+            "hits": 504,
+            "misses": 0
+          }
+        },
+        "control": {
+          "elapsed": 519.4,
+          "firstLockMs": 4.4,
+          "secondLockMs": 418.8,
+          "refresh": {
+            "reason": "refresh",
+            "ms": 92.9,
+            "hits": 504,
+            "misses": 0
+          },
+          "recovery": {
+            "reason": "fact-recovery",
+            "ms": 409.1,
+            "hits": 0,
+            "misses": 504
+          }
+        }
+      }
+    ],
+    "pg": "16.14",
+    "median": {
+      "elapsed": {
+        "control": 590.65,
+        "candidate": 205.3,
+        "reductionPct": 65.2
+      },
+      "firstLockMs": {
+        "control": 4.55,
+        "candidate": 4.65,
+        "reductionPct": -2.2
+      },
+      "secondLockMs": {
+        "control": 466.7,
+        "candidate": 102.25,
+        "reductionPct": 78.1
+      }
+    }
+  }
+}

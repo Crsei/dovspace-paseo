@@ -1,0 +1,1580 @@
+{
+  "browser": "138.0.7204.92",
+  "scope": "Supplemental long-animation-frame observer on the host document. Paired synthetic PM page to tasks, three trials each width. Observation ends about 750 ms after layout. Values are ms. FrameRequestCallback may include timing probes. Forced layout is part of script duration.",
+  "before": {
+    "index": "23347b718216652700a4d26340ffe20276fca6ee5d5b76c21feef524c5504c57",
+    "core": "2f65482898d37bd215cfa9054b97931e293ac9a412ea26f5e29d20cc7a94580c",
+    "routes": "466fee18f4e1e7932a2db927d4dc1765292471697fe80dd087c0adc73928b810",
+    "scripts": 4,
+    "bytes": 3026371
+  },
+  "after": {
+    "index": "ff785ef67a88906e5942fbe9f470e224ede2ff8b8ed29835619e498c23537059",
+    "core": "cd12b0293fc7626c6172799759aee0ff669266dcf9f5a6b99e21ce271797e6ef",
+    "routes": "5915091e6f30f4e842293f68d8d728351c7dc6c1d9e9b4625b88988e175d2a0b",
+    "scripts": 4,
+    "bytes": 3033314
+  },
+  "samples": [
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 1,
+      "layout": 822,
+      "visible": 878,
+      "longTaskMs": 134,
+      "mainRuntimeCallback": {
+        "ms": 134,
+        "forcedLayout": 66,
+        "kind": "event-listener",
+        "invoker": "MessagePort.onmessage",
+        "module": "pm-runtime"
+      },
+      "events": [
+        {
+          "start": 628,
+          "ms": 187,
+          "block": 126,
+          "styleAfter": 184,
+          "afterLayoutStart": 3,
+          "frameScripts": [
+            {
+              "ms": 134,
+              "forcedLayout": 66,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            },
+            {
+              "ms": 38,
+              "forcedLayout": 37,
+              "kind": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "module": "browser"
+            },
+            {
+              "ms": 5,
+              "forcedLayout": 0,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            }
+          ]
+        },
+        {
+          "start": 1010,
+          "ms": 55,
+          "block": 0,
+          "styleAfter": 22,
+          "afterLayoutStart": 33,
+          "frameScripts": []
+        },
+        {
+          "start": 1155,
+          "ms": 81,
+          "block": 27,
+          "styleAfter": 37,
+          "afterLayoutStart": 44,
+          "frameScripts": [
+            {
+              "ms": 32,
+              "forcedLayout": 0,
+              "kind": "user-callback",
+              "invoker": "TimerHandler:setTimeout",
+              "module": "pm-runtime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 1,
+      "layout": 477,
+      "visible": 553,
+      "longTaskMs": 240,
+      "mainRuntimeCallback": {
+        "ms": 186,
+        "forcedLayout": 45,
+        "kind": "event-listener",
+        "invoker": "MessagePort.onmessage",
+        "module": "pm-runtime"
+      },
+      "events": [
+        {
+          "start": 227,
+          "ms": 235,
+          "block": 183,
+          "styleAfter": 230,
+          "afterLayoutStart": 5,
+          "frameScripts": [
+            {
+              "ms": 186,
+              "forcedLayout": 45,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            },
+            {
+              "ms": 41,
+              "forcedLayout": 40,
+              "kind": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "module": "browser"
+            }
+          ]
+        },
+        {
+          "start": 598,
+          "ms": 100,
+          "block": 35,
+          "styleAfter": 51,
+          "afterLayoutStart": 49,
+          "frameScripts": [
+            {
+              "ms": 35,
+              "forcedLayout": 0,
+              "kind": "user-callback",
+              "invoker": "TimerHandler:setTimeout",
+              "module": "pm-runtime"
+            }
+          ]
+        },
+        {
+          "start": 709,
+          "ms": 113,
+          "block": 25,
+          "styleAfter": 107,
+          "afterLayoutStart": 6,
+          "frameScripts": []
+        },
+        {
+          "start": 964,
+          "ms": 55,
+          "block": 0,
+          "styleAfter": 11,
+          "afterLayoutStart": 44,
+          "frameScripts": []
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 2,
+      "layout": 481,
+      "visible": 549,
+      "longTaskMs": 260,
+      "mainRuntimeCallback": {
+        "ms": 210,
+        "forcedLayout": 42,
+        "kind": "event-listener",
+        "invoker": "MessagePort.onmessage",
+        "module": "pm-runtime"
+      },
+      "events": [
+        {
+          "start": 200,
+          "ms": 265,
+          "block": 204,
+          "styleAfter": 261,
+          "afterLayoutStart": 4,
+          "frameScripts": [
+            {
+              "ms": 210,
+              "forcedLayout": 42,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            },
+            {
+              "ms": 38,
+              "forcedLayout": 37,
+              "kind": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "module": "browser"
+            }
+          ]
+        },
+        {
+          "start": 606,
+          "ms": 87,
+          "block": 33,
+          "styleAfter": 40,
+          "afterLayoutStart": 48,
+          "frameScripts": [
+            {
+              "ms": 34,
+              "forcedLayout": 0,
+              "kind": "user-callback",
+              "invoker": "TimerHandler:setTimeout",
+              "module": "pm-runtime"
+            }
+          ]
+        },
+        {
+          "start": 701,
+          "ms": 56,
+          "block": 0,
+          "styleAfter": 53,
+          "afterLayoutStart": 3,
+          "frameScripts": []
+        },
+        {
+          "start": 971,
+          "ms": 65,
+          "block": 5,
+          "styleAfter": 10,
+          "afterLayoutStart": 55,
+          "frameScripts": []
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 2,
+      "layout": 811,
+      "visible": 865,
+      "longTaskMs": 128,
+      "mainRuntimeCallback": {
+        "ms": 128,
+        "forcedLayout": 61,
+        "kind": "event-listener",
+        "invoker": "MessagePort.onmessage",
+        "module": "pm-runtime"
+      },
+      "events": [
+        {
+          "start": 615,
+          "ms": 187,
+          "block": 121,
+          "styleAfter": 183,
+          "afterLayoutStart": 4,
+          "frameScripts": [
+            {
+              "ms": 128,
+              "forcedLayout": 61,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            },
+            {
+              "ms": 38,
+              "forcedLayout": 37,
+              "kind": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "module": "browser"
+            },
+            {
+              "ms": 5,
+              "forcedLayout": 0,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            },
+            {
+              "ms": 5,
+              "forcedLayout": 0,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            }
+          ]
+        },
+        {
+          "start": 1010,
+          "ms": 53,
+          "block": 0,
+          "styleAfter": 13,
+          "afterLayoutStart": 40,
+          "frameScripts": []
+        },
+        {
+          "start": 1066,
+          "ms": 63,
+          "block": 0,
+          "styleAfter": 26,
+          "afterLayoutStart": 38,
+          "frameScripts": []
+        },
+        {
+          "start": 1132,
+          "ms": 107,
+          "block": 38,
+          "styleAfter": 58,
+          "afterLayoutStart": 50,
+          "frameScripts": [
+            {
+              "ms": 37,
+              "forcedLayout": 0,
+              "kind": "user-callback",
+              "invoker": "TimerHandler:setTimeout",
+              "module": "pm-runtime"
+            }
+          ]
+        },
+        {
+          "start": 1247,
+          "ms": 86,
+          "block": 0,
+          "styleAfter": 43,
+          "afterLayoutStart": 42,
+          "frameScripts": []
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 3,
+      "layout": 791,
+      "visible": 856,
+      "longTaskMs": 128,
+      "mainRuntimeCallback": {
+        "ms": 127,
+        "forcedLayout": 62,
+        "kind": "event-listener",
+        "invoker": "MessagePort.onmessage",
+        "module": "pm-runtime"
+      },
+      "events": [
+        {
+          "start": 479,
+          "ms": 58,
+          "block": 0,
+          "styleAfter": 58,
+          "afterLayoutStart": 0,
+          "frameScripts": [
+            {
+              "ms": 47,
+              "forcedLayout": 0,
+              "kind": "module-script",
+              "invoker": "resource",
+              "module": "page"
+            }
+          ]
+        },
+        {
+          "start": 792,
+          "ms": 51,
+          "block": 0,
+          "styleAfter": 51,
+          "afterLayoutStart": 0,
+          "frameScripts": []
+        },
+        {
+          "start": 606,
+          "ms": 177,
+          "block": 121,
+          "styleAfter": 173,
+          "afterLayoutStart": 4,
+          "frameScripts": [
+            {
+              "ms": 127,
+              "forcedLayout": 62,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            },
+            {
+              "ms": 38,
+              "forcedLayout": 37,
+              "kind": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "module": "browser"
+            }
+          ]
+        },
+        {
+          "start": 992,
+          "ms": 66,
+          "block": 0,
+          "styleAfter": 27,
+          "afterLayoutStart": 39,
+          "frameScripts": []
+        },
+        {
+          "start": 1061,
+          "ms": 55,
+          "block": 0,
+          "styleAfter": 19,
+          "afterLayoutStart": 36,
+          "frameScripts": []
+        },
+        {
+          "start": 1119,
+          "ms": 110,
+          "block": 39,
+          "styleAfter": 59,
+          "afterLayoutStart": 50,
+          "frameScripts": [
+            {
+              "ms": 37,
+              "forcedLayout": 0,
+              "kind": "user-callback",
+              "invoker": "TimerHandler:setTimeout",
+              "module": "pm-runtime"
+            }
+          ]
+        },
+        {
+          "start": 1237,
+          "ms": 80,
+          "block": 0,
+          "styleAfter": 37,
+          "afterLayoutStart": 43,
+          "frameScripts": []
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 3,
+      "layout": 495,
+      "visible": 573,
+      "longTaskMs": 216,
+      "mainRuntimeCallback": {
+        "ms": 216,
+        "forcedLayout": 43,
+        "kind": "event-listener",
+        "invoker": "MessagePort.onmessage",
+        "module": "pm-runtime"
+      },
+      "events": [
+        {
+          "start": 208,
+          "ms": 270,
+          "block": 209,
+          "styleAfter": 265,
+          "afterLayoutStart": 4,
+          "frameScripts": [
+            {
+              "ms": 216,
+              "forcedLayout": 43,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            },
+            {
+              "ms": 38,
+              "forcedLayout": 37,
+              "kind": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "module": "browser"
+            }
+          ]
+        },
+        {
+          "start": 524,
+          "ms": 51,
+          "block": 0,
+          "styleAfter": 49,
+          "afterLayoutStart": 2,
+          "frameScripts": [
+            {
+              "ms": 34,
+              "forcedLayout": 34,
+              "kind": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "module": "browser"
+            }
+          ]
+        },
+        {
+          "start": 594,
+          "ms": 87,
+          "block": 34,
+          "styleAfter": 39,
+          "afterLayoutStart": 47,
+          "frameScripts": [
+            {
+              "ms": 36,
+              "forcedLayout": 0,
+              "kind": "user-callback",
+              "invoker": "TimerHandler:setTimeout",
+              "module": "pm-runtime"
+            }
+          ]
+        },
+        {
+          "start": 688,
+          "ms": 63,
+          "block": 0,
+          "styleAfter": 61,
+          "afterLayoutStart": 2,
+          "frameScripts": []
+        },
+        {
+          "start": 751,
+          "ms": 75,
+          "block": 25,
+          "styleAfter": 72,
+          "afterLayoutStart": 3,
+          "frameScripts": []
+        },
+        {
+          "start": 994,
+          "ms": 50,
+          "block": 0,
+          "styleAfter": 10,
+          "afterLayoutStart": 40,
+          "frameScripts": []
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 1,
+      "layout": 837,
+      "visible": 860,
+      "longTaskMs": 124,
+      "mainRuntimeCallback": {
+        "ms": 124,
+        "forcedLayout": 58,
+        "kind": "event-listener",
+        "invoker": "MessagePort.onmessage",
+        "module": "pm-runtime"
+      },
+      "events": [
+        {
+          "start": 661,
+          "ms": 163,
+          "block": 111,
+          "styleAfter": 160,
+          "afterLayoutStart": 3,
+          "frameScripts": [
+            {
+              "ms": 124,
+              "forcedLayout": 58,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            },
+            {
+              "ms": 33,
+              "forcedLayout": 33,
+              "kind": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "module": "browser"
+            }
+          ]
+        },
+        {
+          "start": 1165,
+          "ms": 89,
+          "block": 29,
+          "styleAfter": 45,
+          "afterLayoutStart": 44,
+          "frameScripts": [
+            {
+              "ms": 34,
+              "forcedLayout": 0,
+              "kind": "user-callback",
+              "invoker": "TimerHandler:setTimeout",
+              "module": "pm-runtime"
+            }
+          ]
+        },
+        {
+          "start": 1315,
+          "ms": 52,
+          "block": 0,
+          "styleAfter": 11,
+          "afterLayoutStart": 41,
+          "frameScripts": []
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 1,
+      "layout": 474,
+      "visible": 488,
+      "longTaskMs": 267,
+      "mainRuntimeCallback": {
+        "ms": 193,
+        "forcedLayout": 51,
+        "kind": "event-listener",
+        "invoker": "MessagePort.onmessage",
+        "module": "pm-runtime"
+      },
+      "events": [
+        {
+          "start": 195,
+          "ms": 266,
+          "block": 211,
+          "styleAfter": 263,
+          "afterLayoutStart": 4,
+          "frameScripts": [
+            {
+              "ms": 193,
+              "forcedLayout": 51,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            },
+            {
+              "ms": 62,
+              "forcedLayout": 37,
+              "kind": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "module": "browser"
+            }
+          ]
+        },
+        {
+          "start": 488,
+          "ms": 58,
+          "block": 0,
+          "styleAfter": 16,
+          "afterLayoutStart": 42,
+          "frameScripts": [
+            {
+              "ms": 7,
+              "forcedLayout": 0,
+              "kind": "user-callback",
+              "invoker": "TimerHandler:setTimeout",
+              "module": "pm-runtime"
+            }
+          ]
+        },
+        {
+          "start": 552,
+          "ms": 82,
+          "block": 32,
+          "styleAfter": 37,
+          "afterLayoutStart": 46,
+          "frameScripts": [
+            {
+              "ms": 35,
+              "forcedLayout": 0,
+              "kind": "user-callback",
+              "invoker": "TimerHandler:setTimeout",
+              "module": "pm-runtime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 2,
+      "layout": 462,
+      "visible": 516,
+      "longTaskMs": 204,
+      "mainRuntimeCallback": {
+        "ms": 204,
+        "forcedLayout": 39,
+        "kind": "event-listener",
+        "invoker": "MessagePort.onmessage",
+        "module": "pm-runtime"
+      },
+      "events": [
+        {
+          "start": 192,
+          "ms": 255,
+          "block": 193,
+          "styleAfter": 252,
+          "afterLayoutStart": 2,
+          "frameScripts": [
+            {
+              "ms": 204,
+              "forcedLayout": 39,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            },
+            {
+              "ms": 35,
+              "forcedLayout": 35,
+              "kind": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "module": "browser"
+            }
+          ]
+        },
+        {
+          "start": 551,
+          "ms": 65,
+          "block": 14,
+          "styleAfter": 31,
+          "afterLayoutStart": 34,
+          "frameScripts": [
+            {
+              "ms": 30,
+              "forcedLayout": 0,
+              "kind": "user-callback",
+              "invoker": "TimerHandler:setTimeout",
+              "module": "pm-runtime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 2,
+      "layout": 845,
+      "visible": 853,
+      "longTaskMs": 177,
+      "mainRuntimeCallback": {
+        "ms": 125,
+        "forcedLayout": 59,
+        "kind": "event-listener",
+        "invoker": "MessagePort.onmessage",
+        "module": "pm-runtime"
+      },
+      "events": [
+        {
+          "start": 510,
+          "ms": 55,
+          "block": 3,
+          "styleAfter": 55,
+          "afterLayoutStart": 0,
+          "frameScripts": [
+            {
+              "ms": 51,
+              "forcedLayout": 0,
+              "kind": "module-script",
+              "invoker": "resource",
+              "module": "page"
+            }
+          ]
+        },
+        {
+          "start": 653,
+          "ms": 180,
+          "block": 113,
+          "styleAfter": 177,
+          "afterLayoutStart": 3,
+          "frameScripts": [
+            {
+              "ms": 125,
+              "forcedLayout": 59,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            },
+            {
+              "ms": 35,
+              "forcedLayout": 34,
+              "kind": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "module": "browser"
+            },
+            {
+              "ms": 5,
+              "forcedLayout": 0,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            },
+            {
+              "ms": 5,
+              "forcedLayout": 0,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            }
+          ]
+        },
+        {
+          "start": 1140,
+          "ms": 84,
+          "block": 30,
+          "styleAfter": 40,
+          "afterLayoutStart": 44,
+          "frameScripts": [
+            {
+              "ms": 36,
+              "forcedLayout": 0,
+              "kind": "user-callback",
+              "invoker": "TimerHandler:setTimeout",
+              "module": "pm-runtime"
+            }
+          ]
+        },
+        {
+          "start": 1307,
+          "ms": 52,
+          "block": 0,
+          "styleAfter": 11,
+          "afterLayoutStart": 41,
+          "frameScripts": []
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 3,
+      "layout": 824,
+      "visible": 846,
+      "longTaskMs": 129,
+      "mainRuntimeCallback": {
+        "ms": 128,
+        "forcedLayout": 61,
+        "kind": "event-listener",
+        "invoker": "MessagePort.onmessage",
+        "module": "pm-runtime"
+      },
+      "events": [
+        {
+          "start": 652,
+          "ms": 161,
+          "block": 110,
+          "styleAfter": 159,
+          "afterLayoutStart": 2,
+          "frameScripts": [
+            {
+              "ms": 128,
+              "forcedLayout": 61,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            },
+            {
+              "ms": 28,
+              "forcedLayout": 28,
+              "kind": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "module": "browser"
+            }
+          ]
+        },
+        {
+          "start": 1167,
+          "ms": 68,
+          "block": 14,
+          "styleAfter": 33,
+          "afterLayoutStart": 35,
+          "frameScripts": [
+            {
+              "ms": 28,
+              "forcedLayout": 0,
+              "kind": "user-callback",
+              "invoker": "TimerHandler:setTimeout",
+              "module": "pm-runtime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 3,
+      "layout": 471,
+      "visible": 490,
+      "longTaskMs": 214,
+      "mainRuntimeCallback": {
+        "ms": 214,
+        "forcedLayout": 38,
+        "kind": "event-listener",
+        "invoker": "MessagePort.onmessage",
+        "module": "pm-runtime"
+      },
+      "events": [
+        {
+          "start": 201,
+          "ms": 255,
+          "block": 199,
+          "styleAfter": 253,
+          "afterLayoutStart": 2,
+          "frameScripts": [
+            {
+              "ms": 214,
+              "forcedLayout": 38,
+              "kind": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "module": "pm-runtime"
+            },
+            {
+              "ms": 32,
+              "forcedLayout": 32,
+              "kind": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "module": "browser"
+            }
+          ]
+        },
+        {
+          "start": 600,
+          "ms": 91,
+          "block": 34,
+          "styleAfter": 44,
+          "afterLayoutStart": 47,
+          "frameScripts": [
+            {
+              "ms": 36,
+              "forcedLayout": 0,
+              "kind": "user-callback",
+              "invoker": "TimerHandler:setTimeout",
+              "module": "pm-runtime"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "initialSearch390": {
+    "scope": "Recorded within each of the 36 search inputs in each embedded 390px version on the 108-project benchmark. Endpoints exclude origin, project, and workspace.",
+    "events": [
+      {
+        "side": "A",
+        "round": 1,
+        "inputNumber": 1,
+        "ms": 36,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 1,
+        "inputNumber": 2,
+        "ms": 22,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 1,
+        "inputNumber": 3,
+        "ms": 53,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 1,
+        "inputNumber": 4,
+        "ms": 54,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 1,
+        "inputNumber": 5,
+        "ms": 23,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 1,
+        "inputNumber": 6,
+        "ms": 54,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 1,
+        "inputNumber": 1,
+        "ms": 79,
+        "overlappingLongTasksMs": [60],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 1,
+        "inputNumber": 2,
+        "ms": 22,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 1,
+        "inputNumber": 3,
+        "ms": 83,
+        "overlappingLongTasksMs": [66],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 1,
+        "inputNumber": 4,
+        "ms": 62,
+        "overlappingLongTasksMs": [57],
+        "apiCompletions": ["extras"],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 1,
+        "inputNumber": 5,
+        "ms": 21,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 1,
+        "inputNumber": 6,
+        "ms": 45,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 2,
+        "inputNumber": 1,
+        "ms": 55,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": ["extras"],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 2,
+        "inputNumber": 2,
+        "ms": 29,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 2,
+        "inputNumber": 3,
+        "ms": 54,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 2,
+        "inputNumber": 4,
+        "ms": 55,
+        "overlappingLongTasksMs": [50],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 2,
+        "inputNumber": 5,
+        "ms": 22,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 2,
+        "inputNumber": 6,
+        "ms": 55,
+        "overlappingLongTasksMs": [50],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 2,
+        "inputNumber": 1,
+        "ms": 36,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 2,
+        "inputNumber": 2,
+        "ms": 24,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 2,
+        "inputNumber": 3,
+        "ms": 63,
+        "overlappingLongTasksMs": [51],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 2,
+        "inputNumber": 4,
+        "ms": 63,
+        "overlappingLongTasksMs": [57],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 2,
+        "inputNumber": 5,
+        "ms": 19,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 2,
+        "inputNumber": 6,
+        "ms": 58,
+        "overlappingLongTasksMs": [53],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 3,
+        "inputNumber": 1,
+        "ms": 38,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 3,
+        "inputNumber": 2,
+        "ms": 24,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 3,
+        "inputNumber": 3,
+        "ms": 60,
+        "overlappingLongTasksMs": [53],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 3,
+        "inputNumber": 4,
+        "ms": 65,
+        "overlappingLongTasksMs": [59],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 3,
+        "inputNumber": 5,
+        "ms": 22,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 3,
+        "inputNumber": 6,
+        "ms": 45,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 3,
+        "inputNumber": 1,
+        "ms": 54,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 3,
+        "inputNumber": 2,
+        "ms": 24,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 3,
+        "inputNumber": 3,
+        "ms": 54,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 3,
+        "inputNumber": 4,
+        "ms": 57,
+        "overlappingLongTasksMs": [52],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 3,
+        "inputNumber": 5,
+        "ms": 18,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 3,
+        "inputNumber": 6,
+        "ms": 56,
+        "overlappingLongTasksMs": [51],
+        "apiCompletions": ["directory", "settings"],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 4,
+        "inputNumber": 1,
+        "ms": 45,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 4,
+        "inputNumber": 2,
+        "ms": 25,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 4,
+        "inputNumber": 3,
+        "ms": 44,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 4,
+        "inputNumber": 4,
+        "ms": 45,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 4,
+        "inputNumber": 5,
+        "ms": 25,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 4,
+        "inputNumber": 6,
+        "ms": 79,
+        "overlappingLongTasksMs": [73],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 4,
+        "inputNumber": 1,
+        "ms": 36,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 4,
+        "inputNumber": 2,
+        "ms": 24,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 4,
+        "inputNumber": 3,
+        "ms": 54,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 4,
+        "inputNumber": 4,
+        "ms": 54,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 4,
+        "inputNumber": 5,
+        "ms": 24,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 4,
+        "inputNumber": 6,
+        "ms": 55,
+        "overlappingLongTasksMs": [50],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 5,
+        "inputNumber": 1,
+        "ms": 36,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 5,
+        "inputNumber": 2,
+        "ms": 27,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 5,
+        "inputNumber": 3,
+        "ms": 53,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 5,
+        "inputNumber": 4,
+        "ms": 63,
+        "overlappingLongTasksMs": [52],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 5,
+        "inputNumber": 5,
+        "ms": 23,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 5,
+        "inputNumber": 6,
+        "ms": 52,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 5,
+        "inputNumber": 1,
+        "ms": 62,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": ["extras"],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 5,
+        "inputNumber": 2,
+        "ms": 17,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 5,
+        "inputNumber": 3,
+        "ms": 52,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 5,
+        "inputNumber": 4,
+        "ms": 57,
+        "overlappingLongTasksMs": [51],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 5,
+        "inputNumber": 5,
+        "ms": 23,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 5,
+        "inputNumber": 6,
+        "ms": 57,
+        "overlappingLongTasksMs": [53],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 6,
+        "inputNumber": 1,
+        "ms": 48,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 6,
+        "inputNumber": 2,
+        "ms": 23,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 6,
+        "inputNumber": 3,
+        "ms": 47,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 6,
+        "inputNumber": 4,
+        "ms": 61,
+        "overlappingLongTasksMs": [57],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 6,
+        "inputNumber": 5,
+        "ms": 24,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "B",
+        "round": 6,
+        "inputNumber": 6,
+        "ms": 55,
+        "overlappingLongTasksMs": [51],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 6,
+        "inputNumber": 1,
+        "ms": 37,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 6,
+        "inputNumber": 2,
+        "ms": 29,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 6,
+        "inputNumber": 3,
+        "ms": 57,
+        "overlappingLongTasksMs": [50],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 6,
+        "inputNumber": 4,
+        "ms": 57,
+        "overlappingLongTasksMs": [53],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 6,
+        "inputNumber": 5,
+        "ms": 29,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      },
+      {
+        "side": "A",
+        "round": 6,
+        "inputNumber": 6,
+        "ms": 52,
+        "overlappingLongTasksMs": [],
+        "apiCompletions": [],
+        "commits": 2
+      }
+    ]
+  }
+}

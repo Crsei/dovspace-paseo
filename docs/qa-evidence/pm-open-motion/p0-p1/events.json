@@ -1,0 +1,1153 @@
+{
+  "stream": {
+    "browser": "138.0.7204.92",
+    "scenarios": [
+      {
+        "name": "prior-e",
+        "cases": [
+          {
+            "title": "favorite command",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "favorite event",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "mixed personal events",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "unknown",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "checkpoint spanning hidden records",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "410",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "native reconnect",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          }
+        ],
+        "summaryReopenReads": 1,
+        "subscriptions": [1, 1]
+      },
+      {
+        "name": "prior-p",
+        "cases": [
+          {
+            "title": "favorite command",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "favorite event",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "mixed personal events",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "unknown",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "checkpoint spanning hidden records",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "410",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "native reconnect",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          }
+        ],
+        "summaryReopenReads": 1,
+        "subscriptions": [1, 1]
+      },
+      {
+        "name": "e46",
+        "cases": [
+          {
+            "title": "favorite command",
+            "keys": ["changes", "extras"]
+          },
+          {
+            "title": "favorite event",
+            "keys": ["changes", "extras"]
+          },
+          {
+            "title": "mixed personal events",
+            "keys": ["changes", "inbox", "members", "time"]
+          },
+          {
+            "title": "unknown",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "checkpoint spanning hidden records",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "410",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "native reconnect",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          }
+        ],
+        "summaryReopenReads": 0,
+        "subscriptions": [1, 1]
+      },
+      {
+        "name": "p46",
+        "cases": [
+          {
+            "title": "favorite command",
+            "keys": ["changes", "extras"]
+          },
+          {
+            "title": "favorite event",
+            "keys": ["changes", "extras"]
+          },
+          {
+            "title": "mixed personal events",
+            "keys": ["changes", "inbox", "members", "time"]
+          },
+          {
+            "title": "unknown",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "checkpoint spanning hidden records",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "410",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          },
+          {
+            "title": "native reconnect",
+            "keys": [
+              "changes",
+              "core",
+              "extras",
+              "inbox",
+              "members",
+              "portfolio",
+              "projects",
+              "summary",
+              "time"
+            ]
+          }
+        ],
+        "summaryReopenReads": 0,
+        "subscriptions": [1, 1]
+      }
+    ]
+  },
+  "visibility": {
+    "browser": "138.0.7204.92",
+    "method": "React services in Chrome, simulated visibility, stubbed API, wall clock 60s",
+    "scenarios": [
+      {
+        "name": "p46",
+        "ms": 60100,
+        "before": {
+          "workspaces": 1,
+          "time": 2,
+          "heartbeats": 1,
+          "members": 1,
+          "inbox": 1,
+          "renders": 12
+        },
+        "after": {
+          "workspaces": 1,
+          "time": 2,
+          "heartbeats": 1,
+          "members": 1,
+          "inbox": 1,
+          "renders": 13
+        },
+        "delta": {
+          "workspaces": 0,
+          "time": 0,
+          "heartbeats": 0,
+          "members": 0,
+          "inbox": 0,
+          "renders": 1
+        },
+        "intervals": {},
+        "observed": [
+          {
+            "ms": 29871,
+            "inboxStale": true,
+            "memberStale": true
+          }
+        ],
+        "connections": [0, 0],
+        "final": [1, 1]
+      },
+      {
+        "name": "prior-e",
+        "ms": 60101,
+        "before": {
+          "workspaces": 1,
+          "time": 2,
+          "heartbeats": 1,
+          "members": 1,
+          "inbox": 1,
+          "renders": 13
+        },
+        "after": {
+          "workspaces": 1,
+          "time": 4,
+          "heartbeats": 1,
+          "members": 1,
+          "inbox": 1,
+          "renders": 76
+        },
+        "delta": {
+          "workspaces": 0,
+          "time": 2,
+          "heartbeats": 0,
+          "members": 0,
+          "inbox": 0,
+          "renders": 63
+        },
+        "intervals": {
+          "1000": 60,
+          "25000": 2,
+          "30000": 8
+        },
+        "observed": [
+          {
+            "ms": 107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 1107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 2107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 3107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 4107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 5107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 6107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 7107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 8107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 9107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 10107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 11107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 12107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 13107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 14107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 15107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 16107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 17107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 18107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 19107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 20107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 21107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 22107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 23107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 24107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 25107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 26107,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 27101,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 27107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 27108,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 28107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 29107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 30107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 31107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 32107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 33107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 34107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 35107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 36107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 37107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 38107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 39107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 40107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 41107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 42107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 43107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 44107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 45107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 46107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 47107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 48107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 49107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 50107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 51107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 52107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 53107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 54107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 55107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 56107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 57101,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 57107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 58107,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 59107,
+            "inboxStale": true,
+            "memberStale": true
+          }
+        ],
+        "connections": [0, 0],
+        "final": [1, 1]
+      },
+      {
+        "name": "e46",
+        "ms": 60100,
+        "before": {
+          "workspaces": 1,
+          "time": 2,
+          "heartbeats": 1,
+          "members": 1,
+          "inbox": 1,
+          "renders": 11
+        },
+        "after": {
+          "workspaces": 1,
+          "time": 2,
+          "heartbeats": 1,
+          "members": 1,
+          "inbox": 1,
+          "renders": 12
+        },
+        "delta": {
+          "workspaces": 0,
+          "time": 0,
+          "heartbeats": 0,
+          "members": 0,
+          "inbox": 0,
+          "renders": 1
+        },
+        "intervals": {},
+        "observed": [
+          {
+            "ms": 28988,
+            "inboxStale": true,
+            "memberStale": true
+          }
+        ],
+        "connections": [0, 0],
+        "final": [1, 1]
+      },
+      {
+        "name": "prior-p",
+        "ms": 60100,
+        "before": {
+          "workspaces": 1,
+          "time": 2,
+          "heartbeats": 1,
+          "members": 1,
+          "inbox": 1,
+          "renders": 13
+        },
+        "after": {
+          "workspaces": 1,
+          "time": 4,
+          "heartbeats": 1,
+          "members": 1,
+          "inbox": 1,
+          "renders": 76
+        },
+        "delta": {
+          "workspaces": 0,
+          "time": 2,
+          "heartbeats": 0,
+          "members": 0,
+          "inbox": 0,
+          "renders": 63
+        },
+        "intervals": {
+          "1000": 60,
+          "25000": 2,
+          "30000": 8
+        },
+        "observed": [
+          {
+            "ms": 965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 1966,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 2965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 3966,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 4965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 5966,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 6966,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 7966,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 8965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 9966,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 10965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 11966,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 12965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 13965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 14965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 15965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 16965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 17966,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 18965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 19966,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 20966,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 21965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 22965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 23966,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 24965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 25965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 26965,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 27960,
+            "inboxStale": false,
+            "memberStale": false
+          },
+          {
+            "ms": 27965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 27966,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 28966,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 29965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 30965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 31966,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 32966,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 33965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 34966,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 35966,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 36966,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 37965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 38966,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 39965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 40965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 41965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 42965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 43965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 44966,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 45965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 46966,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 47965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 48965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 49966,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 50966,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 51965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 52965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 53965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 54965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 55965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 56965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 57959,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 57965,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 58966,
+            "inboxStale": true,
+            "memberStale": true
+          },
+          {
+            "ms": 59966,
+            "inboxStale": true,
+            "memberStale": true
+          }
+        ],
+        "connections": [0, 0],
+        "final": [1, 1]
+      }
+    ]
+  }
+}

@@ -1,0 +1,3394 @@
+{
+  "index": "7b595479e8357cc742319f30c740eb5f44688492e7925101d70cb6c8153e13f7",
+  "runs": [
+    {
+      "events": [
+        ["animationstart", "row", 1731],
+        ["animationstart", "page", 1732],
+        ["animationend", "row", 1826],
+        ["animationend", "page", 1957]
+      ],
+      "long": [
+        [318, 340],
+        [705, 58],
+        [1180, 192],
+        [1375, 97],
+        [1555, 80]
+      ],
+      "gaps": [
+        [0, 149],
+        [315, 658],
+        [1178, 1375],
+        [1375, 1498],
+        [1498, 1635]
+      ],
+      "ready": 1375,
+      "ink": 1733,
+      "settled": 1763,
+      "firstTag": 1375,
+      "marks": [
+        {
+          "group": "js",
+          "start": 68,
+          "first": 77,
+          "end": 133,
+          "duration": 65
+        },
+        {
+          "group": "js",
+          "start": 68,
+          "first": 80,
+          "end": 88,
+          "duration": 20
+        },
+        {
+          "group": "js",
+          "start": 68,
+          "first": 82,
+          "end": 227,
+          "duration": 159
+        },
+        {
+          "group": "js",
+          "start": 68,
+          "first": 84,
+          "end": 146,
+          "duration": 77
+        },
+        {
+          "group": "federation",
+          "start": 696,
+          "first": 710,
+          "end": 713,
+          "duration": 17
+        },
+        {
+          "group": "capabilities",
+          "start": 699,
+          "first": 714,
+          "end": 717,
+          "duration": 18
+        },
+        {
+          "group": "me",
+          "start": 700,
+          "first": 719,
+          "end": 721,
+          "duration": 21
+        },
+        {
+          "group": "js",
+          "start": 854,
+          "first": 863,
+          "end": 921,
+          "duration": 68
+        },
+        {
+          "group": "js",
+          "start": 854,
+          "first": 870,
+          "end": 877,
+          "duration": 23
+        },
+        {
+          "group": "js",
+          "start": 855,
+          "first": 873,
+          "end": 900,
+          "duration": 44
+        },
+        {
+          "group": "js",
+          "start": 857,
+          "first": 948,
+          "end": 978,
+          "duration": 121
+        },
+        {
+          "group": "js",
+          "start": 859,
+          "first": 951,
+          "end": 1019,
+          "duration": 161
+        },
+        {
+          "group": "js",
+          "start": 859,
+          "first": 949,
+          "end": 995,
+          "duration": 136
+        },
+        {
+          "group": "js",
+          "start": 861,
+          "first": 946,
+          "end": 958,
+          "duration": 97
+        },
+        {
+          "group": "js",
+          "start": 863,
+          "first": 976,
+          "end": 1023,
+          "duration": 161
+        },
+        {
+          "group": "workspaces",
+          "start": 865,
+          "first": 1045,
+          "end": 1048,
+          "duration": 182
+        },
+        {
+          "group": "settings",
+          "start": 1059,
+          "first": 1077,
+          "end": 1080,
+          "duration": 21
+        },
+        {
+          "group": "workspace",
+          "start": 1111,
+          "first": 1157,
+          "end": 1161,
+          "duration": 50
+        },
+        {
+          "group": "personal",
+          "start": 1113,
+          "first": 1279,
+          "end": 1281,
+          "duration": 168
+        },
+        {
+          "group": "entities",
+          "start": 1115,
+          "first": 1204,
+          "end": 1207,
+          "duration": 91
+        },
+        {
+          "group": "extras",
+          "start": 1116,
+          "first": 1425,
+          "end": 1427,
+          "duration": 310
+        },
+        {
+          "group": "workspaces",
+          "start": 1152,
+          "first": 1270,
+          "end": 1272,
+          "duration": 120
+        },
+        {
+          "group": "product-changes",
+          "start": 1256,
+          "first": 1366,
+          "end": 1369,
+          "duration": 113
+        },
+        {
+          "group": "product-changes",
+          "start": 1257,
+          "first": 1459,
+          "end": 1462,
+          "duration": 204
+        },
+        {
+          "group": "product-changes",
+          "start": 1259,
+          "first": 1486,
+          "end": 1488,
+          "duration": 229
+        },
+        {
+          "group": "product-changes",
+          "start": 1260,
+          "first": 1514,
+          "end": 1516,
+          "duration": 256
+        },
+        {
+          "group": "product-changes",
+          "start": 1262,
+          "first": 1546,
+          "end": 1549,
+          "duration": 287
+        },
+        {
+          "group": "product-changes",
+          "start": 1263,
+          "first": 1575,
+          "end": 1577,
+          "duration": 314
+        },
+        {
+          "group": "directory",
+          "start": 1265,
+          "first": 1666,
+          "end": 1668,
+          "duration": 403
+        },
+        {
+          "group": "attention",
+          "start": 1272,
+          "first": 1868,
+          "end": 1872,
+          "duration": 600
+        }
+      ],
+      "width": 1440,
+      "run": 0,
+      "lag": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "events": [
+        ["animationstart", "row", 1473],
+        ["animationstart", "page", 1474],
+        ["animationend", "row", 1560],
+        ["animationend", "page", 1721]
+      ],
+      "long": [
+        [273, 377],
+        [651, 51],
+        [1091, 174],
+        [1332, 105]
+      ],
+      "gaps": [
+        [0, 173],
+        [260, 650],
+        [1077, 1267],
+        [1314, 1440]
+      ],
+      "ready": 1267,
+      "ink": 1474,
+      "settled": 1513,
+      "firstTag": 1267,
+      "marks": [
+        {
+          "group": "js",
+          "start": 41,
+          "first": 50,
+          "end": 105,
+          "duration": 65
+        },
+        {
+          "group": "js",
+          "start": 41,
+          "first": 58,
+          "end": 69,
+          "duration": 29
+        },
+        {
+          "group": "js",
+          "start": 41,
+          "first": 66,
+          "end": 168,
+          "duration": 127
+        },
+        {
+          "group": "js",
+          "start": 41,
+          "first": 65,
+          "end": 205,
+          "duration": 164
+        },
+        {
+          "group": "federation",
+          "start": 693,
+          "first": 699,
+          "end": 701,
+          "duration": 8
+        },
+        {
+          "group": "capabilities",
+          "start": 696,
+          "first": 702,
+          "end": 704,
+          "duration": 8
+        },
+        {
+          "group": "me",
+          "start": 697,
+          "first": 707,
+          "end": 708,
+          "duration": 11
+        },
+        {
+          "group": "js",
+          "start": 775,
+          "first": 779,
+          "end": 838,
+          "duration": 62
+        },
+        {
+          "group": "js",
+          "start": 776,
+          "first": 783,
+          "end": 791,
+          "duration": 16
+        },
+        {
+          "group": "js",
+          "start": 777,
+          "first": 789,
+          "end": 818,
+          "duration": 41
+        },
+        {
+          "group": "js",
+          "start": 778,
+          "first": 815,
+          "end": 853,
+          "duration": 75
+        },
+        {
+          "group": "js",
+          "start": 779,
+          "first": 912,
+          "end": 914,
+          "duration": 135
+        },
+        {
+          "group": "js",
+          "start": 779,
+          "first": 917,
+          "end": 926,
+          "duration": 147
+        },
+        {
+          "group": "js",
+          "start": 781,
+          "first": 919,
+          "end": 947,
+          "duration": 166
+        },
+        {
+          "group": "js",
+          "start": 782,
+          "first": 921,
+          "end": 970,
+          "duration": 188
+        },
+        {
+          "group": "workspaces",
+          "start": 785,
+          "first": 923,
+          "end": 925,
+          "duration": 140
+        },
+        {
+          "group": "settings",
+          "start": 934,
+          "first": 1017,
+          "end": 1020,
+          "duration": 87
+        },
+        {
+          "group": "workspaces",
+          "start": 1020,
+          "first": 1030,
+          "end": 1032,
+          "duration": 12
+        },
+        {
+          "group": "workspace",
+          "start": 1051,
+          "first": 1085,
+          "end": 1088,
+          "duration": 37
+        },
+        {
+          "group": "personal",
+          "start": 1054,
+          "first": 1173,
+          "end": 1176,
+          "duration": 123
+        },
+        {
+          "group": "entities",
+          "start": 1056,
+          "first": 1111,
+          "end": 1113,
+          "duration": 58
+        },
+        {
+          "group": "extras",
+          "start": 1057,
+          "first": 1215,
+          "end": 1218,
+          "duration": 161
+        },
+        {
+          "group": "product-changes",
+          "start": 1170,
+          "first": 1293,
+          "end": 1296,
+          "duration": 126
+        },
+        {
+          "group": "product-changes",
+          "start": 1172,
+          "first": 1318,
+          "end": 1322,
+          "duration": 150
+        },
+        {
+          "group": "product-changes",
+          "start": 1173,
+          "first": 1338,
+          "end": 1341,
+          "duration": 168
+        },
+        {
+          "group": "product-changes",
+          "start": 1175,
+          "first": 1357,
+          "end": 1359,
+          "duration": 184
+        },
+        {
+          "group": "product-changes",
+          "start": 1176,
+          "first": 1380,
+          "end": 1384,
+          "duration": 207
+        },
+        {
+          "group": "product-changes",
+          "start": 1178,
+          "first": 1403,
+          "end": 1406,
+          "duration": 228
+        },
+        {
+          "group": "directory",
+          "start": 1180,
+          "first": 1492,
+          "end": 1495,
+          "duration": 315
+        },
+        {
+          "group": "attention",
+          "start": 1185,
+          "first": 1630,
+          "end": 1632,
+          "duration": 448
+        }
+      ],
+      "width": 390,
+      "run": 0,
+      "lag": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "events": [
+        ["animationstart", "row", 1682],
+        ["animationstart", "page", 1683],
+        ["animationend", "row", 1729],
+        ["animationend", "page", 1854]
+      ],
+      "long": [
+        [308, 307],
+        [616, 62],
+        [1123, 169],
+        [1294, 69],
+        [1429, 54],
+        [1527, 95]
+      ],
+      "gaps": [
+        [0, 188],
+        [305, 615],
+        [1123, 1294],
+        [1429, 1623]
+      ],
+      "ready": 1294,
+      "ink": 1683,
+      "settled": 1730,
+      "firstTag": 1294,
+      "marks": [
+        {
+          "group": "js",
+          "start": 47,
+          "first": 51,
+          "end": 169,
+          "duration": 122
+        },
+        {
+          "group": "js",
+          "start": 47,
+          "first": 58,
+          "end": 61,
+          "duration": 14
+        },
+        {
+          "group": "js",
+          "start": 48,
+          "first": 87,
+          "end": 231,
+          "duration": 183
+        },
+        {
+          "group": "js",
+          "start": 48,
+          "first": 90,
+          "end": 184,
+          "duration": 136
+        },
+        {
+          "group": "federation",
+          "start": 668,
+          "first": 676,
+          "end": 683,
+          "duration": 15
+        },
+        {
+          "group": "capabilities",
+          "start": 671,
+          "first": 684,
+          "end": 689,
+          "duration": 17
+        },
+        {
+          "group": "me",
+          "start": 673,
+          "first": 686,
+          "end": 690,
+          "duration": 17
+        },
+        {
+          "group": "js",
+          "start": 785,
+          "first": 804,
+          "end": 821,
+          "duration": 37
+        },
+        {
+          "group": "js",
+          "start": 785,
+          "first": 832,
+          "end": 857,
+          "duration": 71
+        },
+        {
+          "group": "js",
+          "start": 786,
+          "first": 834,
+          "end": 884,
+          "duration": 97
+        },
+        {
+          "group": "js",
+          "start": 788,
+          "first": 912,
+          "end": 925,
+          "duration": 137
+        },
+        {
+          "group": "js",
+          "start": 790,
+          "first": 915,
+          "end": 1016,
+          "duration": 226
+        },
+        {
+          "group": "js",
+          "start": 791,
+          "first": 920,
+          "end": 989,
+          "duration": 198
+        },
+        {
+          "group": "js",
+          "start": 793,
+          "first": 916,
+          "end": 947,
+          "duration": 154
+        },
+        {
+          "group": "js",
+          "start": 795,
+          "first": 918,
+          "end": 971,
+          "duration": 176
+        },
+        {
+          "group": "workspaces",
+          "start": 798,
+          "first": 944,
+          "end": 1013,
+          "duration": 215
+        },
+        {
+          "group": "settings",
+          "start": 1022,
+          "first": 1032,
+          "end": 1034,
+          "duration": 13
+        },
+        {
+          "group": "workspace",
+          "start": 1061,
+          "first": 1093,
+          "end": 1097,
+          "duration": 36
+        },
+        {
+          "group": "personal",
+          "start": 1064,
+          "first": 1188,
+          "end": 1190,
+          "duration": 127
+        },
+        {
+          "group": "entities",
+          "start": 1066,
+          "first": 1121,
+          "end": 1124,
+          "duration": 59
+        },
+        {
+          "group": "extras",
+          "start": 1067,
+          "first": 1231,
+          "end": 1235,
+          "duration": 168
+        },
+        {
+          "group": "workspaces",
+          "start": 1081,
+          "first": 1179,
+          "end": 1182,
+          "duration": 101
+        },
+        {
+          "group": "product-changes",
+          "start": 1199,
+          "first": 1256,
+          "end": 1258,
+          "duration": 60
+        },
+        {
+          "group": "product-changes",
+          "start": 1201,
+          "first": 1277,
+          "end": 1280,
+          "duration": 80
+        },
+        {
+          "group": "product-changes",
+          "start": 1202,
+          "first": 1301,
+          "end": 1303,
+          "duration": 101
+        },
+        {
+          "group": "product-changes",
+          "start": 1204,
+          "first": 1322,
+          "end": 1325,
+          "duration": 121
+        },
+        {
+          "group": "product-changes",
+          "start": 1205,
+          "first": 1344,
+          "end": 1347,
+          "duration": 142
+        },
+        {
+          "group": "product-changes",
+          "start": 1207,
+          "first": 1367,
+          "end": 1370,
+          "duration": 163
+        },
+        {
+          "group": "directory",
+          "start": 1209,
+          "first": 1445,
+          "end": 1447,
+          "duration": 239
+        },
+        {
+          "group": "attention",
+          "start": 1213,
+          "first": 1570,
+          "end": 1573,
+          "duration": 360
+        }
+      ],
+      "width": 1440,
+      "run": 1,
+      "lag": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "events": [
+        ["animationstart", "row", 1494],
+        ["animationstart", "page", 1495],
+        ["animationend", "row", 1699],
+        ["animationend", "page", 1776]
+      ],
+      "long": [
+        [311, 335],
+        [1195, 138],
+        [1401, 74]
+      ],
+      "gaps": [
+        [0, 209],
+        [293, 647],
+        [1194, 1335]
+      ],
+      "ready": 1335,
+      "ink": 1495,
+      "settled": 1593,
+      "firstTag": 1335,
+      "marks": [
+        {
+          "group": "js",
+          "start": 51,
+          "first": 58,
+          "end": 186,
+          "duration": 135
+        },
+        {
+          "group": "js",
+          "start": 52,
+          "first": 64,
+          "end": 73,
+          "duration": 21
+        },
+        {
+          "group": "js",
+          "start": 52,
+          "first": 65,
+          "end": 239,
+          "duration": 187
+        },
+        {
+          "group": "js",
+          "start": 52,
+          "first": 67,
+          "end": 202,
+          "duration": 150
+        },
+        {
+          "group": "federation",
+          "start": 688,
+          "first": 693,
+          "end": 699,
+          "duration": 11
+        },
+        {
+          "group": "capabilities",
+          "start": 691,
+          "first": 697,
+          "end": 700,
+          "duration": 9
+        },
+        {
+          "group": "me",
+          "start": 692,
+          "first": 702,
+          "end": 704,
+          "duration": 12
+        },
+        {
+          "group": "js",
+          "start": 846,
+          "first": 853,
+          "end": 912,
+          "duration": 66
+        },
+        {
+          "group": "js",
+          "start": 847,
+          "first": 849,
+          "end": 860,
+          "duration": 13
+        },
+        {
+          "group": "js",
+          "start": 848,
+          "first": 855,
+          "end": 891,
+          "duration": 43
+        },
+        {
+          "group": "js",
+          "start": 849,
+          "first": 888,
+          "end": 925,
+          "duration": 75
+        },
+        {
+          "group": "js",
+          "start": 851,
+          "first": 952,
+          "end": 1027,
+          "duration": 176
+        },
+        {
+          "group": "js",
+          "start": 851,
+          "first": 956,
+          "end": 970,
+          "duration": 119
+        },
+        {
+          "group": "js",
+          "start": 853,
+          "first": 959,
+          "end": 992,
+          "duration": 139
+        },
+        {
+          "group": "js",
+          "start": 854,
+          "first": 967,
+          "end": 1031,
+          "duration": 178
+        },
+        {
+          "group": "workspaces",
+          "start": 856,
+          "first": 1052,
+          "end": 1055,
+          "duration": 198
+        },
+        {
+          "group": "settings",
+          "start": 1070,
+          "first": 1085,
+          "end": 1087,
+          "duration": 17
+        },
+        {
+          "group": "workspace",
+          "start": 1113,
+          "first": 1182,
+          "end": 1191,
+          "duration": 79
+        },
+        {
+          "group": "personal",
+          "start": 1115,
+          "first": 1232,
+          "end": 1235,
+          "duration": 120
+        },
+        {
+          "group": "entities",
+          "start": 1116,
+          "first": 1166,
+          "end": 1168,
+          "duration": 52
+        },
+        {
+          "group": "extras",
+          "start": 1117,
+          "first": 1277,
+          "end": 1279,
+          "duration": 162
+        },
+        {
+          "group": "workspaces",
+          "start": 1128,
+          "first": 1226,
+          "end": 1228,
+          "duration": 100
+        },
+        {
+          "group": "product-changes",
+          "start": 1262,
+          "first": 1297,
+          "end": 1299,
+          "duration": 37
+        },
+        {
+          "group": "product-changes",
+          "start": 1263,
+          "first": 1318,
+          "end": 1320,
+          "duration": 56
+        },
+        {
+          "group": "product-changes",
+          "start": 1265,
+          "first": 1339,
+          "end": 1341,
+          "duration": 76
+        },
+        {
+          "group": "product-changes",
+          "start": 1266,
+          "first": 1359,
+          "end": 1361,
+          "duration": 96
+        },
+        {
+          "group": "product-changes",
+          "start": 1267,
+          "first": 1380,
+          "end": 1383,
+          "duration": 116
+        },
+        {
+          "group": "product-changes",
+          "start": 1268,
+          "first": 1403,
+          "end": 1405,
+          "duration": 137
+        },
+        {
+          "group": "directory",
+          "start": 1270,
+          "first": 1486,
+          "end": 1489,
+          "duration": 219
+        },
+        {
+          "group": "attention",
+          "start": 1273,
+          "first": 1601,
+          "end": 1604,
+          "duration": 330
+        }
+      ],
+      "width": 390,
+      "run": 1,
+      "lag": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "events": [
+        ["animationstart", "row", 1652],
+        ["animationstart", "page", 1654],
+        ["animationend", "row", 1725],
+        ["animationend", "page", 1787]
+      ],
+      "long": [
+        [284, 335],
+        [1112, 144],
+        [1258, 56],
+        [1353, 85],
+        [1481, 109],
+        [1595, 55],
+        [1651, 70],
+        [1870, 53]
+      ],
+      "gaps": [
+        [0, 172],
+        [271, 620],
+        [1089, 1258],
+        [1332, 1446],
+        [1481, 1654]
+      ],
+      "ready": 1258,
+      "ink": 1654,
+      "settled": 1654,
+      "firstTag": 1258,
+      "marks": [
+        {
+          "group": "js",
+          "start": 40,
+          "first": 48,
+          "end": 159,
+          "duration": 119
+        },
+        {
+          "group": "js",
+          "start": 40,
+          "first": 52,
+          "end": 65,
+          "duration": 25
+        },
+        {
+          "group": "js",
+          "start": 40,
+          "first": 59,
+          "end": 211,
+          "duration": 171
+        },
+        {
+          "group": "js",
+          "start": 40,
+          "first": 62,
+          "end": 170,
+          "duration": 130
+        },
+        {
+          "group": "federation",
+          "start": 659,
+          "first": 662,
+          "end": 665,
+          "duration": 7
+        },
+        {
+          "group": "capabilities",
+          "start": 662,
+          "first": 667,
+          "end": 669,
+          "duration": 8
+        },
+        {
+          "group": "me",
+          "start": 663,
+          "first": 674,
+          "end": 676,
+          "duration": 14
+        },
+        {
+          "group": "js",
+          "start": 744,
+          "first": 749,
+          "end": 816,
+          "duration": 72
+        },
+        {
+          "group": "js",
+          "start": 745,
+          "first": 747,
+          "end": 761,
+          "duration": 16
+        },
+        {
+          "group": "js",
+          "start": 746,
+          "first": 753,
+          "end": 789,
+          "duration": 44
+        },
+        {
+          "group": "js",
+          "start": 747,
+          "first": 786,
+          "end": 823,
+          "duration": 76
+        },
+        {
+          "group": "js",
+          "start": 749,
+          "first": 882,
+          "end": 937,
+          "duration": 188
+        },
+        {
+          "group": "js",
+          "start": 749,
+          "first": 886,
+          "end": 915,
+          "duration": 165
+        },
+        {
+          "group": "js",
+          "start": 750,
+          "first": 884,
+          "end": 890,
+          "duration": 140
+        },
+        {
+          "group": "js",
+          "start": 752,
+          "first": 888,
+          "end": 942,
+          "duration": 190
+        },
+        {
+          "group": "workspaces",
+          "start": 754,
+          "first": 912,
+          "end": 962,
+          "duration": 208
+        },
+        {
+          "group": "settings",
+          "start": 977,
+          "first": 989,
+          "end": 996,
+          "duration": 19
+        },
+        {
+          "group": "workspace",
+          "start": 1022,
+          "first": 1082,
+          "end": 1086,
+          "duration": 64
+        },
+        {
+          "group": "personal",
+          "start": 1024,
+          "first": 1138,
+          "end": 1140,
+          "duration": 117
+        },
+        {
+          "group": "entities",
+          "start": 1025,
+          "first": 1078,
+          "end": 1084,
+          "duration": 59
+        },
+        {
+          "group": "extras",
+          "start": 1026,
+          "first": 1184,
+          "end": 1188,
+          "duration": 162
+        },
+        {
+          "group": "workspaces",
+          "start": 1037,
+          "first": 1134,
+          "end": 1137,
+          "duration": 100
+        },
+        {
+          "group": "product-changes",
+          "start": 1176,
+          "first": 1228,
+          "end": 1231,
+          "duration": 55
+        },
+        {
+          "group": "product-changes",
+          "start": 1177,
+          "first": 1266,
+          "end": 1269,
+          "duration": 91
+        },
+        {
+          "group": "product-changes",
+          "start": 1179,
+          "first": 1342,
+          "end": 1346,
+          "duration": 167
+        },
+        {
+          "group": "product-changes",
+          "start": 1180,
+          "first": 1297,
+          "end": 1301,
+          "duration": 121
+        },
+        {
+          "group": "product-changes",
+          "start": 1181,
+          "first": 1319,
+          "end": 1322,
+          "duration": 140
+        },
+        {
+          "group": "product-changes",
+          "start": 1182,
+          "first": 1365,
+          "end": 1368,
+          "duration": 185
+        },
+        {
+          "group": "directory",
+          "start": 1184,
+          "first": 1445,
+          "end": 1447,
+          "duration": 264
+        },
+        {
+          "group": "attention",
+          "start": 1187,
+          "first": 1564,
+          "end": 1566,
+          "duration": 379
+        }
+      ],
+      "width": 1440,
+      "run": 2,
+      "lag": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "events": [
+        ["animationstart", "row", 1535],
+        ["animationstart", "page", 1536],
+        ["animationend", "row", 1680],
+        ["animationend", "page", 1780]
+      ],
+      "long": [
+        [301, 355],
+        [657, 61],
+        [1148, 184],
+        [1447, 87],
+        [1680, 58]
+      ],
+      "gaps": [
+        [0, 178],
+        [299, 656],
+        [1147, 1334],
+        [1430, 1536]
+      ],
+      "ready": 1334,
+      "ink": 1536,
+      "settled": 1597,
+      "firstTag": 1334,
+      "marks": [
+        {
+          "group": "js",
+          "start": 42,
+          "first": 51,
+          "end": 155,
+          "duration": 113
+        },
+        {
+          "group": "js",
+          "start": 43,
+          "first": 56,
+          "end": 66,
+          "duration": 24
+        },
+        {
+          "group": "js",
+          "start": 43,
+          "first": 62,
+          "end": 210,
+          "duration": 167
+        },
+        {
+          "group": "js",
+          "start": 43,
+          "first": 64,
+          "end": 173,
+          "duration": 131
+        },
+        {
+          "group": "federation",
+          "start": 708,
+          "first": 712,
+          "end": 714,
+          "duration": 6
+        },
+        {
+          "group": "capabilities",
+          "start": 712,
+          "first": 719,
+          "end": 722,
+          "duration": 10
+        },
+        {
+          "group": "me",
+          "start": 713,
+          "first": 725,
+          "end": 727,
+          "duration": 14
+        },
+        {
+          "group": "js",
+          "start": 836,
+          "first": 838,
+          "end": 877,
+          "duration": 41
+        },
+        {
+          "group": "js",
+          "start": 837,
+          "first": 841,
+          "end": 854,
+          "duration": 17
+        },
+        {
+          "group": "js",
+          "start": 838,
+          "first": 847,
+          "end": 882,
+          "duration": 44
+        },
+        {
+          "group": "js",
+          "start": 840,
+          "first": 851,
+          "end": 904,
+          "duration": 64
+        },
+        {
+          "group": "js",
+          "start": 841,
+          "first": 935,
+          "end": 992,
+          "duration": 151
+        },
+        {
+          "group": "js",
+          "start": 842,
+          "first": 937,
+          "end": 948,
+          "duration": 106
+        },
+        {
+          "group": "js",
+          "start": 844,
+          "first": 938,
+          "end": 969,
+          "duration": 125
+        },
+        {
+          "group": "js",
+          "start": 845,
+          "first": 946,
+          "end": 997,
+          "duration": 151
+        },
+        {
+          "group": "workspaces",
+          "start": 849,
+          "first": 1016,
+          "end": 1018,
+          "duration": 169
+        },
+        {
+          "group": "settings",
+          "start": 1031,
+          "first": 1044,
+          "end": 1047,
+          "duration": 16
+        },
+        {
+          "group": "workspace",
+          "start": 1080,
+          "first": 1138,
+          "end": 1142,
+          "duration": 62
+        },
+        {
+          "group": "personal",
+          "start": 1082,
+          "first": 1205,
+          "end": 1207,
+          "duration": 124
+        },
+        {
+          "group": "entities",
+          "start": 1084,
+          "first": 1135,
+          "end": 1140,
+          "duration": 56
+        },
+        {
+          "group": "extras",
+          "start": 1085,
+          "first": 1257,
+          "end": 1259,
+          "duration": 174
+        },
+        {
+          "group": "workspaces",
+          "start": 1099,
+          "first": 1199,
+          "end": 1202,
+          "duration": 103
+        },
+        {
+          "group": "product-changes",
+          "start": 1235,
+          "first": 1285,
+          "end": 1288,
+          "duration": 53
+        },
+        {
+          "group": "product-changes",
+          "start": 1236,
+          "first": 1307,
+          "end": 1309,
+          "duration": 73
+        },
+        {
+          "group": "product-changes",
+          "start": 1238,
+          "first": 1328,
+          "end": 1331,
+          "duration": 93
+        },
+        {
+          "group": "product-changes",
+          "start": 1239,
+          "first": 1351,
+          "end": 1353,
+          "duration": 114
+        },
+        {
+          "group": "product-changes",
+          "start": 1241,
+          "first": 1374,
+          "end": 1377,
+          "duration": 136
+        },
+        {
+          "group": "product-changes",
+          "start": 1242,
+          "first": 1404,
+          "end": 1408,
+          "duration": 166
+        },
+        {
+          "group": "directory",
+          "start": 1244,
+          "first": 1486,
+          "end": 1489,
+          "duration": 245
+        },
+        {
+          "group": "attention",
+          "start": 1249,
+          "first": 1629,
+          "end": 1633,
+          "duration": 384
+        }
+      ],
+      "width": 390,
+      "run": 2,
+      "lag": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "events": [
+        ["animationstart", "row", 1553],
+        ["animationstart", "page", 1554],
+        ["animationend", "row", 1658],
+        ["animationend", "page", 1787]
+      ],
+      "long": [
+        [300, 324],
+        [1079, 167],
+        [1249, 67],
+        [1402, 87]
+      ],
+      "gaps": [
+        [0, 189],
+        [287, 624],
+        [1077, 1249],
+        [1337, 1489]
+      ],
+      "ready": 1249,
+      "ink": 1554,
+      "settled": 1615,
+      "firstTag": 1249,
+      "marks": [
+        {
+          "group": "js",
+          "start": 40,
+          "first": 52,
+          "end": 169,
+          "duration": 128
+        },
+        {
+          "group": "js",
+          "start": 41,
+          "first": 71,
+          "end": 81,
+          "duration": 41
+        },
+        {
+          "group": "js",
+          "start": 41,
+          "first": 76,
+          "end": 227,
+          "duration": 186
+        },
+        {
+          "group": "js",
+          "start": 41,
+          "first": 78,
+          "end": 187,
+          "duration": 146
+        },
+        {
+          "group": "federation",
+          "start": 662,
+          "first": 664,
+          "end": 666,
+          "duration": 5
+        },
+        {
+          "group": "capabilities",
+          "start": 664,
+          "first": 670,
+          "end": 673,
+          "duration": 9
+        },
+        {
+          "group": "me",
+          "start": 665,
+          "first": 675,
+          "end": 677,
+          "duration": 11
+        },
+        {
+          "group": "js",
+          "start": 748,
+          "first": 751,
+          "end": 808,
+          "duration": 60
+        },
+        {
+          "group": "js",
+          "start": 748,
+          "first": 756,
+          "end": 769,
+          "duration": 21
+        },
+        {
+          "group": "js",
+          "start": 749,
+          "first": 759,
+          "end": 791,
+          "duration": 42
+        },
+        {
+          "group": "js",
+          "start": 750,
+          "first": 765,
+          "end": 815,
+          "duration": 65
+        },
+        {
+          "group": "js",
+          "start": 751,
+          "first": 848,
+          "end": 867,
+          "duration": 116
+        },
+        {
+          "group": "js",
+          "start": 752,
+          "first": 882,
+          "end": 909,
+          "duration": 157
+        },
+        {
+          "group": "js",
+          "start": 753,
+          "first": 879,
+          "end": 892,
+          "duration": 139
+        },
+        {
+          "group": "js",
+          "start": 755,
+          "first": 885,
+          "end": 926,
+          "duration": 171
+        },
+        {
+          "group": "workspaces",
+          "start": 759,
+          "first": 962,
+          "end": 964,
+          "duration": 206
+        },
+        {
+          "group": "settings",
+          "start": 970,
+          "first": 985,
+          "end": 993,
+          "duration": 23
+        },
+        {
+          "group": "workspace",
+          "start": 1021,
+          "first": 1050,
+          "end": 1060,
+          "duration": 39
+        },
+        {
+          "group": "personal",
+          "start": 1023,
+          "first": 1143,
+          "end": 1145,
+          "duration": 122
+        },
+        {
+          "group": "entities",
+          "start": 1025,
+          "first": 1087,
+          "end": 1089,
+          "duration": 64
+        },
+        {
+          "group": "extras",
+          "start": 1026,
+          "first": 1188,
+          "end": 1190,
+          "duration": 164
+        },
+        {
+          "group": "workspaces",
+          "start": 1040,
+          "first": 1137,
+          "end": 1141,
+          "duration": 101
+        },
+        {
+          "group": "product-changes",
+          "start": 1153,
+          "first": 1212,
+          "end": 1215,
+          "duration": 62
+        },
+        {
+          "group": "product-changes",
+          "start": 1155,
+          "first": 1238,
+          "end": 1241,
+          "duration": 86
+        },
+        {
+          "group": "product-changes",
+          "start": 1157,
+          "first": 1259,
+          "end": 1262,
+          "duration": 105
+        },
+        {
+          "group": "product-changes",
+          "start": 1158,
+          "first": 1280,
+          "end": 1282,
+          "duration": 125
+        },
+        {
+          "group": "product-changes",
+          "start": 1159,
+          "first": 1300,
+          "end": 1302,
+          "duration": 143
+        },
+        {
+          "group": "product-changes",
+          "start": 1161,
+          "first": 1320,
+          "end": 1323,
+          "duration": 163
+        },
+        {
+          "group": "directory",
+          "start": 1163,
+          "first": 1397,
+          "end": 1399,
+          "duration": 237
+        },
+        {
+          "group": "attention",
+          "start": 1167,
+          "first": 1516,
+          "end": 1519,
+          "duration": 352
+        }
+      ],
+      "width": 1440,
+      "run": 3,
+      "lag": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "events": [
+        ["animationstart", "row", 1468],
+        ["animationstart", "page", 1468],
+        ["animationend", "row", 1638],
+        ["animationend", "page", 1715]
+      ],
+      "long": [
+        [292, 355],
+        [649, 59],
+        [1115, 165],
+        [1371, 95],
+        [1578, 58]
+      ],
+      "gaps": [
+        [0, 168],
+        [282, 648],
+        [1098, 1282],
+        [1356, 1468]
+      ],
+      "ready": 1282,
+      "ink": 1468,
+      "settled": 1532,
+      "firstTag": 1282,
+      "marks": [
+        {
+          "group": "js",
+          "start": 41,
+          "first": 53,
+          "end": 159,
+          "duration": 118
+        },
+        {
+          "group": "js",
+          "start": 41,
+          "first": 51,
+          "end": 58,
+          "duration": 17
+        },
+        {
+          "group": "js",
+          "start": 41,
+          "first": 84,
+          "end": 213,
+          "duration": 172
+        },
+        {
+          "group": "js",
+          "start": 41,
+          "first": 86,
+          "end": 168,
+          "duration": 127
+        },
+        {
+          "group": "federation",
+          "start": 696,
+          "first": 701,
+          "end": 704,
+          "duration": 8
+        },
+        {
+          "group": "capabilities",
+          "start": 700,
+          "first": 705,
+          "end": 708,
+          "duration": 8
+        },
+        {
+          "group": "me",
+          "start": 701,
+          "first": 711,
+          "end": 713,
+          "duration": 12
+        },
+        {
+          "group": "js",
+          "start": 798,
+          "first": 829,
+          "end": 850,
+          "duration": 53
+        },
+        {
+          "group": "js",
+          "start": 799,
+          "first": 842,
+          "end": 856,
+          "duration": 57
+        },
+        {
+          "group": "js",
+          "start": 800,
+          "first": 845,
+          "end": 882,
+          "duration": 83
+        },
+        {
+          "group": "js",
+          "start": 802,
+          "first": 848,
+          "end": 901,
+          "duration": 100
+        },
+        {
+          "group": "js",
+          "start": 804,
+          "first": 877,
+          "end": 953,
+          "duration": 150
+        },
+        {
+          "group": "js",
+          "start": 804,
+          "first": 880,
+          "end": 924,
+          "duration": 120
+        },
+        {
+          "group": "js",
+          "start": 806,
+          "first": 921,
+          "end": 957,
+          "duration": 151
+        },
+        {
+          "group": "js",
+          "start": 808,
+          "first": 950,
+          "end": 980,
+          "duration": 173
+        },
+        {
+          "group": "workspaces",
+          "start": 810,
+          "first": 977,
+          "end": 999,
+          "duration": 189
+        },
+        {
+          "group": "settings",
+          "start": 1008,
+          "first": 1019,
+          "end": 1022,
+          "duration": 14
+        },
+        {
+          "group": "workspace",
+          "start": 1049,
+          "first": 1105,
+          "end": 1110,
+          "duration": 61
+        },
+        {
+          "group": "personal",
+          "start": 1052,
+          "first": 1158,
+          "end": 1161,
+          "duration": 109
+        },
+        {
+          "group": "entities",
+          "start": 1053,
+          "first": 1102,
+          "end": 1108,
+          "duration": 54
+        },
+        {
+          "group": "extras",
+          "start": 1054,
+          "first": 1202,
+          "end": 1206,
+          "duration": 151
+        },
+        {
+          "group": "workspaces",
+          "start": 1068,
+          "first": 1152,
+          "end": 1155,
+          "duration": 88
+        },
+        {
+          "group": "product-changes",
+          "start": 1192,
+          "first": 1224,
+          "end": 1227,
+          "duration": 34
+        },
+        {
+          "group": "product-changes",
+          "start": 1194,
+          "first": 1246,
+          "end": 1249,
+          "duration": 55
+        },
+        {
+          "group": "product-changes",
+          "start": 1195,
+          "first": 1267,
+          "end": 1270,
+          "duration": 75
+        },
+        {
+          "group": "product-changes",
+          "start": 1197,
+          "first": 1288,
+          "end": 1292,
+          "duration": 95
+        },
+        {
+          "group": "product-changes",
+          "start": 1199,
+          "first": 1309,
+          "end": 1311,
+          "duration": 113
+        },
+        {
+          "group": "product-changes",
+          "start": 1200,
+          "first": 1329,
+          "end": 1332,
+          "duration": 132
+        },
+        {
+          "group": "directory",
+          "start": 1202,
+          "first": 1403,
+          "end": 1406,
+          "duration": 204
+        },
+        {
+          "group": "attention",
+          "start": 1206,
+          "first": 1529,
+          "end": 1534,
+          "duration": 328
+        }
+      ],
+      "width": 390,
+      "run": 3,
+      "lag": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "events": [
+        ["animationstart", "row", 1599],
+        ["animationstart", "page", 1601],
+        ["animationend", "row", 1700],
+        ["animationend", "page", 1787]
+      ],
+      "long": [
+        [294, 347],
+        [1085, 156],
+        [1244, 69],
+        [1473, 98],
+        [1643, 55]
+      ],
+      "gaps": [
+        [0, 179],
+        [292, 641],
+        [1082, 1244],
+        [1393, 1571]
+      ],
+      "ready": 1244,
+      "ink": 1601,
+      "settled": 1643,
+      "firstTag": 1244,
+      "marks": [
+        {
+          "group": "js",
+          "start": 41,
+          "first": 51,
+          "end": 156,
+          "duration": 115
+        },
+        {
+          "group": "js",
+          "start": 41,
+          "first": 54,
+          "end": 63,
+          "duration": 22
+        },
+        {
+          "group": "js",
+          "start": 41,
+          "first": 59,
+          "end": 220,
+          "duration": 179
+        },
+        {
+          "group": "js",
+          "start": 41,
+          "first": 61,
+          "end": 173,
+          "duration": 132
+        },
+        {
+          "group": "federation",
+          "start": 677,
+          "first": 681,
+          "end": 682,
+          "duration": 6
+        },
+        {
+          "group": "capabilities",
+          "start": 680,
+          "first": 684,
+          "end": 685,
+          "duration": 6
+        },
+        {
+          "group": "me",
+          "start": 681,
+          "first": 691,
+          "end": 693,
+          "duration": 12
+        },
+        {
+          "group": "js",
+          "start": 760,
+          "first": 763,
+          "end": 825,
+          "duration": 64
+        },
+        {
+          "group": "js",
+          "start": 761,
+          "first": 767,
+          "end": 779,
+          "duration": 18
+        },
+        {
+          "group": "js",
+          "start": 762,
+          "first": 770,
+          "end": 807,
+          "duration": 45
+        },
+        {
+          "group": "js",
+          "start": 764,
+          "first": 805,
+          "end": 834,
+          "duration": 70
+        },
+        {
+          "group": "js",
+          "start": 765,
+          "first": 866,
+          "end": 908,
+          "duration": 143
+        },
+        {
+          "group": "js",
+          "start": 766,
+          "first": 870,
+          "end": 884,
+          "duration": 119
+        },
+        {
+          "group": "js",
+          "start": 767,
+          "first": 922,
+          "end": 934,
+          "duration": 167
+        },
+        {
+          "group": "js",
+          "start": 768,
+          "first": 924,
+          "end": 953,
+          "duration": 185
+        },
+        {
+          "group": "workspaces",
+          "start": 771,
+          "first": 928,
+          "end": 931,
+          "duration": 161
+        },
+        {
+          "group": "settings",
+          "start": 937,
+          "first": 1001,
+          "end": 1004,
+          "duration": 67
+        },
+        {
+          "group": "workspaces",
+          "start": 1003,
+          "first": 1015,
+          "end": 1017,
+          "duration": 14
+        },
+        {
+          "group": "workspace",
+          "start": 1032,
+          "first": 1064,
+          "end": 1068,
+          "duration": 36
+        },
+        {
+          "group": "personal",
+          "start": 1034,
+          "first": 1142,
+          "end": 1144,
+          "duration": 111
+        },
+        {
+          "group": "entities",
+          "start": 1035,
+          "first": 1132,
+          "end": 1136,
+          "duration": 101
+        },
+        {
+          "group": "extras",
+          "start": 1036,
+          "first": 1189,
+          "end": 1192,
+          "duration": 156
+        },
+        {
+          "group": "product-changes",
+          "start": 1148,
+          "first": 1210,
+          "end": 1213,
+          "duration": 65
+        },
+        {
+          "group": "product-changes",
+          "start": 1149,
+          "first": 1228,
+          "end": 1230,
+          "duration": 81
+        },
+        {
+          "group": "product-changes",
+          "start": 1150,
+          "first": 1245,
+          "end": 1248,
+          "duration": 98
+        },
+        {
+          "group": "product-changes",
+          "start": 1151,
+          "first": 1263,
+          "end": 1266,
+          "duration": 115
+        },
+        {
+          "group": "product-changes",
+          "start": 1153,
+          "first": 1280,
+          "end": 1282,
+          "duration": 130
+        },
+        {
+          "group": "product-changes",
+          "start": 1154,
+          "first": 1294,
+          "end": 1296,
+          "duration": 142
+        },
+        {
+          "group": "directory",
+          "start": 1156,
+          "first": 1368,
+          "end": 1371,
+          "duration": 216
+        },
+        {
+          "group": "attention",
+          "start": 1159,
+          "first": 1484,
+          "end": 1486,
+          "duration": 327
+        }
+      ],
+      "width": 1440,
+      "run": 4,
+      "lag": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "events": [
+        ["animationstart", "row", 1417],
+        ["animationstart", "page", 1419],
+        ["animationend", "row", 1544],
+        ["animationend", "page", 1645]
+      ],
+      "long": [
+        [271, 330],
+        [1048, 160],
+        [1300, 97],
+        [1543, 61]
+      ],
+      "gaps": [
+        [0, 175],
+        [261, 602],
+        [1048, 1210],
+        [1281, 1398]
+      ],
+      "ready": 1210,
+      "ink": 1419,
+      "settled": 1465,
+      "firstTag": 1210,
+      "marks": [
+        {
+          "group": "js",
+          "start": 41,
+          "first": 48,
+          "end": 150,
+          "duration": 109
+        },
+        {
+          "group": "js",
+          "start": 42,
+          "first": 56,
+          "end": 66,
+          "duration": 24
+        },
+        {
+          "group": "js",
+          "start": 42,
+          "first": 60,
+          "end": 168,
+          "duration": 126
+        },
+        {
+          "group": "js",
+          "start": 42,
+          "first": 58,
+          "end": 206,
+          "duration": 164
+        },
+        {
+          "group": "federation",
+          "start": 641,
+          "first": 645,
+          "end": 652,
+          "duration": 10
+        },
+        {
+          "group": "capabilities",
+          "start": 644,
+          "first": 654,
+          "end": 657,
+          "duration": 12
+        },
+        {
+          "group": "me",
+          "start": 645,
+          "first": 658,
+          "end": 660,
+          "duration": 15
+        },
+        {
+          "group": "js",
+          "start": 747,
+          "first": 751,
+          "end": 803,
+          "duration": 56
+        },
+        {
+          "group": "js",
+          "start": 748,
+          "first": 752,
+          "end": 760,
+          "duration": 12
+        },
+        {
+          "group": "js",
+          "start": 749,
+          "first": 754,
+          "end": 782,
+          "duration": 33
+        },
+        {
+          "group": "js",
+          "start": 751,
+          "first": 777,
+          "end": 813,
+          "duration": 62
+        },
+        {
+          "group": "js",
+          "start": 752,
+          "first": 849,
+          "end": 909,
+          "duration": 157
+        },
+        {
+          "group": "js",
+          "start": 753,
+          "first": 850,
+          "end": 866,
+          "duration": 113
+        },
+        {
+          "group": "js",
+          "start": 755,
+          "first": 859,
+          "end": 892,
+          "duration": 137
+        },
+        {
+          "group": "js",
+          "start": 756,
+          "first": 890,
+          "end": 914,
+          "duration": 158
+        },
+        {
+          "group": "workspaces",
+          "start": 759,
+          "first": 931,
+          "end": 934,
+          "duration": 174
+        },
+        {
+          "group": "settings",
+          "start": 943,
+          "first": 953,
+          "end": 956,
+          "duration": 13
+        },
+        {
+          "group": "workspace",
+          "start": 984,
+          "first": 1039,
+          "end": 1043,
+          "duration": 59
+        },
+        {
+          "group": "personal",
+          "start": 986,
+          "first": 1090,
+          "end": 1092,
+          "duration": 106
+        },
+        {
+          "group": "entities",
+          "start": 988,
+          "first": 1036,
+          "end": 1041,
+          "duration": 53
+        },
+        {
+          "group": "extras",
+          "start": 989,
+          "first": 1132,
+          "end": 1143,
+          "duration": 154
+        },
+        {
+          "group": "workspaces",
+          "start": 1003,
+          "first": 1085,
+          "end": 1088,
+          "duration": 85
+        },
+        {
+          "group": "product-changes",
+          "start": 1124,
+          "first": 1162,
+          "end": 1168,
+          "duration": 44
+        },
+        {
+          "group": "product-changes",
+          "start": 1126,
+          "first": 1195,
+          "end": 1198,
+          "duration": 72
+        },
+        {
+          "group": "product-changes",
+          "start": 1128,
+          "first": 1218,
+          "end": 1221,
+          "duration": 94
+        },
+        {
+          "group": "product-changes",
+          "start": 1129,
+          "first": 1240,
+          "end": 1243,
+          "duration": 114
+        },
+        {
+          "group": "product-changes",
+          "start": 1131,
+          "first": 1265,
+          "end": 1268,
+          "duration": 137
+        },
+        {
+          "group": "product-changes",
+          "start": 1132,
+          "first": 1287,
+          "end": 1289,
+          "duration": 157
+        },
+        {
+          "group": "directory",
+          "start": 1134,
+          "first": 1369,
+          "end": 1372,
+          "duration": 238
+        },
+        {
+          "group": "attention",
+          "start": 1138,
+          "first": 1496,
+          "end": 1499,
+          "duration": 361
+        }
+      ],
+      "width": 390,
+      "run": 4,
+      "lag": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "events": [
+        ["animationstart", "row", 1721],
+        ["animationstart", "page", 1724],
+        ["animationend", "row", 1851],
+        ["animationend", "page", 1938]
+      ],
+      "long": [
+        [298, 353],
+        [814, 72],
+        [1168, 181],
+        [1351, 80],
+        [1494, 51],
+        [1571, 108],
+        [1737, 63]
+      ],
+      "gaps": [
+        [0, 182],
+        [295, 651],
+        [802, 907],
+        [1156, 1351],
+        [1351, 1466],
+        [1494, 1679]
+      ],
+      "ready": 1351,
+      "ink": 1724,
+      "settled": 1801,
+      "firstTag": 1351,
+      "marks": [
+        {
+          "group": "js",
+          "start": 38,
+          "first": 52,
+          "end": 175,
+          "duration": 138
+        },
+        {
+          "group": "js",
+          "start": 38,
+          "first": 49,
+          "end": 72,
+          "duration": 34
+        },
+        {
+          "group": "js",
+          "start": 38,
+          "first": 59,
+          "end": 223,
+          "duration": 185
+        },
+        {
+          "group": "js",
+          "start": 38,
+          "first": 63,
+          "end": 185,
+          "duration": 147
+        },
+        {
+          "group": "federation",
+          "start": 693,
+          "first": 697,
+          "end": 699,
+          "duration": 7
+        },
+        {
+          "group": "capabilities",
+          "start": 695,
+          "first": 700,
+          "end": 702,
+          "duration": 7
+        },
+        {
+          "group": "me",
+          "start": 696,
+          "first": 705,
+          "end": 707,
+          "duration": 11
+        },
+        {
+          "group": "js",
+          "start": 784,
+          "first": 786,
+          "end": 845,
+          "duration": 62
+        },
+        {
+          "group": "js",
+          "start": 784,
+          "first": 790,
+          "end": 797,
+          "duration": 13
+        },
+        {
+          "group": "js",
+          "start": 785,
+          "first": 792,
+          "end": 827,
+          "duration": 42
+        },
+        {
+          "group": "js",
+          "start": 787,
+          "first": 822,
+          "end": 856,
+          "duration": 69
+        },
+        {
+          "group": "js",
+          "start": 789,
+          "first": 884,
+          "end": 949,
+          "duration": 161
+        },
+        {
+          "group": "js",
+          "start": 790,
+          "first": 891,
+          "end": 904,
+          "duration": 114
+        },
+        {
+          "group": "js",
+          "start": 791,
+          "first": 893,
+          "end": 923,
+          "duration": 132
+        },
+        {
+          "group": "js",
+          "start": 793,
+          "first": 921,
+          "end": 956,
+          "duration": 164
+        },
+        {
+          "group": "workspaces",
+          "start": 796,
+          "first": 995,
+          "end": 996,
+          "duration": 201
+        },
+        {
+          "group": "settings",
+          "start": 1009,
+          "first": 1020,
+          "end": 1022,
+          "duration": 13
+        },
+        {
+          "group": "workspace",
+          "start": 1048,
+          "first": 1125,
+          "end": 1129,
+          "duration": 81
+        },
+        {
+          "group": "personal",
+          "start": 1051,
+          "first": 1195,
+          "end": 1200,
+          "duration": 149
+        },
+        {
+          "group": "entities",
+          "start": 1053,
+          "first": 1123,
+          "end": 1127,
+          "duration": 74
+        },
+        {
+          "group": "extras",
+          "start": 1054,
+          "first": 1265,
+          "end": 1268,
+          "duration": 214
+        },
+        {
+          "group": "workspaces",
+          "start": 1069,
+          "first": 1191,
+          "end": 1194,
+          "duration": 125
+        },
+        {
+          "group": "product-changes",
+          "start": 1256,
+          "first": 1290,
+          "end": 1293,
+          "duration": 37
+        },
+        {
+          "group": "product-changes",
+          "start": 1258,
+          "first": 1311,
+          "end": 1313,
+          "duration": 55
+        },
+        {
+          "group": "product-changes",
+          "start": 1259,
+          "first": 1331,
+          "end": 1333,
+          "duration": 73
+        },
+        {
+          "group": "product-changes",
+          "start": 1261,
+          "first": 1350,
+          "end": 1353,
+          "duration": 92
+        },
+        {
+          "group": "product-changes",
+          "start": 1262,
+          "first": 1371,
+          "end": 1376,
+          "duration": 114
+        },
+        {
+          "group": "product-changes",
+          "start": 1264,
+          "first": 1391,
+          "end": 1393,
+          "duration": 130
+        },
+        {
+          "group": "directory",
+          "start": 1265,
+          "first": 1472,
+          "end": 1475,
+          "duration": 209
+        },
+        {
+          "group": "attention",
+          "start": 1270,
+          "first": 1571,
+          "end": 1574,
+          "duration": 304
+        }
+      ],
+      "width": 1440,
+      "run": 5,
+      "lag": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "events": [
+        ["animationstart", "row", 1405],
+        ["animationstart", "page", 1406],
+        ["animationend", "row", 1535],
+        ["animationend", "page", 1669]
+      ],
+      "long": [
+        [283, 344],
+        [629, 52],
+        [1079, 173],
+        [1300, 72]
+      ],
+      "gaps": [
+        [0, 175],
+        [269, 628],
+        [1069, 1254]
+      ],
+      "ready": 1254,
+      "ink": 1406,
+      "settled": 1486,
+      "firstTag": 1254,
+      "marks": [
+        {
+          "group": "js",
+          "start": 41,
+          "first": 51,
+          "end": 164,
+          "duration": 123
+        },
+        {
+          "group": "js",
+          "start": 41,
+          "first": 56,
+          "end": 65,
+          "duration": 24
+        },
+        {
+          "group": "js",
+          "start": 42,
+          "first": 62,
+          "end": 215,
+          "duration": 173
+        },
+        {
+          "group": "js",
+          "start": 42,
+          "first": 63,
+          "end": 176,
+          "duration": 134
+        },
+        {
+          "group": "federation",
+          "start": 672,
+          "first": 677,
+          "end": 682,
+          "duration": 10
+        },
+        {
+          "group": "capabilities",
+          "start": 675,
+          "first": 680,
+          "end": 683,
+          "duration": 8
+        },
+        {
+          "group": "me",
+          "start": 676,
+          "first": 689,
+          "end": 691,
+          "duration": 15
+        },
+        {
+          "group": "js",
+          "start": 749,
+          "first": 752,
+          "end": 808,
+          "duration": 59
+        },
+        {
+          "group": "js",
+          "start": 750,
+          "first": 756,
+          "end": 763,
+          "duration": 13
+        },
+        {
+          "group": "js",
+          "start": 750,
+          "first": 760,
+          "end": 792,
+          "duration": 42
+        },
+        {
+          "group": "js",
+          "start": 751,
+          "first": 788,
+          "end": 821,
+          "duration": 70
+        },
+        {
+          "group": "js",
+          "start": 753,
+          "first": 873,
+          "end": 876,
+          "duration": 123
+        },
+        {
+          "group": "js",
+          "start": 753,
+          "first": 879,
+          "end": 889,
+          "duration": 136
+        },
+        {
+          "group": "js",
+          "start": 754,
+          "first": 881,
+          "end": 912,
+          "duration": 157
+        },
+        {
+          "group": "js",
+          "start": 756,
+          "first": 882,
+          "end": 931,
+          "duration": 175
+        },
+        {
+          "group": "workspaces",
+          "start": 758,
+          "first": 886,
+          "end": 888,
+          "duration": 130
+        },
+        {
+          "group": "settings",
+          "start": 894,
+          "first": 978,
+          "end": 980,
+          "duration": 86
+        },
+        {
+          "group": "workspaces",
+          "start": 980,
+          "first": 990,
+          "end": 992,
+          "duration": 12
+        },
+        {
+          "group": "workspace",
+          "start": 1003,
+          "first": 1073,
+          "end": 1076,
+          "duration": 73
+        },
+        {
+          "group": "personal",
+          "start": 1006,
+          "first": 1167,
+          "end": 1170,
+          "duration": 164
+        },
+        {
+          "group": "entities",
+          "start": 1008,
+          "first": 1058,
+          "end": 1061,
+          "duration": 53
+        },
+        {
+          "group": "extras",
+          "start": 1009,
+          "first": 1220,
+          "end": 1224,
+          "duration": 216
+        },
+        {
+          "group": "product-changes",
+          "start": 1164,
+          "first": 1242,
+          "end": 1245,
+          "duration": 81
+        },
+        {
+          "group": "product-changes",
+          "start": 1165,
+          "first": 1264,
+          "end": 1266,
+          "duration": 101
+        },
+        {
+          "group": "product-changes",
+          "start": 1167,
+          "first": 1284,
+          "end": 1287,
+          "duration": 119
+        },
+        {
+          "group": "product-changes",
+          "start": 1169,
+          "first": 1306,
+          "end": 1309,
+          "duration": 140
+        },
+        {
+          "group": "product-changes",
+          "start": 1171,
+          "first": 1328,
+          "end": 1330,
+          "duration": 159
+        },
+        {
+          "group": "product-changes",
+          "start": 1173,
+          "first": 1350,
+          "end": 1352,
+          "duration": 179
+        },
+        {
+          "group": "directory",
+          "start": 1175,
+          "first": 1426,
+          "end": 1430,
+          "duration": 255
+        },
+        {
+          "group": "attention",
+          "start": 1181,
+          "first": 1538,
+          "end": 1541,
+          "duration": 360
+        }
+      ],
+      "width": 390,
+      "run": 5,
+      "lag": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "events": [
+        ["animationstart", "row", 3731],
+        ["animationstart", "page", 3732],
+        ["animationend", "row", 3943],
+        ["animationend", "page", 4017]
+      ],
+      "long": [
+        [416, 358],
+        [776, 65],
+        [1466, 58],
+        [3319, 184],
+        [3505, 52],
+        [3612, 71],
+        [3888, 53]
+      ],
+      "gaps": [
+        [0, 310],
+        [400, 775],
+        [3318, 3505],
+        [3612, 3733]
+      ],
+      "ready": 3505,
+      "ink": 3733,
+      "settled": 3835,
+      "firstTag": 3505,
+      "marks": [
+        {
+          "group": "js",
+          "start": 48,
+          "first": 68,
+          "end": 299,
+          "duration": 251
+        },
+        {
+          "group": "js",
+          "start": 48,
+          "first": 81,
+          "end": 156,
+          "duration": 108
+        },
+        {
+          "group": "js",
+          "start": 48,
+          "first": 83,
+          "end": 347,
+          "duration": 299
+        },
+        {
+          "group": "js",
+          "start": 48,
+          "first": 88,
+          "end": 310,
+          "duration": 262
+        },
+        {
+          "group": "federation",
+          "start": 829,
+          "first": 850,
+          "end": 858,
+          "duration": 29
+        },
+        {
+          "group": "capabilities",
+          "start": 833,
+          "first": 852,
+          "end": 860,
+          "duration": 28
+        },
+        {
+          "group": "me",
+          "start": 834,
+          "first": 856,
+          "end": 862,
+          "duration": 28
+        },
+        {
+          "group": "js",
+          "start": 959,
+          "first": 999,
+          "end": 1131,
+          "duration": 172
+        },
+        {
+          "group": "js",
+          "start": 960,
+          "first": 1001,
+          "end": 1111,
+          "duration": 152
+        },
+        {
+          "group": "js",
+          "start": 960,
+          "first": 1153,
+          "end": 1223,
+          "duration": 262
+        },
+        {
+          "group": "js",
+          "start": 962,
+          "first": 1191,
+          "end": 1244,
+          "duration": 282
+        },
+        {
+          "group": "js",
+          "start": 964,
+          "first": 1267,
+          "end": 1327,
+          "duration": 363
+        },
+        {
+          "group": "js",
+          "start": 965,
+          "first": 1272,
+          "end": 1293,
+          "duration": 328
+        },
+        {
+          "group": "js",
+          "start": 966,
+          "first": 1317,
+          "end": 1386,
+          "duration": 419
+        },
+        {
+          "group": "js",
+          "start": 968,
+          "first": 1319,
+          "end": 1405,
+          "duration": 437
+        },
+        {
+          "group": "workspaces",
+          "start": 971,
+          "first": 1324,
+          "end": 1384,
+          "duration": 413
+        },
+        {
+          "group": "settings",
+          "start": 1398,
+          "first": 1457,
+          "end": 1461,
+          "duration": 62
+        },
+        {
+          "group": "workspaces",
+          "start": 1464,
+          "first": 1472,
+          "end": 1474,
+          "duration": 10
+        },
+        {
+          "group": "workspace",
+          "start": 1506,
+          "first": 3309,
+          "end": 3313,
+          "duration": 1807
+        },
+        {
+          "group": "personal",
+          "start": 1510,
+          "first": 1615,
+          "end": 1619,
+          "duration": 109
+        },
+        {
+          "group": "entities",
+          "start": 1513,
+          "first": 1561,
+          "end": 1565,
+          "duration": 52
+        },
+        {
+          "group": "extras",
+          "start": 1514,
+          "first": 1656,
+          "end": 1660,
+          "duration": 146
+        },
+        {
+          "group": "product-changes",
+          "start": 3412,
+          "first": 3533,
+          "end": 3536,
+          "duration": 125
+        },
+        {
+          "group": "product-changes",
+          "start": 3413,
+          "first": 3578,
+          "end": 3580,
+          "duration": 167
+        },
+        {
+          "group": "product-changes",
+          "start": 3415,
+          "first": 3558,
+          "end": 3567,
+          "duration": 152
+        },
+        {
+          "group": "product-changes",
+          "start": 3417,
+          "first": 3598,
+          "end": 3601,
+          "duration": 184
+        },
+        {
+          "group": "product-changes",
+          "start": 3418,
+          "first": 3618,
+          "end": 3622,
+          "duration": 204
+        },
+        {
+          "group": "product-changes",
+          "start": 3420,
+          "first": 3649,
+          "end": 3656,
+          "duration": 236
+        },
+        {
+          "group": "directory",
+          "start": 3421,
+          "first": 3718,
+          "end": 3723,
+          "duration": 301
+        },
+        {
+          "group": "attention",
+          "start": 3426,
+          "first": 3833,
+          "end": 3838,
+          "duration": 412
+        }
+      ],
+      "width": 1440,
+      "run": 6,
+      "lag": 1750,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "events": [
+        ["animationstart", "row", 3531],
+        ["animationstart", "page", 3531],
+        ["animationend", "row", 3745],
+        ["animationend", "page", 3894]
+      ],
+      "long": [
+        [435, 333],
+        [3266, 172]
+      ],
+      "gaps": [
+        [0, 331],
+        [433, 769],
+        [3262, 3440]
+      ],
+      "ready": 3440,
+      "ink": 3531,
+      "settled": 3696,
+      "firstTag": 3440,
+      "marks": [
+        {
+          "group": "js",
+          "start": 44,
+          "first": 62,
+          "end": 298,
+          "duration": 254
+        },
+        {
+          "group": "js",
+          "start": 44,
+          "first": 73,
+          "end": 161,
+          "duration": 116
+        },
+        {
+          "group": "js",
+          "start": 45,
+          "first": 77,
+          "end": 358,
+          "duration": 314
+        },
+        {
+          "group": "js",
+          "start": 45,
+          "first": 79,
+          "end": 322,
+          "duration": 277
+        },
+        {
+          "group": "federation",
+          "start": 810,
+          "first": 828,
+          "end": 830,
+          "duration": 20
+        },
+        {
+          "group": "capabilities",
+          "start": 813,
+          "first": 831,
+          "end": 838,
+          "duration": 26
+        },
+        {
+          "group": "me",
+          "start": 814,
+          "first": 835,
+          "end": 841,
+          "duration": 27
+        },
+        {
+          "group": "js",
+          "start": 918,
+          "first": 1006,
+          "end": 1240,
+          "duration": 321
+        },
+        {
+          "group": "js",
+          "start": 919,
+          "first": 1004,
+          "end": 1163,
+          "duration": 244
+        },
+        {
+          "group": "js",
+          "start": 920,
+          "first": 1008,
+          "end": 1182,
+          "duration": 263
+        },
+        {
+          "group": "js",
+          "start": 921,
+          "first": 1012,
+          "end": 1208,
+          "duration": 287
+        },
+        {
+          "group": "js",
+          "start": 922,
+          "first": 1014,
+          "end": 1242,
+          "duration": 320
+        },
+        {
+          "group": "js",
+          "start": 923,
+          "first": 1251,
+          "end": 1349,
+          "duration": 426
+        },
+        {
+          "group": "js",
+          "start": 924,
+          "first": 1248,
+          "end": 1324,
+          "duration": 399
+        },
+        {
+          "group": "js",
+          "start": 925,
+          "first": 1253,
+          "end": 1370,
+          "duration": 444
+        },
+        {
+          "group": "workspaces",
+          "start": 928,
+          "first": 1298,
+          "end": 1347,
+          "duration": 419
+        },
+        {
+          "group": "settings",
+          "start": 1358,
+          "first": 1422,
+          "end": 1425,
+          "duration": 67
+        },
+        {
+          "group": "workspaces",
+          "start": 1429,
+          "first": 1438,
+          "end": 1440,
+          "duration": 12
+        },
+        {
+          "group": "workspace",
+          "start": 1460,
+          "first": 3259,
+          "end": 3262,
+          "duration": 1802
+        },
+        {
+          "group": "personal",
+          "start": 1463,
+          "first": 1577,
+          "end": 1581,
+          "duration": 118
+        },
+        {
+          "group": "entities",
+          "start": 1465,
+          "first": 1508,
+          "end": 1511,
+          "duration": 47
+        },
+        {
+          "group": "extras",
+          "start": 1466,
+          "first": 1622,
+          "end": 1626,
+          "duration": 161
+        },
+        {
+          "group": "product-changes",
+          "start": 3345,
+          "first": 3473,
+          "end": 3476,
+          "duration": 131
+        },
+        {
+          "group": "product-changes",
+          "start": 3347,
+          "first": 3507,
+          "end": 3514,
+          "duration": 167
+        },
+        {
+          "group": "product-changes",
+          "start": 3348,
+          "first": 3528,
+          "end": 3531,
+          "duration": 182
+        },
+        {
+          "group": "product-changes",
+          "start": 3350,
+          "first": 3549,
+          "end": 3552,
+          "duration": 202
+        },
+        {
+          "group": "product-changes",
+          "start": 3352,
+          "first": 3571,
+          "end": 3575,
+          "duration": 223
+        },
+        {
+          "group": "product-changes",
+          "start": 3353,
+          "first": 3595,
+          "end": 3599,
+          "duration": 246
+        },
+        {
+          "group": "directory",
+          "start": 3355,
+          "first": 3672,
+          "end": 3677,
+          "duration": 323
+        },
+        {
+          "group": "attention",
+          "start": 3360,
+          "first": 3790,
+          "end": 3795,
+          "duration": 435
+        }
+      ],
+      "width": 390,
+      "run": 6,
+      "lag": 1750,
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "browser": "138.0.7204.92"
+}

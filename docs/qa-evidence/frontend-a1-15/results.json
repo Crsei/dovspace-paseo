@@ -1,0 +1,50 @@
+[
+  {
+    "mode": "host",
+    "width": 1440,
+    "widths": [
+      [230, 230],
+      [328, 328]
+    ],
+    "retries": 0
+  },
+  {
+    "mode": "host",
+    "width": 390,
+    "widths": [
+      [356, 356],
+      [356, 356]
+    ],
+    "retries": 0
+  },
+  {
+    "mode": "pm",
+    "width": 1440,
+    "widths": [
+      [230, 230],
+      [328, 328]
+    ],
+    "retries": 0
+  },
+  {
+    "mode": "pm",
+    "width": 390,
+    "widths": [
+      [356, 356],
+      [356, 356]
+    ],
+    "retries": 1
+  },
+  {
+    "mode": "session",
+    "width": 1440,
+    "posts": 1,
+    "retries": 0
+  },
+  {
+    "mode": "session",
+    "width": 390,
+    "posts": 1,
+    "retries": 0
+  }
+]

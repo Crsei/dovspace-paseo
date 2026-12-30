@@ -1,0 +1,2601 @@
+{
+  "final": {
+    "node": "v24.21.0",
+    "browser": "138.0.7204.92",
+    "versions": {
+      "A": {
+        "index": "df8b130aa7390819d5d724655eea4dbae32408d550a2c7c7d9b7df1428c32f1a",
+        "embedIndex": "23347b718216652700a4d26340ffe20276fca6ee5d5b76c21feef524c5504c57"
+      },
+      "B": {
+        "index": "79775dec12324a82ed2c40e7a6e4187a11edbecedc79e9530ed321f753401108",
+        "embedIndex": "ff785ef67a88906e5942fbe9f470e224ede2ff8b8ed29835619e498c23537059"
+      }
+    },
+    "apiSource": {
+      "A": {
+        "packages/pm-core/index.ts": "2f65482898d37bd215cfa9054b97931e293ac9a412ea26f5e29d20cc7a94580c",
+        "apps/server/pm/src/routes/core-routes.ts": "466fee18f4e1e7932a2db927d4dc1765292471697fe80dd087c0adc73928b810",
+        "apps/server/pm/src/core-fact-importer.ts": "3816dd074a3f82ab7e72488ce99635d9bf2d019ddf67e1863e69975d250d1ae4"
+      },
+      "B": {
+        "packages/pm-core/index.ts": "cd12b0293fc7626c6172799759aee0ff669266dcf9f5a6b99e21ce271797e6ef",
+        "apps/server/pm/src/routes/core-routes.ts": "5915091e6f30f4e842293f68d8d728351c7dc6c1d9e9b4625b88988e175d2a0b",
+        "apps/server/pm/src/core-fact-importer.ts": "b6c7ebb947945ce1ff1286464845a62d306ed4e35dd650d3e695496859f4099f"
+      }
+    },
+    "failures": [],
+    "clock": "first = button hit test followed by a frame. loaded = requested rows and progress plus fonts and two frames. Input spans from DOM input through the correct ID set and one additional frame. Driver includes Playwright polling and two frames. All times in ms. Nearest rank p95.",
+    "scenario": "4 contexts, 2.4s settle, 30 queries in sequence per context",
+    "summary": {
+      "direct/1440/A": {
+        "first": 4095.5,
+        "ready": 4412.5,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 36.0,
+          "p95": 56,
+          "n": 120
+        },
+        "driver": {
+          "median": 63.5,
+          "p95": 90,
+          "n": 120
+        },
+        "legacyPages": 8,
+        "full": 4,
+        "summaryReads": 0,
+        "lateEntityOrSnapshotReads": 0
+      },
+      "direct/1440/B": {
+        "first": 1428.5,
+        "ready": 1558.5,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 40.5,
+          "p95": 59,
+          "n": 120
+        },
+        "driver": {
+          "median": 64.5,
+          "p95": 90,
+          "n": 120
+        },
+        "legacyPages": 0,
+        "full": 0,
+        "summaryReads": 4,
+        "lateEntityOrSnapshotReads": 0
+      },
+      "direct/390/A": {
+        "first": 4032.0,
+        "ready": 4279.0,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 35.0,
+          "p95": 58,
+          "n": 120
+        },
+        "driver": {
+          "median": 59.0,
+          "p95": 91,
+          "n": 120
+        },
+        "legacyPages": 8,
+        "full": 4,
+        "summaryReads": 0,
+        "lateEntityOrSnapshotReads": 0
+      },
+      "direct/390/B": {
+        "first": 1276.5,
+        "ready": 1454.0,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 39.5,
+          "p95": 57,
+          "n": 120
+        },
+        "driver": {
+          "median": 65.0,
+          "p95": 89,
+          "n": 120
+        },
+        "legacyPages": 0,
+        "full": 0,
+        "summaryReads": 5,
+        "lateEntityOrSnapshotReads": 0
+      },
+      "embed/1440/A": {
+        "first": 1870.0,
+        "ready": 3486.5,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 42.0,
+          "p95": 60,
+          "n": 120
+        },
+        "driver": {
+          "median": 71.5,
+          "p95": 109,
+          "n": 120
+        },
+        "legacyPages": 8,
+        "full": 4,
+        "summaryReads": 0,
+        "lateEntityOrSnapshotReads": 0
+      },
+      "embed/1440/B": {
+        "first": 1334.0,
+        "ready": 1524.0,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 40.0,
+          "p95": 59,
+          "n": 120
+        },
+        "driver": {
+          "median": 72.5,
+          "p95": 108,
+          "n": 120
+        },
+        "legacyPages": 0,
+        "full": 0,
+        "summaryReads": 4,
+        "lateEntityOrSnapshotReads": 0
+      },
+      "embed/390/A": {
+        "first": 1842.5,
+        "ready": 3515.5,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 47.0,
+          "p95": 61,
+          "n": 120
+        },
+        "driver": {
+          "median": 73.0,
+          "p95": 92,
+          "n": 120
+        },
+        "legacyPages": 8,
+        "full": 4,
+        "summaryReads": 0,
+        "lateEntityOrSnapshotReads": 0
+      },
+      "embed/390/B": {
+        "first": 1231.0,
+        "ready": 1383.0,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 48.5,
+          "p95": 60,
+          "n": 120
+        },
+        "driver": {
+          "median": 73.0,
+          "p95": 92,
+          "n": 120
+        },
+        "legacyPages": 0,
+        "full": 0,
+        "summaryReads": 4,
+        "lateEntityOrSnapshotReads": 0
+      }
+    },
+    "runs": [
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 4201,
+        "loaded": 4285,
+        "reads": ["project", "snapshot", "milestone", "project-next"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1808
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            28, 20, 54, 55, 21, 55, 25, 22, 53, 54, 23, 50, 27, 23, 53, 54, 23, 55, 26, 24, 57, 55,
+            24, 53, 24, 23, 50, 52, 22, 54
+          ],
+          "driver": [
+            64, 37, 89, 86, 37, 85, 54, 39, 90, 71, 39, 73, 55, 39, 73, 89, 39, 90, 54, 41, 75, 73,
+            57, 75, 56, 39, 75, 74, 39, 92
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 1644,
+        "loaded": 1859,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1044
+          },
+          {
+            "name": "summary",
+            "at": 1160,
+            "done": 1457
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            29, 22, 60, 60, 22, 59, 24, 24, 57, 59, 21, 57, 24, 23, 56, 54, 23, 55, 23, 24, 53, 53,
+            25, 58, 24, 22, 53, 51, 22, 53
+          ],
+          "driver": [
+            54, 39, 87, 90, 39, 88, 56, 40, 74, 91, 37, 75, 57, 40, 75, 85, 39, 90, 56, 40, 73, 73,
+            42, 90, 54, 39, 74, 74, 39, 75
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 1219,
+        "loaded": 1351,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "summary",
+            "at": 771,
+            "done": 1063
+          },
+          {
+            "name": "ready",
+            "at": 901
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            28, 23, 61, 57, 23, 67, 25, 24, 52, 55, 23, 55, 25, 24, 52, 54, 24, 61, 25, 23, 55, 55,
+            23, 55, 25, 23, 51, 54, 24, 58
+          ],
+          "driver": [
+            52, 40, 90, 90, 42, 103, 54, 41, 73, 72, 40, 90, 56, 40, 74, 72, 40, 91, 55, 40, 72, 73,
+            40, 91, 54, 40, 74, 74, 40, 89
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 3990,
+        "loaded": 4540,
+        "reads": ["project", "snapshot", "milestone", "project-next"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1430
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            31, 22, 45, 43, 23, 47, 25, 25, 42, 47, 25, 47, 24, 23, 44, 41, 24, 43, 24, 23, 41, 44,
+            24, 44, 25, 22, 41, 42, 23, 47
+          ],
+          "driver": [
+            55, 39, 74, 73, 40, 72, 58, 42, 73, 74, 42, 74, 57, 40, 75, 72, 41, 73, 57, 40, 72, 74,
+            41, 74, 58, 38, 57, 74, 40, 75
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 1482,
+        "loaded": 1616,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "summary",
+            "at": 1095,
+            "done": 1314
+          },
+          {
+            "name": "ready",
+            "at": 1191
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            32, 23, 62, 58, 23, 58, 30, 24, 58, 59, 22, 54, 25, 28, 51, 52, 25, 55, 23, 22, 50, 55,
+            23, 56, 25, 25, 51, 52, 23, 54
+          ],
+          "driver": [
+            55, 39, 87, 80, 40, 87, 57, 40, 74, 89, 39, 90, 58, 47, 69, 75, 41, 91, 54, 39, 73, 89,
+            40, 90, 42, 42, 74, 90, 39, 73
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 4690,
+        "loaded": 4787,
+        "reads": ["project", "snapshot", "milestone", "project-next"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 2143
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            27, 23, 55, 58, 22, 57, 25, 23, 56, 54, 23, 54, 25, 24, 52, 54, 23, 55, 24, 25, 49, 52,
+            25, 57, 24, 22, 54, 53, 25, 54
+          ],
+          "driver": [
+            48, 40, 73, 90, 39, 73, 57, 40, 73, 90, 40, 75, 58, 41, 75, 74, 40, 90, 55, 42, 75, 74,
+            42, 90, 52, 39, 72, 74, 41, 91
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 3710,
+        "loaded": 3808,
+        "reads": ["project", "snapshot", "milestone", "project-next"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1307
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            30, 22, 51, 56, 24, 58, 26, 23, 53, 55, 21, 53, 24, 23, 52, 54, 22, 54, 25, 24, 49, 52,
+            24, 54, 23, 24, 50, 51, 23, 53
+          ],
+          "driver": [
+            63, 39, 114, 82, 41, 83, 54, 39, 73, 91, 38, 92, 56, 40, 75, 72, 39, 87, 56, 40, 74, 74,
+            41, 94, 55, 41, 74, 74, 40, 74
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 1375,
+        "loaded": 1501,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1008
+          },
+          {
+            "name": "summary",
+            "at": 1040,
+            "done": 1218
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            29, 22, 56, 57, 25, 57, 24, 25, 53, 54, 23, 53, 24, 24, 50, 50, 21, 54, 23, 22, 49, 53,
+            23, 55, 23, 24, 49, 51, 23, 53
+          ],
+          "driver": [
+            61, 38, 73, 74, 42, 88, 57, 42, 74, 89, 40, 74, 57, 40, 79, 68, 38, 72, 55, 39, 72, 73,
+            40, 90, 55, 41, 74, 73, 40, 89
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 4483,
+        "loaded": 4915,
+        "reads": ["project", "snapshot", "milestone", "project-next"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 2083
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            27, 23, 58, 58, 22, 59, 24, 24, 52, 54, 24, 54, 25, 26, 55, 67, 24, 58, 26, 24, 53, 55,
+            23, 56, 25, 24, 53, 54, 25, 60
+          ],
+          "driver": [
+            53, 39, 91, 89, 38, 88, 55, 41, 75, 75, 41, 76, 42, 42, 74, 90, 41, 90, 56, 40, 74, 91,
+            40, 91, 56, 41, 74, 74, 41, 91
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 1138,
+        "loaded": 1426,
+        "reads": ["projects", "projects"],
+        "trace": [
+          {
+            "name": "summary",
+            "at": 833,
+            "done": 1002
+          },
+          {
+            "name": "ready",
+            "at": 1348
+          },
+          {
+            "name": "summary",
+            "at": 1352,
+            "done": 1555
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            27, 22, 55, 58, 23, 58, 24, 24, 50, 54, 24, 53, 25, 24, 49, 50, 22, 55, 24, 23, 60, 54,
+            23, 54, 25, 24, 48, 49, 23, 52
+          ],
+          "driver": [
+            53, 39, 75, 75, 40, 88, 56, 40, 75, 74, 41, 73, 58, 41, 78, 85, 39, 74, 40, 40, 92, 89,
+            40, 74, 42, 41, 75, 74, 40, 74
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 1508,
+        "loaded": 1633,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1011
+          },
+          {
+            "name": "summary",
+            "at": 1087,
+            "done": 1392
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            28, 24, 56, 69, 23, 57, 24, 25, 51, 53, 24, 55, 25, 25, 50, 52, 19, 51, 23, 27, 49, 53,
+            23, 55, 25, 24, 47, 49, 25, 51
+          ],
+          "driver": [
+            51, 41, 75, 90, 40, 89, 57, 41, 74, 74, 40, 75, 58, 41, 75, 75, 35, 75, 40, 43, 75, 74,
+            39, 74, 57, 41, 75, 73, 41, 75
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 4035,
+        "loaded": 4137,
+        "reads": ["project", "snapshot", "milestone", "project-next"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1711
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            29, 23, 54, 59, 24, 54, 25, 24, 53, 54, 25, 54, 25, 24, 53, 56, 24, 55, 24, 23, 48, 51,
+            25, 53, 31, 24, 49, 51, 24, 56
+          ],
+          "driver": [
+            49, 40, 73, 91, 40, 89, 57, 41, 75, 73, 41, 75, 59, 41, 73, 74, 41, 76, 56, 40, 75, 74,
+            42, 74, 59, 41, 74, 74, 41, 75
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 1268,
+        "loaded": 1482,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 958
+          },
+          {
+            "name": "summary",
+            "at": 1001,
+            "done": 1144
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            28, 24, 55, 56, 24, 55, 24, 25, 52, 56, 25, 56, 24, 24, 53, 55, 32, 55, 25, 25, 59, 51,
+            24, 54, 27, 24, 50, 51, 26, 52
+          ],
+          "driver": [
+            48, 40, 75, 73, 41, 88, 57, 41, 74, 74, 42, 91, 56, 40, 75, 101, 32, 74, 58, 41, 91, 73,
+            41, 82, 58, 40, 74, 72, 43, 73
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 4029,
+        "loaded": 4421,
+        "reads": ["project", "snapshot", "milestone", "project-next"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1300
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            27, 24, 57, 61, 25, 55, 25, 23, 56, 54, 24, 56, 26, 25, 51, 57, 25, 56, 24, 25, 48, 52,
+            24, 55, 30, 24, 50, 55, 24, 54
+          ],
+          "driver": [
+            60, 41, 90, 91, 42, 74, 58, 39, 76, 74, 40, 74, 43, 42, 76, 75, 41, 75, 57, 42, 74, 74,
+            41, 75, 57, 40, 75, 74, 41, 73
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 3661,
+        "loaded": 3739,
+        "reads": ["project", "snapshot", "milestone", "project-next"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1321
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            26, 24, 55, 59, 23, 55, 24, 23, 52, 51, 22, 57, 24, 25, 50, 54, 24, 52, 24, 24, 51, 52,
+            25, 41, 24, 24, 39, 39, 24, 45
+          ],
+          "driver": [
+            50, 41, 76, 90, 40, 88, 57, 39, 75, 73, 39, 91, 57, 42, 75, 73, 41, 75, 58, 41, 75, 72,
+            42, 72, 41, 41, 59, 58, 41, 74
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 1285,
+        "loaded": 1377,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 969
+          },
+          {
+            "name": "summary",
+            "at": 1000,
+            "done": 1169
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            27, 24, 57, 56, 24, 58, 26, 24, 50, 52, 24, 52, 25, 23, 49, 50, 31, 51, 24, 24, 47, 53,
+            24, 54, 26, 22, 50, 49, 26, 52
+          ],
+          "driver": [
+            54, 40, 91, 73, 40, 87, 56, 40, 74, 72, 41, 75, 58, 40, 75, 76, 32, 75, 40, 41, 75, 73,
+            40, 73, 58, 39, 75, 73, 42, 74
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 1799,
+        "loaded": 3641,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1442
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            35, 24, 55, 55, 25, 57, 33, 24, 55, 53, 32, 53, 29, 25, 55, 55, 25, 60, 32, 23, 58, 53,
+            26, 55, 31, 24, 52, 56, 23, 56
+          ],
+          "driver": [
+            60, 40, 74, 75, 41, 90, 57, 41, 73, 84, 70, 75, 57, 42, 75, 75, 41, 92, 72, 40, 90, 74,
+            42, 91, 57, 41, 75, 91, 40, 75
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 1178,
+        "loaded": 1340,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1042
+          },
+          {
+            "name": "summary",
+            "at": 1073,
+            "done": 1240
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            37, 23, 59, 59, 27, 59, 48, 27, 59, 55, 22, 60, 34, 24, 51, 86, 25, 57, 31, 24, 51, 54,
+            23, 57, 33, 24, 53, 53, 24, 55
+          ],
+          "driver": [
+            71, 40, 91, 91, 44, 90, 75, 43, 91, 90, 56, 92, 57, 41, 75, 124, 41, 93, 57, 41, 76, 74,
+            40, 91, 72, 41, 75, 74, 40, 75
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 1262,
+        "loaded": 1404,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "summary",
+            "at": 983,
+            "done": 1308
+          },
+          {
+            "name": "ready",
+            "at": 1131
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            38, 24, 57, 59, 24, 59, 33, 25, 54, 55, 24, 57, 31, 24, 51, 54, 25, 84, 31, 25, 49, 58,
+            26, 55, 29, 24, 49, 52, 24, 55
+          ],
+          "driver": [
+            63, 40, 91, 89, 41, 89, 58, 41, 75, 74, 41, 91, 57, 41, 75, 74, 42, 121, 58, 42, 74, 90,
+            43, 91, 59, 41, 75, 74, 41, 91
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 1773,
+        "loaded": 3327,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1451
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            36, 23, 58, 57, 23, 55, 34, 25, 53, 53, 24, 55, 32, 23, 80, 52, 24, 52, 32, 24, 53, 52,
+            25, 54, 33, 25, 49, 53, 25, 53
+          ],
+          "driver": [
+            59, 40, 91, 89, 39, 89, 58, 41, 75, 85, 41, 91, 55, 40, 108, 75, 40, 75, 57, 41, 74, 92,
+            41, 75, 58, 42, 75, 90, 42, 75
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 1200,
+        "loaded": 1362,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "summary",
+            "at": 966,
+            "done": 1253
+          },
+          {
+            "name": "ready",
+            "at": 1109
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            38, 24, 60, 60, 24, 57, 33, 25, 52, 66, 23, 57, 31, 25, 52, 62, 24, 53, 30, 25, 56, 54,
+            23, 60, 32, 24, 56, 52, 24, 54
+          ],
+          "driver": [
+            66, 41, 90, 91, 41, 91, 56, 41, 75, 106, 40, 92, 58, 41, 75, 91, 43, 78, 57, 41, 75, 75,
+            40, 90, 58, 41, 75, 73, 41, 73
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 2199,
+        "loaded": 3597,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1815
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            45, 23, 59, 59, 24, 49, 28, 22, 50, 42, 25, 100, 29, 19, 62, 55, 23, 53, 33, 25, 52, 53,
+            23, 56, 32, 25, 54, 54, 24, 54
+          ],
+          "driver": [
+            73, 40, 92, 90, 40, 71, 59, 39, 90, 74, 41, 142, 58, 36, 92, 88, 40, 90, 56, 42, 76, 75,
+            40, 90, 59, 42, 91, 75, 40, 75
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 1886,
+        "loaded": 3434,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1481
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            38, 24, 64, 56, 23, 56, 34, 24, 53, 53, 24, 57, 64, 26, 51, 53, 23, 56, 30, 25, 61, 62,
+            24, 56, 32, 23, 53, 57, 24, 56
+          ],
+          "driver": [
+            69, 40, 90, 91, 40, 90, 58, 41, 75, 81, 41, 91, 89, 43, 76, 74, 40, 92, 57, 41, 92, 86,
+            40, 91, 56, 40, 76, 91, 41, 92
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 1381,
+        "loaded": 1525,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "summary",
+            "at": 933,
+            "done": 1346
+          },
+          {
+            "name": "ready",
+            "at": 1080
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            37, 23, 61, 70, 24, 60, 48, 24, 56, 58, 25, 57, 31, 23, 57, 59, 29, 56, 31, 25, 50, 54,
+            22, 56, 32, 25, 54, 55, 26, 55
+          ],
+          "driver": [
+            56, 40, 92, 90, 41, 90, 73, 41, 74, 90, 42, 89, 57, 40, 91, 92, 46, 90, 56, 41, 74, 75,
+            39, 91, 57, 41, 75, 75, 43, 90
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 1742,
+        "loaded": 3174,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1790
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            40, 24, 73, 60, 24, 60, 35, 24, 54, 49, 25, 78, 31, 26, 54, 50, 25, 57, 33, 25, 52, 47,
+            24, 54, 33, 25, 57, 48, 24, 58
+          ],
+          "driver": [
+            62, 41, 124, 88, 41, 105, 73, 41, 91, 74, 41, 141, 57, 42, 91, 74, 41, 108, 54, 42, 83,
+            83, 41, 109, 56, 58, 107, 75, 41, 107
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 1329,
+        "loaded": 1521,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1272
+          },
+          {
+            "name": "summary",
+            "at": 1315,
+            "done": 1481
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            39, 24, 62, 52, 25, 58, 34, 25, 55, 49, 24, 57, 31, 24, 45, 44, 27, 47, 27, 25, 41, 38,
+            25, 45, 28, 24, 51, 44, 25, 55
+          ],
+          "driver": [
+            61, 41, 93, 89, 41, 105, 56, 42, 93, 76, 41, 108, 63, 41, 75, 75, 43, 91, 56, 42, 91,
+            74, 42, 92, 56, 40, 91, 75, 42, 108
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 1259,
+        "loaded": 1527,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1102
+          },
+          {
+            "name": "summary",
+            "at": 1137,
+            "done": 1313
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            38, 24, 59, 50, 25, 57, 33, 23, 53, 51, 18, 66, 36, 27, 54, 46, 25, 54, 32, 23, 52, 45,
+            24, 53, 30, 25, 43, 41, 25, 54
+          ],
+          "driver": [
+            57, 40, 92, 85, 42, 106, 58, 40, 92, 79, 35, 142, 56, 43, 91, 76, 41, 106, 56, 40, 91,
+            75, 41, 108, 56, 42, 92, 74, 42, 109
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 1877,
+        "loaded": 3306,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1447
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            46, 24, 57, 57, 25, 58, 34, 25, 52, 47, 26, 77, 32, 24, 51, 44, 26, 70, 31, 27, 59, 44,
+            25, 53, 30, 24, 51, 45, 21, 58
+          ],
+          "driver": [
+            68, 41, 96, 87, 42, 106, 56, 42, 84, 82, 42, 124, 58, 41, 82, 67, 41, 124, 57, 43, 92,
+            75, 42, 108, 58, 57, 82, 71, 37, 109
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 1472,
+        "loaded": 1656,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1099
+          },
+          {
+            "name": "summary",
+            "at": 1227,
+            "done": 1478
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            36, 24, 56, 51, 22, 60, 33, 26, 56, 49, 24, 60, 32, 26, 58, 48, 26, 57, 32, 23, 52, 46,
+            25, 56, 33, 26, 52, 48, 25, 55
+          ],
+          "driver": [
+            69, 41, 91, 77, 39, 107, 57, 42, 91, 77, 37, 112, 52, 43, 91, 75, 43, 108, 56, 40, 88,
+            96, 41, 108, 57, 43, 92, 75, 42, 109
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 2195,
+        "loaded": 3667,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1790
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            38, 22, 56, 48, 24, 57, 33, 24, 53, 56, 19, 54, 31, 26, 56, 49, 25, 55, 34, 25, 53, 47,
+            25, 56, 32, 26, 54, 49, 25, 57
+          ],
+          "driver": [
+            72, 38, 92, 73, 41, 106, 56, 41, 92, 99, 34, 108, 57, 43, 92, 75, 42, 108, 57, 41, 90,
+            74, 42, 109, 56, 42, 91, 74, 42, 107
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 1863,
+        "loaded": 3832,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1467
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            58, 24, 53, 41, 24, 47, 28, 23, 66, 39, 25, 43, 25, 25, 51, 49, 23, 55, 34, 25, 54, 50,
+            23, 57, 32, 23, 52, 47, 24, 58
+          ],
+          "driver": [
+            84, 41, 80, 71, 41, 90, 58, 40, 107, 75, 42, 91, 58, 42, 89, 76, 40, 108, 58, 41, 91,
+            76, 40, 109, 58, 40, 91, 74, 41, 106
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 1339,
+        "loaded": 1488,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1122
+          },
+          {
+            "name": "summary",
+            "at": 1191,
+            "done": 1375
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            40, 24, 59, 50, 21, 58, 40, 24, 56, 53, 23, 55, 33, 25, 54, 47, 24, 55, 31, 26, 52, 47,
+            25, 55, 34, 24, 44, 50, 26, 61
+          ],
+          "driver": [
+            63, 41, 92, 79, 38, 107, 73, 41, 92, 91, 40, 142, 57, 41, 92, 74, 41, 108, 56, 59, 91,
+            76, 42, 108, 57, 41, 75, 72, 42, 107
+          ]
+        }
+      }
+    ]
+  },
+  "previous": {
+    "node": "v24.21.0",
+    "browser": "138.0.7204.92",
+    "versions": {
+      "A": {
+        "index": "ebc012d95994d69fded130502d8ed45ae7b776fd587c530569aa541f5221f2af",
+        "embedIndex": "290f7df0808647a12c8688e2c9fec265408f51e1e2da5dfa89bce14ad7dd2a69"
+      },
+      "B": {
+        "index": "7b595479e8357cc742319f30c740eb5f44688492e7925101d70cb6c8153e13f7",
+        "embedIndex": "c3003dd6e0832b3a97b301f6c6cfe9e8499e4afc0143b3d40ba8230d6282c77c"
+      }
+    },
+    "apiSource": {
+      "A": {
+        "packages/pm-core/index.ts": "2f65482898d37bd215cfa9054b97931e293ac9a412ea26f5e29d20cc7a94580c",
+        "apps/server/pm/src/routes/core-routes.ts": "466fee18f4e1e7932a2db927d4dc1765292471697fe80dd087c0adc73928b810",
+        "apps/server/pm/src/core-fact-importer.ts": "3816dd074a3f82ab7e72488ce99635d9bf2d019ddf67e1863e69975d250d1ae4"
+      },
+      "B": {
+        "packages/pm-core/index.ts": "cd12b0293fc7626c6172799759aee0ff669266dcf9f5a6b99e21ce271797e6ef",
+        "apps/server/pm/src/routes/core-routes.ts": "5915091e6f30f4e842293f68d8d728351c7dc6c1d9e9b4625b88988e175d2a0b",
+        "apps/server/pm/src/core-fact-importer.ts": "b6c7ebb947945ce1ff1286464845a62d306ed4e35dd650d3e695496859f4099f"
+      }
+    },
+    "failures": [],
+    "clock": "first = button hit test followed by a frame. loaded = requested rows and progress plus fonts and two frames. Input spans from DOM input through the correct ID set and one additional frame. Driver includes Playwright polling and two frames. All times in ms. Nearest rank p95.",
+    "scenario": "4 contexts, 2.4s settle, 30 queries in sequence per context",
+    "summary": {
+      "direct/1440/A": {
+        "first": 4192.0,
+        "ready": 4525.5,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 41.5,
+          "p95": 64,
+          "n": 120
+        },
+        "driver": {
+          "median": 70.0,
+          "p95": 91,
+          "n": 120
+        },
+        "legacyPages": 8,
+        "full": 5,
+        "summaryReads": 0,
+        "lateEntityOrSnapshotReads": 0
+      },
+      "direct/1440/B": {
+        "first": 1647.5,
+        "ready": 1859.0,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 48.5,
+          "p95": 65,
+          "n": 120
+        },
+        "driver": {
+          "median": 71.5,
+          "p95": 92,
+          "n": 120
+        },
+        "legacyPages": 0,
+        "full": 0,
+        "summaryReads": 4,
+        "lateEntityOrSnapshotReads": 0
+      },
+      "direct/390/A": {
+        "first": 4106.0,
+        "ready": 4570.5,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 37.0,
+          "p95": 63,
+          "n": 120
+        },
+        "driver": {
+          "median": 66.5,
+          "p95": 91,
+          "n": 120
+        },
+        "legacyPages": 8,
+        "full": 4,
+        "summaryReads": 0,
+        "lateEntityOrSnapshotReads": 0
+      },
+      "direct/390/B": {
+        "first": 1558.0,
+        "ready": 1728.5,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 40.5,
+          "p95": 69,
+          "n": 120
+        },
+        "driver": {
+          "median": 66.5,
+          "p95": 92,
+          "n": 120
+        },
+        "legacyPages": 0,
+        "full": 0,
+        "summaryReads": 4,
+        "lateEntityOrSnapshotReads": 0
+      },
+      "embed/1440/A": {
+        "first": 2056.0,
+        "ready": 3594.0,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 43.0,
+          "p95": 61,
+          "n": 120
+        },
+        "driver": {
+          "median": 73.5,
+          "p95": 108,
+          "n": 120
+        },
+        "legacyPages": 8,
+        "full": 4,
+        "summaryReads": 0,
+        "lateEntityOrSnapshotReads": 0
+      },
+      "embed/1440/B": {
+        "first": 1390.0,
+        "ready": 1626.5,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 44.0,
+          "p95": 60,
+          "n": 120
+        },
+        "driver": {
+          "median": 74.0,
+          "p95": 108,
+          "n": 120
+        },
+        "legacyPages": 0,
+        "full": 0,
+        "summaryReads": 4,
+        "lateEntityOrSnapshotReads": 0
+      },
+      "embed/390/A": {
+        "first": 1997.0,
+        "ready": 3513.0,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 41.5,
+          "p95": 61,
+          "n": 120
+        },
+        "driver": {
+          "median": 72.5,
+          "p95": 91,
+          "n": 120
+        },
+        "legacyPages": 8,
+        "full": 4,
+        "summaryReads": 0,
+        "lateEntityOrSnapshotReads": 0
+      },
+      "embed/390/B": {
+        "first": 1468.5,
+        "ready": 1593.0,
+        "paletteInput": null,
+        "paletteResults": null,
+        "search": {
+          "median": 45.0,
+          "p95": 63,
+          "n": 120
+        },
+        "driver": {
+          "median": 73.0,
+          "p95": 92,
+          "n": 120
+        },
+        "legacyPages": 0,
+        "full": 0,
+        "summaryReads": 4,
+        "lateEntityOrSnapshotReads": 0
+      }
+    },
+    "runs": [
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 4858,
+        "loaded": 5437,
+        "reads": ["project", "snapshot", "milestone", "project-next"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 2143
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            30, 22, 59, 60, 21, 57, 27, 22, 54, 57, 24, 62, 27, 24, 55, 57, 23, 57, 24, 22, 46, 44,
+            24, 57, 28, 22, 52, 53, 24, 60
+          ],
+          "driver": [
+            63, 38, 86, 86, 37, 86, 55, 39, 73, 89, 41, 89, 58, 41, 73, 89, 40, 88, 56, 39, 76, 72,
+            40, 74, 58, 39, 75, 72, 40, 91
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 1515,
+        "loaded": 1719,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 979
+          },
+          {
+            "name": "summary",
+            "at": 1165,
+            "done": 1367
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            31, 25, 69, 55, 25, 62, 25, 24, 59, 62, 23, 57, 27, 25, 61, 62, 23, 60, 26, 23, 58, 58,
+            26, 60, 24, 25, 53, 57, 24, 60
+          ],
+          "driver": [
+            60, 41, 108, 71, 42, 88, 57, 41, 75, 90, 39, 91, 57, 42, 92, 90, 40, 92, 57, 40, 75, 75,
+            43, 91, 57, 42, 76, 75, 41, 90
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 1807,
+        "loaded": 1999,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "summary",
+            "at": 1151,
+            "done": 1576
+          },
+          {
+            "name": "ready",
+            "at": 1273
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            29, 22, 57, 62, 22, 57, 25, 23, 58, 57, 19, 57, 24, 24, 51, 55, 23, 65, 23, 23, 52, 54,
+            23, 56, 26, 23, 83, 57, 24, 59
+          ],
+          "driver": [
+            63, 39, 88, 89, 39, 88, 55, 39, 90, 91, 36, 90, 55, 41, 72, 73, 40, 89, 55, 40, 73, 73,
+            39, 88, 55, 38, 107, 88, 40, 91
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 3983,
+        "loaded": 4447,
+        "reads": ["project", "snapshot", "milestone", "project-next"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1362
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            37, 22, 68, 77, 23, 67, 27, 24, 59, 56, 24, 58, 24, 23, 56, 59, 24, 56, 27, 24, 52, 53,
+            22, 57, 27, 25, 55, 63, 23, 55
+          ],
+          "driver": [
+            69, 39, 90, 107, 40, 89, 54, 41, 75, 89, 40, 74, 57, 40, 73, 90, 41, 91, 55, 41, 74, 74,
+            39, 89, 57, 42, 74, 90, 40, 72
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 1499,
+        "loaded": 1704,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "summary",
+            "at": 875,
+            "done": 1314
+          },
+          {
+            "name": "ready",
+            "at": 1018
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            29, 23, 58, 60, 22, 54, 25, 23, 62, 62, 23, 58, 49, 24, 54, 53, 24, 58, 25, 24, 54, 60,
+            24, 54, 25, 23, 51, 59, 24, 54
+          ],
+          "driver": [
+            50, 40, 88, 89, 38, 72, 57, 40, 90, 88, 40, 90, 87, 41, 75, 74, 41, 74, 56, 41, 89, 88,
+            41, 74, 58, 40, 76, 91, 41, 74
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 4203,
+        "loaded": 4604,
+        "reads": ["project", "snapshot", "milestone", "project-next", "snapshot", "milestone"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 3029
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            39, 23, 56, 56, 21, 69, 24, 25, 67, 56, 26, 59, 25, 21, 55, 58, 24, 56, 26, 22, 56, 73,
+            23, 62, 33, 24, 64, 58, 17, 57
+          ],
+          "driver": [
+            68, 37, 73, 75, 38, 104, 49, 42, 90, 74, 43, 84, 54, 38, 72, 90, 41, 90, 56, 39, 90, 89,
+            40, 92, 51, 40, 91, 104, 33, 74
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 4181,
+        "loaded": 4326,
+        "reads": ["project", "snapshot", "milestone", "project-next"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1409
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            36, 23, 60, 63, 24, 60, 28, 23, 56, 58, 23, 62, 25, 24, 52, 50, 25, 59, 27, 25, 54, 55,
+            23, 60, 26, 25, 53, 53, 24, 56
+          ],
+          "driver": [
+            61, 40, 90, 89, 41, 87, 56, 40, 74, 88, 40, 91, 56, 41, 75, 74, 57, 89, 57, 41, 76, 73,
+            40, 89, 58, 41, 75, 71, 41, 89
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 1780,
+        "loaded": 2114,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1153
+          },
+          {
+            "name": "summary",
+            "at": 1380,
+            "done": 1584
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            27, 25, 63, 63, 25, 59, 25, 22, 74, 77, 25, 67, 24, 25, 53, 58, 23, 56, 29, 25, 65, 62,
+            23, 56, 37, 23, 63, 48, 25, 61
+          ],
+          "driver": [
+            62, 40, 90, 90, 41, 87, 56, 39, 107, 105, 42, 93, 45, 42, 74, 90, 40, 90, 57, 42, 89,
+            90, 40, 90, 70, 39, 90, 74, 41, 91
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 4982,
+        "loaded": 5083,
+        "reads": ["project", "snapshot", "milestone", "project-next"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 2126
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            27, 24, 71, 67, 26, 65, 27, 23, 58, 58, 25, 59, 25, 23, 53, 54, 23, 54, 30, 25, 54, 58,
+            24, 56, 25, 24, 53, 54, 24, 57
+          ],
+          "driver": [
+            53, 41, 102, 92, 42, 89, 56, 39, 92, 91, 42, 92, 57, 40, 75, 74, 39, 74, 59, 41, 75, 90,
+            41, 75, 59, 40, 74, 75, 41, 94
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 1926,
+        "loaded": 2095,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1205
+          },
+          {
+            "name": "summary",
+            "at": 1445,
+            "done": 1754
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            28, 23, 57, 58, 23, 65, 26, 24, 56, 62, 23, 58, 25, 24, 55, 52, 24, 55, 24, 23, 55, 64,
+            24, 75, 28, 24, 55, 60, 25, 59
+          ],
+          "driver": [
+            47, 40, 75, 90, 40, 88, 55, 41, 75, 89, 40, 90, 56, 41, 80, 72, 41, 90, 55, 40, 75, 88,
+            41, 106, 55, 40, 74, 90, 41, 88
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 1524,
+        "loaded": 1716,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "summary",
+            "at": 944,
+            "done": 1398
+          },
+          {
+            "name": "ready",
+            "at": 1078
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            35, 24, 69, 60, 25, 81, 25, 24, 52, 57, 25, 57, 26, 23, 47, 49, 24, 57, 28, 24, 61, 55,
+            24, 83, 26, 24, 56, 52, 25, 55
+          ],
+          "driver": [
+            64, 41, 90, 88, 41, 103, 42, 41, 73, 73, 41, 92, 56, 39, 76, 69, 41, 89, 56, 40, 92, 75,
+            41, 106, 58, 41, 76, 75, 42, 90
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 3908,
+        "loaded": 4421,
+        "reads": ["project", "snapshot", "milestone", "project-next"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1465
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            30, 24, 63, 65, 24, 59, 27, 23, 53, 54, 24, 54, 22, 23, 68, 56, 24, 55, 22, 24, 52, 54,
+            25, 54, 24, 24, 51, 53, 24, 54
+          ],
+          "driver": [
+            60, 41, 89, 89, 40, 87, 56, 40, 74, 74, 41, 76, 55, 40, 87, 87, 40, 75, 56, 40, 75, 73,
+            41, 73, 58, 41, 75, 74, 40, 75
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 1592,
+        "loaded": 1741,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 994
+          },
+          {
+            "name": "summary",
+            "at": 1150,
+            "done": 1455
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            28, 24, 54, 62, 21, 56, 24, 24, 54, 56, 24, 76, 24, 25, 49, 53, 24, 77, 24, 25, 51, 63,
+            26, 55, 32, 25, 79, 53, 24, 53
+          ],
+          "driver": [
+            60, 40, 75, 90, 38, 88, 56, 40, 74, 91, 40, 115, 44, 42, 74, 74, 41, 108, 55, 42, 75,
+            87, 42, 75, 57, 41, 108, 72, 40, 73
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 4301,
+        "loaded": 4720,
+        "reads": ["project", "snapshot", "milestone", "project-next"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 2209
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            24, 24, 51, 52, 27, 47, 25, 21, 50, 55, 22, 55, 24, 24, 50, 57, 23, 51, 30, 24, 48, 44,
+            24, 53, 24, 23, 59, 63, 20, 54
+          ],
+          "driver": [
+            51, 41, 73, 74, 40, 73, 42, 38, 74, 90, 39, 75, 58, 40, 75, 91, 40, 75, 59, 41, 75, 73,
+            41, 73, 57, 40, 89, 95, 36, 74
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 3911,
+        "loaded": 4009,
+        "reads": ["project", "snapshot", "milestone", "project-next"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1345
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            27, 22, 58, 58, 23, 64, 24, 24, 51, 54, 24, 55, 27, 24, 49, 54, 23, 55, 27, 25, 49, 50,
+            24, 51, 22, 24, 61, 51, 25, 51
+          ],
+          "driver": [
+            60, 38, 91, 89, 40, 89, 58, 41, 74, 73, 41, 74, 43, 41, 74, 73, 40, 90, 56, 41, 73, 73,
+            41, 74, 55, 41, 91, 74, 41, 74
+          ]
+        }
+      },
+      {
+        "mode": "direct",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 1345,
+        "loaded": 1531,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "summary",
+            "at": 929,
+            "done": 1232
+          },
+          {
+            "name": "ready",
+            "at": 1066
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            29, 24, 64, 61, 23, 56, 25, 18, 54, 53, 23, 56, 25, 24, 52, 50, 24, 53, 23, 26, 49, 50,
+            22, 56, 24, 24, 49, 54, 23, 46
+          ],
+          "driver": [
+            53, 41, 91, 90, 39, 89, 57, 35, 76, 88, 39, 90, 57, 41, 80, 75, 40, 88, 40, 42, 75, 74,
+            38, 83, 54, 41, 75, 74, 40, 74
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 2338,
+        "loaded": 4006,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1831
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            35, 22, 49, 51, 21, 85, 37, 26, 46, 47, 25, 47, 29, 25, 57, 56, 24, 57, 33, 26, 57, 56,
+            23, 56, 37, 25, 59, 55, 22, 59
+          ],
+          "driver": [
+            62, 39, 74, 74, 38, 121, 57, 43, 73, 74, 41, 74, 56, 42, 91, 91, 41, 90, 58, 42, 92, 89,
+            40, 90, 57, 41, 91, 89, 39, 91
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 1450,
+        "loaded": 1606,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "summary",
+            "at": 1082,
+            "done": 1500
+          },
+          {
+            "name": "ready",
+            "at": 1196
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            48, 24, 49, 63, 22, 66, 35, 25, 56, 58, 25, 62, 33, 25, 51, 56, 34, 53, 30, 25, 51, 54,
+            23, 53, 33, 24, 49, 54, 25, 62
+          ],
+          "driver": [
+            79, 40, 75, 89, 39, 105, 55, 42, 90, 89, 41, 91, 56, 42, 75, 91, 54, 87, 56, 42, 74, 75,
+            40, 75, 59, 41, 73, 73, 42, 92
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 1278,
+        "loaded": 1386,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "summary",
+            "at": 1028,
+            "done": 1341
+          },
+          {
+            "name": "ready",
+            "at": 1190
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            37, 22, 57, 63, 23, 49, 29, 24, 54, 57, 24, 56, 34, 22, 56, 57, 23, 90, 32, 25, 50, 55,
+            23, 56, 31, 23, 50, 52, 23, 53
+          ],
+          "driver": [
+            69, 39, 92, 89, 40, 89, 56, 40, 73, 91, 40, 91, 57, 39, 92, 89, 40, 121, 57, 41, 74, 90,
+            40, 90, 55, 40, 76, 73, 40, 91
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 1844,
+        "loaded": 3392,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1442
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            37, 23, 60, 60, 23, 57, 33, 24, 57, 54, 24, 55, 32, 25, 51, 55, 23, 57, 31, 25, 51, 69,
+            23, 56, 32, 25, 52, 55, 24, 55
+          ],
+          "driver": [
+            72, 39, 90, 90, 40, 89, 57, 41, 90, 90, 40, 91, 56, 58, 75, 89, 39, 91, 57, 42, 75, 109,
+            40, 90, 56, 42, 74, 89, 41, 90
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 1557,
+        "loaded": 1756,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1123
+          },
+          {
+            "name": "summary",
+            "at": 1154,
+            "done": 1597
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            37, 23, 74, 70, 24, 63, 36, 24, 56, 58, 24, 71, 35, 26, 53, 47, 37, 45, 30, 26, 48, 48,
+            22, 49, 29, 23, 45, 45, 24, 57
+          ],
+          "driver": [
+            68, 40, 107, 90, 40, 90, 58, 40, 76, 91, 41, 107, 57, 42, 77, 73, 69, 74, 56, 43, 75,
+            73, 39, 74, 55, 40, 75, 73, 41, 89
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 1886,
+        "loaded": 3310,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1864
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            29, 23, 47, 47, 22, 45, 28, 24, 53, 55, 24, 62, 31, 24, 53, 91, 25, 56, 33, 25, 51, 53,
+            24, 58, 31, 25, 53, 55, 22, 54
+          ],
+          "driver": [
+            62, 39, 75, 73, 39, 73, 57, 41, 89, 89, 41, 91, 58, 40, 75, 119, 42, 91, 57, 42, 74, 73,
+            41, 91, 58, 41, 75, 89, 39, 91
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "A",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 2108,
+        "loaded": 3634,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1561
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            36, 20, 83, 60, 23, 60, 34, 24, 56, 73, 24, 60, 34, 23, 57, 61, 25, 60, 33, 25, 57, 57,
+            23, 49, 38, 25, 48, 48, 26, 49
+          ],
+          "driver": [
+            70, 36, 104, 90, 40, 89, 57, 41, 91, 121, 40, 91, 57, 40, 91, 89, 41, 91, 57, 42, 91,
+            90, 40, 91, 57, 42, 75, 73, 43, 74
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 390,
+        "variant": "B",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 1487,
+        "loaded": 1580,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1185
+          },
+          {
+            "name": "summary",
+            "at": 1378,
+            "done": 1543
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            39, 25, 59, 60, 24, 63, 31, 24, 53, 55, 24, 59, 35, 25, 53, 53, 25, 83, 31, 24, 51, 54,
+            26, 55, 30, 22, 49, 53, 25, 53
+          ],
+          "driver": [
+            58, 42, 91, 89, 40, 105, 59, 41, 75, 74, 41, 91, 56, 42, 74, 75, 41, 124, 56, 41, 75,
+            74, 42, 91, 57, 39, 74, 75, 41, 76
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 2261,
+        "loaded": 3658,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1881
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            40, 23, 63, 52, 23, 60, 36, 23, 56, 49, 25, 57, 35, 26, 76, 47, 24, 56, 34, 23, 54, 50,
+            31, 59, 34, 25, 55, 48, 23, 57
+          ],
+          "driver": [
+            67, 39, 107, 90, 39, 105, 57, 38, 113, 74, 42, 108, 57, 43, 108, 75, 41, 106, 56, 40,
+            91, 75, 48, 107, 57, 42, 91, 77, 40, 106
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 0,
+        "projects": 108,
+        "first": 1600,
+        "loaded": 1733,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1224
+          },
+          {
+            "name": "summary",
+            "at": 1463,
+            "done": 1634
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            42, 23, 60, 52, 26, 59, 33, 26, 57, 48, 24, 60, 31, 24, 54, 46, 25, 55, 31, 25, 52, 45,
+            25, 53, 32, 24, 53, 46, 25, 57
+          ],
+          "driver": [
+            63, 38, 94, 88, 42, 107, 54, 42, 97, 84, 41, 117, 55, 41, 91, 74, 42, 109, 56, 41, 87,
+            95, 42, 108, 58, 41, 91, 75, 41, 107
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 1185,
+        "loaded": 1320,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "summary",
+            "at": 1030,
+            "done": 1245
+          },
+          {
+            "name": "ready",
+            "at": 1118
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            31, 23, 46, 58, 25, 60, 35, 23, 56, 50, 22, 58, 58, 23, 54, 47, 25, 57, 34, 24, 55, 50,
+            26, 57, 33, 24, 53, 45, 26, 59
+          ],
+          "driver": [
+            55, 40, 74, 108, 40, 105, 56, 40, 91, 77, 38, 108, 90, 40, 91, 74, 42, 108, 54, 40, 92,
+            74, 43, 106, 56, 40, 90, 76, 42, 107
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 1,
+        "projects": 108,
+        "first": 1851,
+        "loaded": 3530,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1417
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            47, 18, 59, 52, 23, 59, 33, 23, 54, 50, 22, 60, 32, 25, 53, 48, 24, 59, 31, 24, 50, 46,
+            24, 55, 32, 25, 51, 47, 25, 55
+          ],
+          "driver": [
+            80, 34, 91, 90, 40, 106, 58, 39, 91, 98, 39, 108, 58, 42, 92, 74, 40, 107, 57, 40, 77,
+            73, 41, 108, 57, 42, 83, 85, 42, 107
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 1501,
+        "loaded": 1718,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "summary",
+            "at": 1292,
+            "done": 1554
+          },
+          {
+            "name": "ready",
+            "at": 1422
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            43, 24, 64, 52, 24, 60, 35, 24, 56, 55, 25, 68, 41, 24, 54, 47, 26, 58, 35, 25, 53, 50,
+            27, 64, 32, 26, 56, 48, 26, 62
+          ],
+          "driver": [
+            68, 41, 98, 85, 40, 106, 56, 41, 91, 91, 40, 141, 75, 40, 84, 85, 42, 107, 57, 41, 90,
+            77, 44, 92, 58, 42, 94, 74, 43, 108
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 2,
+        "projects": 108,
+        "first": 2639,
+        "loaded": 4274,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 2200
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            42, 43, 59, 54, 24, 61, 33, 25, 59, 72, 26, 61, 33, 23, 54, 48, 26, 63, 34, 23, 54, 51,
+            26, 61, 32, 24, 43, 41, 24, 49
+          ],
+          "driver": [
+            69, 71, 93, 87, 41, 92, 55, 40, 97, 97, 43, 106, 57, 40, 91, 76, 42, 107, 56, 40, 91,
+            76, 42, 107, 58, 41, 76, 91, 40, 91
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "A",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 1829,
+        "loaded": 3493,
+        "reads": ["project", "project-next", "snapshot"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1394
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            40, 23, 60, 60, 26, 58, 33, 26, 52, 48, 24, 88, 34, 24, 53, 45, 24, 58, 32, 22, 63, 46,
+            24, 56, 31, 23, 54, 49, 23, 58
+          ],
+          "driver": [
+            67, 38, 91, 92, 43, 105, 58, 43, 91, 74, 41, 127, 68, 41, 92, 75, 41, 108, 74, 39, 92,
+            73, 41, 107, 58, 56, 89, 75, 40, 107
+          ]
+        }
+      },
+      {
+        "mode": "embed",
+        "width": 1440,
+        "variant": "B",
+        "layout": "cover",
+        "run": 3,
+        "projects": 108,
+        "first": 1279,
+        "loaded": 1535,
+        "reads": ["projects"],
+        "trace": [
+          {
+            "name": "ready",
+            "at": 1122
+          },
+          {
+            "name": "summary",
+            "at": 1155,
+            "done": 1321
+          }
+        ],
+        "overflow": 0,
+        "errors": [],
+        "lateReads": [],
+        "palette": {},
+        "workItemRequests": [0, 0],
+        "searchMs": {
+          "browser": [
+            39, 23, 60, 50, 22, 60, 33, 24, 61, 50, 22, 57, 38, 24, 49, 39, 24, 47, 28, 25, 57, 49,
+            23, 47, 26, 24, 54, 46, 24, 56
+          ],
+          "driver": [
+            67, 40, 92, 89, 39, 107, 58, 40, 92, 78, 38, 112, 58, 41, 74, 76, 41, 90, 57, 42, 94,
+            71, 40, 93, 56, 41, 91, 76, 41, 108
+          ]
+        }
+      }
+    ]
+  }
+}

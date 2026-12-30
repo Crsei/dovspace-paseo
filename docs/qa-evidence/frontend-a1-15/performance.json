@@ -1,0 +1,146 @@
+{
+  "board": [
+    {
+      "build": "before",
+      "round": 0,
+      "cold": 6491,
+      "coldRequests": 20,
+      "requests": 26,
+      "duration": [59, 48, 54, 48, 42, 53]
+    },
+    {
+      "build": "retest",
+      "round": 0,
+      "cold": 7424,
+      "coldRequests": 20,
+      "requests": 26,
+      "duration": [61, 56, 48, 49, 54, 51]
+    },
+    {
+      "build": "retest",
+      "round": 1,
+      "cold": 8304,
+      "coldRequests": 20,
+      "requests": 26,
+      "duration": [60, 50, 48, 46, 46, 45]
+    },
+    {
+      "build": "before",
+      "round": 1,
+      "cold": 6074,
+      "coldRequests": 20,
+      "requests": 24,
+      "duration": [53, 42, 43, 44, 38, 40]
+    },
+    {
+      "build": "before",
+      "round": 2,
+      "cold": 6055,
+      "coldRequests": 20,
+      "requests": 26,
+      "duration": [53, 47, 41, 40, 45, 45]
+    },
+    {
+      "build": "retest",
+      "round": 2,
+      "cold": 7149,
+      "coldRequests": 20,
+      "requests": 26,
+      "duration": [59, 51, 54, 47, 50, 47]
+    },
+    {
+      "build": "retest",
+      "round": 3,
+      "cold": 6929,
+      "coldRequests": 20,
+      "requests": 26,
+      "duration": [65, 50, 49, 48, 47, 52]
+    },
+    {
+      "build": "before",
+      "round": 3,
+      "cold": 6724,
+      "coldRequests": 20,
+      "requests": 26,
+      "duration": [58, 50, 49, 53, 45, 49]
+    },
+    {
+      "build": "before",
+      "round": 4,
+      "cold": 30129,
+      "coldRequests": 20,
+      "requests": 26,
+      "duration": [76, 40, 45, 35, 53, 35]
+    },
+    {
+      "build": "retest",
+      "round": 4,
+      "cold": 6188,
+      "coldRequests": 20,
+      "requests": 26,
+      "duration": [68, 49, 49, 50, 48, 64]
+    }
+  ],
+  "visibility": {
+    "start": "visible",
+    "background": "hidden",
+    "seconds": 60,
+    "requests": 0,
+    "returned": "visible"
+  },
+  "markdown": {
+    "lines": 401,
+    "samples": [
+      {
+        "before": {
+          "ms": 1934,
+          "sum": 742074
+        },
+        "after": {
+          "ms": 69,
+          "sum": 742074
+        }
+      },
+      {
+        "after": {
+          "ms": 46,
+          "sum": 742074
+        },
+        "before": {
+          "ms": 1995,
+          "sum": 742074
+        }
+      },
+      {
+        "before": {
+          "ms": 1812,
+          "sum": 742074
+        },
+        "after": {
+          "ms": 41,
+          "sum": 742074
+        }
+      },
+      {
+        "after": {
+          "ms": 42,
+          "sum": 742074
+        },
+        "before": {
+          "ms": 1830,
+          "sum": 742074
+        }
+      },
+      {
+        "before": {
+          "ms": 1779,
+          "sum": 742074
+        },
+        "after": {
+          "ms": 51,
+          "sum": 742074
+        }
+      }
+    ]
+  }
+}

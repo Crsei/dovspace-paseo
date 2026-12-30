@@ -1,0 +1,585 @@
+{
+  "node": "v24.21.0",
+  "modelHash": "3ac6aad491bce738e3fb012b7c373cd66f9c811deb0c8f17a979253bda4b0c07",
+  "trials": [
+    {
+      "round": 0,
+      "kind": "full",
+      "ms": 1421.9,
+      "reads": 24,
+      "versions": 0,
+      "bytes": 2838,
+      "found": 3,
+      "scanCount": 25
+    },
+    {
+      "round": 0,
+      "kind": "sparse",
+      "ms": 226,
+      "reads": 3,
+      "versions": 1,
+      "bytes": 4172,
+      "found": 3,
+      "scanCount": 4
+    },
+    {
+      "round": 1,
+      "kind": "sparse",
+      "ms": 254.7,
+      "reads": 3,
+      "versions": 1,
+      "bytes": 4172,
+      "found": 3,
+      "scanCount": 4
+    },
+    {
+      "round": 1,
+      "kind": "full",
+      "ms": 1252.8,
+      "reads": 24,
+      "versions": 0,
+      "bytes": 2838,
+      "found": 3,
+      "scanCount": 24
+    },
+    {
+      "round": 2,
+      "kind": "full",
+      "ms": 1119.7,
+      "reads": 24,
+      "versions": 0,
+      "bytes": 2838,
+      "found": 3,
+      "scanCount": 25
+    },
+    {
+      "round": 2,
+      "kind": "sparse",
+      "ms": 292.7,
+      "reads": 3,
+      "versions": 1,
+      "bytes": 4172,
+      "found": 3,
+      "scanCount": 5
+    },
+    {
+      "round": 3,
+      "kind": "sparse",
+      "ms": 273.1,
+      "reads": 3,
+      "versions": 1,
+      "bytes": 4172,
+      "found": 3,
+      "scanCount": 4
+    },
+    {
+      "round": 3,
+      "kind": "full",
+      "ms": 1153.9,
+      "reads": 24,
+      "versions": 0,
+      "bytes": 2838,
+      "found": 3,
+      "scanCount": 24
+    },
+    {
+      "round": 4,
+      "kind": "full",
+      "ms": 1069.1,
+      "reads": 24,
+      "versions": 0,
+      "bytes": 2838,
+      "found": 3,
+      "scanCount": 24
+    },
+    {
+      "round": 4,
+      "kind": "sparse",
+      "ms": 242.5,
+      "reads": 3,
+      "versions": 1,
+      "bytes": 4172,
+      "found": 3,
+      "scanCount": 4
+    },
+    {
+      "round": 5,
+      "kind": "sparse",
+      "ms": 254.9,
+      "reads": 3,
+      "versions": 1,
+      "bytes": 4172,
+      "found": 3,
+      "scanCount": 4
+    },
+    {
+      "round": 5,
+      "kind": "full",
+      "ms": 1188,
+      "reads": 24,
+      "versions": 0,
+      "bytes": 2838,
+      "found": 3,
+      "scanCount": 26
+    },
+    {
+      "round": 6,
+      "kind": "full",
+      "ms": 1267.1,
+      "reads": 24,
+      "versions": 0,
+      "bytes": 3208,
+      "found": 4,
+      "scanCount": 24
+    },
+    {
+      "round": 6,
+      "kind": "sparse",
+      "ms": 228,
+      "reads": 4,
+      "versions": 1,
+      "bytes": 4654,
+      "found": 4,
+      "scanCount": 5
+    }
+  ],
+  "checks": [
+    "equal 0",
+    "equal 1",
+    "equal 2",
+    "equal 3",
+    "equal 4",
+    "equal 5",
+    "equal after new comment with a fresh index"
+  ],
+  "density": {
+    "node": "v24.21.0",
+    "modelHash": "cd27d69efb5cee07de7dd5c4c225bace2773d0d2b524d8e596aec151fa40860a",
+    "trials": [
+      {
+        "round": 0,
+        "kind": "full",
+        "ms": 1186.4,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 1728,
+        "found": 0,
+        "scanCount": 24
+      },
+      {
+        "round": 0,
+        "kind": "sparse",
+        "ms": 78.2,
+        "reads": 0,
+        "versions": 1,
+        "bytes": 2726,
+        "found": 0,
+        "scanCount": 1
+      },
+      {
+        "round": 1,
+        "kind": "sparse",
+        "ms": 121.2,
+        "reads": 0,
+        "versions": 1,
+        "bytes": 2726,
+        "found": 0,
+        "scanCount": 1
+      },
+      {
+        "round": 1,
+        "kind": "full",
+        "ms": 1186.2,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 1728,
+        "found": 0,
+        "scanCount": 26
+      },
+      {
+        "round": 2,
+        "kind": "full",
+        "ms": 1061.3,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 1728,
+        "found": 0,
+        "scanCount": 24
+      },
+      {
+        "round": 2,
+        "kind": "sparse",
+        "ms": 79.5,
+        "reads": 0,
+        "versions": 1,
+        "bytes": 2726,
+        "found": 0,
+        "scanCount": 1
+      },
+      {
+        "round": 3,
+        "kind": "sparse",
+        "ms": 83,
+        "reads": 0,
+        "versions": 1,
+        "bytes": 2726,
+        "found": 0,
+        "scanCount": 1
+      },
+      {
+        "round": 3,
+        "kind": "full",
+        "ms": 874.3,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 1728,
+        "found": 0,
+        "scanCount": 24
+      },
+      {
+        "round": 4,
+        "kind": "full",
+        "ms": 1139.7,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 1728,
+        "found": 0,
+        "scanCount": 24
+      },
+      {
+        "round": 4,
+        "kind": "sparse",
+        "ms": 115.1,
+        "reads": 0,
+        "versions": 1,
+        "bytes": 2726,
+        "found": 0,
+        "scanCount": 1
+      },
+      {
+        "round": 5,
+        "kind": "sparse",
+        "ms": 74.7,
+        "reads": 0,
+        "versions": 1,
+        "bytes": 2726,
+        "found": 0,
+        "scanCount": 1
+      },
+      {
+        "round": 5,
+        "kind": "full",
+        "ms": 989.8,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 1728,
+        "found": 0,
+        "scanCount": 26
+      },
+      {
+        "round": 0,
+        "kind": "full",
+        "ms": 1195.1,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 2838,
+        "found": 3,
+        "scanCount": 24
+      },
+      {
+        "round": 0,
+        "kind": "sparse",
+        "ms": 227.7,
+        "reads": 3,
+        "versions": 1,
+        "bytes": 4172,
+        "found": 3,
+        "scanCount": 4
+      },
+      {
+        "round": 1,
+        "kind": "sparse",
+        "ms": 234.5,
+        "reads": 3,
+        "versions": 1,
+        "bytes": 4172,
+        "found": 3,
+        "scanCount": 4
+      },
+      {
+        "round": 1,
+        "kind": "full",
+        "ms": 938.3,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 2838,
+        "found": 3,
+        "scanCount": 24
+      },
+      {
+        "round": 2,
+        "kind": "full",
+        "ms": 1033,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 2838,
+        "found": 3,
+        "scanCount": 24
+      },
+      {
+        "round": 2,
+        "kind": "sparse",
+        "ms": 252.2,
+        "reads": 3,
+        "versions": 1,
+        "bytes": 4172,
+        "found": 3,
+        "scanCount": 6
+      },
+      {
+        "round": 3,
+        "kind": "sparse",
+        "ms": 189.6,
+        "reads": 3,
+        "versions": 1,
+        "bytes": 4172,
+        "found": 3,
+        "scanCount": 4
+      },
+      {
+        "round": 3,
+        "kind": "full",
+        "ms": 833,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 2838,
+        "found": 3,
+        "scanCount": 24
+      },
+      {
+        "round": 4,
+        "kind": "full",
+        "ms": 883.3,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 2838,
+        "found": 3,
+        "scanCount": 24
+      },
+      {
+        "round": 4,
+        "kind": "sparse",
+        "ms": 194.2,
+        "reads": 3,
+        "versions": 1,
+        "bytes": 4172,
+        "found": 3,
+        "scanCount": 4
+      },
+      {
+        "round": 5,
+        "kind": "sparse",
+        "ms": 189.6,
+        "reads": 3,
+        "versions": 1,
+        "bytes": 4172,
+        "found": 3,
+        "scanCount": 4
+      },
+      {
+        "round": 5,
+        "kind": "full",
+        "ms": 810.9,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 2838,
+        "found": 3,
+        "scanCount": 24
+      },
+      {
+        "round": 0,
+        "kind": "full",
+        "ms": 1004.8,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 10650,
+        "found": 24,
+        "scanCount": 24
+      },
+      {
+        "round": 0,
+        "kind": "sparse",
+        "ms": 1290.3,
+        "reads": 24,
+        "versions": 1,
+        "bytes": 14336,
+        "found": 24,
+        "scanCount": 25
+      },
+      {
+        "round": 1,
+        "kind": "sparse",
+        "ms": 1219.8,
+        "reads": 24,
+        "versions": 1,
+        "bytes": 14336,
+        "found": 24,
+        "scanCount": 27
+      },
+      {
+        "round": 1,
+        "kind": "full",
+        "ms": 1072.6,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 10650,
+        "found": 24,
+        "scanCount": 24
+      },
+      {
+        "round": 2,
+        "kind": "full",
+        "ms": 924.7,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 10650,
+        "found": 24,
+        "scanCount": 24
+      },
+      {
+        "round": 2,
+        "kind": "sparse",
+        "ms": 1118.8,
+        "reads": 24,
+        "versions": 1,
+        "bytes": 14336,
+        "found": 24,
+        "scanCount": 25
+      },
+      {
+        "round": 3,
+        "kind": "sparse",
+        "ms": 1174.8,
+        "reads": 24,
+        "versions": 1,
+        "bytes": 14336,
+        "found": 24,
+        "scanCount": 27
+      },
+      {
+        "round": 3,
+        "kind": "full",
+        "ms": 829,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 10650,
+        "found": 24,
+        "scanCount": 24
+      },
+      {
+        "round": 4,
+        "kind": "full",
+        "ms": 796.5,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 10650,
+        "found": 24,
+        "scanCount": 24
+      },
+      {
+        "round": 4,
+        "kind": "sparse",
+        "ms": 972.8,
+        "reads": 24,
+        "versions": 1,
+        "bytes": 14336,
+        "found": 24,
+        "scanCount": 25
+      },
+      {
+        "round": 5,
+        "kind": "sparse",
+        "ms": 939.4,
+        "reads": 24,
+        "versions": 1,
+        "bytes": 14336,
+        "found": 24,
+        "scanCount": 25
+      },
+      {
+        "round": 5,
+        "kind": "full",
+        "ms": 851.3,
+        "reads": 24,
+        "versions": 0,
+        "bytes": 10650,
+        "found": 24,
+        "scanCount": 26
+      }
+    ],
+    "checks": [
+      "equal 0 0",
+      "equal 0 1",
+      "equal 0 2",
+      "equal 0 3",
+      "equal 0 4",
+      "equal 0 5",
+      "equal 3 0",
+      "equal 3 1",
+      "equal 3 2",
+      "equal 3 3",
+      "equal 3 4",
+      "equal 3 5",
+      "equal 24 0",
+      "equal 24 1",
+      "equal 24 2",
+      "equal 24 3",
+      "equal 24 4",
+      "equal 24 5"
+    ],
+    "summary": {
+      "0": {
+        "full": {
+          "ms": 1100.5,
+          "reads": 24.0,
+          "versions": 0.0,
+          "bytes": 1728.0
+        },
+        "sparse": {
+          "ms": 81.25,
+          "reads": 0.0,
+          "versions": 1.0,
+          "bytes": 2726.0
+        }
+      },
+      "3": {
+        "full": {
+          "ms": 910.8,
+          "reads": 24.0,
+          "versions": 0.0,
+          "bytes": 2838.0
+        },
+        "sparse": {
+          "ms": 210.95,
+          "reads": 3.0,
+          "versions": 1.0,
+          "bytes": 4172.0
+        }
+      },
+      "24": {
+        "full": {
+          "ms": 888.0,
+          "reads": 24.0,
+          "versions": 0.0,
+          "bytes": 10650.0
+        },
+        "sparse": {
+          "ms": 1146.8,
+          "reads": 24.0,
+          "versions": 1.0,
+          "bytes": 14336.0
+        }
+      }
+    }
+  }
+}

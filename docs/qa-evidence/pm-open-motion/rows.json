@@ -1,0 +1,40 @@
+{
+  "before": {
+    "chrome": "138.0.7204.92",
+    "source": "before",
+    "metrics": {
+      "summary": 0,
+      "stagger": 24,
+      "board": 0,
+      "table": 2,
+      "modal": 0,
+      "hidden": 0,
+      "hierarchy": 2,
+      "article": false,
+      "boardTransform": "matrix(1, 0, 0, 1, 6, 0)",
+      "duration": "0.22s",
+      "index": "0.27s",
+      "copy": "row_stagger_pm-row-in",
+      "reads": 3312
+    }
+  },
+  "after": {
+    "chrome": "138.0.7204.92",
+    "source": "candidate",
+    "metrics": {
+      "summary": 24,
+      "stagger": 24,
+      "board": 1,
+      "table": 2,
+      "modal": 0,
+      "hidden": 0,
+      "hierarchy": 2,
+      "article": false,
+      "boardTransform": "matrix(1, 0, 0, 1, 6, 0)",
+      "duration": "0.22s",
+      "index": "0.27s",
+      "copy": "none",
+      "reads": 78
+    }
+  }
+}

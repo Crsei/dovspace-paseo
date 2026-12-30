@@ -1,0 +1,7 @@
+{
+  "start": "visible",
+  "background": "hidden",
+  "seconds": 60,
+  "requests": 0,
+  "returned": "visible"
+}

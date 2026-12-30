@@ -1,0 +1,286 @@
+{
+  "worktreeTrial": {
+    "index": "8d53fdb49a688c4391afce7473bebe3d756e248c4464836a90bd582f7e1b3a83",
+    "width": 1440,
+    "steps": [
+      {
+        "id": "initial",
+        "location": "/pm/id/projects?view=cover",
+        "at": 1334,
+        "blocks": 3,
+        "rows": 6,
+        "exit": 0
+      },
+      {
+        "id": "filter",
+        "location": "/pm/id/projects?view=cover",
+        "at": null,
+        "blocks": 0,
+        "rows": 0,
+        "exit": 0
+      },
+      {
+        "id": "home",
+        "location": "/pm/id/home",
+        "at": 270,
+        "blocks": 1,
+        "rows": 5,
+        "exit": 1
+      },
+      {
+        "id": "inbox",
+        "location": "/pm/id/notifications",
+        "at": 406,
+        "blocks": 1,
+        "rows": 0,
+        "exit": 1
+      },
+      {
+        "id": "people",
+        "location": "/pm/id/members?tab=members",
+        "at": 838,
+        "blocks": 2,
+        "rows": 1,
+        "exit": 1
+      },
+      {
+        "id": "teams",
+        "location": "/pm/id/members?tab=teams",
+        "at": 53,
+        "blocks": 2,
+        "rows": 0,
+        "exit": 0
+      },
+      {
+        "id": "settings",
+        "location": "/pm/id/settings/general",
+        "at": 853,
+        "blocks": 1,
+        "rows": 0,
+        "exit": 1
+      },
+      {
+        "id": "list",
+        "location": "/pm/id/projects?view=cover",
+        "at": 144,
+        "blocks": 3,
+        "rows": 6,
+        "exit": 1
+      },
+      {
+        "id": "table",
+        "location": "/pm/id/projects?view=table",
+        "at": 107,
+        "blocks": 0,
+        "rows": 3,
+        "exit": 0
+      },
+      {
+        "id": "summary",
+        "location": "/pm/id/projects?view=compact",
+        "at": 173,
+        "blocks": 3,
+        "rows": 6,
+        "exit": 0
+      },
+      {
+        "id": "workbench",
+        "location": "/pm/id/projects/PRJ-001/workbench",
+        "at": 177,
+        "blocks": 1,
+        "rows": 0,
+        "exit": 1
+      },
+      {
+        "id": "story",
+        "location": "/pm/id/projects/PRJ-001/workbench?view=story",
+        "at": 64,
+        "blocks": 1,
+        "rows": 0,
+        "exit": 2
+      },
+      {
+        "id": "issues",
+        "location": "/pm/id/issues",
+        "at": 516,
+        "blocks": 1,
+        "rows": 18,
+        "exit": 1
+      },
+      {
+        "id": "mine",
+        "location": "/pm/id/issues?scope=mine",
+        "at": 50,
+        "blocks": 1,
+        "rows": 0,
+        "exit": 0
+      },
+      {
+        "id": "calendar",
+        "location": "/pm/id/issues?view=calendar",
+        "at": 156,
+        "blocks": 1,
+        "rows": 0,
+        "exit": 0
+      },
+      {
+        "id": "overview",
+        "location": "/pm/id/projects/PRJ-001/overview",
+        "at": 483,
+        "blocks": 1,
+        "rows": 0,
+        "exit": 1
+      },
+      {
+        "id": "app-reduce",
+        "location": "/pm/id/members?tab=teams",
+        "at": null,
+        "blocks": 0,
+        "rows": 0,
+        "exit": 0
+      }
+    ]
+  },
+  "worktreeBefore": {
+    "index": "805cbf5af07bc6a8347c5a5f977920783d1dcf2810497b425de9e9f2b9e85c2c",
+    "width": 1440,
+    "steps": [
+      {
+        "id": "initial",
+        "location": "/pm/id/projects?view=cover",
+        "at": 5096,
+        "blocks": 0,
+        "rows": 6,
+        "exit": 0
+      },
+      {
+        "id": "filter",
+        "location": "/pm/id/projects?view=cover",
+        "at": null,
+        "blocks": 0,
+        "rows": 0,
+        "exit": 0
+      },
+      {
+        "id": "home",
+        "location": "/pm/id/home",
+        "at": 233,
+        "blocks": 1,
+        "rows": 0,
+        "exit": 1
+      },
+      {
+        "id": "inbox",
+        "location": "/pm/id/notifications",
+        "at": 80,
+        "blocks": 2,
+        "rows": 0,
+        "exit": 1
+      },
+      {
+        "id": "people",
+        "location": "/pm/id/members?tab=members",
+        "at": 102,
+        "blocks": 2,
+        "rows": 1,
+        "exit": 1
+      },
+      {
+        "id": "teams",
+        "location": "/pm/id/members?tab=teams",
+        "at": 90,
+        "blocks": 2,
+        "rows": 0,
+        "exit": 0
+      },
+      {
+        "id": "settings",
+        "location": "/pm/id/settings/general",
+        "at": 198,
+        "blocks": 2,
+        "rows": 0,
+        "exit": 1
+      },
+      {
+        "id": "list",
+        "location": "/pm/id/projects?view=cover",
+        "at": 122,
+        "blocks": 3,
+        "rows": 6,
+        "exit": 1
+      },
+      {
+        "id": "table",
+        "location": "/pm/id/projects?view=table",
+        "at": 104,
+        "blocks": 3,
+        "rows": 6,
+        "exit": 0
+      },
+      {
+        "id": "summary",
+        "location": "/pm/id/projects?view=compact",
+        "at": 141,
+        "blocks": 3,
+        "rows": 0,
+        "exit": 0
+      },
+      {
+        "id": "workbench",
+        "location": "/pm/id/projects/PRJ-001/workbench?view=pending",
+        "at": 143,
+        "blocks": 2,
+        "rows": 0,
+        "exit": 1
+      },
+      {
+        "id": "story",
+        "location": "/pm/id/projects/PRJ-001/workbench?view=story",
+        "at": 50,
+        "blocks": 1,
+        "rows": 0,
+        "exit": 1
+      },
+      {
+        "id": "issues",
+        "location": "/pm/id/issues",
+        "at": 237,
+        "blocks": 1,
+        "rows": 18,
+        "exit": 1
+      },
+      {
+        "id": "mine",
+        "location": "/pm/id/issues?scope=mine",
+        "at": 40,
+        "blocks": 0,
+        "rows": 0,
+        "exit": 0
+      },
+      {
+        "id": "calendar",
+        "location": "/pm/id/issues?view=calendar",
+        "at": 179,
+        "blocks": 1,
+        "rows": 7,
+        "exit": 0
+      },
+      {
+        "id": "overview",
+        "location": "/pm/id/projects/PRJ-001/overview",
+        "at": 194,
+        "blocks": 1,
+        "rows": 0,
+        "exit": 1
+      },
+      {
+        "id": "app-reduce",
+        "location": "/pm/id/members?tab=teams",
+        "at": null,
+        "blocks": 0,
+        "rows": 0,
+        "exit": 0
+      }
+    ]
+  }
+}

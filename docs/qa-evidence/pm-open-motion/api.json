@@ -1,0 +1,300 @@
+{
+  "node": "v24.21.0",
+  "round0": "warm-up",
+  "results": [
+    {
+      "size": "large",
+      "r": 0,
+      "name": "auth",
+      "ms": 10.4,
+      "bytes": 140,
+      "scanMs": 0,
+      "reasons": []
+    },
+    {
+      "size": "large",
+      "r": 0,
+      "name": "p1",
+      "ms": 1021.6,
+      "bytes": 60432,
+      "records": 100,
+      "scanMs": 940.3,
+      "reasons": ["refresh", "fact-recovery"]
+    },
+    {
+      "size": "large",
+      "r": 0,
+      "name": "p2",
+      "ms": 533,
+      "bytes": 4874,
+      "records": 8,
+      "scanMs": 471.7,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 0,
+      "name": "one",
+      "ms": 440.9,
+      "bytes": 2191,
+      "records": 3,
+      "scanMs": 422.8,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 0,
+      "name": "full",
+      "ms": 477.4,
+      "bytes": 337478,
+      "records": 504,
+      "scanMs": 462,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 1,
+      "name": "p1",
+      "ms": 564.7,
+      "bytes": 60432,
+      "records": 100,
+      "scanMs": 501.7,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 1,
+      "name": "p2",
+      "ms": 542.2,
+      "bytes": 4874,
+      "records": 8,
+      "scanMs": 472.2,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 1,
+      "name": "one",
+      "ms": 468.2,
+      "bytes": 2191,
+      "records": 3,
+      "scanMs": 450.2,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 1,
+      "name": "full",
+      "ms": 449.5,
+      "bytes": 337478,
+      "records": 504,
+      "scanMs": 432.2,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 1,
+      "name": "auth",
+      "ms": 6.1,
+      "bytes": 140,
+      "scanMs": 0,
+      "reasons": []
+    },
+    {
+      "size": "large",
+      "r": 2,
+      "name": "p2",
+      "ms": 504.4,
+      "bytes": 4874,
+      "records": 8,
+      "scanMs": 443.8,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 2,
+      "name": "one",
+      "ms": 511.7,
+      "bytes": 2191,
+      "records": 3,
+      "scanMs": 492.3,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 2,
+      "name": "full",
+      "ms": 454.8,
+      "bytes": 337478,
+      "records": 504,
+      "scanMs": 439.7,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 2,
+      "name": "auth",
+      "ms": 5.9,
+      "bytes": 140,
+      "scanMs": 0,
+      "reasons": []
+    },
+    {
+      "size": "large",
+      "r": 2,
+      "name": "p1",
+      "ms": 504.2,
+      "bytes": 60432,
+      "records": 100,
+      "scanMs": 446.8,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 3,
+      "name": "one",
+      "ms": 438.3,
+      "bytes": 2191,
+      "records": 3,
+      "scanMs": 420.7,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 3,
+      "name": "full",
+      "ms": 519.2,
+      "bytes": 337478,
+      "records": 504,
+      "scanMs": 500.8,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 3,
+      "name": "auth",
+      "ms": 881.7,
+      "bytes": 140,
+      "scanMs": 850.2,
+      "reasons": ["refresh", "fact-recovery"]
+    },
+    {
+      "size": "large",
+      "r": 3,
+      "name": "p1",
+      "ms": 565.3,
+      "bytes": 60432,
+      "records": 100,
+      "scanMs": 506.4,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 3,
+      "name": "p2",
+      "ms": 530,
+      "bytes": 4874,
+      "records": 8,
+      "scanMs": 469.3,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 4,
+      "name": "full",
+      "ms": 508.7,
+      "bytes": 337478,
+      "records": 504,
+      "scanMs": 455.2,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 4,
+      "name": "auth",
+      "ms": 6.4,
+      "bytes": 140,
+      "scanMs": 0,
+      "reasons": []
+    },
+    {
+      "size": "large",
+      "r": 4,
+      "name": "p1",
+      "ms": 566.8,
+      "bytes": 60432,
+      "records": 100,
+      "scanMs": 505.4,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 4,
+      "name": "p2",
+      "ms": 551,
+      "bytes": 4874,
+      "records": 8,
+      "scanMs": 432.6,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 4,
+      "name": "one",
+      "ms": 473.5,
+      "bytes": 2191,
+      "records": 3,
+      "scanMs": 439.2,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 5,
+      "name": "auth",
+      "ms": 5.3,
+      "bytes": 140,
+      "scanMs": 0,
+      "reasons": []
+    },
+    {
+      "size": "large",
+      "r": 5,
+      "name": "p1",
+      "ms": 570.3,
+      "bytes": 60432,
+      "records": 100,
+      "scanMs": 499.9,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 5,
+      "name": "p2",
+      "ms": 508.1,
+      "bytes": 4874,
+      "records": 8,
+      "scanMs": 444.6,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 5,
+      "name": "one",
+      "ms": 449.1,
+      "bytes": 2191,
+      "records": 3,
+      "scanMs": 433.3,
+      "reasons": ["refresh"]
+    },
+    {
+      "size": "large",
+      "r": 5,
+      "name": "full",
+      "ms": 449.3,
+      "bytes": 337478,
+      "records": 504,
+      "scanMs": 428,
+      "reasons": ["refresh"]
+    }
+  ]
+}

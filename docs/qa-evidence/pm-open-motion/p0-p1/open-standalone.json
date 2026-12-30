@@ -1,0 +1,1859 @@
+{
+  "mode": "standalone",
+  "rounds": 6,
+  "widths": [1440, 390],
+  "dataset": {
+    "projects": 6,
+    "tasksPerProject": 6
+  },
+  "budgets": {
+    "settings": {
+      "ms": 400,
+      "scripts": 6,
+      "bytes": 250000
+    },
+    "tasks": {
+      "ms": 700,
+      "scripts": 14,
+      "bytes": 650000
+    },
+    "workbench": {
+      "ms": 1000,
+      "scripts": 18,
+      "bytes": 750000
+    }
+  },
+  "node": "v24.21.0",
+  "before": {
+    "index": "df8b130aa7390819d5d724655eea4dbae32408d550a2c7c7d9b7df1428c32f1a",
+    "core": "2f65482898d37bd215cfa9054b97931e293ac9a412ea26f5e29d20cc7a94580c",
+    "routes": "466fee18f4e1e7932a2db927d4dc1765292471697fe80dd087c0adc73928b810",
+    "scripts": 4,
+    "bytes": 2976699
+  },
+  "after": {
+    "index": "79775dec12324a82ed2c40e7a6e4187a11edbecedc79e9530ed321f753401108",
+    "core": "cd12b0293fc7626c6172799759aee0ff669266dcf9f5a6b99e21ce271797e6ef",
+    "routes": "5915091e6f30f4e842293f68d8d728351c7dc6c1d9e9b4625b88988e175d2a0b",
+    "scripts": 4,
+    "bytes": 2984597
+  },
+  "runs": [
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 1,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 2000,
+          "visibleMs": 2198,
+          "animationMs": 2196,
+          "scripts": 25,
+          "bytes": 4591711,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 775,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 1,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1390,
+          "visibleMs": 1625,
+          "animationMs": 1622,
+          "scripts": 13,
+          "bytes": 3399130,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 633,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 1,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 2384,
+          "visibleMs": 2458,
+          "animationMs": 2407,
+          "scripts": 38,
+          "bytes": 4176992,
+          "api": 18,
+          "apiBytes": 46163,
+          "longMs": 469,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 1,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 1580,
+          "visibleMs": 1639,
+          "animationMs": 1605,
+          "scripts": 17,
+          "bytes": 3466476,
+          "api": 20,
+          "apiBytes": 50427,
+          "longMs": 462,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 1,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1542,
+          "visibleMs": 1649,
+          "animationMs": 1649,
+          "scripts": 16,
+          "bytes": 3518756,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 617,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 1,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1159,
+          "visibleMs": 1207,
+          "animationMs": 1207,
+          "scripts": 7,
+          "bytes": 3154200,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 490,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 2,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 1551,
+          "visibleMs": 1638,
+          "animationMs": 1579,
+          "scripts": 17,
+          "bytes": 3466476,
+          "api": 18,
+          "apiBytes": 46186,
+          "longMs": 494,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 2,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 2276,
+          "visibleMs": 2364,
+          "animationMs": 2310,
+          "scripts": 38,
+          "bytes": 4176992,
+          "api": 18,
+          "apiBytes": 46185,
+          "longMs": 531,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 2,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1086,
+          "visibleMs": 1134,
+          "animationMs": 1134,
+          "scripts": 7,
+          "bytes": 3154200,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 496,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 2,
+      "case": "settings",
+      "agentUnavailable": 2,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1358,
+          "visibleMs": 1461,
+          "animationMs": 1446,
+          "scripts": 16,
+          "bytes": 3518756,
+          "api": 16,
+          "apiBytes": 139149,
+          "longMs": 571,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 2,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1396,
+          "visibleMs": 1650,
+          "animationMs": 1619,
+          "scripts": 13,
+          "bytes": 3399130,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 648,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 2,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1761,
+          "visibleMs": 1987,
+          "animationMs": 1984,
+          "scripts": 25,
+          "bytes": 4591711,
+          "api": 19,
+          "apiBytes": 85539,
+          "longMs": 591,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 3,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1321,
+          "visibleMs": 1412,
+          "animationMs": 1405,
+          "scripts": 16,
+          "bytes": 3518756,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 539,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 3,
+      "case": "settings",
+      "agentUnavailable": 2,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1056,
+          "visibleMs": 1095,
+          "animationMs": 1094,
+          "scripts": 7,
+          "bytes": 3154200,
+          "api": 17,
+          "apiBytes": 139579,
+          "longMs": 473,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 3,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1796,
+          "visibleMs": 2035,
+          "animationMs": 2031,
+          "scripts": 25,
+          "bytes": 4591711,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 675,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 3,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1477,
+          "visibleMs": 1684,
+          "animationMs": 1681,
+          "scripts": 13,
+          "bytes": 3399130,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 670,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 3,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 2510,
+          "visibleMs": 2595,
+          "animationMs": 2541,
+          "scripts": 38,
+          "bytes": 4176992,
+          "api": 20,
+          "apiBytes": 50447,
+          "longMs": 455,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 3,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 1460,
+          "visibleMs": 1546,
+          "animationMs": 1495,
+          "scripts": 17,
+          "bytes": 3466476,
+          "api": 18,
+          "apiBytes": 46186,
+          "longMs": 417,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 4,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1428,
+          "visibleMs": 1730,
+          "animationMs": 1727,
+          "scripts": 13,
+          "bytes": 3399130,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 679,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 4,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1713,
+          "visibleMs": 1895,
+          "animationMs": 1893,
+          "scripts": 25,
+          "bytes": 4591711,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 591,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 4,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 1583,
+          "visibleMs": 1659,
+          "animationMs": 1617,
+          "scripts": 17,
+          "bytes": 3466476,
+          "api": 18,
+          "apiBytes": 46186,
+          "longMs": 415,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 4,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 2374,
+          "visibleMs": 2461,
+          "animationMs": 2408,
+          "scripts": 38,
+          "bytes": 4176992,
+          "api": 18,
+          "apiBytes": 46185,
+          "longMs": 452,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 4,
+      "case": "settings",
+      "agentUnavailable": 2,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1083,
+          "visibleMs": 1131,
+          "animationMs": 1130,
+          "scripts": 7,
+          "bytes": 3154200,
+          "api": 17,
+          "apiBytes": 139579,
+          "longMs": 469,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 4,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1305,
+          "visibleMs": 1349,
+          "animationMs": 1349,
+          "scripts": 16,
+          "bytes": 3518756,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 498,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 5,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 2373,
+          "visibleMs": 2431,
+          "animationMs": 2397,
+          "scripts": 38,
+          "bytes": 4176992,
+          "api": 18,
+          "apiBytes": 46185,
+          "longMs": 583,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 5,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 1419,
+          "visibleMs": 1502,
+          "animationMs": 1449,
+          "scripts": 17,
+          "bytes": 3466476,
+          "api": 18,
+          "apiBytes": 46186,
+          "longMs": 400,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 5,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1277,
+          "visibleMs": 1388,
+          "animationMs": 1374,
+          "scripts": 16,
+          "bytes": 3518756,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 526,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 5,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1039,
+          "visibleMs": 1153,
+          "animationMs": 1138,
+          "scripts": 7,
+          "bytes": 3154200,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 459,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 5,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1759,
+          "visibleMs": 1993,
+          "animationMs": 1989,
+          "scripts": 25,
+          "bytes": 4591711,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 653,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 5,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1405,
+          "visibleMs": 1677,
+          "animationMs": 1636,
+          "scripts": 13,
+          "bytes": 3399130,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 594,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 6,
+      "case": "settings",
+      "agentUnavailable": 2,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1124,
+          "visibleMs": 1145,
+          "animationMs": 1145,
+          "scripts": 7,
+          "bytes": 3154200,
+          "api": 17,
+          "apiBytes": 139579,
+          "longMs": 565,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 6,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1332,
+          "visibleMs": 1489,
+          "animationMs": 1458,
+          "scripts": 16,
+          "bytes": 3518756,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 556,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 6,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1433,
+          "visibleMs": 1671,
+          "animationMs": 1669,
+          "scripts": 13,
+          "bytes": 3399130,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 546,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 6,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1695,
+          "visibleMs": 1886,
+          "animationMs": 1884,
+          "scripts": 25,
+          "bytes": 4591711,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 513,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 1440,
+      "round": 6,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 1531,
+          "visibleMs": 1616,
+          "animationMs": 1560,
+          "scripts": 17,
+          "bytes": 3466476,
+          "api": 18,
+          "apiBytes": 46186,
+          "longMs": 467,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 1440,
+      "round": 6,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 2582,
+          "visibleMs": 2656,
+          "animationMs": 2603,
+          "scripts": 38,
+          "bytes": 4176992,
+          "api": 20,
+          "apiBytes": 50447,
+          "longMs": 586,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 1,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1716,
+          "visibleMs": 1834,
+          "animationMs": 1833,
+          "scripts": 25,
+          "bytes": 4591711,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 510,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 1,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1377,
+          "visibleMs": 1585,
+          "animationMs": 1576,
+          "scripts": 13,
+          "bytes": 3399130,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 530,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 1,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 2346,
+          "visibleMs": 2406,
+          "animationMs": 2372,
+          "scripts": 38,
+          "bytes": 4176992,
+          "api": 20,
+          "apiBytes": 50447,
+          "longMs": 388,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 1,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 1448,
+          "visibleMs": 1499,
+          "animationMs": 1466,
+          "scripts": 17,
+          "bytes": 3466476,
+          "api": 18,
+          "apiBytes": 46186,
+          "longMs": 496,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 1,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1291,
+          "visibleMs": 1330,
+          "animationMs": 1323,
+          "scripts": 16,
+          "bytes": 3518756,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 498,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 1,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1012,
+          "visibleMs": 1100,
+          "animationMs": 1087,
+          "scripts": 7,
+          "bytes": 3154200,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 527,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 2,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 1448,
+          "visibleMs": 1500,
+          "animationMs": 1466,
+          "scripts": 17,
+          "bytes": 3466476,
+          "api": 18,
+          "apiBytes": 46186,
+          "longMs": 482,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 2,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 2390,
+          "visibleMs": 2452,
+          "animationMs": 2418,
+          "scripts": 38,
+          "bytes": 4176992,
+          "api": 20,
+          "apiBytes": 50447,
+          "longMs": 355,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 2,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1112,
+          "visibleMs": 1173,
+          "animationMs": 1172,
+          "scripts": 7,
+          "bytes": 3154200,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 584,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 2,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1274,
+          "visibleMs": 1310,
+          "animationMs": 1303,
+          "scripts": 16,
+          "bytes": 3518756,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 480,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 2,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1370,
+          "visibleMs": 1503,
+          "animationMs": 1494,
+          "scripts": 13,
+          "bytes": 3399130,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 537,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 2,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1757,
+          "visibleMs": 1877,
+          "animationMs": 1866,
+          "scripts": 25,
+          "bytes": 4591711,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 575,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 3,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1283,
+          "visibleMs": 1331,
+          "animationMs": 1329,
+          "scripts": 16,
+          "bytes": 3518756,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 554,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 3,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 964,
+          "visibleMs": 1042,
+          "animationMs": 1033,
+          "scripts": 7,
+          "bytes": 3154200,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 431,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 3,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1738,
+          "visibleMs": 1878,
+          "animationMs": 1876,
+          "scripts": 25,
+          "bytes": 4591711,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 515,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 3,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1364,
+          "visibleMs": 1505,
+          "animationMs": 1495,
+          "scripts": 13,
+          "bytes": 3399130,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 520,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 3,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 2395,
+          "visibleMs": 2446,
+          "animationMs": 2413,
+          "scripts": 38,
+          "bytes": 4176992,
+          "api": 18,
+          "apiBytes": 46185,
+          "longMs": 481,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 3,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 1574,
+          "visibleMs": 1624,
+          "animationMs": 1586,
+          "scripts": 17,
+          "bytes": 3466476,
+          "api": 18,
+          "apiBytes": 46186,
+          "longMs": 457,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 4,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1335,
+          "visibleMs": 1534,
+          "animationMs": 1526,
+          "scripts": 13,
+          "bytes": 3399130,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 518,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 4,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1732,
+          "visibleMs": 1911,
+          "animationMs": 1908,
+          "scripts": 25,
+          "bytes": 4591711,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 576,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 4,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 1440,
+          "visibleMs": 1493,
+          "animationMs": 1452,
+          "scripts": 17,
+          "bytes": 3466476,
+          "api": 18,
+          "apiBytes": 46186,
+          "longMs": 408,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 4,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 2394,
+          "visibleMs": 2454,
+          "animationMs": 2425,
+          "scripts": 38,
+          "bytes": 4176992,
+          "api": 18,
+          "apiBytes": 46185,
+          "longMs": 465,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 4,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1022,
+          "visibleMs": 1095,
+          "animationMs": 1093,
+          "scripts": 7,
+          "bytes": 3154200,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 523,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 4,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1288,
+          "visibleMs": 1353,
+          "animationMs": 1346,
+          "scripts": 16,
+          "bytes": 3518756,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 549,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 5,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 2372,
+          "visibleMs": 2427,
+          "animationMs": 2394,
+          "scripts": 38,
+          "bytes": 4176992,
+          "api": 18,
+          "apiBytes": 46185,
+          "longMs": 466,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 5,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 1548,
+          "visibleMs": 1601,
+          "animationMs": 1567,
+          "scripts": 17,
+          "bytes": 3466476,
+          "api": 18,
+          "apiBytes": 46186,
+          "longMs": 403,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 5,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1299,
+          "visibleMs": 1350,
+          "animationMs": 1344,
+          "scripts": 16,
+          "bytes": 3518756,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 550,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 5,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1051,
+          "visibleMs": 1114,
+          "animationMs": 1113,
+          "scripts": 7,
+          "bytes": 3154200,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 543,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 5,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1729,
+          "visibleMs": 1891,
+          "animationMs": 1878,
+          "scripts": 25,
+          "bytes": 4591711,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 539,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 5,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1394,
+          "visibleMs": 1539,
+          "animationMs": 1530,
+          "scripts": 13,
+          "bytes": 3399130,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 566,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 6,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1001,
+          "visibleMs": 1083,
+          "animationMs": 1076,
+          "scripts": 7,
+          "bytes": 3154200,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 478,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 6,
+      "case": "settings",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "settings",
+          "lap": 1,
+          "ms": 1287,
+          "visibleMs": 1325,
+          "animationMs": 1317,
+          "scripts": 16,
+          "bytes": 3518756,
+          "api": 12,
+          "apiBytes": 70743,
+          "longMs": 495,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 6,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1460,
+          "visibleMs": 1486,
+          "animationMs": 1484,
+          "scripts": 13,
+          "bytes": 3399130,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 671,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 6,
+      "case": "tasks",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "tasks",
+          "lap": 1,
+          "ms": 1740,
+          "visibleMs": 1902,
+          "animationMs": 1900,
+          "scripts": 25,
+          "bytes": 4591711,
+          "api": 18,
+          "apiBytes": 48894,
+          "longMs": 520,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "after",
+      "width": 390,
+      "round": 6,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 1491,
+          "visibleMs": 1539,
+          "animationMs": 1501,
+          "scripts": 17,
+          "bytes": 3466476,
+          "api": 18,
+          "apiBytes": 46186,
+          "longMs": 362,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "side": "before",
+      "width": 390,
+      "round": 6,
+      "case": "workbench",
+      "agentUnavailable": 1,
+      "steps": [
+        {
+          "id": "workbench",
+          "lap": 1,
+          "ms": 2421,
+          "visibleMs": 2488,
+          "animationMs": 2448,
+          "scripts": 38,
+          "bytes": 4176992,
+          "api": 20,
+          "apiBytes": 50447,
+          "longMs": 388,
+          "overflow": 0
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "failed": [],
+  "browser": "138.0.7204.92",
+  "summary": {
+    "before/1440/tasks/1": {
+      "ms": 1760,
+      "scripts": 25,
+      "bytes": 4591711,
+      "api": 18,
+      "apiBytes": 48894,
+      "longMs": 622,
+      "visibleMs": 1990,
+      "missingVisible": 0,
+      "samples": 6,
+      "missedAnimations": 0,
+      "warnings": []
+    },
+    "after/1440/tasks/1": {
+      "ms": 1416.5,
+      "scripts": 13,
+      "bytes": 3399130,
+      "api": 18,
+      "apiBytes": 48894,
+      "longMs": 640.5,
+      "visibleMs": 1674,
+      "missingVisible": 0,
+      "samples": 6,
+      "missedAnimations": 0,
+      "warnings": []
+    },
+    "before/1440/workbench/1": {
+      "ms": 2379,
+      "scripts": 38,
+      "bytes": 4176992,
+      "api": 18,
+      "apiBytes": 46185,
+      "longMs": 500,
+      "visibleMs": 2459.5,
+      "missingVisible": 0,
+      "samples": 6,
+      "missedAnimations": 0,
+      "warnings": []
+    },
+    "after/1440/workbench/1": {
+      "ms": 1541,
+      "scripts": 17,
+      "bytes": 3466476,
+      "api": 18,
+      "apiBytes": 46186,
+      "longMs": 439.5,
+      "visibleMs": 1627,
+      "missingVisible": 0,
+      "samples": 6,
+      "missedAnimations": 0,
+      "warnings": []
+    },
+    "before/1440/settings/1": {
+      "ms": 1326.5,
+      "scripts": 16,
+      "bytes": 3518756,
+      "api": 12,
+      "apiBytes": 70743,
+      "longMs": 547.5,
+      "visibleMs": 1436.5,
+      "missingVisible": 0,
+      "samples": 6,
+      "missedAnimations": 0,
+      "warnings": []
+    },
+    "after/1440/settings/1": {
+      "ms": 1084.5,
+      "scripts": 7,
+      "bytes": 3154200,
+      "api": 14.5,
+      "apiBytes": 105161,
+      "longMs": 481.5,
+      "visibleMs": 1139.5,
+      "missingVisible": 0,
+      "samples": 6,
+      "missedAnimations": 0,
+      "warnings": []
+    },
+    "before/390/tasks/1": {
+      "ms": 1735,
+      "scripts": 25,
+      "bytes": 4591711,
+      "api": 18,
+      "apiBytes": 48894,
+      "longMs": 529.5,
+      "visibleMs": 1884.5,
+      "missingVisible": 0,
+      "samples": 6,
+      "missedAnimations": 0,
+      "warnings": []
+    },
+    "after/390/tasks/1": {
+      "ms": 1373.5,
+      "scripts": 13,
+      "bytes": 3399130,
+      "api": 18,
+      "apiBytes": 48894,
+      "longMs": 533.5,
+      "visibleMs": 1519.5,
+      "missingVisible": 0,
+      "samples": 6,
+      "missedAnimations": 0,
+      "warnings": []
+    },
+    "before/390/workbench/1": {
+      "ms": 2392,
+      "scripts": 38,
+      "bytes": 4176992,
+      "api": 19,
+      "apiBytes": 48316,
+      "longMs": 426.5,
+      "visibleMs": 2449,
+      "missingVisible": 0,
+      "samples": 6,
+      "missedAnimations": 0,
+      "warnings": []
+    },
+    "after/390/workbench/1": {
+      "ms": 1469.5,
+      "scripts": 17,
+      "bytes": 3466476,
+      "api": 18,
+      "apiBytes": 46186,
+      "longMs": 432.5,
+      "visibleMs": 1519.5,
+      "missingVisible": 0,
+      "samples": 6,
+      "missedAnimations": 0,
+      "warnings": []
+    },
+    "before/390/settings/1": {
+      "ms": 1287.5,
+      "scripts": 16,
+      "bytes": 3518756,
+      "api": 12,
+      "apiBytes": 70743,
+      "longMs": 523.5,
+      "visibleMs": 1330.5,
+      "missingVisible": 0,
+      "samples": 6,
+      "missedAnimations": 0,
+      "warnings": []
+    },
+    "after/390/settings/1": {
+      "ms": 1017,
+      "scripts": 7,
+      "bytes": 3154200,
+      "api": 12,
+      "apiBytes": 70743,
+      "longMs": 525,
+      "visibleMs": 1097.5,
+      "missingVisible": 0,
+      "samples": 6,
+      "missedAnimations": 0,
+      "warnings": []
+    }
+  }
+}

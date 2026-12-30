@@ -1,0 +1,121 @@
+{
+  "runs": [
+    {
+      "version": "ff785ef67a88906e5942fbe9f470e224ede2ff8b8ed29835619e498c23537059",
+      "width": 1440,
+      "block": false,
+      "passes": [
+        "taskList",
+        "board",
+        "calendar",
+        "gantt",
+        "documents",
+        "teams",
+        "workload",
+        "settings",
+        "appearance",
+        "panels",
+        "draft",
+        "inlinePdf",
+        "filePdf"
+      ],
+      "failed": [],
+      "errors": [],
+      "agentUnavailable": 6,
+      "requests": ["pdf"],
+      "overflow": [],
+      "elapsed": {
+        "taskList": 1317,
+        "board": 924,
+        "calendar": 874,
+        "gantt": 286,
+        "documents": 1447,
+        "teams": 259,
+        "workload": 56,
+        "settings": 142,
+        "appearance": 1548,
+        "panels": 292,
+        "draft": 662,
+        "inlinePdf": 1003,
+        "filePdf": 1014
+      },
+      "offlineDraft": true,
+      "sourceUntouched": true
+    },
+    {
+      "version": "ff785ef67a88906e5942fbe9f470e224ede2ff8b8ed29835619e498c23537059",
+      "width": 1440,
+      "block": true,
+      "passes": ["taskList", "failureIsLocal"],
+      "failed": [],
+      "errors": [],
+      "agentUnavailable": 3,
+      "requests": ["blocked"],
+      "overflow": [],
+      "elapsed": {
+        "taskList": 1910,
+        "failureIsLocal": 3298
+      },
+      "sourceUntouched": true
+    },
+    {
+      "version": "79775dec12324a82ed2c40e7a6e4187a11edbecedc79e9530ed321f753401108",
+      "width": 1440,
+      "block": false,
+      "passes": [
+        "taskList",
+        "board",
+        "calendar",
+        "gantt",
+        "documents",
+        "teams",
+        "workload",
+        "settings",
+        "appearance",
+        "panels",
+        "draft",
+        "inlinePdf",
+        "filePdf"
+      ],
+      "failed": [],
+      "errors": [],
+      "agentUnavailable": 3,
+      "requests": ["pdf"],
+      "overflow": [],
+      "elapsed": {
+        "taskList": 1246,
+        "board": 546,
+        "calendar": 894,
+        "gantt": 182,
+        "documents": 1464,
+        "teams": 266,
+        "workload": 45,
+        "settings": 200,
+        "appearance": 1600,
+        "panels": 197,
+        "draft": 650,
+        "inlinePdf": 943,
+        "filePdf": 968
+      },
+      "offlineDraft": true,
+      "sourceUntouched": true
+    },
+    {
+      "version": "79775dec12324a82ed2c40e7a6e4187a11edbecedc79e9530ed321f753401108",
+      "width": 1440,
+      "block": true,
+      "passes": ["taskList", "failureIsLocal"],
+      "failed": [],
+      "errors": [],
+      "agentUnavailable": 2,
+      "requests": ["blocked"],
+      "overflow": [],
+      "elapsed": {
+        "taskList": 1719,
+        "failureIsLocal": 3630
+      },
+      "sourceUntouched": true
+    }
+  ],
+  "browser": "138.0.7204.92"
+}

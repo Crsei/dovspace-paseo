@@ -1,0 +1,4538 @@
+{
+  "node": "v24.21.0",
+  "browser": "138.0.7204.92",
+  "versions": {
+    "A": {
+      "index": "df8b130aa7390819d5d724655eea4dbae32408d550a2c7c7d9b7df1428c32f1a",
+      "embedIndex": "23347b718216652700a4d26340ffe20276fca6ee5d5b76c21feef524c5504c57"
+    },
+    "B": {
+      "index": "79775dec12324a82ed2c40e7a6e4187a11edbecedc79e9530ed321f753401108",
+      "embedIndex": "ff785ef67a88906e5942fbe9f470e224ede2ff8b8ed29835619e498c23537059"
+    }
+  },
+  "apiSource": {
+    "A": {
+      "packages/pm-core/index.ts": "2f65482898d37bd215cfa9054b97931e293ac9a412ea26f5e29d20cc7a94580c",
+      "apps/server/pm/src/routes/core-routes.ts": "466fee18f4e1e7932a2db927d4dc1765292471697fe80dd087c0adc73928b810",
+      "apps/server/pm/src/core-fact-importer.ts": "3816dd074a3f82ab7e72488ce99635d9bf2d019ddf67e1863e69975d250d1ae4"
+    },
+    "B": {
+      "packages/pm-core/index.ts": "cd12b0293fc7626c6172799759aee0ff669266dcf9f5a6b99e21ce271797e6ef",
+      "apps/server/pm/src/routes/core-routes.ts": "5915091e6f30f4e842293f68d8d728351c7dc6c1d9e9b4625b88988e175d2a0b",
+      "apps/server/pm/src/core-fact-importer.ts": "b6c7ebb947945ce1ff1286464845a62d306ed4e35dd650d3e695496859f4099f"
+    }
+  },
+  "failures": [],
+  "clock": "first = button hit test followed by a frame. loaded = requested rows and progress plus fonts and two frames. Input spans from DOM input through the correct ID set and one additional frame. Driver includes Playwright polling and two frames. All times in ms. Nearest rank p95.",
+  "scenario": "6 cold contexts with 6 queries each",
+  "summary": {
+    "direct/1440/A": {
+      "first": 3933.5,
+      "ready": 4316.0,
+      "paletteInput": 157.5,
+      "paletteResults": 170.0,
+      "search": {
+        "median": 44.0,
+        "p95": 62,
+        "n": 36
+      },
+      "driver": {
+        "median": 70.0,
+        "p95": 91,
+        "n": 36
+      },
+      "legacyPages": 12,
+      "full": 7,
+      "summaryReads": 0,
+      "lateEntityOrSnapshotReads": 0
+    },
+    "direct/1440/B": {
+      "first": 1488.5,
+      "ready": 1632.0,
+      "paletteInput": 159.5,
+      "paletteResults": 172.0,
+      "search": {
+        "median": 44.5,
+        "p95": 59,
+        "n": 36
+      },
+      "driver": {
+        "median": 73.0,
+        "p95": 111,
+        "n": 36
+      },
+      "legacyPages": 0,
+      "full": 0,
+      "summaryReads": 6,
+      "lateEntityOrSnapshotReads": 0
+    },
+    "direct/390/A": {
+      "first": 3801.0,
+      "ready": 3958.5,
+      "paletteInput": null,
+      "paletteResults": null,
+      "search": {
+        "median": 43.5,
+        "p95": 57,
+        "n": 36
+      },
+      "driver": {
+        "median": 72.0,
+        "p95": 90,
+        "n": 36
+      },
+      "legacyPages": 12,
+      "full": 6,
+      "summaryReads": 0,
+      "lateEntityOrSnapshotReads": 0
+    },
+    "direct/390/B": {
+      "first": 1338.0,
+      "ready": 1426.0,
+      "paletteInput": null,
+      "paletteResults": null,
+      "search": {
+        "median": 52.0,
+        "p95": 64,
+        "n": 36
+      },
+      "driver": {
+        "median": 73.0,
+        "p95": 110,
+        "n": 36
+      },
+      "legacyPages": 0,
+      "full": 0,
+      "summaryReads": 7,
+      "lateEntityOrSnapshotReads": 0
+    },
+    "embed/1440/A": {
+      "first": 2400.5,
+      "ready": 3866.0,
+      "paletteInput": null,
+      "paletteResults": null,
+      "search": {
+        "median": 40.5,
+        "p95": 58,
+        "n": 36
+      },
+      "driver": {
+        "median": 74.0,
+        "p95": 106,
+        "n": 36
+      },
+      "legacyPages": 12,
+      "full": 6,
+      "summaryReads": 0,
+      "lateEntityOrSnapshotReads": 0
+    },
+    "embed/1440/B": {
+      "first": 1253.0,
+      "ready": 1473.0,
+      "paletteInput": null,
+      "paletteResults": null,
+      "search": {
+        "median": 41.5,
+        "p95": 57,
+        "n": 36
+      },
+      "driver": {
+        "median": 73.5,
+        "p95": 125,
+        "n": 36
+      },
+      "legacyPages": 0,
+      "full": 0,
+      "summaryReads": 6,
+      "lateEntityOrSnapshotReads": 0
+    },
+    "embed/390/A": {
+      "first": 2034.5,
+      "ready": 3467.0,
+      "paletteInput": null,
+      "paletteResults": null,
+      "search": {
+        "median": 41.5,
+        "p95": 63,
+        "n": 36
+      },
+      "driver": {
+        "median": 69.5,
+        "p95": 97,
+        "n": 36
+      },
+      "legacyPages": 12,
+      "full": 6,
+      "summaryReads": 0,
+      "lateEntityOrSnapshotReads": 0
+    },
+    "embed/390/B": {
+      "first": 1251.0,
+      "ready": 1374.5,
+      "paletteInput": null,
+      "paletteResults": null,
+      "search": {
+        "median": 50.0,
+        "p95": 79,
+        "n": 36
+      },
+      "driver": {
+        "median": 74.5,
+        "p95": 126,
+        "n": 36
+      },
+      "legacyPages": 0,
+      "full": 0,
+      "summaryReads": 6,
+      "lateEntityOrSnapshotReads": 0
+    }
+  },
+  "runs": [
+    {
+      "mode": "direct",
+      "width": 1440,
+      "variant": "A",
+      "layout": "cover",
+      "run": 0,
+      "projects": 108,
+      "first": 4462,
+      "loaded": 4566,
+      "reads": ["project", "snapshot", "milestone", "project-next"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1925
+        },
+        {
+          "name": "palette-open",
+          "at": 5230
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {
+        "input": 164,
+        "lastTask": 178
+      },
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [43, 15, 60, 62, 22, 60],
+        "driver": [67, 41, 88, 87, 38, 87]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 498,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 524.1,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 496.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 387.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 421.1,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 419,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 515.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 390.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 478,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 45,
+      "longTaskCount": 9
+    },
+    {
+      "mode": "direct",
+      "width": 1440,
+      "variant": "B",
+      "layout": "cover",
+      "run": 0,
+      "projects": 108,
+      "first": 1450,
+      "loaded": 1567,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 951
+        },
+        {
+          "name": "summary",
+          "at": 1130,
+          "done": 1287
+        },
+        {
+          "name": "palette-open",
+          "at": 2147
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {
+        "input": 165,
+        "lastTask": 178
+      },
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [50, 22, 47, 49, 22, 53],
+        "driver": [71, 39, 73, 73, 39, 89]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 134.3,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 133.7,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 134.3,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 136.3,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 43,
+      "longTaskCount": 4
+    },
+    {
+      "mode": "direct",
+      "width": 1440,
+      "variant": "B",
+      "layout": "cover",
+      "run": 1,
+      "projects": 108,
+      "first": 1801,
+      "loaded": 1969,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1054
+        },
+        {
+          "name": "summary",
+          "at": 1320,
+          "done": 1626
+        },
+        {
+          "name": "palette-open",
+          "at": 2638
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {
+        "input": 157,
+        "lastTask": 169
+      },
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [36, 23, 45, 43, 21, 56],
+        "driver": [71, 40, 73, 74, 38, 85]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 143.9,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 150.2,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 146.9,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 143.2,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 130.9,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 137.5,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 45,
+      "longTaskCount": 8
+    },
+    {
+      "mode": "direct",
+      "width": 1440,
+      "variant": "A",
+      "layout": "cover",
+      "run": 1,
+      "projects": 108,
+      "first": 3754,
+      "loaded": 4139,
+      "reads": ["project", "snapshot", "milestone", "project-next", "snapshot", "milestone"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 3173
+        },
+        {
+          "name": "palette-open",
+          "at": 4926
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {
+        "input": 156,
+        "lastTask": 168
+      },
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [37, 23, 50, 55, 24, 53],
+        "driver": [62, 39, 74, 73, 65, 82]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "fact-recovery",
+          "ms": 421,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 411.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 419.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 383.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 457.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 412.1,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 384.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 425.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 395.9,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 405.4,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 51,
+      "longTaskCount": 3
+    },
+    {
+      "mode": "direct",
+      "width": 1440,
+      "variant": "A",
+      "layout": "cover",
+      "run": 2,
+      "projects": 108,
+      "first": 3926,
+      "loaded": 4282,
+      "reads": ["project", "snapshot", "milestone", "project-next"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1948
+        },
+        {
+          "name": "palette-open",
+          "at": 4826
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {
+        "input": 158,
+        "lastTask": 170
+      },
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [39, 23, 52, 56, 24, 45],
+        "driver": [67, 40, 74, 73, 40, 69]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 457.1,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 456.1,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 366.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 401.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 383.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 387,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 444.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 384.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 458.1,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 48,
+      "longTaskCount": 4
+    },
+    {
+      "mode": "direct",
+      "width": 1440,
+      "variant": "B",
+      "layout": "cover",
+      "run": 2,
+      "projects": 108,
+      "first": 1489,
+      "loaded": 1607,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1020
+        },
+        {
+          "name": "summary",
+          "at": 1153,
+          "done": 1332
+        },
+        {
+          "name": "palette-open",
+          "at": 2186
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {
+        "input": 161,
+        "lastTask": 173
+      },
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [30, 31, 43, 44, 23, 52],
+        "driver": [62, 31, 73, 73, 39, 86]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 132.4,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 157.4,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 143,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 149,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 43,
+      "longTaskCount": 5
+    },
+    {
+      "mode": "direct",
+      "width": 1440,
+      "variant": "B",
+      "layout": "cover",
+      "run": 3,
+      "projects": 108,
+      "first": 1345,
+      "loaded": 1448,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "summary",
+          "at": 915,
+          "done": 1187
+        },
+        {
+          "name": "ready",
+          "at": 1035
+        },
+        {
+          "name": "palette-open",
+          "at": 2211
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {
+        "input": 158,
+        "lastTask": 171
+      },
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [53, 22, 55, 50, 22, 54],
+        "driver": [74, 55, 111, 66, 38, 88]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 101.4,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 108.6,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 139.6,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 130.4,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 133.5,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 150,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 45,
+      "longTaskCount": 4
+    },
+    {
+      "mode": "direct",
+      "width": 1440,
+      "variant": "A",
+      "layout": "cover",
+      "run": 3,
+      "projects": 108,
+      "first": 4698,
+      "loaded": 4796,
+      "reads": ["project", "snapshot", "milestone", "project-next"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 2145
+        },
+        {
+          "name": "palette-open",
+          "at": 5536
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {
+        "input": 148,
+        "lastTask": 159
+      },
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [35, 22, 45, 48, 22, 46],
+        "driver": [68, 39, 73, 72, 39, 71]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 510.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 398.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 411.1,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 519.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 403.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 402.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 415.9,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 393.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 508.6,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 46,
+      "longTaskCount": 3
+    },
+    {
+      "mode": "direct",
+      "width": 1440,
+      "variant": "A",
+      "layout": "cover",
+      "run": 4,
+      "projects": 108,
+      "first": 3941,
+      "loaded": 4350,
+      "reads": ["project", "snapshot", "milestone", "project-next"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1527
+        },
+        {
+          "name": "palette-open",
+          "at": 5186
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {
+        "input": 157,
+        "lastTask": 170
+      },
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [38, 24, 61, 53, 19, 64],
+        "driver": [71, 41, 91, 111, 36, 88]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 418.7,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 398.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 491,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 404.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 437.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 397.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 393.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 383.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 394.7,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 436.4,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 50,
+      "longTaskCount": 6
+    },
+    {
+      "mode": "direct",
+      "width": 1440,
+      "variant": "B",
+      "layout": "cover",
+      "run": 4,
+      "projects": 108,
+      "first": 1506,
+      "loaded": 1687,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "summary",
+          "at": 879,
+          "done": 1335
+        },
+        {
+          "name": "ready",
+          "at": 1013
+        },
+        {
+          "name": "palette-open",
+          "at": 2265
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {
+        "input": 163,
+        "lastTask": 175
+      },
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [47, 21, 56, 59, 22, 60],
+        "driver": [75, 38, 74, 89, 38, 137]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 153.8,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 136.3,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 119.1,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 102.3,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 47,
+      "longTaskCount": 8
+    },
+    {
+      "mode": "direct",
+      "width": 1440,
+      "variant": "B",
+      "layout": "cover",
+      "run": 5,
+      "projects": 108,
+      "first": 1488,
+      "loaded": 1657,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1108
+        },
+        {
+          "name": "summary",
+          "at": 1177,
+          "done": 1361
+        },
+        {
+          "name": "palette-open",
+          "at": 2226
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {
+        "input": 154,
+        "lastTask": 166
+      },
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [44, 23, 52, 52, 23, 53],
+        "driver": [52, 40, 75, 73, 40, 88]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 154.7,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 145.4,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 150.1,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 161,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 148,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 126.5,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 41,
+      "longTaskCount": 4
+    },
+    {
+      "mode": "direct",
+      "width": 1440,
+      "variant": "A",
+      "layout": "cover",
+      "run": 5,
+      "projects": 108,
+      "first": 3196,
+      "loaded": 3533,
+      "reads": ["project", "snapshot", "milestone", "project-next"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1271
+        },
+        {
+          "name": "palette-open",
+          "at": 4127
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {
+        "input": 160,
+        "lastTask": 173
+      },
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [39, 22, 57, 56, 23, 57],
+        "driver": [65, 39, 73, 76, 39, 84]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 480.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 368.1,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 393.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 402.1,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 453.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 375.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 495.3,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 48,
+      "longTaskCount": 5
+    },
+    {
+      "mode": "direct",
+      "width": 390,
+      "variant": "A",
+      "layout": "cover",
+      "run": 0,
+      "projects": 108,
+      "first": 3640,
+      "loaded": 3986,
+      "reads": ["project", "snapshot", "milestone", "project-next"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1758
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [41, 25, 46, 44, 24, 45],
+        "driver": [86, 41, 82, 73, 41, 72]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 459.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 511,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 417.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 378.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 398.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 371.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 410.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 369.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 501.2,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 43,
+      "longTaskCount": 3
+    },
+    {
+      "mode": "direct",
+      "width": 390,
+      "variant": "B",
+      "layout": "cover",
+      "run": 0,
+      "projects": 108,
+      "first": 1514,
+      "loaded": 1602,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 950
+        },
+        {
+          "name": "summary",
+          "at": 979,
+          "done": 1380
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [44, 23, 52, 53, 26, 54],
+        "driver": [61, 40, 75, 73, 43, 122]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 137.4,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 160.2,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 114.7,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 104.3,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 114.4,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 94.2,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 41,
+      "longTaskCount": 2
+    },
+    {
+      "mode": "direct",
+      "width": 390,
+      "variant": "B",
+      "layout": "cover",
+      "run": 1,
+      "projects": 108,
+      "first": 1283,
+      "loaded": 1375,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 976
+        },
+        {
+          "name": "summary",
+          "at": 1009,
+          "done": 1168
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [40, 27, 64, 54, 21, 52],
+        "driver": [91, 43, 90, 73, 38, 72]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 140.4,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 138.2,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 135.3,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 106.6,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 41,
+      "longTaskCount": 2
+    },
+    {
+      "mode": "direct",
+      "width": 390,
+      "variant": "A",
+      "layout": "cover",
+      "run": 1,
+      "projects": 108,
+      "first": 3571,
+      "loaded": 3952,
+      "reads": ["project", "snapshot", "milestone", "project-next"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1289
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [38, 23, 51, 54, 24, 53],
+        "driver": [68, 40, 74, 73, 41, 72]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 457.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 395.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 401.7,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 373,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 380.7,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 401,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 390.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 386.2,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 44,
+      "longTaskCount": 4
+    },
+    {
+      "mode": "direct",
+      "width": 390,
+      "variant": "A",
+      "layout": "cover",
+      "run": 2,
+      "projects": 108,
+      "first": 4031,
+      "loaded": 4624,
+      "reads": ["project", "snapshot", "milestone", "project-next"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1728
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [30, 23, 56, 53, 26, 55],
+        "driver": [50, 40, 90, 74, 43, 88]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 480.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 475.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 409.7,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 388.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 422.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 414,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 377.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 381,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 492.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 478.9,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 44,
+      "longTaskCount": 5
+    },
+    {
+      "mode": "direct",
+      "width": 390,
+      "variant": "B",
+      "layout": "cover",
+      "run": 2,
+      "projects": 108,
+      "first": 1339,
+      "loaded": 1427,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1004
+        },
+        {
+          "name": "summary",
+          "at": 1040,
+          "done": 1225
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [40, 28, 59, 61, 23, 55],
+        "driver": [70, 45, 90, 88, 40, 89]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 168,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 156.2,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 142.7,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 131.1,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 41,
+      "longTaskCount": 6
+    },
+    {
+      "mode": "direct",
+      "width": 390,
+      "variant": "B",
+      "layout": "cover",
+      "run": 3,
+      "projects": 108,
+      "first": 1376,
+      "loaded": 1474,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 987
+        },
+        {
+          "name": "summary",
+          "at": 1065,
+          "done": 1230
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [59, 23, 53, 53, 21, 52],
+        "driver": [110, 39, 76, 73, 37, 72]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 147.8,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 138.9,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 135.6,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 105.9,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 41,
+      "longTaskCount": 4
+    },
+    {
+      "mode": "direct",
+      "width": 390,
+      "variant": "A",
+      "layout": "cover",
+      "run": 3,
+      "projects": 108,
+      "first": 3890,
+      "loaded": 3965,
+      "reads": ["project", "snapshot", "milestone", "project-next"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1285
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [43, 23, 47, 50, 24, 51],
+        "driver": [74, 40, 74, 74, 41, 71]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 457.9,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 376,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 370,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 383.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 383.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 364.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 379.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 488.3,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 42,
+      "longTaskCount": 4
+    },
+    {
+      "mode": "direct",
+      "width": 390,
+      "variant": "A",
+      "layout": "cover",
+      "run": 4,
+      "projects": 108,
+      "first": 3816,
+      "loaded": 3931,
+      "reads": ["project", "snapshot", "milestone", "project-next"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1473
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [40, 23, 55, 56, 22, 57],
+        "driver": [70, 40, 90, 72, 39, 87]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 402.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 488.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 385.1,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 390.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 402.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 404.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 391.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 467.6,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 43,
+      "longTaskCount": 6
+    },
+    {
+      "mode": "direct",
+      "width": 390,
+      "variant": "B",
+      "layout": "cover",
+      "run": 4,
+      "projects": 108,
+      "first": 1337,
+      "loaded": 1425,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1014
+        },
+        {
+          "name": "summary",
+          "at": 1048,
+          "done": 1218
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [50, 19, 67, 51, 19, 53],
+        "driver": [102, 36, 90, 72, 35, 73]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 140.8,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 148.9,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 136.7,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 139.2,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 39,
+      "longTaskCount": 2
+    },
+    {
+      "mode": "direct",
+      "width": 390,
+      "variant": "B",
+      "layout": "cover",
+      "run": 5,
+      "projects": 108,
+      "first": 1144,
+      "loaded": 1405,
+      "reads": ["projects", "projects"],
+      "trace": [
+        {
+          "name": "summary",
+          "at": 850,
+          "done": 1012
+        },
+        {
+          "name": "ready",
+          "at": 1311
+        },
+        {
+          "name": "summary",
+          "at": 1315,
+          "done": 1478
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [52, 26, 52, 52, 23, 53],
+        "driver": [94, 43, 74, 74, 40, 88]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 139.5,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 136.1,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 112.8,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 114.1,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 97.2,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 41,
+      "longTaskCount": 4
+    },
+    {
+      "mode": "direct",
+      "width": 390,
+      "variant": "A",
+      "layout": "cover",
+      "run": 5,
+      "projects": 108,
+      "first": 3786,
+      "loaded": 3884,
+      "reads": ["project", "snapshot", "milestone", "project-next"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1378
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [42, 24, 52, 59, 24, 54],
+        "driver": [65, 41, 76, 90, 41, 73]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 510.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 429.7,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 397.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 424,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 379.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 423.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 411.1,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 39,
+      "longTaskCount": 6
+    },
+    {
+      "mode": "embed",
+      "width": 390,
+      "variant": "A",
+      "layout": "cover",
+      "run": 0,
+      "projects": 108,
+      "first": 2341,
+      "loaded": 3747,
+      "reads": ["project", "project-next", "snapshot"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1501
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [36, 22, 53, 54, 23, 54],
+        "driver": [66, 39, 74, 90, 57, 105]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 479.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 470.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 406.1,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 395,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 411.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 386.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 441.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 445.6,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 45,
+      "longTaskCount": 4
+    },
+    {
+      "mode": "embed",
+      "width": 390,
+      "variant": "B",
+      "layout": "cover",
+      "run": 0,
+      "projects": 108,
+      "first": 1269,
+      "loaded": 1354,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "summary",
+          "at": 1058,
+          "done": 1336
+        },
+        {
+          "name": "ready",
+          "at": 1185
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [79, 22, 83, 62, 21, 45],
+        "driver": [103, 38, 106, 104, 38, 72]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 142.9,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 132.8,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 137.7,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 102.9,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 40,
+      "longTaskCount": 6
+    },
+    {
+      "mode": "embed",
+      "width": 390,
+      "variant": "B",
+      "layout": "cover",
+      "run": 1,
+      "projects": 108,
+      "first": 1223,
+      "loaded": 1317,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "summary",
+          "at": 1027,
+          "done": 1285
+        },
+        {
+          "name": "ready",
+          "at": 1148
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [55, 29, 54, 55, 22, 55],
+        "driver": [131, 46, 89, 89, 39, 90]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 134.1,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 121.6,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 103.9,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 155,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 118.4,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 40,
+      "longTaskCount": 6
+    },
+    {
+      "mode": "embed",
+      "width": 390,
+      "variant": "A",
+      "layout": "cover",
+      "run": 1,
+      "projects": 108,
+      "first": 1704,
+      "loaded": 3107,
+      "reads": ["project", "project-next", "snapshot"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1362
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [36, 24, 63, 63, 19, 58],
+        "driver": [57, 41, 91, 88, 52, 88]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 454.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 381.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 400.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 369.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 441.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 439,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 45,
+      "longTaskCount": 7
+    },
+    {
+      "mode": "embed",
+      "width": 390,
+      "variant": "A",
+      "layout": "cover",
+      "run": 2,
+      "projects": 108,
+      "first": 1893,
+      "loaded": 3250,
+      "reads": ["project", "project-next", "snapshot"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1553
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [38, 24, 60, 65, 22, 45],
+        "driver": [60, 41, 90, 90, 38, 73]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "fact-recovery",
+          "ms": 530.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 440.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 375.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 379.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 408.9,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 370.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 403.5,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 45,
+      "longTaskCount": 7
+    },
+    {
+      "mode": "embed",
+      "width": 390,
+      "variant": "B",
+      "layout": "cover",
+      "run": 2,
+      "projects": 108,
+      "first": 1597,
+      "loaded": 1734,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "summary",
+          "at": 1226,
+          "done": 1656
+        },
+        {
+          "name": "ready",
+          "at": 1349
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [54, 24, 54, 57, 18, 56],
+        "driver": [86, 41, 74, 89, 52, 126]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 135.7,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 125.2,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 137.4,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 134.8,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 106.9,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 105.4,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 43,
+      "longTaskCount": 5
+    },
+    {
+      "mode": "embed",
+      "width": 390,
+      "variant": "B",
+      "layout": "cover",
+      "run": 3,
+      "projects": 108,
+      "first": 1418,
+      "loaded": 1544,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "summary",
+          "at": 1043,
+          "done": 1482
+        },
+        {
+          "name": "ready",
+          "at": 1188
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [45, 25, 44, 45, 25, 79],
+        "driver": [75, 42, 75, 73, 41, 103]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 160.2,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 156.8,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 119.9,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 107.3,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 40,
+      "longTaskCount": 3
+    },
+    {
+      "mode": "embed",
+      "width": 390,
+      "variant": "A",
+      "layout": "cover",
+      "run": 3,
+      "projects": 108,
+      "first": 2641,
+      "loaded": 4268,
+      "reads": ["project", "project-next", "snapshot"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1442
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [36, 24, 54, 54, 24, 55],
+        "driver": [62, 41, 74, 74, 57, 89]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 459.9,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 418.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 397.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 394.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 505.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 417.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 477.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 483.1,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 45,
+      "longTaskCount": 6
+    },
+    {
+      "mode": "embed",
+      "width": 390,
+      "variant": "A",
+      "layout": "cover",
+      "run": 4,
+      "projects": 108,
+      "first": 1888,
+      "loaded": 3308,
+      "reads": ["project", "project-next", "snapshot"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1513
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [36, 27, 53, 63, 23, 52],
+        "driver": [61, 43, 74, 91, 40, 89]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 521.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 384.1,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 367.7,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 368.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 458.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 395.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 374.6,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 45,
+      "longTaskCount": 6
+    },
+    {
+      "mode": "embed",
+      "width": 390,
+      "variant": "B",
+      "layout": "cover",
+      "run": 4,
+      "projects": 108,
+      "first": 1230,
+      "loaded": 1329,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "summary",
+          "at": 988,
+          "done": 1293
+        },
+        {
+          "name": "ready",
+          "at": 1124
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [62, 17, 52, 57, 23, 57],
+        "driver": [126, 50, 74, 90, 39, 84]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 158.5,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 149.6,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 127.9,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 104.8,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 40,
+      "longTaskCount": 4
+    },
+    {
+      "mode": "embed",
+      "width": 390,
+      "variant": "B",
+      "layout": "cover",
+      "run": 5,
+      "projects": 108,
+      "first": 1233,
+      "loaded": 1395,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "summary",
+          "at": 1022,
+          "done": 1282
+        },
+        {
+          "name": "ready",
+          "at": 1137
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [48, 23, 47, 61, 24, 55],
+        "driver": [74, 40, 74, 88, 41, 90]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 140.8,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 127.3,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 98.5,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 137.9,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 40,
+      "longTaskCount": 6
+    },
+    {
+      "mode": "embed",
+      "width": 390,
+      "variant": "A",
+      "layout": "cover",
+      "run": 5,
+      "projects": 108,
+      "first": 2176,
+      "loaded": 3626,
+      "reads": ["project", "project-next", "snapshot"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1815
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [37, 29, 57, 57, 29, 52],
+        "driver": [57, 46, 89, 97, 45, 88]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 440.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 403.9,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 461.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 407.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 377.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 399.7,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 466.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 383.4,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 45,
+      "longTaskCount": 6
+    },
+    {
+      "mode": "embed",
+      "width": 1440,
+      "variant": "A",
+      "layout": "cover",
+      "run": 0,
+      "projects": 108,
+      "first": 2436,
+      "loaded": 3906,
+      "reads": ["project", "project-next", "snapshot"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 2000
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [38, 24, 54, 47, 20, 53],
+        "driver": [73, 39, 90, 79, 35, 106]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 469.4,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 373,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 384.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 400.1,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 432.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 400.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 397,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 379.8,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 50,
+      "longTaskCount": 4
+    },
+    {
+      "mode": "embed",
+      "width": 1440,
+      "variant": "B",
+      "layout": "cover",
+      "run": 0,
+      "projects": 108,
+      "first": 1683,
+      "loaded": 1831,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1278
+        },
+        {
+          "name": "summary",
+          "at": 1427,
+          "done": 1743
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [35, 24, 46, 41, 25, 50],
+        "driver": [54, 41, 75, 74, 42, 102]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 133.9,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 161,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 133.2,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 149.4,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 138.3,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 137.1,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 46,
+      "longTaskCount": 2
+    },
+    {
+      "mode": "embed",
+      "width": 1440,
+      "variant": "B",
+      "layout": "cover",
+      "run": 1,
+      "projects": 108,
+      "first": 1244,
+      "loaded": 1455,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "summary",
+          "at": 995,
+          "done": 1304
+        },
+        {
+          "name": "ready",
+          "at": 1131
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [53, 23, 54, 47, 25, 57],
+        "driver": [68, 39, 81, 85, 42, 104]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 155.7,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 152.3,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 128.3,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 141,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 46,
+      "longTaskCount": 5
+    },
+    {
+      "mode": "embed",
+      "width": 1440,
+      "variant": "A",
+      "layout": "cover",
+      "run": 1,
+      "projects": 108,
+      "first": 2533,
+      "loaded": 3930,
+      "reads": ["project", "project-next", "snapshot"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 2058
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [38, 23, 58, 44, 24, 54],
+        "driver": [71, 39, 93, 74, 41, 106]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 444.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 365.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 417.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 420.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 360.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 431.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 367.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 365.3,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 51,
+      "longTaskCount": 6
+    },
+    {
+      "mode": "embed",
+      "width": 1440,
+      "variant": "A",
+      "layout": "cover",
+      "run": 2,
+      "projects": 108,
+      "first": 2365,
+      "loaded": 3826,
+      "reads": ["project", "project-next", "snapshot"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1860
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [40, 23, 62, 49, 22, 52],
+        "driver": [74, 56, 91, 77, 39, 106]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 454.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 409.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 365.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 371.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 390.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 384.3,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 482.9,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 401.5,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 51,
+      "longTaskCount": 6
+    },
+    {
+      "mode": "embed",
+      "width": 1440,
+      "variant": "B",
+      "layout": "cover",
+      "run": 2,
+      "projects": 108,
+      "first": 1262,
+      "loaded": 1491,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "summary",
+          "at": 999,
+          "done": 1297
+        },
+        {
+          "name": "ready",
+          "at": 1134
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [43, 24, 48, 43, 24, 43],
+        "driver": [52, 41, 74, 73, 41, 125]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 156,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 144.6,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 111.5,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 119.4,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 49,
+      "longTaskCount": 4
+    },
+    {
+      "mode": "embed",
+      "width": 1440,
+      "variant": "B",
+      "layout": "cover",
+      "run": 3,
+      "projects": 108,
+      "first": 1153,
+      "loaded": 1329,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "summary",
+          "at": 982,
+          "done": 1189
+        },
+        {
+          "name": "ready",
+          "at": 1066
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [39, 23, 50, 40, 25, 55],
+        "driver": [75, 40, 77, 73, 41, 88]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 110.1,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 105.5,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 100.9,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 117,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 46,
+      "longTaskCount": 3
+    },
+    {
+      "mode": "embed",
+      "width": 1440,
+      "variant": "A",
+      "layout": "cover",
+      "run": 3,
+      "projects": 108,
+      "first": 1879,
+      "loaded": 3391,
+      "reads": ["project", "project-next", "snapshot"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1440
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [38, 24, 54, 44, 23, 51],
+        "driver": [71, 40, 90, 75, 39, 106]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 458.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 423,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 438.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 403.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 448.2,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 370.9,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 50,
+      "longTaskCount": 4
+    },
+    {
+      "mode": "embed",
+      "width": 1440,
+      "variant": "A",
+      "layout": "cover",
+      "run": 4,
+      "projects": 108,
+      "first": 1916,
+      "loaded": 3533,
+      "reads": ["project", "project-next", "snapshot"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1574
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [33, 22, 47, 41, 23, 42],
+        "driver": [57, 38, 76, 75, 39, 90]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "fact-recovery",
+          "ms": 458.7,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 478.9,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 403.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 404.9,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 466.9,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 523.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 479,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 51,
+      "longTaskCount": 3
+    },
+    {
+      "mode": "embed",
+      "width": 1440,
+      "variant": "B",
+      "layout": "cover",
+      "run": 4,
+      "projects": 108,
+      "first": 1185,
+      "loaded": 1309,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "summary",
+          "at": 901,
+          "done": 1211
+        },
+        {
+          "name": "ready",
+          "at": 1032
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [40, 19, 58, 47, 25, 57],
+        "driver": [78, 52, 131, 82, 42, 89]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 148.6,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 143.2,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 147.9,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 161.5,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 144.1,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 141.6,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 46,
+      "longTaskCount": 4
+    },
+    {
+      "mode": "embed",
+      "width": 1440,
+      "variant": "B",
+      "layout": "cover",
+      "run": 5,
+      "projects": 108,
+      "first": 1350,
+      "loaded": 1544,
+      "reads": ["projects"],
+      "trace": [
+        {
+          "name": "summary",
+          "at": 949,
+          "done": 1341
+        },
+        {
+          "name": "ready",
+          "at": 1069
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [36, 25, 43, 42, 25, 42],
+        "driver": [56, 42, 75, 74, 42, 74]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 139.3,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 133.6,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 116.5,
+          "hits": 504,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 154.3,
+          "hits": 504,
+          "misses": 0
+        }
+      ],
+      "commitCount": 46,
+      "longTaskCount": 4
+    },
+    {
+      "mode": "embed",
+      "width": 1440,
+      "variant": "A",
+      "layout": "cover",
+      "run": 5,
+      "projects": 108,
+      "first": 2632,
+      "loaded": 3935,
+      "reads": ["project", "project-next", "snapshot"],
+      "trace": [
+        {
+          "name": "ready",
+          "at": 1408
+        }
+      ],
+      "overflow": 0,
+      "errors": [],
+      "palette": {},
+      "workItemRequests": [0, 0],
+      "searchMs": {
+        "browser": [39, 23, 54, 46, 24, 46],
+        "driver": [72, 40, 91, 76, 41, 89]
+      },
+      "scansByFirstSearchEnd": [
+        {
+          "reason": "refresh",
+          "ms": 429.9,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 378.5,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "fact-recovery",
+          "ms": 387.9,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 420.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 376.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 369.8,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 382.6,
+          "hits": 0,
+          "misses": 0
+        },
+        {
+          "reason": "refresh",
+          "ms": 429.7,
+          "hits": 0,
+          "misses": 0
+        }
+      ],
+      "commitCount": 50,
+      "longTaskCount": 5
+    }
+  ],
+  "api": [
+    {
+      "version": "A",
+      "i": 0,
+      "projects": {
+        "requests": 3,
+        "ms": 1628.8,
+        "bytes": 402777,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 479.6,
+            "hits": 0,
+            "misses": 0
+          },
+          {
+            "reason": "refresh",
+            "ms": 470.1,
+            "hits": 0,
+            "misses": 0
+          },
+          {
+            "reason": "refresh",
+            "ms": 504,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 108
+      },
+      "snapshot": {
+        "ms": 418.7,
+        "bytes": 337478,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 400.8,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 504
+      },
+      "single": {
+        "ms": 483.8,
+        "bytes": 2191,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 464.5,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 3
+      }
+    },
+    {
+      "version": "B",
+      "i": 0,
+      "projects": {
+        "requests": 1,
+        "ms": 116.3,
+        "bytes": 87627,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 98.2,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 108,
+        "checkedTasks": 324,
+        "previousShape": {
+          "requests": 3,
+          "ms": 424.5,
+          "bytes": 402777,
+          "scans": [
+            {
+              "reason": "refresh",
+              "ms": 92.8,
+              "hits": 504,
+              "misses": 0
+            },
+            {
+              "reason": "refresh",
+              "ms": 96.2,
+              "hits": 504,
+              "misses": 0
+            },
+            {
+              "reason": "refresh",
+              "ms": 97.2,
+              "hits": 504,
+              "misses": 0
+            }
+          ],
+          "results": 108
+        }
+      },
+      "snapshot": {
+        "ms": 107.9,
+        "bytes": 337478,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 90.5,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 504
+      },
+      "single": {
+        "ms": 111.6,
+        "bytes": 2191,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 96.2,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 3
+      }
+    },
+    {
+      "version": "B",
+      "i": 1,
+      "single": {
+        "ms": 120.3,
+        "bytes": 2191,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 104.1,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 3
+      },
+      "snapshot": {
+        "ms": 120.2,
+        "bytes": 337478,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 101.6,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 504
+      },
+      "projects": {
+        "requests": 1,
+        "ms": 113.8,
+        "bytes": 87627,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 99.9,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 108,
+        "checkedTasks": 324,
+        "previousShape": {
+          "requests": 3,
+          "ms": 457.2,
+          "bytes": 402777,
+          "scans": [
+            {
+              "reason": "refresh",
+              "ms": 98.6,
+              "hits": 504,
+              "misses": 0
+            },
+            {
+              "reason": "refresh",
+              "ms": 108.3,
+              "hits": 504,
+              "misses": 0
+            },
+            {
+              "reason": "refresh",
+              "ms": 104,
+              "hits": 504,
+              "misses": 0
+            }
+          ],
+          "results": 108
+        }
+      }
+    },
+    {
+      "version": "A",
+      "i": 1,
+      "single": {
+        "ms": 415.8,
+        "bytes": 2191,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 394.3,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 3
+      },
+      "snapshot": {
+        "ms": 369.6,
+        "bytes": 337478,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 355.6,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 504
+      },
+      "projects": {
+        "requests": 3,
+        "ms": 1347.5,
+        "bytes": 402777,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 406.6,
+            "hits": 0,
+            "misses": 0
+          },
+          {
+            "reason": "refresh",
+            "ms": 404.7,
+            "hits": 0,
+            "misses": 0
+          },
+          {
+            "reason": "refresh",
+            "ms": 402.9,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 108
+      }
+    },
+    {
+      "version": "A",
+      "i": 2,
+      "projects": {
+        "requests": 3,
+        "ms": 1263.8,
+        "bytes": 402777,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 394.7,
+            "hits": 0,
+            "misses": 0
+          },
+          {
+            "reason": "refresh",
+            "ms": 380,
+            "hits": 0,
+            "misses": 0
+          },
+          {
+            "reason": "refresh",
+            "ms": 364.9,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 108
+      },
+      "snapshot": {
+        "ms": 394.8,
+        "bytes": 337478,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 380,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 504
+      },
+      "single": {
+        "ms": 379.8,
+        "bytes": 2191,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 363.2,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 3
+      }
+    },
+    {
+      "version": "B",
+      "i": 2,
+      "projects": {
+        "requests": 1,
+        "ms": 112.6,
+        "bytes": 87627,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 94.9,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 108,
+        "checkedTasks": 324,
+        "previousShape": {
+          "requests": 3,
+          "ms": 505.5,
+          "bytes": 402777,
+          "scans": [
+            {
+              "reason": "refresh",
+              "ms": 144.9,
+              "hits": 504,
+              "misses": 0
+            },
+            {
+              "reason": "refresh",
+              "ms": 97.3,
+              "hits": 504,
+              "misses": 0
+            },
+            {
+              "reason": "refresh",
+              "ms": 111.2,
+              "hits": 504,
+              "misses": 0
+            }
+          ],
+          "results": 108
+        }
+      },
+      "snapshot": {
+        "ms": 114.7,
+        "bytes": 337478,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 97.7,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 504
+      },
+      "single": {
+        "ms": 121.4,
+        "bytes": 2191,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 103.7,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 3
+      }
+    },
+    {
+      "version": "B",
+      "i": 3,
+      "single": {
+        "ms": 138.5,
+        "bytes": 2191,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 119.6,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 3
+      },
+      "snapshot": {
+        "ms": 151.5,
+        "bytes": 337478,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 129.2,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 504
+      },
+      "projects": {
+        "requests": 1,
+        "ms": 118.2,
+        "bytes": 87627,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 103,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 108,
+        "checkedTasks": 324,
+        "previousShape": {
+          "requests": 3,
+          "ms": 450.4,
+          "bytes": 402777,
+          "scans": [
+            {
+              "reason": "refresh",
+              "ms": 124.1,
+              "hits": 504,
+              "misses": 0
+            },
+            {
+              "reason": "refresh",
+              "ms": 98.3,
+              "hits": 504,
+              "misses": 0
+            },
+            {
+              "reason": "refresh",
+              "ms": 100.6,
+              "hits": 504,
+              "misses": 0
+            }
+          ],
+          "results": 108
+        }
+      }
+    },
+    {
+      "version": "A",
+      "i": 3,
+      "single": {
+        "ms": 416.5,
+        "bytes": 2191,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 401.8,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 3
+      },
+      "snapshot": {
+        "ms": 424.3,
+        "bytes": 337478,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 408.2,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 504
+      },
+      "projects": {
+        "requests": 3,
+        "ms": 1395.3,
+        "bytes": 402777,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 385.9,
+            "hits": 0,
+            "misses": 0
+          },
+          {
+            "reason": "refresh",
+            "ms": 405.3,
+            "hits": 0,
+            "misses": 0
+          },
+          {
+            "reason": "refresh",
+            "ms": 454,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 108
+      }
+    },
+    {
+      "version": "A",
+      "i": 4,
+      "projects": {
+        "requests": 3,
+        "ms": 1329.5,
+        "bytes": 402777,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 417.3,
+            "hits": 0,
+            "misses": 0
+          },
+          {
+            "reason": "refresh",
+            "ms": 400.2,
+            "hits": 0,
+            "misses": 0
+          },
+          {
+            "reason": "refresh",
+            "ms": 389.9,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 108
+      },
+      "snapshot": {
+        "ms": 388.2,
+        "bytes": 337478,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 370.3,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 504
+      },
+      "single": {
+        "ms": 838.9,
+        "bytes": 2191,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 399.8,
+            "hits": 0,
+            "misses": 0
+          },
+          {
+            "reason": "refresh",
+            "ms": 421.4,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 3
+      }
+    },
+    {
+      "version": "B",
+      "i": 4,
+      "projects": {
+        "requests": 1,
+        "ms": 127.3,
+        "bytes": 87627,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 112.8,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 108,
+        "checkedTasks": 324,
+        "previousShape": {
+          "requests": 3,
+          "ms": 560.4,
+          "bytes": 402777,
+          "scans": [
+            {
+              "reason": "fact-recovery",
+              "ms": 115.6,
+              "hits": 504,
+              "misses": 0
+            },
+            {
+              "reason": "refresh",
+              "ms": 101,
+              "hits": 504,
+              "misses": 0
+            },
+            {
+              "reason": "refresh",
+              "ms": 96.7,
+              "hits": 504,
+              "misses": 0
+            },
+            {
+              "reason": "refresh",
+              "ms": 98.3,
+              "hits": 504,
+              "misses": 0
+            }
+          ],
+          "results": 108
+        }
+      },
+      "snapshot": {
+        "ms": 118.1,
+        "bytes": 337478,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 101.1,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 504
+      },
+      "single": {
+        "ms": 110.1,
+        "bytes": 2191,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 92.5,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 3
+      }
+    },
+    {
+      "version": "B",
+      "i": 5,
+      "single": {
+        "ms": 110,
+        "bytes": 2191,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 94.1,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 3
+      },
+      "snapshot": {
+        "ms": 114.8,
+        "bytes": 337478,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 97.3,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 504
+      },
+      "projects": {
+        "requests": 1,
+        "ms": 122.2,
+        "bytes": 87627,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 108,
+            "hits": 504,
+            "misses": 0
+          }
+        ],
+        "results": 108,
+        "checkedTasks": 324,
+        "previousShape": {
+          "requests": 3,
+          "ms": 423.7,
+          "bytes": 402777,
+          "scans": [
+            {
+              "reason": "refresh",
+              "ms": 89.8,
+              "hits": 504,
+              "misses": 0
+            },
+            {
+              "reason": "refresh",
+              "ms": 95.3,
+              "hits": 504,
+              "misses": 0
+            },
+            {
+              "reason": "refresh",
+              "ms": 111,
+              "hits": 504,
+              "misses": 0
+            }
+          ],
+          "results": 108
+        }
+      }
+    },
+    {
+      "version": "A",
+      "i": 5,
+      "single": {
+        "ms": 500.3,
+        "bytes": 2191,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 481.7,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 3
+      },
+      "snapshot": {
+        "ms": 383.2,
+        "bytes": 337478,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 367.4,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 504
+      },
+      "projects": {
+        "requests": 3,
+        "ms": 1279.5,
+        "bytes": 402777,
+        "scans": [
+          {
+            "reason": "refresh",
+            "ms": 382.3,
+            "hits": 0,
+            "misses": 0
+          },
+          {
+            "reason": "refresh",
+            "ms": 397.1,
+            "hits": 0,
+            "misses": 0
+          },
+          {
+            "reason": "refresh",
+            "ms": 383.1,
+            "hits": 0,
+            "misses": 0
+          }
+        ],
+        "results": 108
+      }
+    }
+  ],
+  "smoke": [
+    {
+      "layout": "cover",
+      "preview": 99,
+      "focus": true,
+      "search": true,
+      "keyboardOpen": true
+    },
+    {
+      "layout": "browse",
+      "preview": 99,
+      "focus": true,
+      "search": true,
+      "keyboardOpen": true
+    },
+    {
+      "layout": "table",
+      "preview": 92,
+      "focus": true,
+      "search": true,
+      "keyboardOpen": true
+    },
+    {
+      "layout": "compact",
+      "preview": 98,
+      "focus": true,
+      "search": true,
+      "keyboardOpen": true
+    }
+  ],
+  "favorite": [
+    {
+      "variant": "B",
+      "on": true,
+      "requests": ["POST commands", "GET workspaces", "GET projects/extras", "GET projects/extras"],
+      "projectPages": 0,
+      "snapshots": 0,
+      "extras": 2,
+      "directory": 0
+    },
+    {
+      "variant": "B",
+      "on": false,
+      "requests": ["POST commands", "GET workspaces", "GET projects/extras", "GET projects/extras"],
+      "projectPages": 0,
+      "snapshots": 0,
+      "extras": 2,
+      "directory": 0
+    },
+    {
+      "variant": "A",
+      "on": true,
+      "requests": [
+        "POST commands",
+        "GET workspaces",
+        "GET entities?kind=project",
+        "GET projects/extras",
+        "GET core/workspace",
+        "GET entities?kind=milestone",
+        "GET projects/directory",
+        "GET dashboard/portfolio",
+        "GET entities?kind=project"
+      ],
+      "projectPages": 2,
+      "snapshots": 1,
+      "extras": 1,
+      "directory": 1
+    },
+    {
+      "variant": "A",
+      "on": false,
+      "requests": [
+        "POST commands",
+        "GET workspaces",
+        "GET entities?kind=project",
+        "GET projects/extras",
+        "GET core/workspace",
+        "GET entities?kind=milestone",
+        "GET projects/directory",
+        "GET dashboard/portfolio",
+        "GET entities?kind=project"
+      ],
+      "projectPages": 2,
+      "snapshots": 1,
+      "extras": 1,
+      "directory": 1
+    }
+  ],
+  "apiMedians": {
+    "A/projects": {
+      "ms": 1338.5,
+      "bytes": 402777.0,
+      "results": 108.0,
+      "requests": 3
+    },
+    "A/snapshot": {
+      "ms": 391.5,
+      "bytes": 337478.0,
+      "results": 504.0,
+      "requests": 1
+    },
+    "A/single": {
+      "ms": 450.15,
+      "bytes": 2191.0,
+      "results": 3.0,
+      "requests": 1
+    },
+    "B/projects": {
+      "ms": 117.25,
+      "bytes": 87627.0,
+      "results": 108.0,
+      "requests": 1
+    },
+    "B/snapshot": {
+      "ms": 116.45,
+      "bytes": 337478.0,
+      "results": 504.0,
+      "requests": 1
+    },
+    "B/single": {
+      "ms": 115.95,
+      "bytes": 2191.0,
+      "results": 3.0,
+      "requests": 1
+    },
+    "B/previousShape": {
+      "ms": 453.8,
+      "bytes": 402777.0,
+      "results": 108.0,
+      "requests": 3
+    }
+  },
+  "attemptsBeforeTrace": {
+    "scope": "earlier matched release pair before the task actions update",
+    "successfulContextsBeforeStop": 10,
+    "stoppedBecause": "The harness expected exactly one projected request. It observed two. A passive CDP trace on a fresh paired sample showed ready events between two reads.",
+    "observed": ["projects", "projects"]
+  }
+}
