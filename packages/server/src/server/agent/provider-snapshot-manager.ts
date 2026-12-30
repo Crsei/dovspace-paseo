@@ -1245,14 +1245,13 @@ export class ProviderSnapshotManager {
     client: AgentClient;
     publish: (entry: ProviderSnapshotEntry, result: { incomplete: boolean }) => boolean;
   }): Promise<void> {
-    const {
-      catalogOptions,
-      provider,
-      definition,
-      initial: base,
-      client,
-      publish: setEntry,
-    } = options;
+    const { catalogOptions, provider, definition, initial, client, publish: setEntry } = options;
+    const base =
+      client.capabilities.supportsSessionListing &&
+      client.listImportableSessions &&
+      client.importSession
+        ? { ...initial, supportsSessionImport: true }
+        : initial;
 
     try {
       const catalog = await runProviderRefreshWithDeadline({

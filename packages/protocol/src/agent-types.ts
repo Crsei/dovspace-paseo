@@ -123,6 +123,7 @@ export function normalizeAgentModelCatalog(models: AgentModelDefinition[]): Agen
 
 export interface ProviderSnapshotEntry {
   provider: AgentProvider;
+  supportsSessionImport?: boolean;
   status: ProviderStatus;
   enabled: boolean;
   source?: "builtin" | "custom";

@@ -56,7 +56,7 @@ const ONE_PIXEL_PNG_BASE64 =
 const CAPABILITIES: AgentCapabilityFlags = {
   supportsStreaming: true,
   supportsSessionPersistence: true,
-  supportsSessionListing: true,
+  supportsSessionListing: false,
   supportsDynamicModes: false,
   supportsMcpServers: false,
   supportsReasoningStream: true,

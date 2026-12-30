@@ -89,6 +89,73 @@ describe("Codex custom provider import list", () => {
     for (const cleanup of cleanups.splice(0).toReversed()) await cleanup();
   });
 
+  test.runIf(process.platform === "linux")(
+    "reads and syncs a locked Codex thread without a writer, then continues the original after release",
+    async () => {
+      const home = mkdtempSync(path.join(os.tmpdir(), "codex-writer-home-"));
+      const cwd = mkdtempSync(path.join(os.tmpdir(), "codex-writer-cwd-"));
+      cleanups.push(() => rmSync(home, { recursive: true, force: true }));
+      cleanups.push(() => rmSync(cwd, { recursive: true, force: true }));
+      const { baseUrl, server } = await startResponsesEndpoint();
+      cleanups.push(() => closeServer(server));
+      const client = new CodexAppServerAgentClient(
+        createTestLogger(),
+        { env: { CODEX_HOME: home, OPENAI_BASE_URL: baseUrl, OPENAI_API_KEY: "test-key" } },
+        { customProvider: { id: "my-codex", label: "My Codex", extends: "codex" } },
+      );
+      const config = { provider: "codex", cwd, model: "mock-model" };
+      const context = { config, storedConfig: config };
+      const original = await client.createSession(config);
+      const list = () => client.listImportableSessions({ cwd, projectImport: true });
+      let handle: string;
+      try {
+        await original.run("original question");
+        handle = original.describePersistence()!.sessionId;
+        expect((await list())[0]?.details).toMatchObject({ state: "idle", writerLocked: true });
+        const reader = await client.resumeSession(
+          { sessionId: handle, metadata: { codexProjectLink: true } },
+          config,
+          undefined,
+          { purpose: "history" },
+        );
+        try {
+          const readMessages = async () => {
+            const items = [];
+            for await (const event of reader.streamHistory()) {
+              if (event.type === "timeline" && event.item.type === "user_message")
+                items.push(event.item.text);
+            }
+            return items;
+          };
+          expect(await readMessages()).toEqual(["original question"]);
+          expect(await reader.linkedHistoryState!()).toEqual({ changed: false, state: "occupied" });
+          await original.run("external follow-up");
+          expect((await reader.linkedHistoryState!()).changed).toBe(true);
+          expect(await readMessages()).toEqual(["original question", "external follow-up"]);
+          expect(await reader.linkedHistoryState!()).toEqual({ changed: false, state: "occupied" });
+        } finally {
+          await reader.close();
+        }
+      } finally {
+        await original.close();
+      }
+      expect(
+        (await list()).find((row) => row.providerHandleId === handle)?.details?.writerLocked,
+      ).toBeFalsy();
+      const resumed = await client.importSession({ cwd, providerHandleId: handle }, context);
+      try {
+        expect(resumed.persistence.sessionId).toBe(handle);
+        expect(JSON.stringify(resumed.timeline)).toContain("external follow-up");
+        await resumed.session.run("continue the original");
+        expect(resumed.session.describePersistence()?.sessionId).toBe(handle);
+        expect((await list()).map((s) => s.providerHandleId)).toEqual([handle]);
+      } finally {
+        await resumed.session.close();
+      }
+    },
+    120_000,
+  );
+
   test.each([
     { providerId: "my-codex", seedLegacy: false, seedBuiltin: false },
     { providerId: "ollama", seedLegacy: false, seedBuiltin: false },

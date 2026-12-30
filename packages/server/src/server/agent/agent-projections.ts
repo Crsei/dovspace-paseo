@@ -427,6 +427,7 @@ export function toRecentProviderSessionDescriptorPayload(
   return {
     providerId: session.provider,
     providerLabel: options.providerLabel,
+    ...(session.details ? { details: session.details } : {}),
     providerHandleId: session.providerHandleId,
     cwd: session.cwd,
     title: session.title,

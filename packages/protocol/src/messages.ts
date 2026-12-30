@@ -420,6 +420,7 @@ const AgentModelDefinitionSchema = z.object({
 
 export const ProviderSnapshotEntrySchema = z.object({
   provider: AgentProviderSchema,
+  supportsSessionImport: z.boolean().optional(),
   status: ProviderStatusSchema,
   enabled: z.boolean().optional().default(true),
   source: z.enum(["builtin", "custom"]).optional(),
@@ -995,6 +996,18 @@ export type AgentStreamEventPayload = z.infer<typeof AgentStreamEventPayloadSche
 
 export const RecentProviderSessionDescriptorPayloadSchema = z.object({
   providerId: z.string(),
+  details: z
+    .object({
+      state: z.enum(["running", "unfinished", "idle", "unknown"]),
+      writerLocked: z.boolean().optional(),
+      turnCount: z.number().int().nonnegative().optional(),
+      model: z.string().optional(),
+      createdAt: z.string().optional(),
+      excerpts: z
+        .array(z.object({ role: z.enum(["user", "assistant"]), text: z.string() }))
+        .optional(),
+    })
+    .optional(),
   providerLabel: z.string(),
   providerHandleId: z.string(),
   cwd: z.string(),
@@ -1511,6 +1524,7 @@ export const FetchAgentHistoryRequestMessageSchema = z.object({
 
 export const FetchRecentProviderSessionsRequestMessageSchema = z.object({
   type: z.literal("fetch_recent_provider_sessions_request"),
+  projectId: z.string().min(1).optional(),
   requestId: z.string(),
   cwd: z.string().optional(),
   providers: z.array(z.string()).optional(),
@@ -2048,6 +2062,16 @@ export const ResumeAgentRequestMessageSchema = z.object({
 
 export const ImportAgentRequestMessageSchema = z.object({
   type: z.literal("import_agent_request"),
+  linkCodex: z.boolean().optional(),
+  projectImport: z
+    .object({
+      projectId: z.string().min(1),
+      lastActivityAt: z.string(),
+      confirmedStopped: z.boolean().optional(),
+      // Accepted from older clients only. Reject true without opening the original.
+      forkCodex: z.boolean().optional(),
+    })
+    .optional(),
   provider: AgentProviderSchema.optional(),
   providerId: z.string().optional(),
   sessionId: z.string().optional(),
@@ -2119,6 +2143,18 @@ export const AgentTimelineSearchRequestMessageSchema = z.object({
   requestId: z.string(),
   query: z.string(),
   cursor: z.number().int().nonnegative().optional(),
+});
+
+export const SyncCodexLinkRequestMessageSchema = z.object({
+  type: z.literal("agent.codex_link.sync.request"),
+  agentId: z.string(),
+  requestId: z.string(),
+});
+
+export const ContinueCodexLinkRequestMessageSchema = z.object({
+  type: z.literal("agent.codex_link.continue.request"),
+  agentId: z.string(),
+  requestId: z.string(),
 });
 
 export const AgentTimelineListPromptsRequestMessageSchema = z.object({
@@ -3689,6 +3725,8 @@ export const SessionInboundMessageSchema = z.discriminatedUnion("type", [
   DaemonUpdateRequestMessageSchema,
   FetchAgentTimelineRequestMessageSchema,
   AgentTimelineSearchRequestMessageSchema,
+  SyncCodexLinkRequestMessageSchema,
+  ContinueCodexLinkRequestMessageSchema,
   AgentTimelineListPromptsRequestMessageSchema,
   ProviderSubagentListRequestMessageSchema,
   AgentBackgroundWorkListRequestMessageSchema,
@@ -4182,6 +4220,9 @@ export const ServerInfoStatusPayloadSchema = z
         importSessionWorkspaceTarget: z.boolean().optional(),
         // COMPAT(importSessionSearch): added in v0.8.0, remove gate after 2027-03-02.
         importSessionSearch: z.boolean().optional(),
+        projectSessionImport: z.boolean().optional(),
+        codexProjectLinks: z.boolean().optional(),
+        codexImportFork: z.boolean().optional(),
         // COMPAT(forgeProviders): added in v0.2.0-beta.1. Drop the gate after
         // 2027-01-17 once the supported daemon floor is >= v0.2.0.
         // Daemon advertises pluggable non-GitHub forge support (the forge registry);
@@ -5215,6 +5256,22 @@ export const AgentTimelineSearchResponseMessageSchema = z.object({
     nextCursor: z.number().int().nonnegative().nullable(),
     error: z.string().nullable(),
   }),
+});
+
+const CodexLinkPayloadSchema = z.object({
+  requestId: z.string(),
+  agentId: z.string(),
+  state: z.enum(["running", "unfinished", "occupied", "idle", "unknown", "interactive"]),
+});
+export type CodexLinkState = z.infer<typeof CodexLinkPayloadSchema>["state"];
+
+export const SyncCodexLinkResponseMessageSchema = z.object({
+  type: z.literal("agent.codex_link.sync.response"),
+  payload: CodexLinkPayloadSchema,
+});
+export const ContinueCodexLinkResponseMessageSchema = z.object({
+  type: z.literal("agent.codex_link.continue.response"),
+  payload: CodexLinkPayloadSchema,
 });
 
 export const AgentTimelineListPromptsResponseMessageSchema = z.object({
@@ -7786,6 +7843,8 @@ export const SessionOutboundMessageSchema = z.discriminatedUnion("type", [
   FetchAgentTimelineResponseMessageSchema,
   AgentTimelineReplacementMessageSchema,
   AgentTimelineSearchResponseMessageSchema,
+  SyncCodexLinkResponseMessageSchema,
+  ContinueCodexLinkResponseMessageSchema,
   AgentTimelineListPromptsResponseMessageSchema,
   ProviderSubagentListResponseMessageSchema,
   ProviderSubagentTimelineResponseMessageSchema,

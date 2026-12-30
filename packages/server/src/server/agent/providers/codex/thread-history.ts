@@ -134,9 +134,13 @@ function readHistoryStatus(
 export async function readCodexThreadHistory(
   client: CodexThreadHistoryClient,
   threadId: string,
-  options?: { readLatestTurn?: boolean },
+  options?: {
+    readLatestTurn?: boolean;
+    onMetadata?: (thread: Record<string, unknown>) => Promise<void>;
+  },
 ): Promise<CodexThreadHistoryRead> {
   const metadata = await readThreadMetadata(client, threadId);
+  await options?.onMetadata?.(metadata);
   if (metadata.historyMode === "paginated") {
     const active = readHistoryStatus(metadata.status);
     return {

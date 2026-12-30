@@ -8216,6 +8216,47 @@ describe("Codex importable sessions", () => {
 
   const CODEX_THREAD_PAGE_CAP = 100;
 
+  test("lists exec and app-server conversations alongside interactive threads on every page", async () => {
+    const sources = ["cli", "vscode", "exec", "appServer"];
+    const appServer = createFakeCodexAppServer({
+      "thread/list": (input) => {
+        const { cursor, sourceKinds = ["cli", "vscode"] } = input as {
+          cursor?: string;
+          sourceKinds?: string[];
+        };
+        const page = cursor ? ["exec", "appServer", "subAgentCompact"] : ["cli", "vscode"];
+        return {
+          data: page
+            .filter((kind) => sourceKinds.includes(kind))
+            .map((id) => ({ id, cwd: "/repo" })),
+          nextCursor: cursor ? null : "second",
+        };
+      },
+    });
+    const sessions = await createProviderWithFakeAppServer(appServer).listImportableSessions();
+    expect(sessions.map((entry) => entry.providerHandleId)).toEqual(sources);
+    appServer.assertNoErrors();
+  });
+
+  test("looks up a complete thread ID before applying the search window", async () => {
+    const id = "019f7b23-9711-7142-b14d-073f2622d2e6";
+    const appServer = createFakeCodexAppServer({
+      "thread/list": (params) => {
+        const { includedThreadIds, cwd } = params as { includedThreadIds?: string[]; cwd?: string };
+        return {
+          data: includedThreadIds?.includes(id) && cwd === "/repo" ? [{ id, cwd }] : [],
+        };
+      },
+    });
+    const sessions = await createProviderWithFakeAppServer(appServer).listImportableSessions({
+      query: id.toUpperCase(),
+      cwd: "/repo",
+      scanLimit: 500,
+    });
+    expect(sessions.map((entry) => entry.providerHandleId)).toEqual([id]);
+    appServer.assertNoErrors();
+  });
+
   // Codex answers thread/list with at most 100 rows per response whatever limit
   // the caller asks for, and hands back a cursor for the remaining threads.
   function cappedThreadListHandler(threads: Array<Record<string, unknown>>) {
@@ -8508,7 +8549,12 @@ describe("Codex importable sessions", () => {
       },
       {
         method: "thread/list",
-        params: { limit: 50, sortKey: "updated_at", cwd: "/workspace/project-a" },
+        params: {
+          limit: 50,
+          sortKey: "updated_at",
+          sourceKinds: ["cli", "vscode", "exec", "appServer"],
+          cwd: "/workspace/project-a",
+        },
       },
     ]);
   });

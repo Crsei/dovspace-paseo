@@ -296,17 +296,31 @@ export class OpenCodeV2AgentClient implements AgentClient {
         sessions.push(...page.data);
         cursor = page.cursor.next ?? undefined;
       } while (cursor && sessions.length < scanLimit);
+      const active = options.projectImport
+        ? await connection.client.session.active({ signal: options.signal }).catch(() => undefined)
+        : undefined;
       return sessions
         .filter((info) => !info.parentID && !info.time.archived)
         .slice(0, options.limit ?? 50)
-        .map((info) => ({
-          providerHandleId: info.id,
-          cwd: info.location.directory,
-          title: info.title ?? null,
-          firstPromptPreview: null,
-          lastPromptPreview: null,
-          lastActivityAt: new Date(info.time.updated),
-        }));
+        .map((info): ImportableProviderSession => {
+          const row: ImportableProviderSession = {
+            providerHandleId: info.id,
+            cwd: info.location.directory,
+            title: info.title ?? null,
+            firstPromptPreview: null,
+            lastPromptPreview: null,
+            lastActivityAt: new Date(info.time.updated),
+          };
+          if (options.projectImport) {
+            const state = active && Object.hasOwn(active, info.id) ? "running" : "idle";
+            row.details = {
+              state: active ? state : "unknown",
+              createdAt: new Date(info.time.created).toISOString(),
+            };
+            if (info.model) row.details.model = info.model.providerID + "/" + info.model.id;
+          }
+          return row;
+        });
     } finally {
       await connection.release();
     }

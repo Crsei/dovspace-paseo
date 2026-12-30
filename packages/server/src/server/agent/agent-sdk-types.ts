@@ -10,7 +10,12 @@ import type {
   ToolPolicy,
 } from "@getpaseo/protocol/agent-types";
 import type { AgentMessage } from "@getpaseo/protocol/agent-message";
-import type { AgentAttachment, ProviderInstallationInspection } from "@getpaseo/protocol/messages";
+import type {
+  AgentAttachment,
+  ProviderInstallationInspection,
+  RecentProviderSessionDescriptorPayload,
+  CodexLinkState,
+} from "@getpaseo/protocol/messages";
 import type {
   ProviderInspection,
   ProviderUpdateCheck,
@@ -586,6 +591,10 @@ export interface AgentSlashCommand {
 }
 
 export interface ListImportableSessionsOptions {
+  /** Project discovery may inspect bounded local metadata but must not load a live session. */
+  projectImport?: boolean;
+  /** Recheck only a selected native handle before restoring it. */
+  targetHandle?: string;
   /** Aborts provider work when the caller stops waiting for a listing. */
   signal?: AbortSignal;
   providerOptions?: ProviderOptions;
@@ -605,6 +614,7 @@ export interface ListImportableSessionsOptions {
 }
 
 export interface ImportableProviderSession {
+  details?: RecentProviderSessionDescriptorPayload["details"];
   providerHandleId: string;
   cwd: string;
   title: string | null;
@@ -725,6 +735,11 @@ export interface AgentUsageSession {
 }
 
 export interface AgentSession {
+  /** A provider-owned probe for a linked, read-only session. Never starts a turn. */
+  linkedHistoryState?(): Promise<{
+    changed: boolean;
+    state: Exclude<CodexLinkState, "interactive">;
+  }>;
   /** Persist the session's current handle immediately after an interactive resume. */
   readonly persistenceUpdatedOnResume?: boolean;
   usageSession?(): AgentUsageSession | null;

@@ -12,7 +12,11 @@ import { ensureAgentLoaded, type AgentLoaderManager } from "./agent-loading.js";
 import { unarchiveAgentState } from "./agent-prompt.js";
 import { toRecentProviderSessionDescriptorPayload } from "./agent-projections.js";
 import type { WorkspaceProvisioningService } from "../session/workspace-provisioning/workspace-provisioning-service.js";
-import type { PersistedWorkspaceRecord } from "../workspace-registry.js";
+import type {
+  PersistedWorkspaceRecord,
+  ProjectRegistry,
+  WorkspaceRegistry,
+} from "../workspace-registry.js";
 import type {
   FetchRecentProviderSessionsRequestMessage,
   ImportAgentRequestMessageSchema,
@@ -33,6 +37,7 @@ export type ImportSessionAgentManager = AgentLoaderManager &
     | "closeAgent"
     | "getTimeline"
     | "importProviderSession"
+    | "listImportableSessions"
     | "notifyAgentState"
     | "unarchiveSnapshot"
   >;
@@ -43,6 +48,8 @@ const providerSessionImportMutations = new WeakMap<
 >();
 
 export interface NormalizedImportAgentRequest {
+  linkCodex?: boolean;
+  projectImport?: ImportAgentRequestMessage["projectImport"];
   provider: AgentProvider;
   providerHandleId: string;
   cwd?: string;
@@ -101,6 +108,12 @@ interface ImportedProviderSession {
 export function normalizeImportAgentRequest(
   msg: ImportAgentRequestMessage,
 ): NormalizedImportAgentRequest | { error: string } {
+  if (msg.projectImport?.forkCodex) {
+    return {
+      error:
+        "Importing a Codex fork is no longer supported. Update Paseo and link the original session.",
+    };
+  }
   const provider = msg.providerId ?? msg.provider;
   const providerHandleId = msg.providerHandleId ?? msg.sessionId;
   if (!provider || !providerHandleId) {
@@ -109,11 +122,33 @@ export function normalizeImportAgentRequest(
   return {
     provider: provider as AgentProvider,
     providerHandleId,
+    ...(msg.linkCodex ? { linkCodex: true } : {}),
+    ...(msg.projectImport ? { projectImport: msg.projectImport } : {}),
     cwd: msg.cwd,
     workspaceId: msg.workspaceId,
     labels: msg.labels,
     requestId: msg.requestId,
   };
+}
+
+/** Treat only the host's registered root and active checkouts as the project. */
+export async function assertImportDirectory(
+  projectId: string,
+  cwd: string | undefined,
+  projects: Pick<ProjectRegistry, "get">,
+  workspaces: Pick<WorkspaceRegistry, "listActive">,
+): Promise<void> {
+  const project = await projects.get(projectId);
+  if (!project || project.archivedAt || !cwd) throw new Error("Import project unavailable");
+  const matches = createRealpathAwarePathMatcher(cwd);
+  if (matches(project.rootPath)) return;
+  if (
+    (await workspaces.listActive()).some(
+      (w) => w.projectId === projectId && !w.background && matches(w.cwd),
+    )
+  )
+    return;
+  throw new Error("Session directory does not belong to this project");
 }
 
 export async function listImportableProviderSessions(
@@ -133,6 +168,7 @@ export async function listImportableProviderSessions(
   const listingLimit = query ? IMPORT_SESSION_SEARCH_SCAN_LIMIT : limit + importedSessions.count;
 
   const listing = await agentManager.listImportableSessions({
+    ...(request.projectId ? { projectImport: true } : {}),
     limit: listingLimit,
     ...(query ? { query } : {}),
     ...(query ? { scanLimit: IMPORT_SESSION_SEARCH_SCAN_LIMIT } : {}),
@@ -193,10 +229,70 @@ export async function importProviderSession(
   return serializeProviderSessionImport(input.agentManager, key, async () => {
     const placement = await input.workspaceProvisioning.runInImportWorkspace(
       { cwd, requestedWorkspaceId: input.request.workspaceId },
-      (workspace) => importProviderSessionNow(input, cwd, workspace.workspaceId),
+      async (workspace) => {
+        if (
+          input.request.projectImport &&
+          workspace.projectId !== input.request.projectImport.projectId
+        ) {
+          throw new Error("Import workspace does not belong to this project");
+        }
+        return importProviderSessionNow(input, cwd, workspace.workspaceId);
+      },
     );
     return { ...placement.value, createdWorkspace: placement.createdWorkspace };
   });
+}
+
+// Revalidate inside the per-native-session queue, before unarchiving or opening a writer.
+async function checkReviewedSession(input: ImportProviderSessionInput, cwd: string) {
+  const { projectImport, provider, providerHandleId } = input.request;
+  // Older CLI and global pickers can still select a handle already being watched.
+  // Preserve direct-ID imports, but never bypass a known external writer.
+  const result = await input.agentManager.listImportableSessions({
+    projectImport: true,
+    targetHandle: providerHandleId,
+    providerFilter: new Set([provider]),
+    cwd,
+    limit: IMPORT_SESSION_SEARCH_SCAN_LIMIT,
+  });
+  if ((projectImport || input.request.linkCodex) && result.providerErrors.length)
+    throw new Error(result.providerErrors[0]!.message);
+  const row = result.sessions.find(
+    (session) => session.provider === provider && session.providerHandleId === providerHandleId,
+  );
+  if (input.request.linkCodex) {
+    // Linking only records a reference. A new turn since listing must not prevent it.
+    if (
+      provider !== "codex" ||
+      !row ||
+      !createRealpathAwarePathMatcher(cwd)(row.cwd) ||
+      isMetadataGenerationSession(row)
+    ) {
+      throw new Error("Codex session unavailable in this project. Refresh the list.");
+    }
+    return { title: row.title ?? row.firstPromptPreview ?? null };
+  }
+  assertImportActivity(row);
+  if (!projectImport) return;
+  if (!row || !createRealpathAwarePathMatcher(cwd)(row.cwd) || isMetadataGenerationSession(row)) {
+    throw new Error("Session unavailable in this project. Refresh the list.");
+  }
+  if (row.lastActivityAt.toISOString() !== projectImport.lastActivityAt) {
+    throw new Error("Session changed since selection. Refresh the list.");
+  }
+  if (row.details?.state !== "idle" && !projectImport.confirmedStopped) {
+    throw new Error("Confirm that the external session has stopped before resuming.");
+  }
+}
+
+function assertImportActivity(row: ManagedImportableProviderSession | undefined) {
+  const details = row?.details;
+  if (details?.state === "running" || details?.state === "unfinished") {
+    throw new Error("Session is read-only while an external turn is active or unfinished.");
+  }
+  if (details?.writerLocked) {
+    throw new Error("Codex thread already has an active writer. Link the session to read it.");
+  }
 }
 
 async function importProviderSessionNow(
@@ -214,7 +310,22 @@ async function importProviderSessionNow(
   if (activeRecord) {
     throw new Error(`Provider session is already imported: ${providerHandleId}`);
   }
+  const link = await checkReviewedSession(input, cwd);
   const archivedRecord = matchingRecords.find((record) => record.archivedAt);
+  if (link) {
+    if (archivedRecord && !createRealpathAwarePathMatcher(cwd)(archivedRecord.cwd)) {
+      throw new Error("Provider session cwd does not match import cwd");
+    }
+    const snapshot = await input.agentManager.importProviderSession({
+      provider,
+      providerHandleId,
+      cwd,
+      workspaceId,
+      labels,
+      codexLink: { ...link, archivedId: archivedRecord?.id },
+    });
+    return { snapshot, timelineSize: 0 };
+  }
   if (archivedRecord?.persistence && archivedRecord.archivedAt) {
     if (!createRealpathAwarePathMatcher(cwd)(archivedRecord.cwd)) {
       throw new Error(`Provider session cwd does not match import cwd: ${providerHandleId}`);

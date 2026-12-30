@@ -10,6 +10,7 @@ import type {
 } from "../../agent-sdk-types.js";
 import type { ProviderRuntimeSettings } from "../../provider-launch-config.js";
 import { createRealpathAwarePathMatcher } from "../../../../utils/path.js";
+import { readSessionDetails } from "../session-import-details.js";
 
 const PI_CONFIG_DIR_NAME = ".pi";
 const PI_AGENT_DIR_ENV = "PI_CODING_AGENT_DIR";
@@ -88,9 +89,14 @@ export async function listPiImportableSessions(
   const sessions: ImportableProviderSession[] = [];
 
   for (const entry of candidates) {
-    const session = await readPiImportableSession(entry.file);
+    options.signal?.throwIfAborted();
+    if (options.targetHandle && entry.file !== options.targetHandle) continue;
+    const session = await readPiImportableSession(
+      entry.file,
+      options.projectImport ? sessionsDir : undefined,
+      matchesCwd,
+    );
     if (!session) continue;
-    if (matchesCwd && !matchesCwd(session.cwd)) continue;
     sessions.push(session);
     if (sessions.length >= limit) {
       break;
@@ -271,12 +277,22 @@ async function rankSessionFilesByMtime(files: string[]): Promise<RankedSessionFi
 
 async function readPiImportableSession(
   filePath: string,
+  sessionsDir?: string,
+  matchesCwd?: ((cwd: string) => boolean) | null,
 ): Promise<ImportableProviderSession | null> {
   const descriptor = await readPiSessionDescriptor(filePath);
-  if (!descriptor) return null;
+  if (!descriptor || (matchesCwd && !matchesCwd(descriptor.cwd))) return null;
 
   return {
     providerHandleId: filePath,
+    ...(sessionsDir
+      ? {
+          details: {
+            ...(await readSessionDetails("pi", filePath, sessionsDir)),
+            ...(descriptor.model ? { model: descriptor.model } : {}),
+          },
+        }
+      : {}),
     cwd: descriptor.cwd,
     title: descriptor.title,
     firstPromptPreview: normalizePromptPreview(descriptor.firstUserMessage),

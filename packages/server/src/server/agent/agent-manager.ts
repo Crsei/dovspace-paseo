@@ -1,3 +1,5 @@
+import type { CodexLinkState } from "@getpaseo/protocol/messages";
+import { isCodexLink, buildCodexLinkRecord, type ProviderImport } from "./codex-project-link.js";
 import type { AttachedAgentTool, PluginAgentToolsRuntime } from "../plugins/agent-tools.js";
 import { ProviderOptionsValidationError } from "./provider-options.js";
 import type { AgentToolResult } from "@getpaseo/plugin/server";
@@ -216,7 +218,7 @@ async function resolveResumePurpose(
   cwd: string,
 ): Promise<AgentResumePurpose> {
   if (!record) return requested ?? "interactive";
-  if (record.archivedAt) return "history";
+  if (record.archivedAt || isCodexLink(record.persistence)) return "history";
   if (requested !== "history") return "interactive";
   try {
     await stat(cwd);
@@ -1301,6 +1303,8 @@ export class AgentManager {
           const sessions = await withTimeout(
             client.listImportableSessions!({
               signal: cancellation.signal,
+              ...(options?.projectImport ? { projectImport: true } : {}),
+              ...(options?.targetHandle ? { targetHandle: options.targetHandle } : {}),
               limit: options?.limit,
               query: options?.query,
               scanLimit: options?.scanLimit,
@@ -1834,6 +1838,8 @@ export class AgentManager {
     );
     if (purpose === "history") this.historySessions.add(session);
     await this.requireExternalMcpSupport(session, providerLaunchConfig, launchContext);
+    // A collected link can change on disk while it has no runtime.
+    if (isCodexLink(handle)) this.timelineStore.delete(resolvedAgentId);
     return this.registerSession(session, storedConfig, resolvedAgentId, {
       launchedOptions,
       ...options,
@@ -1857,24 +1863,85 @@ export class AgentManager {
     });
   }
 
-  importProviderSession(input: {
-    provider: AgentProvider;
-    providerHandleId: string;
-    cwd: string;
-    workspaceId: string;
-    labels?: Record<string, string>;
-  }): Promise<ManagedAgent> {
+  importProviderSession(input: ProviderImport): Promise<ManagedAgent> {
     return this.trackAgentRegistrationOperation(this.importProviderSessionInternal(input));
   }
 
-  private async importProviderSessionInternal(input: {
-    provider: AgentProvider;
-    providerHandleId: string;
-    cwd: string;
-    workspaceId: string;
-    labels?: Record<string, string>;
-  }): Promise<ManagedAgent> {
+  // Serialize observation, promotion, archive and competing clients in the
+  // same lifecycle lane. Only explicit promotion may turn this reader into a writer.
+  async syncCodexLink(agentId: string, takeOver: boolean): Promise<CodexLinkState> {
+    const record = await this.requireRegistry().get(agentId);
+    if (!isCodexLink(record?.persistence) || record?.archivedAt) {
+      throw new Error("Linked Codex session unavailable");
+    }
+    await ensureAgentLoaded(agentId, {
+      agentManager: this,
+      agentStorage: this.requireRegistry(),
+      logger: this.logger,
+      purpose: "history",
+    });
+    return this.runLifecycleMutation(agentId, async () => {
+      const agent = this.requireSessionAgent(agentId);
+      const latest = await this.requireRegistry().get(agentId);
+      if (
+        !latest ||
+        latest.archivedAt ||
+        !isCodexLink(agent.persistence) ||
+        latest.persistence?.sessionId !== agent.persistence?.sessionId
+      ) {
+        throw new Error("Linked Codex session unavailable");
+      }
+      if (!this.historySessions.has(agent.session)) return "interactive";
+      if (!agent.session.linkedHistoryState) throw new Error("No Codex reader");
+      let probe = await agent.session.linkedHistoryState();
+      if (probe.changed) {
+        await this.refreshLinkedHistory(agentId);
+        probe = await agent.session.linkedHistoryState();
+        if (probe.changed) return "running";
+      }
+      if (!takeOver || (probe.state !== "idle" && probe.state !== "unknown")) return probe.state;
+      await this.trackAgentRegistrationOperation(
+        this.reloadAgentSessionInternal(agentId, undefined, { continueCodexLink: true }),
+      );
+      // Include anything committed between the last probe and acquiring the writer.
+      await this.refreshLinkedHistory(agentId);
+      return "interactive";
+    });
+  }
+
+  private async refreshLinkedHistory(agentId: string): Promise<void> {
+    await this.hydrateTimelineFromProvider(agentId, {
+      force: true,
+      broadcast: true,
+      broadcastTimeline: false,
+    });
+    this.dispatch({
+      type: "timeline_replacement",
+      agentId,
+      epoch: this.timelineStore.getEpoch(agentId),
+    });
+  }
+
+  private async linkCodexSession(input: ProviderImport): Promise<ManagedAgent> {
+    const archivedId = input.codexLink?.archivedId;
+    const id = validateAgentId(archivedId ?? this.idFactory(), "linkCodexSession");
+    return this.runLifecycleMutation(id, async () => {
+      const storage = this.requireRegistry();
+      const previous = await storage.get(id);
+      if (archivedId && !previous?.archivedAt) throw new Error("Session already restored");
+      const record = buildCodexLinkRecord(input, id, previous);
+      if (this.agents.has(id)) await this.closeAgentRuntime(id);
+      await storage.upsert(record);
+      return this.dispatchStoredAgentState(record);
+    });
+  }
+
+  private async importProviderSessionInternal(input: ProviderImport): Promise<ManagedAgent> {
     this.assertAcceptingAgentRegistrations();
+    if (input.codexLink) {
+      this.requireEnabledProvider(input.provider);
+      return this.linkCodexSession(input);
+    }
     const resolvedAgentId = validateAgentId(this.idFactory(), "importProviderSession");
     this.requireEnabledProvider(input.provider);
 
@@ -1971,23 +2038,23 @@ export class AgentManager {
     );
   }
 
-  private async reloadAgentSessionInternal(
+  private async prepareReload(
     agentId: string,
     overrides?: Partial<AgentSessionConfig>,
-    options?: { rehydrateFromDisk?: boolean },
-  ): Promise<ManagedAgent> {
-    this.assertAcceptingAgentRegistrations();
+    continueCodexLink = false,
+  ) {
     let existing = this.requireSessionAgent(agentId);
+    if (
+      isCodexLink(existing.persistence) &&
+      this.historySessions.has(existing.session) &&
+      !continueCodexLink
+    ) {
+      throw new Error("Linked Codex session is read-only. Choose Continue in Paseo first.");
+    }
     if (this.hasInFlightRun(agentId)) {
       await this.cancelAgentRunBefore(agentId, "reload");
       existing = this.requireSessionAgent(agentId);
     }
-    const rehydrateFromDisk = options?.rehydrateFromDisk ?? false;
-    const preservedHistoryPrimed = existing.historyPrimed;
-    const preservedLastUsage = existing.lastUsage;
-    const preservedSessionMetrics = existing.sessionMetrics;
-    const preservedLastError = existing.lastError;
-    const preservedAttention = existing.attention;
     const handle = existing.persistence;
     const provider = handle?.provider ?? existing.provider;
     const client = this.requireClient(provider);
@@ -2027,10 +2094,74 @@ export class AgentManager {
       throw this.unsupportedMcpError(providerLaunchConfig, launchContext);
     }
 
+    return {
+      existing,
+      handle,
+      client,
+      storedConfig,
+      providerLaunchConfig,
+      launchContext,
+      paseoToolPolicy,
+      hadPreviousPaseoToolPolicy,
+      previousPaseoToolPolicy,
+    };
+  }
+
+  private async acquireCodexWriter(
+    existing: ActiveManagedAgent,
+    client: AgentClient,
+    config: AgentSessionConfig,
+    context: AgentLaunchContext,
+  ) {
+    const handle = existing.persistence;
+    if (!handle || !isCodexLink(handle) || !this.historySessions.has(existing.session)) {
+      throw new Error("Invalid Codex reader");
+    }
+    const session = await client.resumeSession(handle, config, context);
+    if (session.describePersistence()?.sessionId !== handle.sessionId) {
+      await this.closeUnregisteredSession(session);
+      throw new Error("Codex returned a different thread");
+    }
+    return session;
+  }
+
+  private async reloadAgentSessionInternal(
+    agentId: string,
+    overrides?: Partial<AgentSessionConfig>,
+    options?: { rehydrateFromDisk?: boolean; continueCodexLink?: boolean },
+  ): Promise<ManagedAgent> {
+    this.assertAcceptingAgentRegistrations();
+    const {
+      existing,
+      handle,
+      client,
+      storedConfig,
+      providerLaunchConfig,
+      launchContext,
+      paseoToolPolicy,
+      hadPreviousPaseoToolPolicy,
+      previousPaseoToolPolicy,
+    } = await this.prepareReload(agentId, overrides, options?.continueCodexLink);
+    const rehydrateFromDisk = options?.rehydrateFromDisk ?? false;
+    const preservedHistoryPrimed = existing.historyPrimed;
+    const preservedLastUsage = existing.lastUsage;
+    const preservedSessionMetrics = existing.sessionMetrics;
+    const preservedLastError = existing.lastError;
+    const preservedAttention = existing.attention;
     let session: AgentSession | undefined;
     let closedExisting: ManagedAgentClosed | undefined;
     let handedToRegistration = false;
     try {
+      // A linked reader owns no writer. Acquire the original before dropping
+      // the reader, so losing a race to another client keeps history usable.
+      if (options?.continueCodexLink) {
+        session = await this.acquireCodexWriter(
+          existing,
+          client,
+          providerLaunchConfig,
+          launchContext,
+        );
+      }
       // A persisted thread can have only one writer, even when its turn is idle.
       await this.closeReloadedSession(existing.session, agentId);
       await this.drainSessionEvents(agentId);
@@ -2042,7 +2173,7 @@ export class AgentManager {
 
       this.paseoToolPolicies.set(agentId, paseoToolPolicy);
       const launchedOptions = this.launchOptionsFor({ client, own: storedConfig.providerOptions });
-      session = handle
+      session ??= handle
         ? await client.resumeSession(handle, providerLaunchConfig, launchContext)
         : await client.createSession(providerLaunchConfig, launchContext);
       await this.requireExternalMcpSupport(session, providerLaunchConfig, launchContext);
@@ -2080,7 +2211,7 @@ export class AgentManager {
     } catch (error) {
       if (closedExisting) {
         this.emitClosedAgent(closedExisting, { persist: false });
-      } else if (this.agents.get(agentId) === existing) {
+      } else if (!options?.continueCodexLink && this.agents.get(agentId) === existing) {
         existing.lifecycle = "error";
         existing.lastError = error instanceof Error ? error.message : String(error);
         this.raiseErrorAttention(existing);
@@ -2491,54 +2622,53 @@ export class AgentManager {
     }
   }
 
-  private dispatchStoredAgentState(record: StoredAgentRecord): void {
+  private dispatchStoredAgentState(record: StoredAgentRecord): ManagedAgentClosed {
     const updatedAt = new Date(record.updatedAt);
     const attention = extractAttention(record);
-    this.dispatch({
-      type: "agent_state",
-      agent: {
-        id: record.id,
-        provider: record.provider,
-        cwd: record.cwd,
-        workspaceId: record.workspaceId,
-        owner: record.owner,
-        session: null,
-        capabilities: STORED_AGENT_CAPABILITIES,
-        config: buildStoredAgentConfig(record),
-        runtimeInfo: record.runtimeInfo,
-        lifecycle: "closed",
-        createdAt: new Date(record.createdAt),
-        updatedAt,
-        availableModes: [],
-        controls: record.controls,
-        effectiveOptions: this.effectiveOptionsFor(
-          record.provider,
-          record.config?.providerOptions ?? undefined,
-        ),
-        currentModeId: record.lastModeId ?? null,
-        pendingPermissions: new Map(),
-        bufferedPermissionResolutions: new Map(),
-        inFlightPermissionResponses: new Set(),
-        pendingReplacement: false,
-        activeForegroundTurnId: null,
-        activeTurnId: null,
-        activeTurnStartedAt: null,
-        foregroundTurnWaiters: new Set(),
-        finalizedForegroundTurnIds: new Set(),
-        unsubscribeSession: null,
-        persistence: record.persistence ?? null,
-        historyPrimed: true,
-        lastUserMessageAt: record.lastUserMessageAt ? new Date(record.lastUserMessageAt) : null,
-        lastUsage: undefined,
-        sessionMetrics: record.sessionMetrics,
-        lastError: record.lastError ?? undefined,
-        attention,
-        internal: record.internal,
-        background: record.background,
-        labels: record.labels,
-        metadata: record.metadata,
-      },
-    });
+    const agent: ManagedAgentClosed = {
+      id: record.id,
+      provider: record.provider,
+      cwd: record.cwd,
+      workspaceId: record.workspaceId,
+      owner: record.owner,
+      session: null,
+      capabilities: STORED_AGENT_CAPABILITIES,
+      config: buildStoredAgentConfig(record),
+      runtimeInfo: record.runtimeInfo,
+      lifecycle: "closed",
+      createdAt: new Date(record.createdAt),
+      updatedAt,
+      availableModes: [],
+      controls: record.controls,
+      effectiveOptions: this.effectiveOptionsFor(
+        record.provider,
+        record.config?.providerOptions ?? undefined,
+      ),
+      currentModeId: record.lastModeId ?? null,
+      pendingPermissions: new Map(),
+      bufferedPermissionResolutions: new Map(),
+      inFlightPermissionResponses: new Set(),
+      pendingReplacement: false,
+      activeForegroundTurnId: null,
+      activeTurnId: null,
+      activeTurnStartedAt: null,
+      foregroundTurnWaiters: new Set(),
+      finalizedForegroundTurnIds: new Set(),
+      unsubscribeSession: null,
+      persistence: record.persistence ?? null,
+      historyPrimed: true,
+      lastUserMessageAt: record.lastUserMessageAt ? new Date(record.lastUserMessageAt) : null,
+      lastUsage: undefined,
+      sessionMetrics: record.sessionMetrics,
+      lastError: record.lastError ?? undefined,
+      attention,
+      internal: record.internal,
+      background: record.background,
+      labels: record.labels,
+      metadata: record.metadata,
+    };
+    this.dispatch({ type: "agent_state", agent });
+    return agent;
   }
 
   // Mode, model, thinking and options change inside the agent's lifecycle lane, like every other
@@ -6676,7 +6806,8 @@ export class AgentManager {
     persistence: AgentPersistenceHandle | null | undefined,
     state: "archive" | "restore",
   ): Promise<void> {
-    if (!persistence) return;
+    // Archiving a reference must never archive or unarchive the external thread.
+    if (!persistence || isCodexLink(persistence)) return;
     const client = this.clients.get(provider);
     const sync =
       state === "archive" ? client?.archiveNativeSession : client?.unarchiveNativeSession;
@@ -6727,6 +6858,7 @@ function matchesImportableSessionQuery(
 ): boolean {
   const query = rawQuery?.trim().toLowerCase();
   if (!query) return true;
+  if (session.providerHandleId.toLowerCase() === query) return true;
   const cwdBasename = basename(session.cwd.replaceAll("\\", "/"));
   return [session.title, session.firstPromptPreview, session.lastPromptPreview, cwdBasename].some(
     (value) => value?.toLowerCase().includes(query),

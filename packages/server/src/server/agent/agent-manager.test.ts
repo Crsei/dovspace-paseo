@@ -679,6 +679,75 @@ async function startAndSteerThroughManager(
   return { manager, agentId: agent.id, workdir };
 }
 
+test("linked Codex sessions stay read-only across reload and preserve the reader after a writer race", async () => {
+  const cwd = mkdtempSync(join(tmpdir(), "codex-link-manager-"));
+  const sessionId = randomUUID();
+  const storage = new AgentStorage(join(cwd, "agents"), logger);
+  const opened: string[] = [];
+  const archiveNativeSession = vi.fn(async () => {});
+  let state: "occupied" | "idle" = "occupied";
+  let loseRace = true;
+  class LinkClient extends TestAgentClient {
+    archiveNativeSession = archiveNativeSession;
+    override async resumeSession(
+      handle: AgentPersistenceHandle,
+      _config?: Partial<AgentSessionConfig>,
+      _launch?: AgentLaunchContext,
+      options?: AgentResumeSessionOptions,
+    ) {
+      const purpose = options?.purpose ?? "interactive";
+      opened.push(purpose);
+      expect(handle.sessionId).toBe(sessionId);
+      if (purpose === "interactive" && loseRace) throw new Error("already has an active writer");
+      return new (class extends TestAgentSession {
+        async linkedHistoryState() {
+          return { changed: false, state };
+        }
+        override describePersistence() {
+          return { provider: this.provider, sessionId, metadata: { codexProjectLink: true } };
+        }
+      })({ provider: "codex", cwd });
+    }
+  }
+  const manager = new AgentManager({
+    clients: { codex: new LinkClient() },
+    registry: storage,
+    logger,
+  });
+  try {
+    const linked = await manager.importProviderSession({
+      provider: "codex",
+      providerHandleId: sessionId,
+      cwd,
+      workspaceId: "ws",
+      codexLink: { title: "Original" },
+    });
+    expect(linked.lifecycle).toBe("closed");
+    expect(opened).toEqual([]);
+    expect(await manager.syncCodexLink(linked.id, true)).toBe("occupied");
+    await expect(manager.reloadAgentSession(linked.id)).rejects.toThrow("read-only");
+    expect(opened).toEqual(["history"]);
+    state = "idle";
+    await expect(manager.syncCodexLink(linked.id, true)).rejects.toThrow("active writer");
+    expect(await manager.syncCodexLink(linked.id, false)).toBe("idle");
+    loseRace = false;
+    const claim = () => manager.syncCodexLink(linked.id, true);
+    expect(await Promise.all([claim(), claim()])).toEqual(["interactive", "interactive"]);
+    expect(opened).toEqual(["history", "interactive", "interactive"]);
+    await manager.closeAgent(linked.id);
+    state = "occupied";
+    expect(await manager.syncCodexLink(linked.id, false)).toBe("occupied");
+    expect(opened.at(-1)).toBe("history");
+    await manager.archiveAgent(linked.id);
+    expect(archiveNativeSession).not.toHaveBeenCalled();
+    await expect(manager.syncCodexLink(linked.id, true)).rejects.toThrow("unavailable");
+  } finally {
+    for (const agent of manager.listAgents()) await manager.closeAgent(agent.id);
+    await manager.flush();
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
 test("OpenCode persistence excludes launch-only instructions from storage and clients", async () => {
   const workdir = mkdtempSync(join(tmpdir(), "agent-plugin-persistence-"));
   const harness = new V2Harness();
@@ -13651,6 +13720,8 @@ test("listImportableSessions searches every provider result before global rankin
     "last-prompt-match",
     "cwd-match",
   ]);
+  const byId = await manager.listImportableSessions({ query: "TITLE-MATCH" });
+  expect(byId.sessions.map((session) => session.providerHandleId)).toEqual(["title-match"]);
 });
 
 test("system-injected prompts appear as trigger tools in the live timeline", async () => {

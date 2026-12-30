@@ -1,5 +1,6 @@
 import { setImmediate } from "node:timers/promises";
 import { ClaudeResultMeter } from "./metrics.js";
+import { addExcerpt, type SessionDetails } from "../session-import-details.js";
 import { ClaudeRuntimeSafety } from "./runtime-safety.js";
 import type { ProviderOptions } from "@getpaseo/protocol/agent-types";
 import { applyProviderOptionsPatch } from "../../option-controls.js";
@@ -1886,7 +1887,14 @@ export class ClaudeAgentClient implements AgentClient {
       rootIsProjectDir: Boolean(options?.cwd),
       logger: this.logger,
     });
-    const results = await this.scheduleImportDescriptors(candidates, signal);
+    const results = await this.scheduleImportDescriptors(
+      options?.targetHandle
+        ? candidates.filter(
+            (candidate) => path.basename(candidate.path, ".jsonl") === options.targetHandle,
+          )
+        : candidates,
+      signal,
+    );
     const failures = results.filter((result) => result.type === "unreadable");
     if (failures.length > 0 && failures.length === results.length) {
       const errors = failures.map((result) => result.error);
@@ -1900,7 +1908,11 @@ export class ClaudeAgentClient implements AgentClient {
       .map((result) => result.descriptor)
       .filter((session): session is ImportableProviderSession => session !== null)
       .slice(0, limit)
-      .map((session) => structuredClone(session));
+      .map((session) => {
+        const copy = structuredClone(session);
+        if (!options?.projectImport) delete copy.details;
+        return copy;
+      });
   }
 
   private async readImportDescriptor(
@@ -7233,6 +7245,7 @@ async function collectRecentClaudeSessions(
 }
 
 interface ClaudeSessionDescriptorAccumulator {
+  details: SessionDetails;
   sessionId: string | null;
   cwd: string | null;
   customTitle: string | null;
@@ -7242,7 +7255,8 @@ interface ClaudeSessionDescriptorAccumulator {
   lastPromptPreview: string | null;
 }
 
-const CLAUDE_IMPORT_DESCRIPTOR_RECORD_PATTERN = /"type"\s*:\s*"(?:user|custom-title|ai-title)"/;
+const CLAUDE_IMPORT_DESCRIPTOR_RECORD_PATTERN =
+  /"type"\s*:\s*"(?:user|assistant|custom-title|ai-title)"/;
 const CLAUDE_SESSION_ID_KEY_PATTERN = /"sessionId"\s*:/;
 const CLAUDE_CWD_KEY_PATTERN = /"cwd"\s*:/;
 
@@ -7255,6 +7269,24 @@ function shouldParseClaudeSessionDescriptorLine(
     (!acc.sessionId && CLAUDE_SESSION_ID_KEY_PATTERN.test(line)) ||
     (!acc.cwd && CLAUDE_CWD_KEY_PATTERN.test(line))
   );
+}
+
+function recordClaudeMetadata(entry: Record<string, unknown>, details: SessionDetails) {
+  if (
+    !details.createdAt &&
+    typeof entry.timestamp === "string" &&
+    Number.isFinite(Date.parse(entry.timestamp))
+  ) {
+    details.createdAt = entry.timestamp;
+  }
+  if (entry.type === "assistant") {
+    const message = toObjectRecord(entry.message);
+    if (typeof message?.model === "string") details.model = message.model;
+    addExcerpt(details, "assistant", message?.content);
+    if (message?.stop_reason === "end_turn") details.state = "idle";
+    else if (message?.stop_reason === "tool_use") details.state = "unfinished";
+    else details.state = "unknown";
+  }
 }
 
 function applyClaudeSessionEntryToAccumulator(
@@ -7271,6 +7303,7 @@ function applyClaudeSessionEntryToAccumulator(
   if (entry.type === "user" && isSyntheticUserEntry(entry)) {
     return;
   }
+  recordClaudeMetadata(entry, acc.details);
   if (!acc.sessionId && typeof entry.sessionId === "string") {
     acc.sessionId = entry.sessionId;
   }
@@ -7285,9 +7318,13 @@ function applyClaudeSessionEntryToAccumulator(
     acc.aiTitle = normalizeClaudeSessionTitle(entry.aiTitle);
     return;
   }
-  if (entry.type === "user" && entry.message) {
+  if (entry.type === "user" && !isToolResultUserEntry(entry)) {
     const text = extractClaudeUserText(entry.message);
     if (text) {
+      acc.details.turnCount = (acc.details.turnCount ?? 0) + 1;
+      // A timestamped user entry is a pending turn until we see an assistant reply.
+      acc.details.state = typeof entry.timestamp === "string" ? "unfinished" : "unknown";
+      addExcerpt(acc.details, "user", text);
       acc.firstPromptTitle ??= text;
       const preview = normalizeImportablePromptPreview(text);
       acc.firstPromptPreview ??= preview;
@@ -7303,6 +7340,7 @@ async function parseClaudeSessionDescriptor(
   signal: AbortSignal,
 ): Promise<ImportableProviderSession | null> {
   const acc: ClaudeSessionDescriptorAccumulator = {
+    details: { state: "unknown" },
     sessionId: null,
     cwd: null,
     customTitle: null,
@@ -7353,6 +7391,7 @@ async function parseClaudeSessionDescriptor(
 
   return {
     providerHandleId: sessionId,
+    details: acc.details,
     cwd,
     title:
       acc.customTitle ??

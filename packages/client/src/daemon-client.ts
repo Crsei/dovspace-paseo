@@ -234,7 +234,9 @@ const perfNow: () => number =
 const PROJECT_GITHUB_CLONE_TIMEOUT_MS = 5 * 60 * 1000;
 
 interface ImportAgentInputBase {
+  linkCodex?: boolean;
   cwd?: string;
+  projectImport?: Extract<SessionInboundMessage, { type: "import_agent_request" }>["projectImport"];
   workspaceId?: string;
   labels?: Record<string, string>;
 }
@@ -3003,6 +3005,7 @@ export class DaemonClient {
     const message = SessionInboundMessageSchema.parse({
       type: "fetch_recent_provider_sessions_request",
       requestId: resolvedRequestId,
+      ...(options?.projectId ? { projectId: options.projectId } : {}),
       ...(options?.cwd ? { cwd: options.cwd } : {}),
       ...(options?.providers ? { providers: options.providers } : {}),
       ...(options?.since ? { since: options.since } : {}),
@@ -3931,10 +3934,18 @@ export class DaemonClient {
   }
 
   async importAgent(input: ImportAgentInput): Promise<AgentSnapshotPayload> {
+    if (input.projectImport?.forkCodex)
+      throw new Error("Importing a Codex fork is no longer supported.");
+    // Never let an old host silently strip the read-only intent and resume a writer.
+    if (input.linkCodex && !this.lastServerInfoMessage?.features?.codexProjectLinks) {
+      throw new Error("Update the host to link a Codex session.");
+    }
     const requestId = this.createRequestId();
     const message = SessionInboundMessageSchema.parse({
       type: "import_agent_request",
       requestId,
+      ...(input.linkCodex ? { linkCodex: true } : {}),
+      ...(input.projectImport ? { projectImport: input.projectImport } : {}),
       ...("providerId" in input
         ? { providerId: input.providerId, providerHandleId: input.providerHandleId }
         : { provider: input.provider, sessionId: input.sessionId }),
@@ -4067,6 +4078,29 @@ export class DaemonClient {
     });
     if (payload.error) throw new Error(payload.error);
     return payload;
+  }
+
+  async syncCodexLink(agentId: string, action: "sync" | "continue" = "sync") {
+    const requestId = this.createRequestId();
+    const message = SessionInboundMessageSchema.parse({
+      type: `agent.codex_link.${action}.request`,
+      requestId,
+      agentId,
+    });
+    const payload = await this.sendRequest({
+      requestId,
+      message,
+      options: { skipQueue: true },
+      select: (response) =>
+        (response.type === "agent.codex_link.sync.response" ||
+          response.type === "agent.codex_link.continue.response") &&
+        response.type === `agent.codex_link.${action}.response` &&
+        response.payload.requestId === requestId &&
+        response.payload.agentId === agentId
+          ? response.payload
+          : null,
+    });
+    return payload.state;
   }
 
   async listAgentTimelinePrompts(

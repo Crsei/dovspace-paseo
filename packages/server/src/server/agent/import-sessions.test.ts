@@ -661,6 +661,7 @@ class ProviderImportHarness {
       notifyAgentState: () => {},
       getAgent: () => this.activeAgent,
       getRegisteredProviderIds: () => ["codex"],
+      listImportableSessions: async () => makeImportableSessionsResult([]),
       createAgentFromRecord: async () => {
         throw new Error("Stored provider imports must resume their persisted session");
       },
@@ -751,6 +752,102 @@ class ProviderImportHarness {
     });
   }
 }
+
+test.each([
+  ["running", true, "read-only"],
+  ["locked", true, "active writer"],
+  ["unfinished", true, "read-only"],
+  ["unknown", false, "Confirm"],
+  ["changed", true, "changed"],
+  ["wrong-directory", true, "unavailable"],
+  ["wrong-project", true, "does not belong"],
+] as const)(
+  "project import rechecks %s before creating a writer",
+  async (condition, confirmedStopped, error) => {
+    const harness = await ProviderImportHarness.create();
+    const lastActivityAt = "2026-12-27T00:00:00.000Z";
+    const session = makeImportableSession({
+      sessionId: "thread-imported",
+      cwd: condition === "wrong-directory" ? "/tmp/other" : "/tmp/project",
+      lastActivityAt,
+    });
+    if (condition === "running" || condition === "unfinished" || condition === "unknown")
+      session.details = { state: condition };
+    if (condition === "locked") session.details = { state: "idle", writerLocked: true };
+    const listImportableSessions = vi.fn(async () => makeImportableSessionsResult([session]));
+    await expect(
+      importProviderSession({
+        request: {
+          provider: "codex",
+          providerHandleId: session.providerHandleId,
+          requestId: "review",
+          cwd: "/tmp/project",
+          projectImport: {
+            projectId: condition === "wrong-project" ? "different" : "project-main",
+            lastActivityAt: condition === "changed" ? "yesterday" : lastActivityAt,
+            confirmedStopped,
+          },
+        },
+        workspaceProvisioning: createImportWorkspace("main"),
+        agentManager: { ...harness.manager, listImportableSessions },
+        agentStorage: harness.storage,
+        logger: createTestLogger(),
+      }),
+    ).rejects.toThrow(error);
+    expect(harness.freshImports).toEqual([]);
+    expect(harness.resumeAttempts).toBe(0);
+  },
+);
+
+test("rejects obsolete fork requests without resuming the source", () => {
+  expect(
+    normalizeImportAgentRequest({
+      type: "import_agent_request",
+      requestId: "old",
+      providerId: "codex",
+      providerHandleId: "thread",
+      projectImport: { projectId: "project-main", lastActivityAt: "then", forkCodex: true },
+    }),
+  ).toHaveProperty("error");
+});
+
+test("a project link accepts ongoing changes but cannot cross directories or providers", async () => {
+  const harness = await ProviderImportHarness.create();
+  const row = makeImportableSession({
+    sessionId: "thread-imported",
+    cwd: "/tmp/project",
+    lastActivityAt: "2026-12-27T00:00:00.000Z",
+  });
+  row.details = { state: "running", writerLocked: true };
+  const link = (cwd: string, provider = "codex") =>
+    importProviderSession({
+      request: {
+        provider,
+        cwd,
+        providerHandleId: row.providerHandleId,
+        requestId: "link",
+        linkCodex: true,
+        projectImport: { projectId: "project-main", lastActivityAt: "earlier" },
+      },
+      workspaceProvisioning: createImportWorkspace("main"),
+      agentManager: {
+        ...harness.manager,
+        listImportableSessions: async () => makeImportableSessionsResult([row]),
+      },
+      agentStorage: harness.storage,
+      logger: createTestLogger(),
+    });
+  await expect(link("/tmp/other")).rejects.toThrow("unavailable");
+  await expect(link("/tmp/project", "claude")).rejects.toThrow("unavailable");
+  await link("/tmp/project");
+  expect(harness.freshImports).toEqual([
+    expect.objectContaining({
+      providerHandleId: row.providerHandleId,
+      codexLink: expect.any(Object),
+    }),
+  ]);
+  expect(harness.resumeAttempts).toBe(0);
+});
 
 test("importProviderSession uses the provider import path with the requested labels", async () => {
   const harness = await ProviderImportHarness.create();

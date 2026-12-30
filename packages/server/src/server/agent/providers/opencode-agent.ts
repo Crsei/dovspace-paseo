@@ -1060,7 +1060,7 @@ function isOpenCodeDefinitiveSteerRejection(error: unknown, status?: number): bo
 }
 
 async function collectOpenCodeImportableSessionsFromSdk(
-  client: Pick<OpencodeClient, "experimental">,
+  client: Pick<OpencodeClient, "experimental" | "session">,
   options?: ListImportableSessionsOptions,
 ): Promise<ImportableProviderSession[]> {
   const limit = options?.limit ?? OPENCODE_PERSISTED_SESSION_LIMIT;
@@ -1080,17 +1080,34 @@ async function collectOpenCodeImportableSessionsFromSdk(
     throw new Error(`Failed to list OpenCode sessions: ${JSON.stringify(response.error)}`);
   }
 
+  const statuses = options?.projectImport
+    ? await client.session
+        .status({ directory: options.cwd }, { signal: options.signal })
+        .then((result) => (result.error ? undefined : result.data))
+        .catch(() => undefined)
+    : undefined;
   return selectOpenCodeSessionsForWorkspace(response.data ?? [], options?.cwd)
     .sort((left, right) => getOpenCodeSessionTimestamp(right) - getOpenCodeSessionTimestamp(left))
     .slice(0, limit)
-    .map((session) => ({
-      providerHandleId: session.id,
-      cwd: session.directory,
-      title: normalizeOpenCodeSessionTitle(session.title),
-      firstPromptPreview: null,
-      lastPromptPreview: null,
-      lastActivityAt: new Date(getOpenCodeSessionTimestamp(session)),
-    }));
+    .map((session): ImportableProviderSession => {
+      const row: ImportableProviderSession = {
+        providerHandleId: session.id,
+        cwd: session.directory,
+        title: normalizeOpenCodeSessionTitle(session.title),
+        firstPromptPreview: null,
+        lastPromptPreview: null,
+        lastActivityAt: new Date(getOpenCodeSessionTimestamp(session)),
+      };
+      if (options?.projectImport) {
+        const busy = ["busy", "retry"].includes(statuses?.[session.id]?.type ?? "");
+        const state = busy ? "running" : "idle";
+        row.details = {
+          state: statuses ? state : "unknown",
+          createdAt: new Date(session.time.created).toISOString(),
+        };
+      }
+      return row;
+    });
 }
 
 function selectOpenCodeSessionsForWorkspace(

@@ -174,6 +174,7 @@ import type { StoredAgentRecord } from "./agent/agent-storage.js";
 import type { AgentStorage } from "./agent/agent-storage.js";
 import {
   ImportSessionsRequestError,
+  assertImportDirectory,
   importProviderSession,
   listImportableProviderSessions,
   normalizeImportAgentRequest,
@@ -3224,6 +3225,18 @@ export class Session {
         return this.handleAgentTimelineAppendRequest(msg);
       case "agent.timeline.search.request":
         return this.handleAgentTimelineSearchRequest(msg, source);
+      case "agent.codex_link.sync.request":
+      case "agent.codex_link.continue.request": {
+        const takeOver = msg.type === "agent.codex_link.continue.request";
+        return this.agentManager.syncCodexLink(msg.agentId, takeOver).then((state) => {
+          return this.emit({
+            type: takeOver
+              ? "agent.codex_link.continue.response"
+              : "agent.codex_link.sync.response",
+            payload: { agentId: msg.agentId, requestId: msg.requestId, state },
+          });
+        });
+      }
       case "agent.timeline.list_prompts.request":
         return this.handleAgentTimelineListPromptsRequest(msg, source);
       case "agent.provider_subagents.list.request":
@@ -5265,6 +5278,14 @@ export class Session {
       if (!normalized.cwd) {
         throw new Error("Import requires cwd from the selected provider session");
       }
+      if (normalized.projectImport) {
+        await assertImportDirectory(
+          normalized.projectImport.projectId,
+          normalized.cwd,
+          this.projectRegistry,
+          this.workspaceRegistry,
+        );
+      }
       const { snapshot, timelineSize, createdWorkspace } = await importProviderSession({
         request: normalized,
         workspaceProvisioning: this.workspaceProvisioning,
@@ -7041,6 +7062,14 @@ export class Session {
     request: Extract<SessionInboundMessage, { type: "fetch_recent_provider_sessions_request" }>,
   ): Promise<void> {
     try {
+      if (request.projectId) {
+        await assertImportDirectory(
+          request.projectId,
+          request.cwd,
+          this.projectRegistry,
+          this.workspaceRegistry,
+        );
+      }
       const result = await listImportableProviderSessions({
         request,
         agentManager: this.agentManager,
