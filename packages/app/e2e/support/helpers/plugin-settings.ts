@@ -24,7 +24,7 @@ type SettingsClient = Awaited<ReturnType<typeof connectNewWorkspaceDaemonClient>
 
 const TABBED_PLUGIN_ID = "settings-tabs";
 const TABBED_PLUGIN_NAME = "Tabbed settings";
-/** Two settings screens, so the settings page shows a tab per screen. */
+/** Two screens, displayed together in the settings body. */
 const TABBED_SOURCE = `import React from "react";
 import { Text, View } from "react-native";
 import { defineTranslations, useTranslation } from "@getpaseo/plugin/client";
@@ -39,7 +39,7 @@ function Advanced({ theme }) {
   return <Text style={{ color: theme.colors.foreground }}>Advanced settings body</Text>;
 }
 
-// Component icons run with the plugin's runtime; one that throws costs its tab only the icon.
+// Component icons run with the plugin's runtime; one that throws leaves the group and its settings intact.
 function TranslatedIcon({ color, size }) {
   const { t } = useTranslation(messages);
   return <View testID={t("icon")} aria-hidden style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: color }} />;
@@ -158,33 +158,26 @@ export async function openTabbedSettings(page: Page) {
     page.getByText(TABBED_PLUGIN_ID, { exact: true }).filter({ visible: true }),
   ).toBeVisible();
   await expectAppRoute(page, pluginPageRoute(TABBED_PLUGIN_ID));
-  await expectSettingsTab(page, "General");
+  await expectSettingsGroups(page, "General");
   // The Advanced icon reads the plugin's translations; the General icon throws and is dropped.
   await expect(page.getByTestId("advanced-tab-icon")).toBeVisible();
 }
-function settingsTab(page: Page, title: string) {
-  return page.getByTestId("plugin-settings-tabs").getByRole("button", { name: title, exact: true });
-}
-/** Tabs swap the screen in place on the plugin's page, so Back still returns to Plugins. */
-export async function selectSettingsTab(page: Page, title: "General" | "Advanced") {
-  await settingsTab(page, title).click();
-  await expectSettingsTab(page, title);
-  await expectAppRoute(
-    page,
-    `${pluginPageRoute(TABBED_PLUGIN_ID)}?screenId=${title.toLowerCase()}`,
-  );
-}
-export async function expectSettingsTab(page: Page, title: "General" | "Advanced") {
-  const other = title === "General" ? "Advanced" : "General";
-  await expect(settingsTab(page, title)).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByText(`${title} settings body`, { exact: true })).toBeVisible();
-  await expect(page.getByText(`${other} settings body`, { exact: true })).toHaveCount(0);
+export async function expectSettingsGroups(page: Page, first: "General" | "Advanced") {
+  const second = first === "General" ? "Advanced" : "General";
+  await expect(page.getByTestId("plugin-settings-tabs")).toHaveCount(0);
+  const groups = page.getByTestId(/^plugin-settings-group-/);
+  await expect(groups).toHaveCount(2);
+  await expect(groups.first()).toContainText(`${first} settings body`);
+  await expect(groups.last()).toContainText(`${second} settings body`);
+  const firstBox = await groups.first().boundingBox();
+  const secondBox = await groups.last().boundingBox();
+  expect(secondBox!.y).toBeGreaterThanOrEqual(firstBox!.y + firstBox!.height);
   await expect(pluginPageName(page)).toHaveText(TABBED_PLUGIN_NAME);
 }
 export async function openTabbedSettingsLink(page: Page, title: "General" | "Advanced") {
   await gotoAppShell(page);
   await page.goto(`${pluginPageRoute(TABBED_PLUGIN_ID)}/${title.toLowerCase()}`);
-  await expectSettingsTab(page, title);
+  await expectSettingsGroups(page, title);
 }
 export async function groupByWorkspace(page: Page) {
   await page.getByRole("button", { name: /^Group agents by:/ }).click();

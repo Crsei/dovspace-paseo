@@ -24,6 +24,8 @@ import type { PluginIcon } from "./contracts.js";
 export interface ModalProps {
   title: string;
   icon?: ReactNode;
+  /** Actions between the title and the host's close button. */
+  actions?: ReactNode;
   open: boolean;
   onOpenChange(open: boolean): void;
   children: ReactNode;
@@ -31,6 +33,8 @@ export interface ModalProps {
 
 export interface ModalContentProps {
   children: ReactNode;
+  /** Maximum width of the centered dialog. Compact sheets use the available width. */
+  desktopMaxWidth?: number;
   /** Paint the full body below the header. */
   style?: StyleProp<ViewStyle>;
   /** Overrides the default 24px padding and 16px gap. Safe-area clearance stays host-owned. */

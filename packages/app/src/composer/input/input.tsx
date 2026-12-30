@@ -32,7 +32,6 @@ import type { Theme } from "@/styles/theme";
 import {
   controlSizingForLayout,
   TOOLBAR_CONTROL_GAP,
-  TOOLBAR_CONTROL_HEIGHT,
   TOOLBAR_DISC_GLYPH_SIZES,
   TOOLBAR_DISC_SIZE,
   toolbarGlyphsFor,
@@ -41,11 +40,8 @@ import {
   toolbarSlot,
 } from "@/components/ui/control-geometry";
 import { bySizing } from "@/components/ui/control-sizing";
+import { composerStyles, MIN_INPUT_HEIGHT } from "./appearance";
 import {
-  COMPOSER_PADDING_BOTTOM,
-  COMPOSER_PADDING_HORIZONTAL,
-  COMPOSER_CORNER_RADIUS,
-  COMPOSER_PADDING_TOP,
   composerToolbarOverhang,
   resolveComposerLeadingEdge,
 } from "@/composer/input/toolbar-rails";
@@ -239,11 +235,8 @@ export interface MessageInputRef {
   getNativeElement?: () => HTMLElement | null;
 }
 
-const MIN_INPUT_HEIGHT_MOBILE = 30;
-const MIN_INPUT_HEIGHT_DESKTOP = 46;
 const DEFAULT_MAX_INPUT_HEIGHT = 160;
 const MAX_INPUT_VIEWPORT_RATIO = 0.5;
-const MIN_INPUT_HEIGHT = isWeb ? MIN_INPUT_HEIGHT_DESKTOP : MIN_INPUT_HEIGHT_MOBILE;
 type WebTextInputKeyPressEvent = NativeSyntheticEvent<
   TextInputKeyPressEventData & {
     metaKey?: boolean;
@@ -2419,26 +2412,7 @@ const styles = StyleSheet.create((theme: Theme) => ({
     flex: 1,
     position: "relative",
   },
-  inputWrapper: {
-    ...(Platform.OS === "ios" ? { overflow: "hidden" as const } : {}),
-    flexShrink: 1,
-    flexDirection: "column",
-    gap: theme.spacing[3],
-    backgroundColor: theme.colors.surface1,
-    borderWidth: theme.borderWidth[1],
-    borderColor: theme.colors.borderAccent,
-    borderRadius: COMPOSER_CORNER_RADIUS,
-    paddingTop: COMPOSER_PADDING_TOP,
-    paddingBottom: COMPOSER_PADDING_BOTTOM,
-    paddingHorizontal: COMPOSER_PADDING_HORIZONTAL,
-    ...(isWeb
-      ? {
-          transitionProperty: "border-color",
-          transitionDuration: "200ms",
-          transitionTimingFunction: "ease-in-out",
-        }
-      : {}),
-  },
+  ...composerStyles(theme, (size) => size),
   // Lifts the composer off the chat it sits under on phones.
   inputWrapperCompact: {
     ...theme.shadow.sm,
@@ -2479,26 +2453,6 @@ const styles = StyleSheet.create((theme: Theme) => ({
     opacity: 0.5,
   },
   unmeasuredFocusHint: { opacity: 0 },
-  textInput: {
-    // Preserve the controls when an ancestor constrains an overlong draft.
-    flexShrink: 1,
-    width: "100%",
-    color: theme.colors.foreground,
-    fontSize: theme.fontSize.content,
-    fontWeight: theme.fontWeight.normal,
-    // No lineHeight on native. React Native applies it as a span over the text, and an
-    // empty trailing line is laid out from the font's own metrics on some devices, so
-    // the input jumps when the first character lands on a new line. The font's natural
-    // line box is the same for every line. Web keeps the CSS value.
-    ...(isWeb
-      ? ({
-          lineHeight: theme.fontSize.content * 1.4,
-          outlineStyle: "none",
-          outlineWidth: 0,
-          outlineColor: "transparent",
-        } as object)
-      : {}),
-  },
   textInputMonospace: {
     fontFamily: theme.fontFamily.mono,
   },
@@ -2507,14 +2461,6 @@ const styles = StyleSheet.create((theme: Theme) => ({
     color: theme.colors.foregroundMuted,
   },
   hiddenToolbar: { display: "none" },
-  // The row keeps a full touch target's height; its disc-sized controls centre in it.
-  buttonRow: {
-    minHeight: TOOLBAR_CONTROL_HEIGHT,
-    flexShrink: 0,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
   dictationStartError: {
     alignSelf: "flex-end",
     textAlign: "right",
@@ -2572,14 +2518,6 @@ const styles = StyleSheet.create((theme: Theme) => ({
   sendButton: {
     minWidth: TOOLBAR_DISC_SIZE,
     height: TOOLBAR_DISC_SIZE,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  sendButtonDisc: {
-    width: TOOLBAR_DISC_SIZE,
-    height: TOOLBAR_DISC_SIZE,
-    borderRadius: theme.borderRadius.md,
-    backgroundColor: theme.colors.accent,
     alignItems: "center",
     justifyContent: "center",
   },

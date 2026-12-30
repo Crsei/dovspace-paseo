@@ -1,6 +1,7 @@
 import type { WorkspaceRef, AgentRef, ProjectRef, TerminalRef } from "../refs.js";
 import type { PluginText } from "../text.js";
 import type { ComponentType, ReactNode } from "react";
+import type { TextStyle, ViewStyle } from "react-native";
 import type { PluginPaseoApi } from "./reference-api.js";
 import type { AgentTimelineItem, JsonValue } from "@getpaseo/protocol/agent-types";
 import type { ZodType, input as ZodInput, output as ZodOutput } from "zod";
@@ -94,6 +95,17 @@ export interface PluginScreenProps extends PluginSurfaceProps {
   headerActions?: ReactNode;
   /** Render the screen's directory here while the window sidebar is available. */
   Sidebar?: ComponentType<{ children: ReactNode }>;
+  /** Styles and keyboard preference for a screen that owns its own message draft and delivery. */
+  readonly messageComposer?: {
+    readonly column: ViewStyle;
+    readonly frame: ViewStyle;
+    readonly input: TextStyle;
+    readonly toolbar: ViewStyle;
+    readonly sendButton: ViewStyle;
+    readonly placeholderTextColor: string;
+    readonly iconSize: number;
+    readonly sendShortcut: "enter" | "mod-enter" | "button";
+  };
 }
 
 export interface PluginPopoverProps extends PluginHostProps {

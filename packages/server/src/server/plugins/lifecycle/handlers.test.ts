@@ -1,7 +1,44 @@
 import { expect, test } from "vitest";
 import { createPaseoApi } from "@getpaseo/client";
 import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import { validateBeforeResult, PluginHookHandlers } from "./index.js";
+import {
+  publishAgentStream,
+  validateBeforeResult,
+  PluginHookHandlers,
+  type PluginLifecycle,
+} from "./index.js";
+
+test("turn hooks carry only the cost reported by that completion, including zero", () => {
+  const events: unknown[] = [];
+  const lifecycle: PluginLifecycle = {
+    emit: (_, event) => events.push(event),
+    wait: async () => {},
+    before: async () => {
+      throw new Error("unexpected request");
+    },
+  };
+  const agent = {
+    id: "one",
+    workspaceId: null,
+    parentAgentId: null,
+    provider: "codex",
+    cwd: "/test",
+    title: null,
+    background: false,
+    metadata: {},
+  };
+  for (const totalCostUsd of [0.3, 0, undefined, -1, Infinity]) {
+    publishAgentStream(lifecycle, agent, {
+      type: "turn_completed",
+      provider: "codex",
+      turnId: "turn-" + events.length,
+      usage: { totalCostUsd },
+    });
+  }
+  expect(events[0]).toMatchObject({ turnId: "turn-0", reportedCostUsd: 0.3 });
+  expect(events[1]).toMatchObject({ turnId: "turn-1", reportedCostUsd: 0 });
+  for (const event of events.slice(2)) expect(event).not.toHaveProperty("reportedCostUsd");
+});
 
 const paseo = createPaseoApi(
   new DaemonClient({ url: "ws://127.0.0.1:1/ws", clientId: "lifecycle-unit" }),

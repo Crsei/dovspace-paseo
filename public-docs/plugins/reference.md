@@ -869,6 +869,10 @@ Each present entry default-exports one contribution function and returns cleanup
 receive `PluginClientContext`; server entries receive `PluginServerContext`. Client registration methods return idempotent removers, except header buttons and composer pills,
 which return `{ update, remove }` handles. The entry cleanup runs before Paseo removes remaining registrations.
 
+Use `server.installationId` to scope host-side records to the configured installation key.
+It can differ from the manifest ID. Older hosts may omit it. If an action needs that identity,
+ask the user to update the host before creating records for it.
+
 ```ts
 import type { PluginClientContext } from "@getpaseo/plugin/client";
 import { Main } from "./client/main";
@@ -971,6 +975,18 @@ if (navigation?.supportsFocusHost) {
 ```
 
 Paseo owns the route, close action, host picker, error boundary, and query client. By default it also draws the screen's title row. In Dovspace Paseo, a screen with its own navigation can register `inlineHeader: true` and place `props.headerActions` in its toolbar or menu instead. Keep these controls reachable, including while the screen's data is loading or unavailable. Clients without this option keep the standard header.
+
+On wide Dovspace Web layouts, a focused screen can render its directory in the window sidebar
+with `props.Sidebar`. Render one copy of the list, using `Sidebar ? <Sidebar>{list}</Sidebar> : list`.
+Keep selection and drafts in the screen so they survive layout changes. The sidebar shares the
+screen's host and React context. Opening PM navigation temporarily covers it. Collapsing the
+sidebar leaves a host control in the main area to reopen it.
+
+Dovspace screens can use `props.messageComposer` to match the Agent editor. Apply `column`,
+`frame`, `input`, `toolbar` and `sendButton` to the corresponding React Native elements. Use
+`placeholderTextColor` and `iconSize` for their contents. The `sendShortcut` value is `enter`,
+`mod-enter` (Ctrl or Command + Enter) or `button` (Enter inserts a line). Keep the screen's own
+draft, suggestions and send handler. Clients without this optional prop use the screen's defaults.
 
 `addScreen({ id, title, Component })` registers a screen. `title` is the screen header's title: a
 [display text](#runtime-translations), or a function that takes the screen's params and returns
@@ -1242,6 +1258,7 @@ the `open` state.
 | -------------- | ------------------------- | -------- | -------------------------------------------- |
 | `title`        | `string`                  | Yes      | Labels the modal and its visible header.     |
 | `icon`         | `ReactNode`               | No       | Renders before the title in the header.      |
+| `actions`      | `ReactNode`               | No       | Appears between the title and close button.  |
 | `open`         | `boolean`                 | Yes      | Shows the modal content when `true`.         |
 | `onOpenChange` | `(open: boolean) => void` | Yes      | Receives `false` when the user dismisses it. |
 | `children`     | `ReactNode`               | Yes      | Contains `Modal.Content`.                    |
@@ -1251,6 +1268,7 @@ the `open` state.
 | Prop                    | Type                   | Default            | Behavior                                                                          |
 | ----------------------- | ---------------------- | ------------------ | --------------------------------------------------------------------------------- |
 | `children`              | `ReactNode`            | Required           | Body content below the header.                                                    |
+| `desktopMaxWidth`       | `number`               | 520                | Limits the width of the centered dialog. Compact sheets keep their full width.    |
 | `style`                 | `StyleProp<ViewStyle>` | —                  | Styles the full body viewport, including empty space. Use for backgrounds.        |
 | `contentContainerStyle` | `StyleProp<ViewStyle>` | Padding 24, gap 16 | Overrides the content layout. Set `padding: 0, gap: 0` for edge-to-edge rows.     |
 | `scrollable`            | `boolean`              | `true`             | The host scrolls the body. Set `false` for a bounded body with your own scroller. |
@@ -1646,16 +1664,17 @@ Themes need a host that supports them. A client released before `addTheme` canno
 ## Settings screens
 
 Register a component with `client.addSettingsScreen({ id, title, icon, Component })` in
-`index.client.tsx`. Your plugin's row in **Settings → Plugins** on that host then shows a settings
-button (cog) that opens your first screen. When you register several screens, the settings page shows
-one tab per screen, labeled with its `title` and `icon`, in registration order. With one screen there
-are no tabs. The page header shows your manifest `name`, or your plugin ID when you leave `name`
-out; it never includes a screen title. `id` is unique within the installation; `icon` is any [icon](#icons) form. Registration returns an
-idempotent remover, and plugin teardown removes remaining screens.
+`index.client.tsx`. Open your plugin from **Settings → Plugins** on its host. Multiple screens
+appear together in registration order on one scrolling page. Each group has its own `title` and
+`icon`. A single screen displays its own content directly. The page header shows your manifest
+`name` or, if omitted, your plugin ID.
 
-Call `client.openSettings(id)` or a Command Center callback's `openSettings(id)` to open one
-of your own screens. Each installation has its own values and route, even when several hosts
-install the same plugin.
+Give each screen a unique `id` within the installation. The `icon` accepts any [icon](#icons)
+form. Registration returns an idempotent remover. Plugin teardown removes the remaining screens.
+
+Call `client.openSettings(id)` or a Command Center callback's `openSettings(id)` to place the
+requested group first. The remaining groups keep their registration order below it. Each
+installation has its own values and route, even when several hosts install the same plugin.
 
 The component receives `PluginSurfaceProps`. Paseo owns the header, back navigation, safe areas,
 scrolling, and the centered settings column. Compact windows push a full-screen detail; wide
@@ -2886,6 +2905,31 @@ export default function contribute(server: PluginServerContext) {
 Inputs are parsed once in the plugin process; outputs are parsed once on the client. Send schema inputs from the client and return output-schema inputs from the handler; schema transforms run at the receiving side. RPC names start with a lowercase letter and contain lowercase letters, numbers, dots, hyphens, or underscores. `useRpc()` returns a typed async function. Use TanStack Query for request state, caching, and mutations.
 
 Backend handlers receive the same `PaseoApi` as `{ paseo }`. Their connection belongs to the subprocess and closes when the plugin stops. It does not subscribe to timelines or catalog events until plugin code subscribes. Follow the [SDK event contract](/docs/sdk/events) for cleanup and timeline replacements. Backend code can use Node APIs and dependencies installed in the plugin directory.
+
+### Send a device notification
+
+A running installation can request a push to devices subscribed to its host. Check
+`server.sendNotification` before offering this option. Older hosts do not provide it.
+Use an explicit opt-in and keep a durable inbox: a successful request does not mean
+a device is registered or has received the notification.
+
+```ts
+if (server.sendNotification) {
+  await server.sendNotification({
+    screenId: "inbox",
+    title: "Project checks",
+    body: "Open the inbox to review changes.",
+  });
+}
+```
+
+Use the ID of a screen contributed by the same installation. Screen IDs for
+notifications must begin with a letter or digit, followed by letters, digits,
+dots, underscores or hyphens (128 characters total). The title and body are
+required, with limits of 120 and 500 characters respectively. The host supplies
+the host and installation IDs. A tap opens the screen without parameters.
+Never include project content, private identifiers, tool results or credentials
+in a push. Resolve records and recheck access when the screen opens.
 
 ## Stream events from the daemon {#subscriptions}
 

@@ -132,6 +132,21 @@ describe("plugin SDK import boundaries", () => {
     ).toEqual([]);
   });
 
+  it("keeps plain dialogs and lets a plugin request room for a list and preview", () => {
+    expect(
+      typeErrors(`
+      import { Modal } from "@getpaseo/plugin/client/ui";
+      import { Text } from "react-native";
+      const form = <Modal open title="Create" onOpenChange={() => {}}>
+        <Modal.Content><Text>Name</Text></Modal.Content>
+      </Modal>;
+      const library = <Modal open title="Templates" actions={<Text>New</Text>} onOpenChange={() => {}}>
+        <Modal.Content desktopMaxWidth={1100} scrollable={false}><Text>Preview</Text></Modal.Content>
+      </Modal>;
+    `),
+    ).toEqual([]);
+  });
+
   it.each(Object.entries(entries))(
     "%s respects its %s boundary, including type dependencies",
     (specifier, runtime) => {
@@ -214,6 +229,21 @@ describe("plugin panel SDK boundary", () => {
 });
 
 describe("plugin composer SDK boundary", () => {
+  it("lets a screen style its own editor without attaching it to an agent", () => {
+    expect(
+      typeErrors(`
+      import type { PluginScreenProps } from "@getpaseo/plugin/client";
+      import { TextInput, View } from "react-native";
+      function Chat({ messageComposer }: PluginScreenProps) {
+        return <View style={messageComposer?.frame}>
+          <TextInput multiline style={messageComposer?.input} placeholderTextColor={messageComposer?.placeholderTextColor} />
+          <View style={messageComposer?.toolbar}><View style={messageComposer?.sendButton} /></View>
+        </View>;
+      }
+    `),
+    ).toEqual([]);
+  });
+
   it("lets a composer item read and change the composer through typed commands and controls", () => {
     expect(
       typeErrors(`
@@ -430,6 +460,9 @@ describe("lifecycle hook SDK types", () => {
         server.addHook("agent.turn.after", async (event, { paseo, signal }) => {
           const { agent, outcome } = event;
           const kind: "completed" | "failed" | "canceled" = outcome.kind;
+          const charge: number | undefined = event.reportedCostUsd;
+          // @ts-expect-error Providers may omit the cost for a completed turn.
+          const guaranteedCharge: number = event.reportedCostUsd;
           // @ts-expect-error Turn payloads carry no history; read it from the agent's timeline.
           event.timeline;
           const turn = await paseo.agents

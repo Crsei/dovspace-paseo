@@ -20,9 +20,8 @@ import {
   expectActionsMenuWithoutSettings,
   expectSettingsFollowPluginSwitch,
   expectSettingsHidden,
-  expectSettingsTab,
+  expectSettingsGroups,
   openTabbedSettings,
-  selectSettingsTab,
   openTabbedSettingsLink,
   expectNamedPluginRow,
 } from "../support/helpers/plugin-settings";
@@ -58,7 +57,7 @@ test("Back to plugins returns from a plugin page", async ({ page }) => {
   await returnToPluginsPage(page);
 });
 
-test("plugin pages open from their row and show a tab per settings screen", async ({ page }) => {
+test("plugin pages show all settings screens in one scrollable page", async ({ page }) => {
   await openPluginsPage(page);
   await test.step("plugin rows show the display name", async () => {
     await expectNamedPluginRow(page);
@@ -69,9 +68,8 @@ test("plugin pages open from their row and show a tab per settings screen", asyn
   await test.step("the page's menu keeps only plugin actions", async () => {
     await expectActionsMenuWithoutSettings(page);
   });
-  await test.step("tabs switch between the plugin's settings screens", async () => {
-    await selectSettingsTab(page, "Advanced");
-    await selectSettingsTab(page, "General");
+  await test.step("both groups are available without selecting a tab", async () => {
+    await expectSettingsGroups(page, "General");
     await returnToPluginsPage(page);
   });
   await test.step("turning a plugin off removes its settings from its page", async () => {
@@ -79,7 +77,7 @@ test("plugin pages open from their row and show a tab per settings screen", asyn
   });
 });
 
-test("a settings screen link opens its tab, unavailable while the plugin is off", async ({
+test("a settings link puts its group first and respects disabling the plugin", async ({
   page,
   settingsPlugin,
 }) => {
@@ -87,7 +85,7 @@ test("a settings screen link opens its tab, unavailable while the plugin is off"
   await settingsPlugin.disablePlugin("settings-tabs");
   await expectSettingsUnavailable(page);
   await settingsPlugin.enablePlugin("settings-tabs");
-  await expectSettingsTab(page, "Advanced");
+  await expectSettingsGroups(page, "Advanced");
 });
 
 test.describe("compact plugin settings", () => {

@@ -1,11 +1,10 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useIsFocused } from "expo-router/react-navigation";
-import { useWorkbenchNavigation, useWorkbenchPages } from "@/features/pm-container/page-store";
-import type { WorkbenchPage } from "@/features/pm-container/page-tabs";
+import { useWorkbenchSurface, useSurfaceTitle } from "@/features/pm-container/workbench-surface";
 import type { PluginIcon, PluginScreenParams, PluginScreenProps } from "@getpaseo/plugin/client";
 import type { PluginTheme } from "@getpaseo/plugin";
 import { X } from "lucide-react-native";
-import { useCallback, useLayoutEffect, useMemo, type ComponentType } from "react";
+import { useCallback, useMemo, type ComponentType } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import { HeaderIconBadge } from "@/components/headers/header-icon-badge";
@@ -17,7 +16,10 @@ import { SidebarMenuToggle } from "@/components/headers/sidebar-menu-toggle";
 import { HostFilter } from "@/components/hosts/host-filter";
 import type { HostPickerHost } from "@/components/hosts/host-picker";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
+import { screenComposerStyles } from "@/composer/input/appearance";
 import { useIsCompactFormFactor } from "@/constants/layout";
+import { isWeb } from "@/constants/platform";
+import { useSettings } from "@/hooks/use-settings";
 import { WorkbenchChatEntry } from "@/features/pm-container/workbench-chat-entry";
 import {
   useHostRuntimeClient,
@@ -46,7 +48,6 @@ import { SurfaceErrorBoundary } from "./surface-error-boundary";
 import { PluginInstallationProvider } from "./installation-provider";
 import {
   getPluginSurfaceContributionServerIds,
-  resolvePluginScreenTitle,
   resolvePluginSurfaceContribution,
   resolvePluginSurfacePlaceholder,
   type PluginSurfaceContributionIdentity,
@@ -56,9 +57,6 @@ import { resolvePluginPlatform } from "./platform";
 
 const EMPTY_SHORTCUT_KEYS: ShortcutKey[] = [];
 const mutedColorMapping = (theme: Theme) => ({ color: theme.colors.foregroundMuted });
-const pluginThemeMapping = (theme: Theme) => ({
-  theme: toPluginTheme(theme),
-});
 const ThemedX = withUnistyles(X);
 const ThemedLoadingSpinner = withUnistyles(LoadingSpinner);
 const SURFACE_ERRORS = {
@@ -101,6 +99,7 @@ function SurfaceRenderer({
   host,
   params,
   theme,
+  messageComposer,
   headerActions,
 }: {
   Surface: ComponentType<PluginScreenProps>;
@@ -110,6 +109,7 @@ function SurfaceRenderer({
   host: PluginScreenProps["host"];
   params: PluginScreenParams;
   theme: PluginTheme;
+  messageComposer?: PluginScreenProps["messageComposer"];
   headerActions?: PluginScreenProps["headerActions"];
 }) {
   const navigation = usePluginHostNavigation(host.id);
@@ -117,6 +117,7 @@ function SurfaceRenderer({
     <PluginInstallationProvider plugin={plugin}>
       <Surface
         theme={theme}
+        messageComposer={messageComposer}
         host={host}
         layout={layout}
         navigation={navigation}
@@ -199,6 +200,17 @@ export function PluginSurfaceScreen() {
   const catalogStatus = usePluginCatalogStatus(serverId);
   const placeholderStatus = resolvePluginSurfacePlaceholder({ connectionStatus, catalogStatus });
   const compact = useIsCompactFormFactor();
+  const sendShortcut = useSettings((settings) => settings.sendShortcut);
+  const pluginThemeMapping = useCallback(
+    (theme: Theme) => ({
+      theme: toPluginTheme(theme),
+      messageComposer: {
+        ...screenComposerStyles(theme, compact),
+        sendShortcut: isWeb && !compact ? sendShortcut : ("button" as const),
+      },
+    }),
+    [compact, sendShortcut],
+  );
   const { sidebarItem, surface } = useMemo(
     () => resolvePluginSurfaceContribution(plugin, identity),
     [identity, plugin],
@@ -210,29 +222,7 @@ export function PluginSurfaceScreen() {
     const serverIds = getPluginSurfaceContributionServerIds(installations, pluginId, identity);
     return hosts.filter((candidate) => serverIds.includes(candidate.serverId));
   }, [hosts, identity, installations, pluginId]);
-  const { title, titles } = useMemo(() => {
-    if (surface && plugin) {
-      let translations: WorkbenchPage["titles"];
-      const label = resolvePluginScreenTitle(surface, sidebarItem, params, (text) => {
-        if (pluginId === "dovspace-workbench" && typeof text !== "string") {
-          translations = {
-            en: plugin.i18n.resolve(text, "en"),
-            "zh-CN": plugin.i18n.resolve(text, "zh-CN"),
-          };
-          return translations[plugin.locale === "zh-CN" ? "zh-CN" : "en"];
-        }
-        return plugin.i18n.resolve(text, plugin.locale);
-      });
-      return { title: label, titles: translations };
-    }
-    return {
-      title:
-        sidebarItem && plugin
-          ? plugin.i18n.resolve(sidebarItem.title, plugin.locale)
-          : pluginId || "Plugin",
-      titles: undefined,
-    };
-  }, [params, plugin, pluginId, sidebarItem, surface]);
+  const { title, titles } = useSurfaceTitle(pluginId, plugin, surface, sidebarItem, params);
   const icon = sidebarItem?.icon ?? null;
   const close = useCallback(() => {
     if (router.canGoBack()) router.back();
@@ -315,25 +305,17 @@ export function PluginSurfaceScreen() {
   );
 
   const chat = isWorkbenchChatRoute(pluginId, identity, routeParams);
-  const integrated = useWorkbenchNavigation();
-  useLayoutEffect(() => {
-    if (!integrated || !focused || !identity || !surface || !serverId || !pluginId) return;
-    const pages = useWorkbenchPages.getState();
-    if (chat) {
-      pages.browse(false);
-      return;
-    }
-    const path = buildPluginSurfaceRoute(serverId, pluginId, identity, params);
-    const suffix = pluginId === "dovspace-workbench" && params.taskId ? ` · ${params.taskId}` : "";
-    pages.visit({
-      kind: "plugin",
-      id: path,
-      path,
-      title: title + suffix,
-      titles:
-        titles && suffix ? { en: titles.en + suffix, "zh-CN": titles["zh-CN"] + suffix } : titles,
-    });
-  }, [chat, focused, identity, integrated, params, pluginId, serverId, surface, title, titles]);
+  useWorkbenchSurface({
+    focused,
+    identity,
+    hasSurface: !!surface,
+    serverId,
+    pluginId,
+    params,
+    chat,
+    title,
+    titles,
+  });
 
   if (chat && surface && client) {
     return connectionStatus === "online" ? (

@@ -198,9 +198,13 @@ export function publishAgentStream(
   if (event.type === "turn_started") {
     lifecycle.emit("agent.turn.before", { agent, turnId: event.turnId ?? null });
   } else if (event.type === "turn_completed") {
+    const cost = event.usage?.totalCostUsd;
     lifecycle.emit("agent.turn.after", {
       agent,
       turnId: event.turnId ?? null,
+      ...(typeof cost === "number" &&
+        Number.isFinite(cost) &&
+        cost >= 0 && { reportedCostUsd: cost }),
       outcome: { kind: "completed" },
     });
   } else if (event.type === "turn_failed") {

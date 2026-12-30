@@ -1,11 +1,10 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Platform, ScrollView, Text, View } from "react-native";
+import { Platform, Text, View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import { router } from "expo-router";
 import type { PluginHostProps } from "@getpaseo/plugin/client";
 import { Button } from "@/components/ui/button";
-import { SegmentedControl, type SegmentedControlOption } from "@/components/ui/segmented-control";
+import { SettingsGroup } from "@/components/settings";
 import { useIsCompactFormFactor } from "@/constants/layout";
 import { useHostFeature } from "@/runtime/host-features";
 import { useHostRuntimeClient, useHostRuntimeIsConnected, useHosts } from "@/runtime/host-runtime";
@@ -27,8 +26,8 @@ function renderNoIcon() {
   return null;
 }
 
-/** A plugin-supplied icon component may throw; its tab then shows the label alone. */
-function SettingsTabIcon({
+/** A plugin-supplied icon component may throw; its group then shows the label alone. */
+function SettingsGroupIcon({
   plugin,
   icon,
   size,
@@ -46,35 +45,62 @@ function SettingsTabIcon({
   );
 }
 
-/**
- * One tab per registered settings screen. A plugin with a single screen shows no tabs.
- * Render inside the installation's provider: tab icons may be plugin components.
- */
-function SettingsTabs({ plugin, screenId }: { plugin: InstalledPlugin; screenId: string }) {
-  const options = useMemo<SegmentedControlOption<string>[]>(
-    () =>
-      plugin.settingsScreens.map((screen) => ({
-        value: screen.id,
-        label: plugin.i18n.resolve(screen.title, plugin.locale),
-        icon: ({ color, size }) => (
-          <SettingsTabIcon plugin={plugin} icon={screen.icon} size={size} color={color} />
-        ),
-        testID: `plugin-settings-tab-${screen.id}`,
-      })),
-    [plugin],
+function SettingsBody({
+  plugin,
+  screen,
+  host,
+  layout,
+  theme,
+}: PluginHostProps & {
+  plugin: InstalledPlugin;
+  screen: InstalledPlugin["settingsScreens"][number];
+}) {
+  const { t } = useTranslation();
+  const [attempt, setAttempt] = useState(0);
+  const Component = screen.Component;
+  const retry = useCallback(() => setAttempt((value) => value + 1), []);
+  const renderError = useCallback(
+    (error: string) => (
+      <View>
+        <Text style={styles.message}>{error}</Text>
+        <Button variant="outline" onPress={retry}>
+          {t("common.actions.retry")}
+        </Button>
+      </View>
+    ),
+    [retry, t],
   );
-  // Tabs swap the screen in place, so Back still returns to the Plugins page.
-  const select = useCallback((id: string) => router.setParams({ screenId: id }), []);
-  if (options.length < 2) return null;
-  return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      style={styles.tabs}
-      testID="plugin-settings-tabs"
+  const icon = useMemo(
+    () =>
+      plugin.settingsScreens.length > 1 ? (
+        <SettingsGroupIcon
+          plugin={plugin}
+          icon={screen.icon}
+          color={theme.colors.foregroundMuted}
+          size={16}
+        />
+      ) : null,
+    [plugin, screen.icon, theme.colors.foregroundMuted],
+  );
+  const body = (
+    <SurfaceErrorBoundary
+      installation={plugin}
+      Surface={Component}
+      resetKey={attempt}
+      renderError={renderError}
     >
-      <SegmentedControl options={options} value={screenId} onValueChange={select} />
-    </ScrollView>
+      <Component theme={theme} layout={layout} host={host} />
+    </SurfaceErrorBoundary>
+  );
+  if (plugin.settingsScreens.length === 1) return body;
+  return (
+    <SettingsGroup
+      testID={`plugin-settings-group-${screen.id}`}
+      title={plugin.i18n.resolve(screen.title, plugin.locale)}
+      trailing={icon}
+    >
+      {body}
+    </SettingsGroup>
   );
 }
 
@@ -91,20 +117,7 @@ function SettingsContent({
   const supported = useHostFeature(serverId, "pluginSettings");
   const compact = useIsCompactFormFactor();
   const hosts = useHosts();
-  const [attempt, setAttempt] = useState(0);
   const screen = plugin?.settingsScreens.find((item) => item.id === screenId);
-  const retry = useCallback(() => setAttempt((value) => value + 1), []);
-  const renderError = useCallback(
-    (error: string) => (
-      <View>
-        <Text style={styles.message}>{error}</Text>
-        <Button variant="outline" onPress={retry}>
-          {t("common.actions.retry")}
-        </Button>
-      </View>
-    ),
-    [retry, t],
-  );
   const host = useMemo(
     () => ({
       id: serverId,
@@ -123,19 +136,21 @@ function SettingsContent({
   if (!supported) return <Text style={styles.message}>{t("settings.plugins.screens.update")}</Text>;
   if (!plugin || !screen || !client)
     return <Text style={styles.message}>{t("settings.plugins.screens.unavailable")}</Text>;
-  const Component = screen.Component;
+  // A deep link puts its requested group first, with the other screens still available below it.
+  const screens = [screen, ...plugin.settingsScreens.filter((other) => other.id !== screen.id)];
   return (
     <PluginInstallationProvider plugin={plugin}>
       <View>
-        <SettingsTabs plugin={plugin} screenId={screen.id} />
-        <SurfaceErrorBoundary
-          installation={plugin}
-          Surface={Component}
-          resetKey={attempt}
-          renderError={renderError}
-        >
-          <Component theme={theme} layout={layout} host={host} />
-        </SurfaceErrorBoundary>
+        {screens.map((item) => (
+          <SettingsBody
+            key={item.id}
+            plugin={plugin}
+            screen={item}
+            theme={theme}
+            layout={layout}
+            host={host}
+          />
+        ))}
       </View>
     </PluginInstallationProvider>
   );
@@ -144,11 +159,10 @@ const ThemedSettingsContent = withUnistyles(SettingsContent);
 // Settings routes carry no screen params.
 const themeMapping = (theme: Theme) => ({ theme: toPluginTheme(theme) });
 
-/** One of the plugin's settings screens, with tabs to the others. Renders inside its plugin page. */
+/** Render all registered settings sections on the plugin page. */
 export function PluginSettingsContent(identity: SettingsIdentity) {
   return <ThemedSettingsContent {...identity} uniProps={themeMapping} />;
 }
 const styles = StyleSheet.create((theme) => ({
   message: { color: theme.colors.foregroundMuted },
-  tabs: { flexGrow: 0, marginBottom: theme.spacing[4] },
 }));

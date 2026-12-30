@@ -99,6 +99,10 @@ Built-in plugins ship from `plugins/<id>/`, with `paseo-plugin.json`, `index.ser
 `packages/server/src/server/plugins/builtin/index.ts`; the workspace, build copy, and CI
 checks cover that registry. Unlisted directories do not load.
 
+Dovspace Intelligent UI is a **removable built-in**. Its [chat skill](../public-docs/skills.md#interactive-displays) is compiled into the same release as the renderers, not installed into a shared provider directory. Ship the snapshot in `plugins/dovspace-intelligent-ui`, including `SKILL.md` and notices. To refresh it, run `pnpm build` in `../dovspace-intelligent-ui`, then `npm run ui:sync` here. `npm run ui:sync -- --check` compares the two. Only maintainers need the sibling checkout; installation and startup never fetch code.
+
+If a host already has a directory or managed installation of this plugin or GenUI, that installation wins, even under a different ID or when disabled. The host remembers the choice across upgrades. To switch, remove that installation and explicitly restore the bundled copy. A plugin source supplied by a user never runs as first-party code.
+
 The `worktree-include` built-in copies gitignored files selected by
 [`.worktreeinclude`](../public-docs/worktrees.md#copy-local-files-with-worktreeinclude)
 before setup and agents, through `worktree.create.after`.

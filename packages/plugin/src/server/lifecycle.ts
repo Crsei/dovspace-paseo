@@ -110,6 +110,8 @@ export interface PluginHookEvents {
   "agent.turn.after": {
     agent: PluginHookAgent;
     turnId: string | null;
+    /** USD reported on this completion. Omitted when the provider did not supply it. */
+    reportedCostUsd?: number;
     /**
      * The payload carries no history. Read the turn with
      * `paseo.agents.ref(agent.id).timeline.refetch({ direction: "tail", limit: 1, wholeTurns: true })`
